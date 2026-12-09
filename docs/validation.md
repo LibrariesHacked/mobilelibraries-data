@@ -1,36 +1,28 @@
 # Data checking and quality
 
-This guide explains how we check that the data is accurate, complete, and properly formatted before it is published.
-
-## 1. Running the automated test script
-
-You can test all datasets by running a single command from your terminal:
+## 1. Automated check suite
 
 ```bash
 python scripts/validate.py
 ```
 
-This checks the following:
-* **File structure:** Verifies that every file has the expected 19 columns and passes the rules set in [`datapackage.json`](../datapackage.json).
-* **Map coordinates:** Confirms that all coordinates are formatted to 5 decimal places and fall inside the UK or Ireland.
-* **Visit schedules:** Checks that recurrence rules (like weekly or monthly visits) follow standard calendar rules.
-* **Holiday closures:** Ensures that any exception dates are written as clean dates (`YYYY-MM-DD`) rather than plain text words like "Bank holidays".
-* **Chronological times:** Verifies that arrival times always come before departure times for every stop.
+Checks all 56 files in [`datapackage.json`](../datapackage.json) and all 8,463 stops:
 
-## 2. Checking with the Frictionless tool
+* **Table schema:** Checks column types, required fields, formats, and council links (`data/library-services.csv`).
+* **Coordinates:** Requires 5 decimal places (`^-?\d+\.\d{5}$`) within UK/Ireland bounds.
+* **Visit rules:** Checks `frequency` matches RFC 5545 RRULEs (`FREQ=WEEKLY;INTERVAL=N` or `FREQ=MONTHLY;BYDAY=...`).
+* **Exceptions:** Allows only empty values or comma-separated `YYYY-MM-DD` dates (no free text).
+* **Times & dates:** Checks `arrival <= departure`, `start <= end`, and warns on expired or <30-day expiring timetables.
+* **Clean text:** Rejects multi-line cells, unmatched brackets `(` / `)`, and broken characters (`â€™`, `â€“`, `Â`, `RichaRoad`, `UndeRoad`).
+* **Route links:** Confirms every road leg in `uk_mobile_library_routes.csv` matches a known route and stop.
 
-You can also use the Frictionless Data tool directly:
+## 2. Direct Frictionless checks
 
-### Check the entire data package
 ```bash
 python -m frictionless validate datapackage.json
-```
-
-### Check a single council file
-```bash
 python -m frictionless validate data/conwy.csv --schema schemas/mobile-library-stops.json
 ```
 
-## 3. Automated checks on GitHub
+## 3. Continuous integration
 
-Every time changes are pushed or a pull request is submitted, an automated workflow ([`.github/workflows/monitor.yml`](../.github/workflows/monitor.yml)) runs these checks automatically. This ensures no errors or broken files make it into the repository.
+[`.github/workflows/monitor.yml`](../.github/workflows/monitor.yml) runs these checks automatically on every push and pull request.

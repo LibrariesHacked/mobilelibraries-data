@@ -194,18 +194,19 @@ class Geocoder:
                     'accuracy': acc
                 }
 
-        # 4. Lookup community/village in places cache or API
+        # 4. Lookup street/POI via Nominatim before falling back to settlement centroid
+        if stop:
+            nom_geo = self._lookup_nominatim(stop, community, authority)
+            if nom_geo and self.is_in_bbox(nom_geo.get('geoy'), nom_geo.get('geox'), bbox):
+                self.remember_stop(authority, community, stop, nom_geo['geox'], nom_geo['geoy'], nom_geo.get('postcode', ''), 'nominatim')
+                return nom_geo
+
+        # 5. Fallback lookup community/village in places cache or API
         if community:
             place_geo = self._lookup_place(community, authority)
             if place_geo and self.is_in_bbox(place_geo.get('geoy'), place_geo.get('geox'), bbox):
                 self.remember_stop(authority, community, stop, place_geo['geox'], place_geo['geoy'], place_geo.get('postcode', ''), 'place_api')
                 return place_geo
-
-        # 5. Fallback Nominatim lookup using address + authority
-        nom_geo = self._lookup_nominatim(stop, community, authority)
-        if nom_geo and self.is_in_bbox(nom_geo.get('geoy'), nom_geo.get('geox'), bbox):
-            self.remember_stop(authority, community, stop, nom_geo['geox'], nom_geo['geoy'], nom_geo.get('postcode', ''), 'nominatim')
-            return nom_geo
 
         return {'geox': '', 'geoy': '', 'postcode': clean_pc, 'source': 'none'}
 

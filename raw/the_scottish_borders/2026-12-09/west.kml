@@ -1,0 +1,993 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Live Borders West Mobile Library Stops</name>
+    <description>These routes runs on a two weekly schedule</description>
+    <Style id="icon-1859-006064-normal">
+      <IconStyle>
+        <color>ff646000</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1859-006064-highlight">
+      <IconStyle>
+        <color>ff646000</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1859-006064">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1859-006064-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1859-006064-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1859-01579B-normal">
+      <IconStyle>
+        <color>ff9b5701</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1859-01579B-highlight">
+      <IconStyle>
+        <color>ff9b5701</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1859-01579B">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1859-01579B-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1859-01579B-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1859-0288D1-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1859-0288D1-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1859-0288D1">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1859-0288D1-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1859-0288D1-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1859-1A237E-normal">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1859-1A237E-highlight">
+      <IconStyle>
+        <color>ff7e231a</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1859-1A237E">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1859-1A237E-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1859-1A237E-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1859-3949AB-normal">
+      <IconStyle>
+        <color>ffab4939</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1859-3949AB-highlight">
+      <IconStyle>
+        <color>ffab4939</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1859-3949AB">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1859-3949AB-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1859-3949AB-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1859-673AB7-normal">
+      <IconStyle>
+        <color>ffb73a67</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1859-673AB7-highlight">
+      <IconStyle>
+        <color>ffb73a67</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1859-673AB7">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1859-673AB7-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1859-673AB7-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1859-795548-normal">
+      <IconStyle>
+        <color>ff485579</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1859-795548-highlight">
+      <IconStyle>
+        <color>ff485579</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1859-795548">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1859-795548-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1859-795548-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1859-9C27B0-normal">
+      <IconStyle>
+        <color>ffb0279c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1859-9C27B0-highlight">
+      <IconStyle>
+        <color>ffb0279c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1859-9C27B0">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1859-9C27B0-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1859-9C27B0-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Monday Week 1 West</name>
+      <Placemark>
+        <name>Heriot School</name>
+        <description>13:30 - 14:00</description>
+        <styleUrl>#icon-1859-3949AB</styleUrl>
+        <Point>
+          <coordinates>
+            -2.9676699,55.7648859,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Heriot</name>
+        <description>14:05 - 14:20</description>
+        <styleUrl>#icon-1859-3949AB</styleUrl>
+        <Point>
+          <coordinates>
+            -2.9552169,55.7798576,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Fountainhall</name>
+        <description>14:35 - 15:00</description>
+        <styleUrl>#icon-1859-3949AB</styleUrl>
+        <Point>
+          <coordinates>
+            -2.9088669,55.7337409,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Stow, Craigend road</name>
+        <description>15:15 - 15:30</description>
+        <styleUrl>#icon-1859-3949AB</styleUrl>
+        <Point>
+          <coordinates>
+            -2.8639601,55.6982954,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Stow, Townfoot</name>
+        <description>15:35 - 15:50</description>
+        <styleUrl>#icon-1859-3949AB</styleUrl>
+        <Point>
+          <coordinates>
+            -2.8612577,55.6919673,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Tuesday Week 1 West</name>
+      <Placemark>
+        <name>Stobo</name>
+        <description>9:45 - 9:55</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.298643,55.6255688,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Drumelzier</name>
+        <description>10:05 - 10:15</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.3730708,55.5936038,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tweedsmuir, The Wee Crook</name>
+        <description>10:25 - 10:50</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.4100275,55.5234577,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tweedsmuir</name>
+        <description>10:55 - 11:10</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.4286875,55.5044865,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Broughton, Hawdene</name>
+        <description>11:30 - 11:40</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.4099916,55.6122545,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Broughton</name>
+        <description>11:45 - 12:15</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.4112701,55.6161543,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Skirling</name>
+        <description>13:00 - 13:15</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.4694656,55.6375765,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Blythe Bridge</name>
+        <description>13:25 - 13:40</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.3817854,55.694338,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Romanno Bridge</name>
+        <description>13:45 - 14:00</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.3413815,55.7176183,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Peebles, Rose Park</name>
+        <description>14:30 - 15:00</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.1975615,55.6568069,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Peebles, South park west</name>
+        <description>15:10 - 15:30</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.1994844,55.6502451,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Walkerburn</name>
+        <description>16:00 - 16:15</description>
+        <styleUrl>#icon-1859-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -3.0145061,55.622845,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Wednesday Week 1 West</name>
+      <Placemark>
+        <name>Carlops</name>
+        <description>10:00 - 10:30</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.3395135,55.7888931,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>West Linton, Robinsland drive</name>
+        <description>10:40 - 10:55</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.3488373,55.7544974,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>West Linton, Health Centre</name>
+        <description>11:00 - 11:30</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.3532415,55.7537668,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>West Linton, Lyne Park</name>
+        <description>11:35 - 12:00</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.3604229,55.7540808,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>West Linton, Broomlee Ct</name>
+        <description>12:05 - 12:30</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.3530522,55.7513668,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>West Linton, Ironstone Cottages</name>
+        <description>12:40 - 12:50</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.2979336,55.7400546,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Lamancha</name>
+        <description>13:00 - 13:30</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.275592,55.7534439,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Eddleston</name>
+        <description>14:15 - 14:30</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.2061221,55.7117696,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Cardrona</name>
+        <description>14:50 - 15:20</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.1033554,55.6386684,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Cardrona 2</name>
+        <description>15:25 - 15:35</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.1133748,55.6403305,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Traquair</name>
+        <description>15:55 - 16:10</description>
+        <styleUrl>#icon-1859-9C27B0</styleUrl>
+        <Point>
+          <coordinates>
+            -3.0801283,55.5898692,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Thursday Week 1 West</name>
+      <Placemark>
+        <name>Teviothead</name>
+        <description>09:20 - 09:30</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -2.9390266,55.3227084,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Teviothead Hall</name>
+        <description>09:35 - 09:50</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -2.939128,55.3382859,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Roberton</name>
+        <description>10:10 - 10:45</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -2.8989621,55.4194886,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Craik</name>
+        <description>11:00 - 11:30</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -3.0287559,55.3630231,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ettrick, Roweburn</name>
+        <description>12:30 - 12:35</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -3.2673393,55.3764773,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ettrick, Newhope</name>
+        <description>12:40 - 12:55</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -3.2419319,55.3889597,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ettrick, Boston Hall</name>
+        <description>13:05 - 13:30</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -3.1608036,55.418745,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ettrick, Honey Cottage</name>
+        <description>14:10 - 14:30</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -3.1149449,55.4365166,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ettrick, Tushielaw</name>
+        <description>14:35 - 14:50</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -3.1029244,55.4489961,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ettrick, Crosslee</name>
+        <description>15:00 - 15:10</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -3.0978329,55.4558308,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ettrick Bridge</name>
+        <description>15:20 - 15:50</description>
+        <styleUrl>#icon-1859-795548</styleUrl>
+        <Point>
+          <coordinates>
+            -2.9676263,55.5086503,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Monday Week 2 West</name>
+      <Placemark>
+        <name>Broadmeadows</name>
+        <description>13:20 - 13:35</description>
+        <styleUrl>#icon-1859-006064</styleUrl>
+        <Point>
+          <coordinates>
+            -2.9330775,55.5610471,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Yarrowford</name>
+        <description>13:40 - 13:50</description>
+        <styleUrl>#icon-1859-006064</styleUrl>
+        <Point>
+          <coordinates>
+            -2.9418364,55.5606339,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bowden</name>
+        <description>14:20 - 14:40</description>
+        <styleUrl>#icon-1859-006064</styleUrl>
+        <Point>
+          <coordinates>
+            -2.708436,55.5663763,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Lilliesleaf</name>
+        <description>14:55 - 15:30</description>
+        <styleUrl>#icon-1859-006064</styleUrl>
+        <Point>
+          <coordinates>
+            -2.7434971,55.5160851,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Midlem</name>
+        <description>15:40 - 16:10</description>
+        <styleUrl>#icon-1859-006064</styleUrl>
+        <Point>
+          <coordinates>
+            -2.7515682,55.5378374,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Tuesday Week 2 West</name>
+      <Placemark>
+        <name>Ancrum</name>
+        <description>09:30 - 10:00</description>
+        <styleUrl>#icon-1859-01579B</styleUrl>
+        <Point>
+          <coordinates>
+            -2.5901738,55.51358,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Oxnam</name>
+        <description>10:30 - 11:00</description>
+        <styleUrl>#icon-1859-01579B</styleUrl>
+        <Point>
+          <coordinates>
+            -2.4753441,55.4560952,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Lanton</name>
+        <description>11:20 - 11:45</description>
+        <styleUrl>#icon-1859-01579B</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6011738,55.4884781,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Denholm</name>
+        <description>12:00 - 12:20</description>
+        <styleUrl>#icon-1859-01579B</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6798237,55.4569321,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Denholm Green</name>
+        <description>12:25 - 13:15</description>
+        <styleUrl>#icon-1859-01579B</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6843994,55.4586632,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Minto</name>
+        <description>14:00 - 14:15</description>
+        <styleUrl>#icon-1859-01579B</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6865738,55.473384,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Appletreehall</name>
+        <description>14:30 - 14:45</description>
+        <styleUrl>#icon-1859-01579B</styleUrl>
+        <Point>
+          <coordinates>
+            -2.7641019,55.4492427,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ashkirk</name>
+        <description>15:15 - 15:35</description>
+        <styleUrl>#icon-1859-01579B</styleUrl>
+        <Point>
+          <coordinates>
+            -2.8359291,55.4928884,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Wednesday Week 2 West</name>
+      <Placemark>
+        <name>Bonchester Bridge</name>
+        <description>09:45 - 10:15</description>
+        <styleUrl>#icon-1859-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6551231,55.3985775,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Chesters</name>
+        <description>10:30 - 11:10</description>
+        <styleUrl>#icon-1859-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -2.5954681,55.3875454,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Wolfelee</name>
+        <description>11:20 - 11:30</description>
+        <styleUrl>#icon-1859-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6468102,55.3788905,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Upper Burnmouth</name>
+        <description>11:50 - 12:10</description>
+        <styleUrl>#icon-1859-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -2.7054736,55.2534131,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Newcastleton</name>
+        <description>13:00 - 14:00</description>
+        <styleUrl>#icon-1859-1A237E</styleUrl>
+        <Point>
+          <coordinates>
+            -2.8128275,55.1798554,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Thursday Week 2 West</name>
+      <Placemark>
+        <name>Peel Gardens</name>
+        <description>09:30 - 09:45</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.9023436,55.6054751,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Clovenfords</name>
+        <description>09:55 - 10:10</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.8756615,55.6187362,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Glenfield Crt, Galashiels</name>
+        <description>10:25 - 10:55</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.7972437,55.6127441,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tweedbank, Weavers Linn</name>
+        <description>11:05 - 11:20</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.7653062,55.6024241,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tweedbank, Community Centre</name>
+        <description>11:25 - 11:55</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.7695604,55.6061718,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tweedbank</name>
+        <description>12:00 12:20</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.7661569,55.6062831,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tweedbank, Abbotslea</name>
+        <description>12:25 - 12:45</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.7720924,55.6020692,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>St Boswells</name>
+        <description>13:40 - 14:00</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.64544,55.570795,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>St Boswells, Jenny Moores Road</name>
+        <description>14:05 - 14:30</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6397472,55.569012,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Maxton</name>
+        <description>14:40 - 14:55</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6156388,55.5640302,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Newtown St Boswells</name>
+        <description>15:05 - 15:20</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6743996,55.5744003,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Newtown St Boswells 2</name>
+        <description>15:25 - 15:45</description>
+        <styleUrl>#icon-1859-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.677451,55.578761,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

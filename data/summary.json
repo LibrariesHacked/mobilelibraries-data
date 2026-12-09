@@ -1,47 +1,73 @@
 {
-  "generated_at": "2026-11-23T23:46:36.454352+00:00",
+  "generated_at": "2026-12-09T21:05:54.977186+00:00",
   "national_totals": {
-    "authorities_with_mobile_service": 50,
-    "active_vehicles": 103,
-    "routes": 1269,
-    "stops": 8285,
-    "trips": 7129,
-    "distance_km": 91831.1,
-    "distance_miles": 57061.2,
-    "duration_hours": 1651.7,
-    "average_trip_distance_km": 12.88,
-    "average_trip_distance_miles": 8.0,
-    "average_trip_duration_minutes": 13.9
+    "authorities_with_mobile_service": 54,
+    "active_vehicles": 109,
+    "routes": 1300,
+    "stops": 8463,
+    "trips": 7162,
+    "distance_km": 57116.7,
+    "distance_miles": 35490.7,
+    "duration_hours": 1111.3,
+    "average_trip_distance_km": 7.97,
+    "average_trip_distance_miles": 4.95,
+    "average_trip_duration_minutes": 9.3
+  },
+  "service_coverage": {
+    "total_active_library_authorities": 210,
+    "by_status": {
+      "No Mobile (Urban/Home Delivery)": 103,
+      "Discontinued": 48,
+      "Active Verified": 54,
+      "Active (No Public Timetable)": 4,
+      "Active - On Demand": 1
+    },
+    "by_confidence": {
+      "Medium": 76,
+      "High": 134
+    }
   },
   "coordinate_accuracy": {
     "exact": {
-      "count": 2832,
-      "percentage": 34.2
+      "count": 2998,
+      "percentage": 35.4
     },
     "landmark": {
-      "count": 1960,
-      "percentage": 23.7
+      "count": 526,
+      "percentage": 6.2
     },
     "postcode": {
-      "count": 3392,
-      "percentage": 40.9
+      "count": 3551,
+      "percentage": 42.0
+    },
+    "street": {
+      "count": 761,
+      "percentage": 9.0
     },
     "community": {
-      "count": 101,
-      "percentage": 1.2
+      "count": 627,
+      "percentage": 7.4
     },
     "high_confidence_total": {
-      "count": 8184,
-      "percentage": 98.8
+      "count": 3524,
+      "percentage": 41.6
+    },
+    "moderate_confidence_total": {
+      "count": 3551,
+      "percentage": 42.0
+    },
+    "low_confidence_total": {
+      "count": 1388,
+      "percentage": 16.4
     }
   },
   "authorities": [
     {
       "local_authority": "Angus",
-      "local_authority_code": "",
+      "local_authority_code": "S12000041",
       "dataset_slug": "angus",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 2,
+      "routes": 16,
       "stops": 122,
       "trips": 106,
       "distance_km": 927.7,
@@ -49,35 +75,37 @@
       "duration_hours": 18.3,
       "accuracy": {
         "exact": 15,
-        "landmark": 44,
-        "postcode": 63,
-        "community": 0
+        "landmark": 15,
+        "postcode": 37,
+        "street": 29,
+        "community": 26
       }
     },
     {
       "local_authority": "Bath and North East Somerset",
-      "local_authority_code": "",
+      "local_authority_code": "E06000022",
       "dataset_slug": "bath_and_north_east_somerset",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 4,
       "stops": 35,
-      "trips": 28,
-      "distance_km": 97.1,
-      "distance_miles": 60.3,
-      "duration_hours": 2.9,
+      "trips": 31,
+      "distance_km": 406.0,
+      "distance_miles": 252.3,
+      "duration_hours": 9.0,
       "accuracy": {
         "exact": 35,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Bedford",
-      "local_authority_code": "",
+      "local_authority_code": "E06000055",
       "dataset_slug": "bedford",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 11,
       "stops": 114,
       "trips": 103,
       "distance_km": 371.6,
@@ -85,17 +113,37 @@
       "duration_hours": 8.6,
       "accuracy": {
         "exact": 1,
-        "landmark": 40,
-        "postcode": 73,
+        "landmark": 14,
+        "postcode": 74,
+        "street": 25,
         "community": 0
       }
     },
     {
+      "local_authority": "Birmingham",
+      "local_authority_code": "E08000025",
+      "dataset_slug": "birmingham",
+      "vehicles": 3,
+      "routes": 7,
+      "stops": 23,
+      "trips": 15,
+      "distance_km": 131.4,
+      "distance_miles": 81.6,
+      "duration_hours": 3.6,
+      "accuracy": {
+        "exact": 0,
+        "landmark": 0,
+        "postcode": 0,
+        "street": 0,
+        "community": 23
+      }
+    },
+    {
       "local_authority": "Cambridgeshire",
-      "local_authority_code": "",
+      "local_authority_code": "E10000003",
       "dataset_slug": "cambridgeshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 49,
       "stops": 387,
       "trips": 338,
       "distance_km": 1449.7,
@@ -105,15 +153,16 @@
         "exact": 387,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Carmarthenshire",
-      "local_authority_code": "",
+      "local_authority_code": "W06000010",
       "dataset_slug": "carmarthenshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 24,
       "stops": 57,
       "trips": 33,
       "distance_km": 481.1,
@@ -121,17 +170,18 @@
       "duration_hours": 9.6,
       "accuracy": {
         "exact": 0,
-        "landmark": 35,
-        "postcode": 22,
+        "landmark": 5,
+        "postcode": 51,
+        "street": 1,
         "community": 0
       }
     },
     {
       "local_authority": "Cheshire East",
-      "local_authority_code": "",
+      "local_authority_code": "E06000049",
       "dataset_slug": "cheshire_east",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 14,
       "stops": 92,
       "trips": 78,
       "distance_km": 666.9,
@@ -139,17 +189,18 @@
       "duration_hours": 13.5,
       "accuracy": {
         "exact": 7,
-        "landmark": 28,
-        "postcode": 57,
+        "landmark": 15,
+        "postcode": 52,
+        "street": 18,
         "community": 0
       }
     },
     {
       "local_authority": "Cheshire West and Chester",
-      "local_authority_code": "",
+      "local_authority_code": "E06000050",
       "dataset_slug": "cheshire_west_and_chester",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 14,
       "stops": 72,
       "trips": 58,
       "distance_km": 332.5,
@@ -157,17 +208,18 @@
       "duration_hours": 6.9,
       "accuracy": {
         "exact": 0,
-        "landmark": 32,
-        "postcode": 40,
+        "landmark": 0,
+        "postcode": 72,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "City of Edinburgh",
-      "local_authority_code": "",
+      "local_authority_code": "S12000036",
       "dataset_slug": "edinburgh",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 5,
       "stops": 40,
       "trips": 35,
       "distance_km": 113.5,
@@ -177,15 +229,16 @@
         "exact": 40,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Conwy",
-      "local_authority_code": "",
+      "local_authority_code": "W06000003",
       "dataset_slug": "conwy",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 4,
       "stops": 27,
       "trips": 23,
       "distance_km": 180.0,
@@ -193,17 +246,18 @@
       "duration_hours": 4.1,
       "accuracy": {
         "exact": 1,
-        "landmark": 4,
-        "postcode": 22,
+        "landmark": 0,
+        "postcode": 24,
+        "street": 2,
         "community": 0
       }
     },
     {
       "local_authority": "Cornwall",
-      "local_authority_code": "",
+      "local_authority_code": "E06000052",
       "dataset_slug": "cornwall",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 2,
+      "routes": 18,
       "stops": 144,
       "trips": 126,
       "distance_km": 1419.3,
@@ -211,17 +265,18 @@
       "duration_hours": 28.4,
       "accuracy": {
         "exact": 19,
-        "landmark": 45,
-        "postcode": 26,
-        "community": 54
+        "landmark": 21,
+        "postcode": 4,
+        "street": 24,
+        "community": 76
       }
     },
     {
       "local_authority": "County Durham",
-      "local_authority_code": "",
+      "local_authority_code": "E06000047",
       "dataset_slug": "county_durham",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 15,
       "stops": 95,
       "trips": 80,
       "distance_km": 889.5,
@@ -229,35 +284,37 @@
       "duration_hours": 16.4,
       "accuracy": {
         "exact": 10,
-        "landmark": 25,
-        "postcode": 60,
+        "landmark": 9,
+        "postcode": 67,
+        "street": 9,
         "community": 0
       }
     },
     {
       "local_authority": "Derbyshire",
-      "local_authority_code": "",
+      "local_authority_code": "E10000007",
       "dataset_slug": "derbyshire",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 3,
+      "routes": 39,
       "stops": 179,
-      "trips": 161,
-      "distance_km": 5695.0,
-      "distance_miles": 3538.7,
-      "duration_hours": 89.2,
+      "trips": 140,
+      "distance_km": 1421.8,
+      "distance_miles": 883.4,
+      "duration_hours": 26.3,
       "accuracy": {
         "exact": 6,
-        "landmark": 63,
-        "postcode": 110,
-        "community": 0
+        "landmark": 35,
+        "postcode": 14,
+        "street": 78,
+        "community": 46
       }
     },
     {
       "local_authority": "East Ayrshire",
-      "local_authority_code": "",
+      "local_authority_code": "S12000008",
       "dataset_slug": "east_ayrshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 19,
       "stops": 93,
       "trips": 74,
       "distance_km": 531.0,
@@ -265,17 +322,18 @@
       "duration_hours": 10.0,
       "accuracy": {
         "exact": 0,
-        "landmark": 14,
-        "postcode": 79,
+        "landmark": 4,
+        "postcode": 61,
+        "street": 28,
         "community": 0
       }
     },
     {
       "local_authority": "East Riding of Yorkshire",
-      "local_authority_code": "",
+      "local_authority_code": "E06000011",
       "dataset_slug": "east_riding_of_yorkshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 19,
       "stops": 150,
       "trips": 131,
       "distance_km": 2216.4,
@@ -283,17 +341,18 @@
       "duration_hours": 41.8,
       "accuracy": {
         "exact": 0,
-        "landmark": 64,
-        "postcode": 86,
+        "landmark": 0,
+        "postcode": 150,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Essex",
-      "local_authority_code": "",
+      "local_authority_code": "E10000012",
       "dataset_slug": "essex",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 3,
+      "routes": 36,
       "stops": 161,
       "trips": 125,
       "distance_km": 771.6,
@@ -303,15 +362,16 @@
         "exact": 161,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Fife",
-      "local_authority_code": "",
+      "local_authority_code": "S12000047",
       "dataset_slug": "fife",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 2,
+      "routes": 19,
       "stops": 119,
       "trips": 100,
       "distance_km": 758.0,
@@ -319,35 +379,37 @@
       "duration_hours": 14.4,
       "accuracy": {
         "exact": 0,
-        "landmark": 46,
-        "postcode": 73,
+        "landmark": 27,
+        "postcode": 56,
+        "street": 36,
         "community": 0
       }
     },
     {
       "local_authority": "Flintshire",
-      "local_authority_code": "",
+      "local_authority_code": "W06000005",
       "dataset_slug": "flintshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 7,
       "stops": 45,
       "trips": 38,
-      "distance_km": 340.6,
+      "distance_km": 340.5,
       "distance_miles": 211.6,
-      "duration_hours": 6.9,
+      "duration_hours": 6.8,
       "accuracy": {
         "exact": 0,
-        "landmark": 21,
-        "postcode": 24,
+        "landmark": 4,
+        "postcode": 35,
+        "street": 6,
         "community": 0
       }
     },
     {
       "local_authority": "Highland",
-      "local_authority_code": "",
+      "local_authority_code": "S12000017",
       "dataset_slug": "highland",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 5,
+      "routes": 52,
       "stops": 469,
       "trips": 417,
       "distance_km": 11704.7,
@@ -355,17 +417,18 @@
       "duration_hours": 177.4,
       "accuracy": {
         "exact": 0,
-        "landmark": 111,
-        "postcode": 358,
-        "community": 0
+        "landmark": 95,
+        "postcode": 337,
+        "street": 34,
+        "community": 3
       }
     },
     {
       "local_authority": "Hillingdon",
-      "local_authority_code": "",
+      "local_authority_code": "E09000017",
       "dataset_slug": "hillingdon",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 6,
       "stops": 39,
       "trips": 33,
       "distance_km": 183.2,
@@ -373,17 +436,18 @@
       "duration_hours": 5.1,
       "accuracy": {
         "exact": 0,
-        "landmark": 23,
-        "postcode": 16,
+        "landmark": 0,
+        "postcode": 39,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Kent",
-      "local_authority_code": "",
+      "local_authority_code": "E10000016",
       "dataset_slug": "kent",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 6,
+      "routes": 48,
       "stops": 274,
       "trips": 226,
       "distance_km": 1348.3,
@@ -391,53 +455,75 @@
       "duration_hours": 27.1,
       "accuracy": {
         "exact": 1,
-        "landmark": 108,
-        "postcode": 165,
+        "landmark": 0,
+        "postcode": 273,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Lancashire",
-      "local_authority_code": "",
+      "local_authority_code": "E10000017",
       "dataset_slug": "lancashire",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 5,
+      "routes": 66,
       "stops": 498,
       "trips": 432,
-      "distance_km": 1145.9,
-      "distance_miles": 712.0,
-      "duration_hours": 31.3,
+      "distance_km": 768.2,
+      "distance_miles": 477.3,
+      "duration_hours": 19.2,
       "accuracy": {
         "exact": 498,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
-      "local_authority": "Leicestershire",
-      "local_authority_code": "",
-      "dataset_slug": "leicestershire",
+      "local_authority": "Leicester",
+      "local_authority_code": "E06000016",
+      "dataset_slug": "leicester",
       "vehicles": 1,
-      "routes": 1,
-      "stops": 242,
-      "trips": 229,
-      "distance_km": 8464.5,
-      "distance_miles": 5259.6,
-      "duration_hours": 140.6,
+      "routes": 4,
+      "stops": 35,
+      "trips": 31,
+      "distance_km": 63.7,
+      "distance_miles": 39.6,
+      "duration_hours": 2.0,
       "accuracy": {
         "exact": 0,
-        "landmark": 82,
-        "postcode": 160,
+        "landmark": 0,
+        "postcode": 0,
+        "street": 13,
+        "community": 22
+      }
+    },
+    {
+      "local_authority": "Leicestershire",
+      "local_authority_code": "E10000018",
+      "dataset_slug": "leicestershire",
+      "vehicles": 3,
+      "routes": 34,
+      "stops": 242,
+      "trips": 208,
+      "distance_km": 1311.1,
+      "distance_miles": 814.7,
+      "duration_hours": 28.3,
+      "accuracy": {
+        "exact": 0,
+        "landmark": 43,
+        "postcode": 102,
+        "street": 97,
         "community": 0
       }
     },
     {
       "local_authority": "LibrariesNI",
-      "local_authority_code": "",
+      "local_authority_code": "N92000002",
       "dataset_slug": "librariesni",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 13,
+      "routes": 132,
       "stops": 287,
       "trips": 155,
       "distance_km": 1696.7,
@@ -445,53 +531,56 @@
       "duration_hours": 28.7,
       "accuracy": {
         "exact": 23,
-        "landmark": 54,
-        "postcode": 210,
-        "community": 0
+        "landmark": 0,
+        "postcode": 263,
+        "street": 0,
+        "community": 1
       }
     },
     {
       "local_authority": "Lincolnshire",
-      "local_authority_code": "",
+      "local_authority_code": "E10000019",
       "dataset_slug": "lincolnshire",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 3,
+      "routes": 52,
       "stops": 203,
       "trips": 151,
-      "distance_km": 4006.7,
-      "distance_miles": 2489.6,
-      "duration_hours": 65.0,
+      "distance_km": 4006.8,
+      "distance_miles": 2489.7,
+      "duration_hours": 65.1,
       "accuracy": {
         "exact": 11,
-        "landmark": 97,
-        "postcode": 58,
-        "community": 37
+        "landmark": 24,
+        "postcode": 51,
+        "street": 56,
+        "community": 61
       }
     },
     {
       "local_authority": "Midlothian",
-      "local_authority_code": "",
+      "local_authority_code": "S12000019",
       "dataset_slug": "midlothian",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 10,
       "stops": 64,
       "trips": 54,
-      "distance_km": 242.5,
-      "distance_miles": 150.7,
+      "distance_km": 240.2,
+      "distance_miles": 149.2,
       "duration_hours": 5.7,
       "accuracy": {
-        "exact": 15,
-        "landmark": 24,
-        "postcode": 25,
+        "exact": 49,
+        "landmark": 3,
+        "postcode": 9,
+        "street": 3,
         "community": 0
       }
     },
     {
       "local_authority": "Neath Port Talbot",
-      "local_authority_code": "",
+      "local_authority_code": "W06000012",
       "dataset_slug": "neath_port_talbot",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 15,
       "stops": 63,
       "trips": 48,
       "distance_km": 316.9,
@@ -499,17 +588,18 @@
       "duration_hours": 6.4,
       "accuracy": {
         "exact": 0,
-        "landmark": 26,
-        "postcode": 37,
+        "landmark": 2,
+        "postcode": 49,
+        "street": 12,
         "community": 0
       }
     },
     {
       "local_authority": "Norfolk",
-      "local_authority_code": "",
+      "local_authority_code": "E10000020",
       "dataset_slug": "norfolk",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 3,
+      "routes": 81,
       "stops": 952,
       "trips": 871,
       "distance_km": 2143.6,
@@ -519,15 +609,16 @@
         "exact": 952,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "North Lincolnshire",
-      "local_authority_code": "",
+      "local_authority_code": "E06000013",
       "dataset_slug": "north_lincolnshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 15,
       "stops": 147,
       "trips": 132,
       "distance_km": 406.9,
@@ -537,15 +628,16 @@
         "exact": 147,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "North Somerset",
-      "local_authority_code": "",
+      "local_authority_code": "E06000024",
       "dataset_slug": "north_somerset",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 8,
       "stops": 35,
       "trips": 27,
       "distance_km": 161.7,
@@ -553,17 +645,18 @@
       "duration_hours": 4.2,
       "accuracy": {
         "exact": 0,
-        "landmark": 22,
-        "postcode": 13,
-        "community": 0
+        "landmark": 20,
+        "postcode": 5,
+        "street": 6,
+        "community": 4
       }
     },
     {
       "local_authority": "North Yorkshire",
-      "local_authority_code": "",
+      "local_authority_code": "E06000065",
       "dataset_slug": "north_yorkshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 16,
       "stops": 42,
       "trips": 0,
       "distance_km": 0.0,
@@ -571,17 +664,18 @@
       "duration_hours": 0.0,
       "accuracy": {
         "exact": 3,
-        "landmark": 26,
-        "postcode": 13,
-        "community": 0
+        "landmark": 2,
+        "postcode": 9,
+        "street": 4,
+        "community": 24
       }
     },
     {
       "local_authority": "Northumberland",
-      "local_authority_code": "",
+      "local_authority_code": "E06000057",
       "dataset_slug": "northumberland",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 2,
+      "routes": 24,
       "stops": 215,
       "trips": 191,
       "distance_km": 1263.0,
@@ -589,17 +683,18 @@
       "duration_hours": 26.7,
       "accuracy": {
         "exact": 0,
-        "landmark": 35,
-        "postcode": 180,
+        "landmark": 0,
+        "postcode": 215,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Nottinghamshire",
-      "local_authority_code": "",
+      "local_authority_code": "E10000024",
       "dataset_slug": "nottinghamshire",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 3,
+      "routes": 45,
       "stops": 398,
       "trips": 353,
       "distance_km": 3229.5,
@@ -607,17 +702,18 @@
       "duration_hours": 55.3,
       "accuracy": {
         "exact": 5,
-        "landmark": 118,
-        "postcode": 275,
-        "community": 0
+        "landmark": 35,
+        "postcode": 29,
+        "street": 128,
+        "community": 201
       }
     },
     {
       "local_authority": "Orkney Islands",
-      "local_authority_code": "",
+      "local_authority_code": "S12000023",
       "dataset_slug": "orkney_islands",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 14,
       "stops": 63,
       "trips": 49,
       "distance_km": 414.8,
@@ -625,17 +721,18 @@
       "duration_hours": 16.1,
       "accuracy": {
         "exact": 0,
-        "landmark": 28,
-        "postcode": 35,
-        "community": 0
+        "landmark": 10,
+        "postcode": 47,
+        "street": 4,
+        "community": 2
       }
     },
     {
       "local_authority": "Pembrokeshire",
-      "local_authority_code": "",
+      "local_authority_code": "W06000009",
       "dataset_slug": "pembrokeshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 8,
       "stops": 58,
       "trips": 50,
       "distance_km": 478.3,
@@ -643,53 +740,75 @@
       "duration_hours": 9.6,
       "accuracy": {
         "exact": 0,
-        "landmark": 25,
-        "postcode": 33,
+        "landmark": 8,
+        "postcode": 45,
+        "street": 5,
         "community": 0
       }
     },
     {
       "local_authority": "Perth and Kinross",
-      "local_authority_code": "",
+      "local_authority_code": "S12000048",
       "dataset_slug": "perth_and_kinross",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 2,
+      "routes": 22,
       "stops": 129,
-      "trips": 118,
-      "distance_km": 4011.7,
-      "distance_miles": 2492.8,
-      "duration_hours": 61.0,
+      "trips": 107,
+      "distance_km": 893.3,
+      "distance_miles": 555.1,
+      "duration_hours": 16.9,
       "accuracy": {
         "exact": 13,
-        "landmark": 31,
-        "postcode": 85,
+        "landmark": 10,
+        "postcode": 94,
+        "street": 12,
         "community": 0
       }
     },
     {
+      "local_authority": "Peterborough",
+      "local_authority_code": "E06000031",
+      "dataset_slug": "peterborough",
+      "vehicles": 1,
+      "routes": 14,
+      "stops": 89,
+      "trips": 75,
+      "distance_km": 380.5,
+      "distance_miles": 236.4,
+      "duration_hours": 7.6,
+      "accuracy": {
+        "exact": 0,
+        "landmark": 1,
+        "postcode": 0,
+        "street": 0,
+        "community": 88
+      }
+    },
+    {
       "local_authority": "Portsmouth",
-      "local_authority_code": "",
+      "local_authority_code": "E06000044",
       "dataset_slug": "portsmouth",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 5,
       "stops": 9,
       "trips": 4,
       "distance_km": 12.8,
       "distance_miles": 8.0,
       "duration_hours": 0.3,
       "accuracy": {
-        "exact": 0,
-        "landmark": 1,
-        "postcode": 8,
+        "exact": 9,
+        "landmark": 0,
+        "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Shetland Islands",
-      "local_authority_code": "",
+      "local_authority_code": "S12000027",
       "dataset_slug": "shetland_islands",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 2,
+      "routes": 13,
       "stops": 61,
       "trips": 48,
       "distance_km": 730.3,
@@ -697,17 +816,18 @@
       "duration_hours": 23.7,
       "accuracy": {
         "exact": 0,
-        "landmark": 15,
-        "postcode": 46,
+        "landmark": 13,
+        "postcode": 43,
+        "street": 5,
         "community": 0
       }
     },
     {
       "local_authority": "Shropshire",
-      "local_authority_code": "",
+      "local_authority_code": "E06000051",
       "dataset_slug": "shropshire",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 3,
+      "routes": 27,
       "stops": 233,
       "trips": 206,
       "distance_km": 1102.9,
@@ -717,15 +837,16 @@
         "exact": 233,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Somerset",
-      "local_authority_code": "",
+      "local_authority_code": "E06000066",
       "dataset_slug": "somerset",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 16,
       "stops": 107,
       "trips": 0,
       "distance_km": 0.0,
@@ -733,17 +854,18 @@
       "duration_hours": 0.0,
       "accuracy": {
         "exact": 0,
-        "landmark": 45,
-        "postcode": 62,
+        "landmark": 0,
+        "postcode": 107,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "South Ayrshire",
-      "local_authority_code": "",
+      "local_authority_code": "S12000028",
       "dataset_slug": "south_ayrshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 16,
       "stops": 86,
       "trips": 70,
       "distance_km": 335.5,
@@ -751,17 +873,18 @@
       "duration_hours": 5.8,
       "accuracy": {
         "exact": 0,
-        "landmark": 42,
-        "postcode": 44,
+        "landmark": 0,
+        "postcode": 86,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Staffordshire",
-      "local_authority_code": "",
+      "local_authority_code": "E10000028",
       "dataset_slug": "staffordshire",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 2,
+      "routes": 10,
       "stops": 56,
       "trips": 46,
       "distance_km": 596.8,
@@ -769,35 +892,37 @@
       "duration_hours": 11.5,
       "accuracy": {
         "exact": 1,
-        "landmark": 34,
-        "postcode": 11,
-        "community": 10
+        "landmark": 19,
+        "postcode": 9,
+        "street": 8,
+        "community": 19
       }
     },
     {
       "local_authority": "Stirling",
-      "local_authority_code": "",
+      "local_authority_code": "S12000030",
       "dataset_slug": "stirling",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 2,
+      "routes": 12,
       "stops": 62,
-      "trips": 52,
-      "distance_km": 804.0,
-      "distance_miles": 499.6,
-      "duration_hours": 13.9,
+      "trips": 50,
+      "distance_km": 290.9,
+      "distance_miles": 180.7,
+      "duration_hours": 5.7,
       "accuracy": {
         "exact": 1,
-        "landmark": 21,
-        "postcode": 40,
+        "landmark": 0,
+        "postcode": 61,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "Stockton-on-Tees",
-      "local_authority_code": "",
+      "local_authority_code": "E06000004",
       "dataset_slug": "stockton_on_tees",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 12,
       "stops": 52,
       "trips": 40,
       "distance_km": 126.3,
@@ -805,17 +930,18 @@
       "duration_hours": 3.5,
       "accuracy": {
         "exact": 0,
-        "landmark": 19,
-        "postcode": 33,
+        "landmark": 2,
+        "postcode": 39,
+        "street": 11,
         "community": 0
       }
     },
     {
       "local_authority": "Suffolk",
-      "local_authority_code": "",
+      "local_authority_code": "E10000029",
       "dataset_slug": "suffolk",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 3,
+      "routes": 53,
       "stops": 487,
       "trips": 434,
       "distance_km": 2271.6,
@@ -823,53 +949,75 @@
       "duration_hours": 51.0,
       "accuracy": {
         "exact": 0,
-        "landmark": 182,
-        "postcode": 305,
+        "landmark": 0,
+        "postcode": 487,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "The Scottish Borders",
-      "local_authority_code": "",
+      "local_authority_code": "S12000026",
       "dataset_slug": "the_scottish_borders",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 2,
+      "routes": 15,
       "stops": 132,
-      "trips": 124,
-      "distance_km": 5129.3,
-      "distance_miles": 3187.2,
-      "duration_hours": 79.2,
+      "trips": 117,
+      "distance_km": 796.9,
+      "distance_miles": 495.2,
+      "duration_hours": 14.7,
       "accuracy": {
-        "exact": 9,
-        "landmark": 39,
-        "postcode": 84,
+        "exact": 132,
+        "landmark": 0,
+        "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
-      "local_authority": "Warwickshire",
-      "local_authority_code": "",
-      "dataset_slug": "warwickshire",
+      "local_authority": "Walsall",
+      "local_authority_code": "E08000030",
+      "dataset_slug": "walsall",
       "vehicles": 1,
-      "routes": 1,
-      "stops": 238,
-      "trips": 217,
-      "distance_km": 5662.2,
-      "distance_miles": 3518.3,
-      "duration_hours": 91.9,
+      "routes": 9,
+      "stops": 31,
+      "trips": 22,
+      "distance_km": 83.9,
+      "distance_miles": 52.1,
+      "duration_hours": 2.2,
       "accuracy": {
         "exact": 0,
-        "landmark": 110,
-        "postcode": 128,
+        "landmark": 0,
+        "postcode": 0,
+        "street": 0,
+        "community": 31
+      }
+    },
+    {
+      "local_authority": "Warwickshire",
+      "local_authority_code": "E10000031",
+      "dataset_slug": "warwickshire",
+      "vehicles": 2,
+      "routes": 32,
+      "stops": 238,
+      "trips": 206,
+      "distance_km": 1022.9,
+      "distance_miles": 635.6,
+      "duration_hours": 23.8,
+      "accuracy": {
+        "exact": 0,
+        "landmark": 41,
+        "postcode": 147,
+        "street": 50,
         "community": 0
       }
     },
     {
       "local_authority": "West Dunbartonshire",
-      "local_authority_code": "",
+      "local_authority_code": "S12000039",
       "dataset_slug": "west_dunbartonshire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 5,
       "stops": 54,
       "trips": 49,
       "distance_km": 258.2,
@@ -877,35 +1025,37 @@
       "duration_hours": 5.5,
       "accuracy": {
         "exact": 0,
-        "landmark": 15,
-        "postcode": 39,
+        "landmark": 0,
+        "postcode": 52,
+        "street": 2,
         "community": 0
       }
     },
     {
       "local_authority": "Wiltshire",
-      "local_authority_code": "",
+      "local_authority_code": "E06000054",
       "dataset_slug": "wiltshire",
-      "vehicles": 1,
-      "routes": 1,
+      "vehicles": 3,
+      "routes": 62,
       "stops": 360,
-      "trips": 338,
-      "distance_km": 13250.2,
-      "distance_miles": 8233.3,
-      "duration_hours": 233.7,
+      "trips": 298,
+      "distance_km": 1977.4,
+      "distance_miles": 1228.7,
+      "duration_hours": 44.0,
       "accuracy": {
         "exact": 0,
-        "landmark": 166,
-        "postcode": 194,
+        "landmark": 49,
+        "postcode": 256,
+        "street": 55,
         "community": 0
       }
     },
     {
       "local_authority": "Worcestershire",
-      "local_authority_code": "",
+      "local_authority_code": "E10000034",
       "dataset_slug": "worcestershire",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 20,
       "stops": 205,
       "trips": 185,
       "distance_km": 784.8,
@@ -915,15 +1065,16 @@
         "exact": 205,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     },
     {
       "local_authority": "York",
-      "local_authority_code": "",
+      "local_authority_code": "E06000014",
       "dataset_slug": "york",
       "vehicles": 1,
-      "routes": 1,
+      "routes": 7,
       "stops": 33,
       "trips": 26,
       "distance_km": 130.5,
@@ -933,6 +1084,7 @@
         "exact": 33,
         "landmark": 0,
         "postcode": 0,
+        "street": 0,
         "community": 0
       }
     }

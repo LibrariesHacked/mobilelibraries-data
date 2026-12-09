@@ -1,58 +1,39 @@
 # How to contribute
 
-We welcome contributions to help keep mobile library data accurate, add new councils, or fix timetable changes.
+## 1. Add or update a council script
 
-## Adding or updating a council
-
-### 1. Creating a council script
-
-Each council has its own script in `scripts/<council_name>.py`.
-
-When writing or updating a script, use the shared helper functions in [`scripts/_common.py`](../scripts/_common.py) to save time:
+Create or edit `scripts/<council_slug>.py` using helpers from [`scripts/_common.py`](../scripts/_common.py) and [`scripts/geocoder.py`](../scripts/geocoder.py):
 
 ```python
-from pathlib import Path
 from _common import (
-    create_mobile_library_file,
-    save_raw,
-    get_html,
-    clean_time_24h,
-    parse_time_range,
-    normalise_postcode,
-    batch_lookup_postcodes,
-    validate_dataset
+    create_mobile_library_file, save_raw, get_html,
+    clean_time_24h, parse_time_range, normalise_postcode,
+    batch_lookup_postcodes, validate_dataset
 )
 from geocoder import Geocoder
 ```
 
-### 2. Following the data format
+Checklist:
 
-* **All 19 columns:** Make sure your output matches the columns in [data schema and visit frequency](schema.md).
-* **Times:** Use the 24-hour clock (such as `10:15` or `14:30`).
-* **Postcodes:** Use standard UK postcode formatting with a single space (such as `LL21 4ST`).
-* **Coordinates:** Format latitude and longitude to 5 decimal places (like `53.02340`).
-* **Visit frequency:** Record cycles using standard calendar rules (such as `FREQ=WEEKLY;INTERVAL=2` for visits every two weeks).
+* Output all 19 columns in [`docs/schema.md`](schema.md).
+* Save raw source files (HTML, PDF, DOCX, JSON, KML) to `raw/<council>/<YYYY-MM-DD>/` with `save_raw()`.
+* Use `HH:MM` times, spaced postcodes (`LL21 4ST`), 5-decimal coordinates, RFC 5545 `frequency` rules, and comma-separated `YYYY-MM-DD` `exceptions`.
+* Add new councils to [`services.csv`](../services.csv), [`datapackage.json`](../datapackage.json), and [`geocache/authority_bboxes.json`](../geocache/authority_bboxes.json).
 
-### 3. Saving raw timetable files
+## 2. Rebuild & check
 
-Always save a copy of the original timetable document (HTML, PDF, or data file) into `raw/<council>/<YYYY-MM-DD>/` using `save_raw()`. This provides a permanent record and allows anyone to verify the data offline.
+```bash
+python scripts/<council_slug>.py
+python scripts/routing.py --authority <council_slug>
+python scripts/combine.py
+python scripts/validate.py
+```
 
-### 4. Updating the combined files
+## 3. Submit
 
-After generating or updating a council file:
-1. Run `python scripts/<council_name>.py` to create or update `data/<council_name>.csv`.
-2. Run `python scripts/combine.py` to update the UK-wide files.
-3. Check the data:
-   ```bash
-   python scripts/validate.py
-   ```
+```bash
+git checkout -b feature/update-<council_slug>
+git commit -m "Update <council_slug> mobile library timetable"
+```
 
-## Submitting your changes
-
-1. Fork the repository and create your branch from `main`:
-   ```bash
-   git checkout -b feature/update-<council_name>
-   ```
-2. Make your changes and run `python scripts/validate.py` to ensure all checks pass.
-3. Commit your changes with a clear commit message.
-4. Open a pull request describing the changes you made.
+Open a pull request with `python scripts/validate.py` passing with 0 errors.

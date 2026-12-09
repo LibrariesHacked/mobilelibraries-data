@@ -5079,5 +5079,458 @@
     "geoy": 50.36614,
     "postcode": "",
     "source": "places.io"
+  },
+  "peterborough::ailsworth": {
+    "geox": -0.35292,
+    "geoy": 52.57579,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::bainton": {
+    "geox": -0.38274,
+    "geoy": 52.6412,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::barnack": {
+    "geox": -0.40948,
+    "geoy": 52.63226,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::bretton": {
+    "geox": -0.28593,
+    "geoy": 52.59049,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::castor": {
+    "geox": -0.34174,
+    "geoy": 52.57154,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::cardea": null,
+  "peterborough::peterborough": {
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::dogsthorpe": {
+    "geox": -0.23017,
+    "geoy": 52.59526,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::eastfield": {
+    "geox": -3.76486,
+    "geoy": 55.85799,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::etton": {
+    "geox": -0.31603,
+    "geoy": 52.64291,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::eye": {
+    "geox": -0.18675,
+    "geoy": 52.60964,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::fengate": {
+    "geox": -0.21683,
+    "geoy": 52.5731,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::glinton": {
+    "geox": -0.29496,
+    "geoy": 52.63895,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::gunthorpe": {
+    "geox": -0.25211,
+    "geoy": 52.61173,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::hamptonbeach": null,
+  "peterborough::hampton": {
+    "geox": -0.36218,
+    "geoy": 51.42275,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::hamptonhargate": {
+    "geox": -0.25906,
+    "geoy": 52.54293,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::hamptonvale": {
+    "geox": -0.27218,
+    "geoy": 52.53395,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::helpston": {
+    "geox": -0.34401,
+    "geoy": 52.63524,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::longthorpe": {
+    "geox": -0.28451,
+    "geoy": 52.57095,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::marholm": {
+    "geox": -0.30829,
+    "geoy": 52.60466,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::maxey": {
+    "geox": -0.33763,
+    "geoy": 52.65841,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::millfield": {
+    "geox": -0.24729,
+    "geoy": 52.58804,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::newborough": {
+    "geox": -0.22276,
+    "geoy": 52.63878,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::newengland": {
+    "geox": -0.25702,
+    "geoy": 52.59398,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::northborough": {
+    "geox": -0.30095,
+    "geoy": 52.6584,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::oldfletton": {
+    "geox": -0.24047,
+    "geoy": 52.55937,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::ortonbrimbles": {
+    "geox": -0.30554,
+    "geoy": 52.5498,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::ortongoldhay": {
+    "geox": -0.29461,
+    "geoy": 52.5437,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::ortonlongueville": {
+    "geox": -0.26482,
+    "geoy": 52.55681,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::ortonmalborne": {
+    "geox": -0.27617,
+    "geoy": 52.54738,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::ortonwaterville": {
+    "geox": -0.29585,
+    "geoy": 52.55258,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::ortonwistow": {
+    "geox": -0.31333,
+    "geoy": 52.5548,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::parnwell": null,
+  "peterborough::paston": {
+    "geox": -0.24634,
+    "geoy": 52.60381,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::pastonridings": null,
+  "peterborough::peakirk": {
+    "geox": -0.27377,
+    "geoy": 52.64267,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::stamford": {
+    "geox": -1.6479,
+    "geoy": 55.46645,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::stanground": {
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::souththorpe": null,
+  "peterborough::sutton": {
+    "geox": -2.95369,
+    "geoy": 52.83802,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::thornhaugh": {
+    "geox": -0.42604,
+    "geoy": 52.59194,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::ufford": {
+    "geox": -0.38529,
+    "geoy": 52.62409,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::walton": {
+    "geox": -1.32682,
+    "geoy": 53.92389,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::werrington": {
+    "geox": -0.27948,
+    "geoy": 52.62494,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::wittering": {
+    "geox": -0.44555,
+    "geoy": 52.60955,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "peterborough::woodston": {
+    "geox": -0.2518,
+    "geoy": 52.56075,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::erdington": {
+    "geox": -1.8323,
+    "geoy": 52.52734,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::edgbaston": {
+    "geox": -1.92968,
+    "geoy": 52.45768,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::lozells": {
+    "geox": -1.91025,
+    "geoy": 52.50298,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::suttoncoldfield": {
+    "geox": -1.82313,
+    "geoy": 52.5631,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::yardley": {
+    "geox": -1.81279,
+    "geoy": 52.47216,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::westheath": {
+    "geox": -1.96063,
+    "geoy": 52.39397,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::acocksgreen": {
+    "geox": -1.82716,
+    "geoy": 52.44573,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::nechells": {
+    "geox": -1.86234,
+    "geoy": 52.50084,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::sparkbrook": {
+    "geox": -1.86662,
+    "geoy": 52.46437,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::bordesleygreen": {
+    "geox": -1.84836,
+    "geoy": 52.47457,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::winsongreen": {
+    "geox": -1.93787,
+    "geoy": 52.48984,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::aston": {
+    "geox": -2.66206,
+    "geoy": 53.29951,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "leicester::leicester": {
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::shelfield": {
+    "geox": -1.94984,
+    "geoy": 52.61784,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::walsall": {
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::parkhall": {
+    "geox": -3.02316,
+    "geoy": 52.87733,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::birchills": {
+    "geox": -1.99448,
+    "geoy": 52.59177,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::pelsall": {
+    "geox": -1.96717,
+    "geoy": 52.62878,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::willenhall": {
+    "geox": -2.05433,
+    "geoy": 52.58314,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::palfrey": {
+    "geox": -1.98039,
+    "geoy": 52.57072,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::orchardhills": null,
+  "walsall::reedswood": null,
+  "walsall::shortheath": {
+    "geox": -2.03705,
+    "geoy": 52.60572,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::bentley": {
+    "geox": -2.02208,
+    "geoy": 52.58698,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::aldridge": {
+    "geox": -1.91722,
+    "geoy": 52.60541,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::beechdale": {
+    "geox": -1.20789,
+    "geoy": 52.96181,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::streetly": {
+    "geox": -1.88438,
+    "geoy": 52.57765,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::brownhills": {
+    "geox": -1.93064,
+    "geoy": 52.64545,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::mossley": {
+    "geox": -2.04625,
+    "geoy": 53.51818,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "walsall::coppicefarmestate": null,
+  "walsall::bescot": {
+    "geox": -1.99327,
+    "geoy": 52.56546,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::bannersgate": {
+    "geox": -1.87648,
+    "geoy": 52.56278,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::saltley": {
+    "geox": -1.85156,
+    "geoy": 52.48622,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::falconlodge": null,
+  "birmingham::handsworthwood": {
+    "geox": -1.92486,
+    "geoy": 52.51652,
+    "postcode": "",
+    "source": "places.io"
+  },
+  "birmingham::moseley": {
+    "geox": -1.88581,
+    "geoy": 52.44105,
+    "postcode": "",
+    "source": "places.io"
   }
 }

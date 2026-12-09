@@ -6300,266 +6300,6 @@
     "geoy": 51.322297269154426,
     "source": "bath_and_north_east_somerset.csv"
   },
-  "birmingham::falconlodge::churchillroadogleydriveend": {
-    "authority": "Birmingham",
-    "community": "Falcon Lodge",
-    "stop": "Churchill Road (Ogley Drive end)",
-    "address": "Churchill Road (Ogley Drive end), Falcon Lodge",
-    "postcode": "",
-    "geox": -1.793926,
-    "geoy": 52.563461,
-    "source": "birmingham.csv"
-  },
-  "birmingham::falconlodge::churchillroadlaybyoppositeshops": {
-    "authority": "Birmingham",
-    "community": "Falcon Lodge",
-    "stop": "Churchill Road (lay-by, opposite shops)",
-    "address": "Churchill Road (lay-by, opposite shops), Falcon Lodge",
-    "postcode": "",
-    "geox": -1.789527,
-    "geoy": 52.563436,
-    "source": "birmingham.csv"
-  },
-  "birmingham::witton::cheshireroaddeykinavenue": {
-    "authority": "Birmingham",
-    "community": "Witton",
-    "stop": "Cheshire Road/Deykin Avenue",
-    "address": "Cheshire Road/Deykin Avenue, Witton",
-    "postcode": "",
-    "geox": -1.877275,
-    "geoy": 52.514189,
-    "source": "birmingham.csv"
-  },
-  "birmingham::westheath::houldeyroad": {
-    "authority": "Birmingham",
-    "community": "West Heath",
-    "stop": "Houldey Road",
-    "address": "Houldey Road, West Heath",
-    "postcode": "",
-    "geox": -1.959662,
-    "geoy": 52.402585,
-    "source": "birmingham.csv"
-  },
-  "birmingham::edgbaston::balsallheathroad": {
-    "authority": "Birmingham",
-    "community": "Edgbaston",
-    "stop": "Balsall Heath Road",
-    "address": "Balsall Heath Road, Edgbaston",
-    "postcode": "",
-    "geox": -1.898338,
-    "geoy": 52.464841,
-    "source": "birmingham.csv"
-  },
-  "birmingham::handsworth::junctionroad": {
-    "authority": "Birmingham",
-    "community": "Handsworth",
-    "stop": "Junction Road",
-    "address": "Junction Road, Handsworth",
-    "postcode": "",
-    "geox": -1.952711,
-    "geoy": 52.504111,
-    "source": "birmingham.csv"
-  },
-  "birmingham::handsworthwood::beechglade": {
-    "authority": "Birmingham",
-    "community": "Handsworth Wood",
-    "stop": "Beechglade",
-    "address": "Beechglade, Handsworth Wood",
-    "postcode": "",
-    "geox": -1.933711,
-    "geoy": 52.521896,
-    "source": "birmingham.csv"
-  },
-  "birmingham::beechglade": {
-    "authority": "Birmingham",
-    "community": "Handsworth Wood",
-    "stop": "Beechglade",
-    "address": "Beechglade, Handsworth Wood",
-    "postcode": "",
-    "geox": -1.933711,
-    "geoy": 52.521896,
-    "source": "birmingham.csv"
-  },
-  "birmingham::moseley::forestroad": {
-    "authority": "Birmingham",
-    "community": "Moseley",
-    "stop": "Forest Road",
-    "address": "Forest Road, Moseley",
-    "postcode": "",
-    "geox": -1.881424,
-    "geoy": 52.447152,
-    "source": "birmingham.csv"
-  },
-  "birmingham::firs::collingbourneavenue": {
-    "authority": "Birmingham",
-    "community": "Firs",
-    "stop": "Collingbourne Avenue",
-    "address": "Collingbourne Avenue, Firs",
-    "postcode": "",
-    "geox": -1.807749,
-    "geoy": 52.504567,
-    "source": "birmingham.csv"
-  },
-  "birmingham::firs::reynoldstownroad": {
-    "authority": "Birmingham",
-    "community": "Firs",
-    "stop": "Reynoldstown Road",
-    "address": "Reynoldstown Road, Firs",
-    "postcode": "",
-    "geox": -1.823995,
-    "geoy": 52.504951,
-    "source": "birmingham.csv"
-  },
-  "birmingham::hodgehill::teesdaleavenue": {
-    "authority": "Birmingham",
-    "community": "Hodge Hill",
-    "stop": "Teesdale Avenue",
-    "address": "Teesdale Avenue, Hodge Hill",
-    "postcode": "",
-    "geox": -1.795387,
-    "geoy": 52.49838,
-    "source": "birmingham.csv"
-  },
-  "birmingham::hodgehill::hodgehillroad": {
-    "authority": "Birmingham",
-    "community": "Hodge Hill",
-    "stop": "Hodge Hill Road",
-    "address": "Hodge Hill Road, Hodge Hill",
-    "postcode": "",
-    "geox": -1.79869,
-    "geoy": 52.495841,
-    "source": "birmingham.csv"
-  },
-  "birmingham::hodgehill::eastbourneavenue": {
-    "authority": "Birmingham",
-    "community": "Hodge Hill",
-    "stop": "Eastbourne Avenue",
-    "address": "Eastbourne Avenue, Hodge Hill",
-    "postcode": "",
-    "geox": -1.809507,
-    "geoy": 52.495414,
-    "source": "birmingham.csv"
-  },
-  "birmingham::edgbaston::clarkstreet": {
-    "authority": "Birmingham",
-    "community": "Edgbaston",
-    "stop": "Clark Street",
-    "address": "Clark Street, Edgbaston",
-    "postcode": "",
-    "geox": -1.9319,
-    "geoy": 52.47775,
-    "source": "birmingham.csv"
-  },
-  "birmingham::edgbaston::selwynroad": {
-    "authority": "Birmingham",
-    "community": "Edgbaston",
-    "stop": "Selwyn Road",
-    "address": "Selwyn Road, Edgbaston",
-    "postcode": "",
-    "geox": -1.944626,
-    "geoy": 52.483154,
-    "source": "birmingham.csv"
-  },
-  "birmingham::edgbaston::georgedixonroad": {
-    "authority": "Birmingham",
-    "community": "Edgbaston",
-    "stop": "George Dixon Road",
-    "address": "George Dixon Road, Edgbaston",
-    "postcode": "",
-    "geox": -1.958008,
-    "geoy": 52.479113,
-    "source": "birmingham.csv"
-  },
-  "birmingham::edgbaston::gillottroad": {
-    "authority": "Birmingham",
-    "community": "Edgbaston",
-    "stop": "Gillott Road",
-    "address": "Gillott Road, Edgbaston",
-    "postcode": "",
-    "geox": -1.944264,
-    "geoy": 52.480415,
-    "source": "birmingham.csv"
-  },
-  "birmingham::winsongreen::cavendishroadashbourneroad": {
-    "authority": "Birmingham",
-    "community": "Winson Green",
-    "stop": "Cavendish Road/Ashbourne Road",
-    "address": "Cavendish Road/Ashbourne Road, Winson Green",
-    "postcode": "",
-    "geox": -1.944678,
-    "geoy": 52.485585,
-    "source": "birmingham.csv"
-  },
-  "birmingham::winstongreen::cuthbertroad": {
-    "authority": "Birmingham",
-    "community": "Winston Green",
-    "stop": "Cuthbert Road",
-    "address": "Cuthbert Road, Winston Green",
-    "postcode": "",
-    "geox": -1.940383,
-    "geoy": 52.488525,
-    "source": "birmingham.csv"
-  },
-  "birmingham::bannersgate::coppiceviewroad": {
-    "authority": "Birmingham",
-    "community": "Banners Gate",
-    "stop": "Coppice View Road",
-    "address": "Coppice View Road, Banners Gate",
-    "postcode": "",
-    "geox": -1.87661,
-    "geoy": 52.559015,
-    "source": "birmingham.csv"
-  },
-  "birmingham::bordesleygreen::pretoriaroad": {
-    "authority": "Birmingham",
-    "community": "Bordesley Green",
-    "stop": "Pretoria Road",
-    "address": "Pretoria Road, Bordesley Green",
-    "postcode": "",
-    "geox": -1.848347,
-    "geoy": 52.481116,
-    "source": "birmingham.csv"
-  },
-  "birmingham::saltley::stsavioursroad": {
-    "authority": "Birmingham",
-    "community": "Saltley",
-    "stop": "St Saviours Road",
-    "address": "St Saviours Road, Saltley",
-    "postcode": "",
-    "geox": -1.857164,
-    "geoy": 52.486723,
-    "source": "birmingham.csv"
-  },
-  "birmingham::hallgreen::baldwinslane": {
-    "authority": "Birmingham",
-    "community": "Hall Green",
-    "stop": "Baldwins Lane",
-    "address": "Baldwins Lane, Hall Green",
-    "postcode": "",
-    "geox": -1.842752,
-    "geoy": 52.414446,
-    "source": "birmingham.csv"
-  },
-  "birmingham::hallgreen::pitmastonroad": {
-    "authority": "Birmingham",
-    "community": "Hall Green",
-    "stop": "Pitmaston Road",
-    "address": "Pitmaston Road, Hall Green",
-    "postcode": "",
-    "geox": -1.831929,
-    "geoy": 52.426375,
-    "source": "birmingham.csv"
-  },
-  "birmingham::pineapple::dadslane": {
-    "authority": "Birmingham",
-    "community": "Pineapple",
-    "stop": "Dads Lane",
-    "address": "Dads Lane, Pineapple",
-    "postcode": "",
-    "geox": -1.907605,
-    "geoy": 52.436654,
-    "source": "birmingham.csv"
-  },
   "cambridgeshire::horningsea::highstreet": {
     "authority": "Cambridgeshire",
     "community": "Horningsea",
@@ -147469,6 +147209,3093 @@
     "postcode": "",
     "geox": -4.29901,
     "geoy": 50.36614,
+    "source": "place_api"
+  },
+  "peterborough::pastonridings::primaryschool": {
+    "authority": "Peterborough",
+    "community": "Paston Ridings",
+    "stop": "Primary School",
+    "postcode": "",
+    "geox": -0.24542,
+    "geoy": 52.60574,
+    "source": "nominatim"
+  },
+  "birmingham::aston::sycamoreroad": {
+    "authority": "Birmingham",
+    "community": "Aston",
+    "stop": "Sycamore Road",
+    "postcode": "",
+    "geox": -1.87886,
+    "geoy": 52.50394,
+    "source": "nominatim"
+  },
+  "birmingham::sycamoreroad": {
+    "authority": "Birmingham",
+    "community": "Aston",
+    "stop": "Sycamore Road",
+    "postcode": "",
+    "geox": -1.87886,
+    "geoy": 52.50394,
+    "source": "nominatim"
+  },
+  "walsall::reedswood::sainsburysreedswoodreedswood": {
+    "authority": "Walsall",
+    "community": "Reedswood",
+    "stop": "Sainsbury's Reedswood, Reedswood",
+    "postcode": "",
+    "geox": -1.9981,
+    "geoy": 52.59672,
+    "source": "nominatim"
+  },
+  "walsall::sainsburysreedswoodreedswood": {
+    "authority": "Walsall",
+    "community": "Reedswood",
+    "stop": "Sainsbury's Reedswood, Reedswood",
+    "postcode": "",
+    "geox": -1.9981,
+    "geoy": 52.59672,
+    "source": "nominatim"
+  },
+  "leicester::leicester::monmouthdriverollestonschool": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Monmouth Drive / Rolleston School",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::monmouthdriverollestonschool": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Monmouth Drive / Rolleston School",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::wigstonlaneaylestonedrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Wigston Lane / Aylestone Drive",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::wigstonlaneaylestonedrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Wigston Lane / Aylestone Drive",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::heathcottroadnestonroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Heathcott Road / Neston Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::heathcottroadnestonroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Heathcott Road / Neston Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::windleyroadburnsideroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Windley Road / Burnside Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::windleyroadburnsideroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Windley Road / Burnside Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::pendleburydrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Pendlebury Drive",
+    "postcode": "",
+    "geox": -1.12578,
+    "geoy": 52.60339,
+    "source": "nominatim"
+  },
+  "leicester::pendleburydrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Pendlebury Drive",
+    "postcode": "",
+    "geox": -1.12578,
+    "geoy": 52.60339,
+    "source": "nominatim"
+  },
+  "leicester::leicester::sturdeeroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Sturdee Road",
+    "postcode": "",
+    "geox": -1.15671,
+    "geoy": 52.59336,
+    "source": "nominatim"
+  },
+  "leicester::sturdeeroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Sturdee Road",
+    "postcode": "",
+    "geox": -1.15671,
+    "geoy": 52.59336,
+    "source": "nominatim"
+  },
+  "leicester::leicester::amblesidedrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Ambleside Drive",
+    "postcode": "",
+    "geox": -1.15032,
+    "geoy": 52.58854,
+    "source": "nominatim"
+  },
+  "leicester::amblesidedrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Ambleside Drive",
+    "postcode": "",
+    "geox": -1.15032,
+    "geoy": 52.58854,
+    "source": "nominatim"
+  },
+  "leicester::leicester::gilmortonavenue": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Gilmorton Avenue",
+    "postcode": "",
+    "geox": -1.16606,
+    "geoy": 52.59516,
+    "source": "nominatim"
+  },
+  "leicester::gilmortonavenue": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Gilmorton Avenue",
+    "postcode": "",
+    "geox": -1.16606,
+    "geoy": 52.59516,
+    "source": "nominatim"
+  },
+  "leicester::leicester::milliganroadburgessroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Milligan Road / Burgess Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::milliganroadburgessroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Milligan Road / Burgess Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::roboroughgreenwillowbrookschool": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Roborough Green / Willowbrook School",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::roboroughgreenwillowbrookschool": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Roborough Green / Willowbrook School",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::dudleyavenuekirmintongardens": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Dudley Avenue / Kirminton Gardens",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::dudleyavenuekirmintongardens": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Dudley Avenue / Kirminton Gardens",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::limehurstroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Limehurst Road",
+    "postcode": "",
+    "geox": -1.05792,
+    "geoy": 52.65038,
+    "source": "nominatim"
+  },
+  "leicester::limehurstroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Limehurst Road",
+    "postcode": "",
+    "geox": -1.05792,
+    "geoy": 52.65038,
+    "source": "nominatim"
+  },
+  "leicester::leicester::tolcarneroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Tolcarne Road",
+    "postcode": "",
+    "geox": -1.06476,
+    "geoy": 52.64747,
+    "source": "nominatim"
+  },
+  "leicester::tolcarneroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Tolcarne Road",
+    "postcode": "",
+    "geox": -1.06476,
+    "geoy": 52.64747,
+    "source": "nominatim"
+  },
+  "leicester::leicester::rushforddrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Rushford Drive",
+    "postcode": "",
+    "geox": -1.10236,
+    "geoy": 52.64984,
+    "source": "nominatim"
+  },
+  "leicester::rushforddrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Rushford Drive",
+    "postcode": "",
+    "geox": -1.10236,
+    "geoy": 52.64984,
+    "source": "nominatim"
+  },
+  "leicester::leicester::tomlinroaddunholmeroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Tomlin Road / Dunholme Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::tomlinroaddunholmeroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Tomlin Road / Dunholme Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::fairfaxroadessexroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Fairfax Road / Essex Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::fairfaxroadessexroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Fairfax Road / Essex Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::heybridgeroadnexttosmallpark": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Heybridge Road (next to small park)",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::heybridgeroadnexttosmallpark": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Heybridge Road (next to small park)",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::wycomberoad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Wycombe Road",
+    "postcode": "",
+    "geox": -1.08928,
+    "geoy": 52.64531,
+    "source": "nominatim"
+  },
+  "leicester::wycomberoad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Wycombe Road",
+    "postcode": "",
+    "geox": -1.08928,
+    "geoy": 52.64531,
+    "source": "nominatim"
+  },
+  "leicester::leicester::cufflingdrivebraunstonefrithschool": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Cuffling Drive / Braunstone Frith School",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::cufflingdrivebraunstonefrithschool": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Cuffling Drive / Braunstone Frith School",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::ryderroaddenhamclose": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Ryder Road / Denham Close",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::ryderroaddenhamclose": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Ryder Road / Denham Close",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::kerrialgardensmussonroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Kerrial Gardens / Musson Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::kerrialgardensmussonroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Kerrial Gardens / Musson Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::falconercrescenthassalroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Falconer Crescent / Hassal Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::falconercrescenthassalroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Falconer Crescent / Hassal Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::jerseyroadmowmacrehousingoffice": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Jersey Road / Mowmacre Housing Office",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::jerseyroadmowmacrehousingoffice": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Jersey Road / Mowmacre Housing Office",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::ingoldavenuehatternroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Ingold Avenue / Hattern Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::ingoldavenuehatternroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Ingold Avenue / Hattern Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::linneyroadrearschoolgates": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Linney Road (rear school gates)",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::linneyroadrearschoolgates": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Linney Road (rear school gates)",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::cheltenhamroadrossettdrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Cheltenham Road / Rossett Drive",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::cheltenhamroadrossettdrive": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Cheltenham Road / Rossett Drive",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::wellingerwaybraunstoneschool": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Wellinger Way / Braunstone School",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::wellingerwaybraunstoneschool": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Wellinger Way / Braunstone School",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::heyfordroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Heyford Road",
+    "postcode": "",
+    "geox": -1.1926,
+    "geoy": 52.62811,
+    "source": "nominatim"
+  },
+  "leicester::heyfordroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Heyford Road",
+    "postcode": "",
+    "geox": -1.1926,
+    "geoy": 52.62811,
+    "source": "nominatim"
+  },
+  "leicester::leicester::corfieldrise": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Corfield Rise",
+    "postcode": "",
+    "geox": -1.18389,
+    "geoy": 52.62291,
+    "source": "nominatim"
+  },
+  "leicester::corfieldrise": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Corfield Rise",
+    "postcode": "",
+    "geox": -1.18389,
+    "geoy": 52.62291,
+    "source": "nominatim"
+  },
+  "leicester::leicester::herleavenue": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Herle Avenue",
+    "postcode": "",
+    "geox": -1.17913,
+    "geoy": 52.61925,
+    "source": "nominatim"
+  },
+  "leicester::herleavenue": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Herle Avenue",
+    "postcode": "",
+    "geox": -1.17913,
+    "geoy": 52.61925,
+    "source": "nominatim"
+  },
+  "leicester::leicester::bainbridgeroadnewfieldsavenue": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Bainbridge Road / New Fields Avenue",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::bainbridgeroadnewfieldsavenue": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Bainbridge Road / New Fields Avenue",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::ardenterraceburnellroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Arden Terrace / Burnell Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::ardenterraceburnellroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Arden Terrace / Burnell Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::elmsthorperise": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Elmsthorpe Rise",
+    "postcode": "",
+    "geox": -1.16834,
+    "geoy": 52.62477,
+    "source": "nominatim"
+  },
+  "leicester::elmsthorperise": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Elmsthorpe Rise",
+    "postcode": "",
+    "geox": -1.16834,
+    "geoy": 52.62477,
+    "source": "nominatim"
+  },
+  "leicester::leicester::boyntonroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Boynton Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::boyntonroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Boynton Road",
+    "postcode": "",
+    "geox": -1.13346,
+    "geoy": 52.63361,
+    "source": "place_api"
+  },
+  "leicester::leicester::erdyngtonroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Erdyngton Road",
+    "postcode": "",
+    "geox": -1.17684,
+    "geoy": 52.62878,
+    "source": "nominatim"
+  },
+  "leicester::erdyngtonroad": {
+    "authority": "Leicester",
+    "community": "Leicester",
+    "stop": "Erdyngton Road",
+    "postcode": "",
+    "geox": -1.17684,
+    "geoy": 52.62878,
+    "source": "nominatim"
+  },
+  "walsall::shelfield::springlaneshelfieldnearshops": {
+    "authority": "Walsall",
+    "community": "Shelfield",
+    "stop": "Spring Lane, Shelfield - Near shops",
+    "postcode": "",
+    "geox": -1.94984,
+    "geoy": 52.61784,
+    "source": "place_api"
+  },
+  "walsall::springlaneshelfieldnearshops": {
+    "authority": "Walsall",
+    "community": "Shelfield",
+    "stop": "Spring Lane, Shelfield - Near shops",
+    "postcode": "",
+    "geox": -1.94984,
+    "geoy": 52.61784,
+    "source": "place_api"
+  },
+  "walsall::walsall::bloxwichacademybeechdaleoutsideschool": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Bloxwich Academy - Beechdale - Outside school",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::bloxwichacademybeechdaleoutsideschool": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Bloxwich Academy - Beechdale - Outside school",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::walsall::liskeardroad": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Liskeard Road",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::liskeardroad": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Liskeard Road",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::birchills::reedswoodlanebirchills": {
+    "authority": "Walsall",
+    "community": "Birchills",
+    "stop": "Reedswood Lane, Birchills",
+    "postcode": "",
+    "geox": -1.99448,
+    "geoy": 52.59177,
+    "source": "place_api"
+  },
+  "walsall::reedswoodlanebirchills": {
+    "authority": "Walsall",
+    "community": "Birchills",
+    "stop": "Reedswood Lane, Birchills",
+    "postcode": "",
+    "geox": -1.99448,
+    "geoy": 52.59177,
+    "source": "place_api"
+  },
+  "walsall::pelsall::gilpincrescentpelsalloutsiderydershayesschool": {
+    "authority": "Walsall",
+    "community": "Pelsall",
+    "stop": "Gilpin Crescent, Pelsall - Outside Ryders Hayes School",
+    "postcode": "",
+    "geox": -1.96717,
+    "geoy": 52.62878,
+    "source": "place_api"
+  },
+  "walsall::gilpincrescentpelsalloutsiderydershayesschool": {
+    "authority": "Walsall",
+    "community": "Pelsall",
+    "stop": "Gilpin Crescent, Pelsall - Outside Ryders Hayes School",
+    "postcode": "",
+    "geox": -1.96717,
+    "geoy": 52.62878,
+    "source": "place_api"
+  },
+  "walsall::willenhall::poolhayeslanewillenhalloutsideshops": {
+    "authority": "Walsall",
+    "community": "Willenhall",
+    "stop": "Pool Hayes Lane, Willenhall - Outside shops",
+    "postcode": "",
+    "geox": -2.05433,
+    "geoy": 52.58314,
+    "source": "place_api"
+  },
+  "walsall::poolhayeslanewillenhalloutsideshops": {
+    "authority": "Walsall",
+    "community": "Willenhall",
+    "stop": "Pool Hayes Lane, Willenhall - Outside shops",
+    "postcode": "",
+    "geox": -2.05433,
+    "geoy": 52.58314,
+    "source": "place_api"
+  },
+  "walsall::palfrey::dalestreetpalfreyoutsidepalfreyjuniorschool": {
+    "authority": "Walsall",
+    "community": "Palfrey",
+    "stop": "Dale Street, Palfrey - Outside Palfrey Junior School",
+    "postcode": "",
+    "geox": -1.98039,
+    "geoy": 52.57072,
+    "source": "place_api"
+  },
+  "walsall::dalestreetpalfreyoutsidepalfreyjuniorschool": {
+    "authority": "Walsall",
+    "community": "Palfrey",
+    "stop": "Dale Street, Palfrey - Outside Palfrey Junior School",
+    "postcode": "",
+    "geox": -1.98039,
+    "geoy": 52.57072,
+    "source": "place_api"
+  },
+  "walsall::walsall::daffodilroad": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Daffodil Road",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::daffodilroad": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Daffodil Road",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::walsall::deepmoreavenue": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Deepmore Avenue",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::deepmoreavenue": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Deepmore Avenue",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::shortheath::furzebankwayshortheathoppositebirchcoppicegardens": {
+    "authority": "Walsall",
+    "community": "Short Heath",
+    "stop": "Furzebank Way, Short Heath - Opposite Birch Coppice Gardens",
+    "postcode": "",
+    "geox": -2.03705,
+    "geoy": 52.60572,
+    "source": "place_api"
+  },
+  "walsall::furzebankwayshortheathoppositebirchcoppicegardens": {
+    "authority": "Walsall",
+    "community": "Short Heath",
+    "stop": "Furzebank Way, Short Heath - Opposite Birch Coppice Gardens",
+    "postcode": "",
+    "geox": -2.03705,
+    "geoy": 52.60572,
+    "source": "place_api"
+  },
+  "walsall::bentley::wilkesavenuebentleyoutsidekingcharlesschool": {
+    "authority": "Walsall",
+    "community": "Bentley",
+    "stop": "Wilkes Avenue, Bentley - Outside King Charles School",
+    "postcode": "",
+    "geox": -2.02208,
+    "geoy": 52.58698,
+    "source": "place_api"
+  },
+  "walsall::wilkesavenuebentleyoutsidekingcharlesschool": {
+    "authority": "Walsall",
+    "community": "Bentley",
+    "stop": "Wilkes Avenue, Bentley - Outside King Charles School",
+    "postcode": "",
+    "geox": -2.02208,
+    "geoy": 52.58698,
+    "source": "place_api"
+  },
+  "walsall::willenhall::bridgenorthroadwillenhalloutsidepoolhayesprimary": {
+    "authority": "Walsall",
+    "community": "Willenhall",
+    "stop": "Bridgenorth Road, Willenhall - Outside Pool Hayes Primary",
+    "postcode": "",
+    "geox": -2.05433,
+    "geoy": 52.58314,
+    "source": "place_api"
+  },
+  "walsall::bridgenorthroadwillenhalloutsidepoolhayesprimary": {
+    "authority": "Walsall",
+    "community": "Willenhall",
+    "stop": "Bridgenorth Road, Willenhall - Outside Pool Hayes Primary",
+    "postcode": "",
+    "geox": -2.05433,
+    "geoy": 52.58314,
+    "source": "place_api"
+  },
+  "walsall::aldridge::westfielddrivealdridge": {
+    "authority": "Walsall",
+    "community": "Aldridge",
+    "stop": "Westfield Drive, Aldridge",
+    "postcode": "",
+    "geox": -1.91722,
+    "geoy": 52.60541,
+    "source": "place_api"
+  },
+  "walsall::westfielddrivealdridge": {
+    "authority": "Walsall",
+    "community": "Aldridge",
+    "stop": "Westfield Drive, Aldridge",
+    "postcode": "",
+    "geox": -1.91722,
+    "geoy": 52.60541,
+    "source": "place_api"
+  },
+  "walsall::bentley::ansonroadbentleyoutsidecountybridgeschool": {
+    "authority": "Walsall",
+    "community": "Bentley",
+    "stop": "Anson Road, Bentley - Outside County Bridge School",
+    "postcode": "",
+    "geox": -2.02208,
+    "geoy": 52.58698,
+    "source": "place_api"
+  },
+  "walsall::ansonroadbentleyoutsidecountybridgeschool": {
+    "authority": "Walsall",
+    "community": "Bentley",
+    "stop": "Anson Road, Bentley - Outside County Bridge School",
+    "postcode": "",
+    "geox": -2.02208,
+    "geoy": 52.58698,
+    "source": "place_api"
+  },
+  "walsall::palfrey::camdenstreetpalfrey": {
+    "authority": "Walsall",
+    "community": "Palfrey",
+    "stop": "Camden Street, Palfrey",
+    "postcode": "",
+    "geox": -1.98039,
+    "geoy": 52.57072,
+    "source": "place_api"
+  },
+  "walsall::camdenstreetpalfrey": {
+    "authority": "Walsall",
+    "community": "Palfrey",
+    "stop": "Camden Street, Palfrey",
+    "postcode": "",
+    "geox": -1.98039,
+    "geoy": 52.57072,
+    "source": "place_api"
+  },
+  "walsall::willenhall::oldhallschoolbentleylanewillenhall": {
+    "authority": "Walsall",
+    "community": "Willenhall",
+    "stop": "Old Hall School - Bentley Lane, Willenhall",
+    "postcode": "",
+    "geox": -2.05433,
+    "geoy": 52.58314,
+    "source": "place_api"
+  },
+  "walsall::oldhallschoolbentleylanewillenhall": {
+    "authority": "Walsall",
+    "community": "Willenhall",
+    "stop": "Old Hall School - Bentley Lane, Willenhall",
+    "postcode": "",
+    "geox": -2.05433,
+    "geoy": 52.58314,
+    "source": "place_api"
+  },
+  "walsall::walsall::austinhouseupperforsterstreetwalsall": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Austin House - UpperForster Street, Walsall",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::austinhouseupperforsterstreetwalsall": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Austin House - UpperForster Street, Walsall",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::walsall::woodendfarmsuttonroadwalsall": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Woodend Farm - Sutton Road, Walsall",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::woodendfarmsuttonroadwalsall": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Woodend Farm - Sutton Road, Walsall",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::walsall::maryelliotschoolleamorelane": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Mary Elliot School - Leamore Lane",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::maryelliotschoolleamorelane": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Mary Elliot School - Leamore Lane",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::willenhall::cotswoldgrovecoppicefarmwillenhall": {
+    "authority": "Walsall",
+    "community": "Willenhall",
+    "stop": "Cotswold Grove - Coppice Farm, Willenhall",
+    "postcode": "",
+    "geox": -2.05433,
+    "geoy": 52.58314,
+    "source": "place_api"
+  },
+  "walsall::cotswoldgrovecoppicefarmwillenhall": {
+    "authority": "Walsall",
+    "community": "Willenhall",
+    "stop": "Cotswold Grove - Coppice Farm, Willenhall",
+    "postcode": "",
+    "geox": -2.05433,
+    "geoy": 52.58314,
+    "source": "place_api"
+  },
+  "walsall::walsall::burghway": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Burgh Way",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::burghway": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Burgh Way",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::streetly::jeromecourtlanghamgreenstreetly": {
+    "authority": "Walsall",
+    "community": "Streetly",
+    "stop": "Jerome Court - Langham Green, Streetly",
+    "postcode": "",
+    "geox": -1.88438,
+    "geoy": 52.57765,
+    "source": "place_api"
+  },
+  "walsall::jeromecourtlanghamgreenstreetly": {
+    "authority": "Walsall",
+    "community": "Streetly",
+    "stop": "Jerome Court - Langham Green, Streetly",
+    "postcode": "",
+    "geox": -1.88438,
+    "geoy": 52.57765,
+    "source": "place_api"
+  },
+  "walsall::brownhills::catshillroadbrownhills": {
+    "authority": "Walsall",
+    "community": "Brownhills",
+    "stop": "Catshill Road, Brownhills",
+    "postcode": "",
+    "geox": -1.93064,
+    "geoy": 52.64545,
+    "source": "place_api"
+  },
+  "walsall::catshillroadbrownhills": {
+    "authority": "Walsall",
+    "community": "Brownhills",
+    "stop": "Catshill Road, Brownhills",
+    "postcode": "",
+    "geox": -1.93064,
+    "geoy": 52.64545,
+    "source": "place_api"
+  },
+  "walsall::walsall::tinterncrescent": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Tintern Crescent",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::tinterncrescent": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Tintern Crescent",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::walsall::coppicefarmway": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Coppice Farm Way",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::coppicefarmway": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Coppice Farm Way",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::walsall::torridonroad": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Torridon Road",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::torridonroad": {
+    "authority": "Walsall",
+    "community": "Walsall",
+    "stop": "Torridon Road",
+    "postcode": "",
+    "geox": -1.98034,
+    "geoy": 52.58622,
+    "source": "place_api"
+  },
+  "walsall::palfrey::abubakrschoolwednesburyroadpalfrey": {
+    "authority": "Walsall",
+    "community": "Palfrey",
+    "stop": "Abu Bakr School - Wednesbury Road, Palfrey",
+    "postcode": "",
+    "geox": -1.98039,
+    "geoy": 52.57072,
+    "source": "place_api"
+  },
+  "walsall::abubakrschoolwednesburyroadpalfrey": {
+    "authority": "Walsall",
+    "community": "Palfrey",
+    "stop": "Abu Bakr School - Wednesbury Road, Palfrey",
+    "postcode": "",
+    "geox": -1.98039,
+    "geoy": 52.57072,
+    "source": "place_api"
+  },
+  "walsall::bescot::morrisonswallowslanebescot": {
+    "authority": "Walsall",
+    "community": "Bescot",
+    "stop": "Morrisons - Wallows Lane, Bescot",
+    "postcode": "",
+    "geox": -1.99327,
+    "geoy": 52.56546,
+    "source": "place_api"
+  },
+  "walsall::morrisonswallowslanebescot": {
+    "authority": "Walsall",
+    "community": "Bescot",
+    "stop": "Morrisons - Wallows Lane, Bescot",
+    "postcode": "",
+    "geox": -1.99327,
+    "geoy": 52.56546,
+    "source": "place_api"
+  },
+  "birmingham::bannersgate::coppiceviewroad": {
+    "authority": "Birmingham",
+    "community": "Banners Gate",
+    "stop": "Coppice View Road",
+    "postcode": "",
+    "geox": -1.87648,
+    "geoy": 52.56278,
+    "source": "place_api"
+  },
+  "birmingham::coppiceviewroad": {
+    "authority": "Birmingham",
+    "community": "Banners Gate",
+    "stop": "Coppice View Road",
+    "postcode": "",
+    "geox": -1.87648,
+    "geoy": 52.56278,
+    "source": "place_api"
+  },
+  "birmingham::erdington::gunterroad": {
+    "authority": "Birmingham",
+    "community": "Erdington",
+    "stop": "Gunter Road",
+    "postcode": "",
+    "geox": -1.8323,
+    "geoy": 52.52734,
+    "source": "place_api"
+  },
+  "birmingham::gunterroad": {
+    "authority": "Birmingham",
+    "community": "Erdington",
+    "stop": "Gunter Road",
+    "postcode": "",
+    "geox": -1.8323,
+    "geoy": 52.52734,
+    "source": "place_api"
+  },
+  "birmingham::edgbaston::gillottroadkidsplanetnursery": {
+    "authority": "Birmingham",
+    "community": "Edgbaston",
+    "stop": "Gillott Road (Kids Planet Nursery)",
+    "postcode": "",
+    "geox": -1.92968,
+    "geoy": 52.45768,
+    "source": "place_api"
+  },
+  "birmingham::gillottroadkidsplanetnursery": {
+    "authority": "Birmingham",
+    "community": "Edgbaston",
+    "stop": "Gillott Road (Kids Planet Nursery)",
+    "postcode": "",
+    "geox": -1.92968,
+    "geoy": 52.45768,
+    "source": "place_api"
+  },
+  "birmingham::edgbaston::gillottroadselwynroadjunction": {
+    "authority": "Birmingham",
+    "community": "Edgbaston",
+    "stop": "Gillott Road (Selwyn Road Junction)",
+    "postcode": "",
+    "geox": -1.92968,
+    "geoy": 52.45768,
+    "source": "place_api"
+  },
+  "birmingham::gillottroadselwynroadjunction": {
+    "authority": "Birmingham",
+    "community": "Edgbaston",
+    "stop": "Gillott Road (Selwyn Road Junction)",
+    "postcode": "",
+    "geox": -1.92968,
+    "geoy": 52.45768,
+    "source": "place_api"
+  },
+  "birmingham::lozells::gerrardstreet": {
+    "authority": "Birmingham",
+    "community": "Lozells",
+    "stop": "Gerrard Street",
+    "postcode": "",
+    "geox": -1.91025,
+    "geoy": 52.50298,
+    "source": "place_api"
+  },
+  "birmingham::gerrardstreet": {
+    "authority": "Birmingham",
+    "community": "Lozells",
+    "stop": "Gerrard Street",
+    "postcode": "",
+    "geox": -1.91025,
+    "geoy": 52.50298,
+    "source": "place_api"
+  },
+  "birmingham::suttoncoldfield::theparade": {
+    "authority": "Birmingham",
+    "community": "Sutton Coldfield",
+    "stop": "The Parade",
+    "postcode": "",
+    "geox": -1.82313,
+    "geoy": 52.5631,
+    "source": "place_api"
+  },
+  "birmingham::theparade": {
+    "authority": "Birmingham",
+    "community": "Sutton Coldfield",
+    "stop": "The Parade",
+    "postcode": "",
+    "geox": -1.82313,
+    "geoy": 52.5631,
+    "source": "place_api"
+  },
+  "birmingham::yardley::biertonroadstarbankschool": {
+    "authority": "Birmingham",
+    "community": "Yardley",
+    "stop": "Bierton Road (Starbank School)",
+    "postcode": "",
+    "geox": -1.81279,
+    "geoy": 52.47216,
+    "source": "place_api"
+  },
+  "birmingham::biertonroadstarbankschool": {
+    "authority": "Birmingham",
+    "community": "Yardley",
+    "stop": "Bierton Road (Starbank School)",
+    "postcode": "",
+    "geox": -1.81279,
+    "geoy": 52.47216,
+    "source": "place_api"
+  },
+  "birmingham::saltley::stsavioursroad": {
+    "authority": "Birmingham",
+    "community": "Saltley",
+    "stop": "St Saviours Road",
+    "postcode": "",
+    "geox": -1.85156,
+    "geoy": 52.48622,
+    "source": "place_api"
+  },
+  "birmingham::stsavioursroad": {
+    "authority": "Birmingham",
+    "community": "Saltley",
+    "stop": "St Saviours Road",
+    "postcode": "",
+    "geox": -1.85156,
+    "geoy": 52.48622,
+    "source": "place_api"
+  },
+  "birmingham::westheath::thefordrough": {
+    "authority": "Birmingham",
+    "community": "West Heath",
+    "stop": "The Fordrough",
+    "postcode": "",
+    "geox": -1.96063,
+    "geoy": 52.39397,
+    "source": "place_api"
+  },
+  "birmingham::thefordrough": {
+    "authority": "Birmingham",
+    "community": "West Heath",
+    "stop": "The Fordrough",
+    "postcode": "",
+    "geox": -1.96063,
+    "geoy": 52.39397,
+    "source": "place_api"
+  },
+  "birmingham::acocksgreen::hazelwoodroad": {
+    "authority": "Birmingham",
+    "community": "Acocks Green",
+    "stop": "Hazelwood Road",
+    "postcode": "",
+    "geox": -1.82716,
+    "geoy": 52.44573,
+    "source": "place_api"
+  },
+  "birmingham::hazelwoodroad": {
+    "authority": "Birmingham",
+    "community": "Acocks Green",
+    "stop": "Hazelwood Road",
+    "postcode": "",
+    "geox": -1.82716,
+    "geoy": 52.44573,
+    "source": "place_api"
+  },
+  "birmingham::erdington::highstreet": {
+    "authority": "Birmingham",
+    "community": "Erdington",
+    "stop": "High Street",
+    "postcode": "",
+    "geox": -1.8323,
+    "geoy": 52.52734,
+    "source": "place_api"
+  },
+  "birmingham::highstreet": {
+    "authority": "Birmingham",
+    "community": "Erdington",
+    "stop": "High Street",
+    "postcode": "",
+    "geox": -1.8323,
+    "geoy": 52.52734,
+    "source": "place_api"
+  },
+  "birmingham::nechells::vauxhallroad": {
+    "authority": "Birmingham",
+    "community": "Nechells",
+    "stop": "Vauxhall Road",
+    "postcode": "",
+    "geox": -1.86234,
+    "geoy": 52.50084,
+    "source": "place_api"
+  },
+  "birmingham::vauxhallroad": {
+    "authority": "Birmingham",
+    "community": "Nechells",
+    "stop": "Vauxhall Road",
+    "postcode": "",
+    "geox": -1.86234,
+    "geoy": 52.50084,
+    "source": "place_api"
+  },
+  "birmingham::sparkbrook::ladypoolroadladypoolprimaryschool": {
+    "authority": "Birmingham",
+    "community": "Sparkbrook",
+    "stop": "Ladypool Road (Ladypool Primary School)",
+    "postcode": "",
+    "geox": -1.86662,
+    "geoy": 52.46437,
+    "source": "place_api"
+  },
+  "birmingham::ladypoolroadladypoolprimaryschool": {
+    "authority": "Birmingham",
+    "community": "Sparkbrook",
+    "stop": "Ladypool Road (Ladypool Primary School)",
+    "postcode": "",
+    "geox": -1.86662,
+    "geoy": 52.46437,
+    "source": "place_api"
+  },
+  "birmingham::edgbaston::barfordroadbarfordprimaryschool": {
+    "authority": "Birmingham",
+    "community": "Edgbaston",
+    "stop": "Barford Road (Barford Primary School)",
+    "postcode": "",
+    "geox": -1.92968,
+    "geoy": 52.45768,
+    "source": "place_api"
+  },
+  "birmingham::barfordroadbarfordprimaryschool": {
+    "authority": "Birmingham",
+    "community": "Edgbaston",
+    "stop": "Barford Road (Barford Primary School)",
+    "postcode": "",
+    "geox": -1.92968,
+    "geoy": 52.45768,
+    "source": "place_api"
+  },
+  "birmingham::bordesleygreen::burbidgeroadhamdhouseprimaryschool": {
+    "authority": "Birmingham",
+    "community": "Bordesley Green",
+    "stop": "Burbidge Road (Hamd House Primary School)",
+    "postcode": "",
+    "geox": -1.84836,
+    "geoy": 52.47457,
+    "source": "place_api"
+  },
+  "birmingham::burbidgeroadhamdhouseprimaryschool": {
+    "authority": "Birmingham",
+    "community": "Bordesley Green",
+    "stop": "Burbidge Road (Hamd House Primary School)",
+    "postcode": "",
+    "geox": -1.84836,
+    "geoy": 52.47457,
+    "source": "place_api"
+  },
+  "birmingham::winsongreen::cuthbertroad": {
+    "authority": "Birmingham",
+    "community": "Winson Green",
+    "stop": "Cuthbert Road",
+    "postcode": "",
+    "geox": -1.93787,
+    "geoy": 52.48984,
+    "source": "place_api"
+  },
+  "birmingham::cuthbertroad": {
+    "authority": "Birmingham",
+    "community": "Winson Green",
+    "stop": "Cuthbert Road",
+    "postcode": "",
+    "geox": -1.93787,
+    "geoy": 52.48984,
+    "source": "place_api"
+  },
+  "birmingham::edgbaston::georgedixonroad": {
+    "authority": "Birmingham",
+    "community": "Edgbaston",
+    "stop": "George Dixon Road",
+    "postcode": "",
+    "geox": -1.92968,
+    "geoy": 52.45768,
+    "source": "place_api"
+  },
+  "birmingham::georgedixonroad": {
+    "authority": "Birmingham",
+    "community": "Edgbaston",
+    "stop": "George Dixon Road",
+    "postcode": "",
+    "geox": -1.92968,
+    "geoy": 52.45768,
+    "source": "place_api"
+  },
+  "birmingham::handsworthwood::beechglade": {
+    "authority": "Birmingham",
+    "community": "Handsworth Wood",
+    "stop": "Beechglade",
+    "postcode": "",
+    "geox": -1.92486,
+    "geoy": 52.51652,
+    "source": "place_api"
+  },
+  "birmingham::beechglade": {
+    "authority": "Birmingham",
+    "community": "Handsworth Wood",
+    "stop": "Beechglade",
+    "postcode": "",
+    "geox": -1.92486,
+    "geoy": 52.51652,
+    "source": "place_api"
+  },
+  "birmingham::moseley::forestroad": {
+    "authority": "Birmingham",
+    "community": "Moseley",
+    "stop": "Forest Road",
+    "postcode": "",
+    "geox": -1.88581,
+    "geoy": 52.44105,
+    "source": "place_api"
+  },
+  "birmingham::forestroad": {
+    "authority": "Birmingham",
+    "community": "Moseley",
+    "stop": "Forest Road",
+    "postcode": "",
+    "geox": -1.88581,
+    "geoy": 52.44105,
+    "source": "place_api"
+  },
+  "peterborough::ailsworth::andrewsclose": {
+    "authority": "Peterborough",
+    "community": "Ailsworth",
+    "stop": "Andrews Close",
+    "postcode": "",
+    "geox": -0.35292,
+    "geoy": 52.57579,
+    "source": "place_api"
+  },
+  "peterborough::andrewsclose": {
+    "authority": "Peterborough",
+    "community": "Ailsworth",
+    "stop": "Andrews Close",
+    "postcode": "",
+    "geox": -0.35292,
+    "geoy": 52.57579,
+    "source": "place_api"
+  },
+  "peterborough::ailsworth::mainstreet": {
+    "authority": "Peterborough",
+    "community": "Ailsworth",
+    "stop": "Main Street",
+    "postcode": "",
+    "geox": -0.35292,
+    "geoy": 52.57579,
+    "source": "place_api"
+  },
+  "peterborough::mainstreet": {
+    "authority": "Peterborough",
+    "community": "Ailsworth",
+    "stop": "Main Street",
+    "postcode": "",
+    "geox": -0.35292,
+    "geoy": 52.57579,
+    "source": "place_api"
+  },
+  "peterborough::bainton::readingroombadingtonlane": {
+    "authority": "Peterborough",
+    "community": "Bainton",
+    "stop": "reading room Badington Lane",
+    "postcode": "",
+    "geox": -0.38274,
+    "geoy": 52.6412,
+    "source": "place_api"
+  },
+  "peterborough::readingroombadingtonlane": {
+    "authority": "Peterborough",
+    "community": "Bainton",
+    "stop": "reading room Badington Lane",
+    "postcode": "",
+    "geox": -0.38274,
+    "geoy": 52.6412,
+    "source": "place_api"
+  },
+  "peterborough::barnack::theacres": {
+    "authority": "Peterborough",
+    "community": "Barnack",
+    "stop": "The Acres",
+    "postcode": "",
+    "geox": -0.40948,
+    "geoy": 52.63226,
+    "source": "place_api"
+  },
+  "peterborough::theacres": {
+    "authority": "Peterborough",
+    "community": "Barnack",
+    "stop": "The Acres",
+    "postcode": "",
+    "geox": -0.40948,
+    "geoy": 52.63226,
+    "source": "place_api"
+  },
+  "peterborough::barnack::barnackchurch": {
+    "authority": "Peterborough",
+    "community": "Barnack",
+    "stop": "Barnack Church",
+    "postcode": "",
+    "geox": -0.40948,
+    "geoy": 52.63226,
+    "source": "place_api"
+  },
+  "peterborough::barnackchurch": {
+    "authority": "Peterborough",
+    "community": "Barnack",
+    "stop": "Barnack Church",
+    "postcode": "",
+    "geox": -0.40948,
+    "geoy": 52.63226,
+    "source": "place_api"
+  },
+  "peterborough::barnack::schoolroad": {
+    "authority": "Peterborough",
+    "community": "Barnack",
+    "stop": "School Road",
+    "postcode": "",
+    "geox": -0.40948,
+    "geoy": 52.63226,
+    "source": "place_api"
+  },
+  "peterborough::schoolroad": {
+    "authority": "Peterborough",
+    "community": "Barnack",
+    "stop": "School Road",
+    "postcode": "",
+    "geox": -0.40948,
+    "geoy": 52.63226,
+    "source": "place_api"
+  },
+  "peterborough::bretton::copeland": {
+    "authority": "Peterborough",
+    "community": "Bretton",
+    "stop": "Copeland",
+    "postcode": "",
+    "geox": -0.28593,
+    "geoy": 52.59049,
+    "source": "place_api"
+  },
+  "peterborough::copeland": {
+    "authority": "Peterborough",
+    "community": "Bretton",
+    "stop": "Copeland",
+    "postcode": "",
+    "geox": -0.28593,
+    "geoy": 52.59049,
+    "source": "place_api"
+  },
+  "peterborough::bretton::hanovercourt": {
+    "authority": "Peterborough",
+    "community": "Bretton",
+    "stop": "Hanover Court",
+    "postcode": "",
+    "geox": -0.28593,
+    "geoy": 52.59049,
+    "source": "place_api"
+  },
+  "peterborough::hanovercourt": {
+    "authority": "Peterborough",
+    "community": "Bretton",
+    "stop": "Hanover Court",
+    "postcode": "",
+    "geox": -0.28593,
+    "geoy": 52.59049,
+    "source": "place_api"
+  },
+  "peterborough::bretton::kestrelcourt": {
+    "authority": "Peterborough",
+    "community": "Bretton",
+    "stop": "Kestrel Court",
+    "postcode": "",
+    "geox": -0.28593,
+    "geoy": 52.59049,
+    "source": "place_api"
+  },
+  "peterborough::kestrelcourt": {
+    "authority": "Peterborough",
+    "community": "Bretton",
+    "stop": "Kestrel Court",
+    "postcode": "",
+    "geox": -0.28593,
+    "geoy": 52.59049,
+    "source": "place_api"
+  },
+  "peterborough::castor::castorlodgecountrycourt": {
+    "authority": "Peterborough",
+    "community": "Castor",
+    "stop": "Castor Lodge, Country Court",
+    "postcode": "",
+    "geox": -0.34174,
+    "geoy": 52.57154,
+    "source": "place_api"
+  },
+  "peterborough::castorlodgecountrycourt": {
+    "authority": "Peterborough",
+    "community": "Castor",
+    "stop": "Castor Lodge, Country Court",
+    "postcode": "",
+    "geox": -0.34174,
+    "geoy": 52.57154,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::stmichaelschurchschool": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "St Michael's church school",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::stmichaelschurchschool": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "St Michael's church school",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::dogsthorpe::figtreepinetreeclose": {
+    "authority": "Peterborough",
+    "community": "Dogsthorpe",
+    "stop": "Figtree Pinetree Close",
+    "postcode": "",
+    "geox": -0.23017,
+    "geoy": 52.59526,
+    "source": "place_api"
+  },
+  "peterborough::figtreepinetreeclose": {
+    "authority": "Peterborough",
+    "community": "Dogsthorpe",
+    "stop": "Figtree Pinetree Close",
+    "postcode": "",
+    "geox": -0.23017,
+    "geoy": 52.59526,
+    "source": "place_api"
+  },
+  "peterborough::dogsthorpe::larchgroveoffsycamoreave": {
+    "authority": "Peterborough",
+    "community": "Dogsthorpe",
+    "stop": "Larch Grove off Sycamore Ave",
+    "postcode": "",
+    "geox": -0.23017,
+    "geoy": 52.59526,
+    "source": "place_api"
+  },
+  "peterborough::larchgroveoffsycamoreave": {
+    "authority": "Peterborough",
+    "community": "Dogsthorpe",
+    "stop": "Larch Grove off Sycamore Ave",
+    "postcode": "",
+    "geox": -0.23017,
+    "geoy": 52.59526,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::heritagecourtoffeastfieldrd": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Heritage Court off Eastfield Rd",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::heritagecourtoffeastfieldrd": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Heritage Court off Eastfield Rd",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::greengatecourtoffnormanroad": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Greengate Court off Norman Road",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::greengatecourtoffnormanroad": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Greengate Court off Norman Road",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::newarkhillcloseshopsnewark": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Newark Hill Close Shops / New Ark",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::newarkhillcloseshopsnewark": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Newark Hill Close Shops / New Ark",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::etton::mainstreet": {
+    "authority": "Peterborough",
+    "community": "Etton",
+    "stop": "Main Street",
+    "postcode": "",
+    "geox": -0.31603,
+    "geoy": 52.64291,
+    "source": "place_api"
+  },
+  "peterborough::eye::thespinney": {
+    "authority": "Peterborough",
+    "community": "Eye",
+    "stop": "The Spinney",
+    "postcode": "",
+    "geox": -0.18675,
+    "geoy": 52.60964,
+    "source": "place_api"
+  },
+  "peterborough::thespinney": {
+    "authority": "Peterborough",
+    "community": "Eye",
+    "stop": "The Spinney",
+    "postcode": "",
+    "geox": -0.18675,
+    "geoy": 52.60964,
+    "source": "place_api"
+  },
+  "peterborough::eye::woadcourtthecrescenttinternrise": {
+    "authority": "Peterborough",
+    "community": "Eye",
+    "stop": "Woad Court the Crescent/Tintern Rise",
+    "postcode": "",
+    "geox": -0.18675,
+    "geoy": 52.60964,
+    "source": "place_api"
+  },
+  "peterborough::woadcourtthecrescenttinternrise": {
+    "authority": "Peterborough",
+    "community": "Eye",
+    "stop": "Woad Court the Crescent/Tintern Rise",
+    "postcode": "",
+    "geox": -0.18675,
+    "geoy": 52.60964,
+    "source": "place_api"
+  },
+  "peterborough::fengate::fengatemobilehomepark": {
+    "authority": "Peterborough",
+    "community": "Fengate",
+    "stop": "Fengate Mobile Home Park",
+    "postcode": "",
+    "geox": -0.21683,
+    "geoy": 52.5731,
+    "source": "place_api"
+  },
+  "peterborough::fengatemobilehomepark": {
+    "authority": "Peterborough",
+    "community": "Fengate",
+    "stop": "Fengate Mobile Home Park",
+    "postcode": "",
+    "geox": -0.21683,
+    "geoy": 52.5731,
+    "source": "place_api"
+  },
+  "peterborough::glinton::outsidearthurmellowsvillagecollege": {
+    "authority": "Peterborough",
+    "community": "Glinton",
+    "stop": "outside Arthur Mellows Village College",
+    "postcode": "",
+    "geox": -0.29496,
+    "geoy": 52.63895,
+    "source": "place_api"
+  },
+  "peterborough::outsidearthurmellowsvillagecollege": {
+    "authority": "Peterborough",
+    "community": "Glinton",
+    "stop": "outside Arthur Mellows Village College",
+    "postcode": "",
+    "geox": -0.29496,
+    "geoy": 52.63895,
+    "source": "place_api"
+  },
+  "peterborough::glinton::neaversonroad": {
+    "authority": "Peterborough",
+    "community": "Glinton",
+    "stop": "Neaverson Road",
+    "postcode": "",
+    "geox": -0.29496,
+    "geoy": 52.63895,
+    "source": "place_api"
+  },
+  "peterborough::neaversonroad": {
+    "authority": "Peterborough",
+    "community": "Glinton",
+    "stop": "Neaverson Road",
+    "postcode": "",
+    "geox": -0.29496,
+    "geoy": 52.63895,
+    "source": "place_api"
+  },
+  "peterborough::glinton::glintonchurch": {
+    "authority": "Peterborough",
+    "community": "Glinton",
+    "stop": "Glinton Church",
+    "postcode": "",
+    "geox": -0.29496,
+    "geoy": 52.63895,
+    "source": "place_api"
+  },
+  "peterborough::glintonchurch": {
+    "authority": "Peterborough",
+    "community": "Glinton",
+    "stop": "Glinton Church",
+    "postcode": "",
+    "geox": -0.29496,
+    "geoy": 52.63895,
+    "source": "place_api"
+  },
+  "peterborough::gunthorpe::balacourt": {
+    "authority": "Peterborough",
+    "community": "Gunthorpe",
+    "stop": "Bala Court",
+    "postcode": "",
+    "geox": -0.25211,
+    "geoy": 52.61173,
+    "source": "place_api"
+  },
+  "peterborough::balacourt": {
+    "authority": "Peterborough",
+    "community": "Gunthorpe",
+    "stop": "Bala Court",
+    "postcode": "",
+    "geox": -0.25211,
+    "geoy": 52.61173,
+    "source": "place_api"
+  },
+  "peterborough::gunthorpe::nightingalecourtoffgunthorperidings": {
+    "authority": "Peterborough",
+    "community": "Gunthorpe",
+    "stop": "Nightingale Court, off Gunthorpe Ridings",
+    "postcode": "",
+    "geox": -0.25211,
+    "geoy": 52.61173,
+    "source": "place_api"
+  },
+  "peterborough::nightingalecourtoffgunthorperidings": {
+    "authority": "Peterborough",
+    "community": "Gunthorpe",
+    "stop": "Nightingale Court, off Gunthorpe Ridings",
+    "postcode": "",
+    "geox": -0.25211,
+    "geoy": 52.61173,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::waterhousemanorcarehome": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Waterhouse Manor Care Home",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::waterhousemanorcarehome": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Waterhouse Manor Care Home",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::cranberrycourtkempleyclose": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Cranberry Court Kempley Close",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::cranberrycourtkempleyclose": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Cranberry Court Kempley Close",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::hamptonhargate::roycehouseheddaway": {
+    "authority": "Peterborough",
+    "community": "Hampton Hargate",
+    "stop": "Royce House, Hedda Way",
+    "postcode": "",
+    "geox": -0.25906,
+    "geoy": 52.54293,
+    "source": "place_api"
+  },
+  "peterborough::roycehouseheddaway": {
+    "authority": "Peterborough",
+    "community": "Hampton Hargate",
+    "stop": "Royce House, Hedda Way",
+    "postcode": "",
+    "geox": -0.25906,
+    "geoy": 52.54293,
+    "source": "place_api"
+  },
+  "peterborough::hamptonvale::nursery": {
+    "authority": "Peterborough",
+    "community": "Hampton Vale",
+    "stop": "Nursery",
+    "postcode": "",
+    "geox": -0.27218,
+    "geoy": 52.53395,
+    "source": "place_api"
+  },
+  "peterborough::nursery": {
+    "authority": "Peterborough",
+    "community": "Hampton Vale",
+    "stop": "Nursery",
+    "postcode": "",
+    "geox": -0.27218,
+    "geoy": 52.53395,
+    "source": "place_api"
+  },
+  "peterborough::helpston::thebluebellpub": {
+    "authority": "Peterborough",
+    "community": "Helpston",
+    "stop": "The Bluebell pub",
+    "postcode": "",
+    "geox": -0.34401,
+    "geoy": 52.63524,
+    "source": "place_api"
+  },
+  "peterborough::thebluebellpub": {
+    "authority": "Peterborough",
+    "community": "Helpston",
+    "stop": "The Bluebell pub",
+    "postcode": "",
+    "geox": -0.34401,
+    "geoy": 52.63524,
+    "source": "place_api"
+  },
+  "peterborough::helpston::johnclareprimaryschool": {
+    "authority": "Peterborough",
+    "community": "Helpston",
+    "stop": "John Clare Primary School",
+    "postcode": "",
+    "geox": -0.34401,
+    "geoy": 52.63524,
+    "source": "place_api"
+  },
+  "peterborough::johnclareprimaryschool": {
+    "authority": "Peterborough",
+    "community": "Helpston",
+    "stop": "John Clare Primary School",
+    "postcode": "",
+    "geox": -0.34401,
+    "geoy": 52.63524,
+    "source": "place_api"
+  },
+  "peterborough::helpston::adjclarecourt": {
+    "authority": "Peterborough",
+    "community": "Helpston",
+    "stop": "adj Clare Court",
+    "postcode": "",
+    "geox": -0.34401,
+    "geoy": 52.63524,
+    "source": "place_api"
+  },
+  "peterborough::adjclarecourt": {
+    "authority": "Peterborough",
+    "community": "Helpston",
+    "stop": "adj Clare Court",
+    "postcode": "",
+    "geox": -0.34401,
+    "geoy": 52.63524,
+    "source": "place_api"
+  },
+  "peterborough::longthorpe::woburnclose": {
+    "authority": "Peterborough",
+    "community": "Longthorpe",
+    "stop": "Woburn Close",
+    "postcode": "",
+    "geox": -0.28451,
+    "geoy": 52.57095,
+    "source": "place_api"
+  },
+  "peterborough::woburnclose": {
+    "authority": "Peterborough",
+    "community": "Longthorpe",
+    "stop": "Woburn Close",
+    "postcode": "",
+    "geox": -0.28451,
+    "geoy": 52.57095,
+    "source": "place_api"
+  },
+  "peterborough::marholm::woodcroftroad": {
+    "authority": "Peterborough",
+    "community": "Marholm",
+    "stop": "Woodcroft Road",
+    "postcode": "",
+    "geox": -0.30829,
+    "geoy": 52.60466,
+    "source": "place_api"
+  },
+  "peterborough::woodcroftroad": {
+    "authority": "Peterborough",
+    "community": "Marholm",
+    "stop": "Woodcroft Road",
+    "postcode": "",
+    "geox": -0.30829,
+    "geoy": 52.60466,
+    "source": "place_api"
+  },
+  "peterborough::maxey::bluebellpub": {
+    "authority": "Peterborough",
+    "community": "Maxey",
+    "stop": "Blue Bell pub",
+    "postcode": "",
+    "geox": -0.33763,
+    "geoy": 52.65841,
+    "source": "place_api"
+  },
+  "peterborough::bluebellpub": {
+    "authority": "Peterborough",
+    "community": "Maxey",
+    "stop": "Blue Bell pub",
+    "postcode": "",
+    "geox": -0.33763,
+    "geoy": 52.65841,
+    "source": "place_api"
+  },
+  "peterborough::maxey::maxeyquarryjustpastquarrylanefirststepsnursery": {
+    "authority": "Peterborough",
+    "community": "Maxey",
+    "stop": "Maxey Quarry - just past Quarry Lane/First Steps Nursery",
+    "postcode": "",
+    "geox": -0.33763,
+    "geoy": 52.65841,
+    "source": "place_api"
+  },
+  "peterborough::maxeyquarryjustpastquarrylanefirststepsnursery": {
+    "authority": "Peterborough",
+    "community": "Maxey",
+    "stop": "Maxey Quarry - just past Quarry Lane/First Steps Nursery",
+    "postcode": "",
+    "geox": -0.33763,
+    "geoy": 52.65841,
+    "source": "place_api"
+  },
+  "peterborough::millfield::millfieldcourtdogsthorperoad": {
+    "authority": "Peterborough",
+    "community": "Millfield",
+    "stop": "Millfield Court Dogsthorpe Road",
+    "postcode": "",
+    "geox": -0.24729,
+    "geoy": 52.58804,
+    "source": "place_api"
+  },
+  "peterborough::millfieldcourtdogsthorperoad": {
+    "authority": "Peterborough",
+    "community": "Millfield",
+    "stop": "Millfield Court Dogsthorpe Road",
+    "postcode": "",
+    "geox": -0.24729,
+    "geoy": 52.58804,
+    "source": "place_api"
+  },
+  "peterborough::newborough::newboroughschoolschoolroad": {
+    "authority": "Peterborough",
+    "community": "Newborough",
+    "stop": "Newborough School, School Road",
+    "postcode": "",
+    "geox": -0.22276,
+    "geoy": 52.63878,
+    "source": "place_api"
+  },
+  "peterborough::newboroughschoolschoolroad": {
+    "authority": "Peterborough",
+    "community": "Newborough",
+    "stop": "Newborough School, School Road",
+    "postcode": "",
+    "geox": -0.22276,
+    "geoy": 52.63878,
+    "source": "place_api"
+  },
+  "peterborough::newengland::becketsclosetennysonroad": {
+    "authority": "Peterborough",
+    "community": "New England",
+    "stop": "Beckets Close - Tennyson Road",
+    "postcode": "",
+    "geox": -0.25702,
+    "geoy": 52.59398,
+    "source": "place_api"
+  },
+  "peterborough::becketsclosetennysonroad": {
+    "authority": "Peterborough",
+    "community": "New England",
+    "stop": "Beckets Close - Tennyson Road",
+    "postcode": "",
+    "geox": -0.25702,
+    "geoy": 52.59398,
+    "source": "place_api"
+  },
+  "peterborough::northborough::northboroughvillagehall": {
+    "authority": "Peterborough",
+    "community": "Northborough",
+    "stop": "Northborough Village Hall",
+    "postcode": "",
+    "geox": -0.30095,
+    "geoy": 52.6584,
+    "source": "place_api"
+  },
+  "peterborough::northboroughvillagehall": {
+    "authority": "Peterborough",
+    "community": "Northborough",
+    "stop": "Northborough Village Hall",
+    "postcode": "",
+    "geox": -0.30095,
+    "geoy": 52.6584,
+    "source": "place_api"
+  },
+  "peterborough::northborough::sunflowerseednursery": {
+    "authority": "Peterborough",
+    "community": "Northborough",
+    "stop": "Sunflower Seed Nursery",
+    "postcode": "",
+    "geox": -0.30095,
+    "geoy": 52.6584,
+    "source": "place_api"
+  },
+  "peterborough::sunflowerseednursery": {
+    "authority": "Peterborough",
+    "community": "Northborough",
+    "stop": "Sunflower Seed Nursery",
+    "postcode": "",
+    "geox": -0.30095,
+    "geoy": 52.6584,
+    "source": "place_api"
+  },
+  "peterborough::northborough::thepackhorse": {
+    "authority": "Peterborough",
+    "community": "Northborough",
+    "stop": "The Packhorse",
+    "postcode": "",
+    "geox": -0.30095,
+    "geoy": 52.6584,
+    "source": "place_api"
+  },
+  "peterborough::thepackhorse": {
+    "authority": "Peterborough",
+    "community": "Northborough",
+    "stop": "The Packhorse",
+    "postcode": "",
+    "geox": -0.30095,
+    "geoy": 52.6584,
+    "source": "place_api"
+  },
+  "peterborough::oldfletton::maudswiftcourtfleetway": {
+    "authority": "Peterborough",
+    "community": "Old Fletton",
+    "stop": "Maud Swift Court Fleet Way",
+    "postcode": "",
+    "geox": -0.24047,
+    "geoy": 52.55937,
+    "source": "place_api"
+  },
+  "peterborough::maudswiftcourtfleetway": {
+    "authority": "Peterborough",
+    "community": "Old Fletton",
+    "stop": "Maud Swift Court Fleet Way",
+    "postcode": "",
+    "geox": -0.24047,
+    "geoy": 52.55937,
+    "source": "place_api"
+  },
+  "peterborough::ortonbrimbles::lapwingsapartmentsmatley": {
+    "authority": "Peterborough",
+    "community": "Orton Brimbles",
+    "stop": "Lapwings Apartments Matley",
+    "postcode": "",
+    "geox": -0.30554,
+    "geoy": 52.5498,
+    "source": "place_api"
+  },
+  "peterborough::lapwingsapartmentsmatley": {
+    "authority": "Peterborough",
+    "community": "Orton Brimbles",
+    "stop": "Lapwings Apartments Matley",
+    "postcode": "",
+    "geox": -0.30554,
+    "geoy": 52.5498,
+    "source": "place_api"
+  },
+  "peterborough::ortonbrimbles::beverstone": {
+    "authority": "Peterborough",
+    "community": "Orton Brimbles",
+    "stop": "Beverstone",
+    "postcode": "",
+    "geox": -0.30554,
+    "geoy": 52.5498,
+    "source": "place_api"
+  },
+  "peterborough::beverstone": {
+    "authority": "Peterborough",
+    "community": "Orton Brimbles",
+    "stop": "Beverstone",
+    "postcode": "",
+    "geox": -0.30554,
+    "geoy": 52.5498,
+    "source": "place_api"
+  },
+  "peterborough::ortongoldhay::goodacre": {
+    "authority": "Peterborough",
+    "community": "Orton Goldhay",
+    "stop": "Goodacre",
+    "postcode": "",
+    "geox": -0.29461,
+    "geoy": 52.5437,
+    "source": "place_api"
+  },
+  "peterborough::goodacre": {
+    "authority": "Peterborough",
+    "community": "Orton Goldhay",
+    "stop": "Goodacre",
+    "postcode": "",
+    "geox": -0.29461,
+    "geoy": 52.5437,
+    "source": "place_api"
+  },
+  "peterborough::ortongoldhay::maplesshelteredaccom": {
+    "authority": "Peterborough",
+    "community": "Orton Goldhay",
+    "stop": "Maples Sheltered Accom",
+    "postcode": "",
+    "geox": -0.29461,
+    "geoy": 52.5437,
+    "source": "place_api"
+  },
+  "peterborough::maplesshelteredaccom": {
+    "authority": "Peterborough",
+    "community": "Orton Goldhay",
+    "stop": "Maples Sheltered Accom",
+    "postcode": "",
+    "geox": -0.29461,
+    "geoy": 52.5437,
+    "source": "place_api"
+  },
+  "peterborough::ortongoldhay::bifield": {
+    "authority": "Peterborough",
+    "community": "Orton Goldhay",
+    "stop": "Bifield",
+    "postcode": "",
+    "geox": -0.29461,
+    "geoy": 52.5437,
+    "source": "place_api"
+  },
+  "peterborough::bifield": {
+    "authority": "Peterborough",
+    "community": "Orton Goldhay",
+    "stop": "Bifield",
+    "postcode": "",
+    "geox": -0.29461,
+    "geoy": 52.5437,
+    "source": "place_api"
+  },
+  "peterborough::ortongoldhay::hinchclifferetirementhousingscheme": {
+    "authority": "Peterborough",
+    "community": "Orton Goldhay",
+    "stop": "Hinchcliffe Retirement Housing Scheme",
+    "postcode": "",
+    "geox": -0.29461,
+    "geoy": 52.5437,
+    "source": "place_api"
+  },
+  "peterborough::hinchclifferetirementhousingscheme": {
+    "authority": "Peterborough",
+    "community": "Orton Goldhay",
+    "stop": "Hinchcliffe Retirement Housing Scheme",
+    "postcode": "",
+    "geox": -0.29461,
+    "geoy": 52.5437,
+    "source": "place_api"
+  },
+  "peterborough::ortonlongueville::botolphgreen": {
+    "authority": "Peterborough",
+    "community": "Orton Longueville",
+    "stop": "Botolph Green",
+    "postcode": "",
+    "geox": -0.26482,
+    "geoy": 52.55681,
+    "source": "place_api"
+  },
+  "peterborough::botolphgreen": {
+    "authority": "Peterborough",
+    "community": "Orton Longueville",
+    "stop": "Botolph Green",
+    "postcode": "",
+    "geox": -0.26482,
+    "geoy": 52.55681,
+    "source": "place_api"
+  },
+  "peterborough::ortonlongueville::longuevillecourtcarehomethevillage": {
+    "authority": "Peterborough",
+    "community": "Orton Longueville",
+    "stop": "Longueville Court Care Home, The Village",
+    "postcode": "",
+    "geox": -0.26482,
+    "geoy": 52.55681,
+    "source": "place_api"
+  },
+  "peterborough::longuevillecourtcarehomethevillage": {
+    "authority": "Peterborough",
+    "community": "Orton Longueville",
+    "stop": "Longueville Court Care Home, The Village",
+    "postcode": "",
+    "geox": -0.26482,
+    "geoy": 52.55681,
+    "source": "place_api"
+  },
+  "peterborough::ortonmalborne::herlingtoncentre": {
+    "authority": "Peterborough",
+    "community": "Orton Malborne",
+    "stop": "Herlington Centre",
+    "postcode": "",
+    "geox": -0.27617,
+    "geoy": 52.54738,
+    "source": "place_api"
+  },
+  "peterborough::herlingtoncentre": {
+    "authority": "Peterborough",
+    "community": "Orton Malborne",
+    "stop": "Herlington Centre",
+    "postcode": "",
+    "geox": -0.27617,
+    "geoy": 52.54738,
+    "source": "place_api"
+  },
+  "peterborough::ortonmalborne::cheyneycourt": {
+    "authority": "Peterborough",
+    "community": "Orton Malborne",
+    "stop": "Cheyney Court",
+    "postcode": "",
+    "geox": -0.27617,
+    "geoy": 52.54738,
+    "source": "place_api"
+  },
+  "peterborough::cheyneycourt": {
+    "authority": "Peterborough",
+    "community": "Orton Malborne",
+    "stop": "Cheyney Court",
+    "postcode": "",
+    "geox": -0.27617,
+    "geoy": 52.54738,
+    "source": "place_api"
+  },
+  "peterborough::ortonmalborne::leightonschool": {
+    "authority": "Peterborough",
+    "community": "Orton Malborne",
+    "stop": "Leighton School",
+    "postcode": "",
+    "geox": -0.27617,
+    "geoy": 52.54738,
+    "source": "place_api"
+  },
+  "peterborough::leightonschool": {
+    "authority": "Peterborough",
+    "community": "Orton Malborne",
+    "stop": "Leighton School",
+    "postcode": "",
+    "geox": -0.27617,
+    "geoy": 52.54738,
+    "source": "place_api"
+  },
+  "peterborough::ortonwaterville::valenceroad": {
+    "authority": "Peterborough",
+    "community": "Orton Waterville",
+    "stop": "Valence Road",
+    "postcode": "",
+    "geox": -0.29585,
+    "geoy": 52.55258,
+    "source": "place_api"
+  },
+  "peterborough::valenceroad": {
+    "authority": "Peterborough",
+    "community": "Orton Waterville",
+    "stop": "Valence Road",
+    "postcode": "",
+    "geox": -0.29585,
+    "geoy": 52.55258,
+    "source": "place_api"
+  },
+  "peterborough::ortonwistow::napierplaceoffwistowway": {
+    "authority": "Peterborough",
+    "community": "Orton Wistow",
+    "stop": "Napier Place off Wistow Way",
+    "postcode": "",
+    "geox": -0.31333,
+    "geoy": 52.5548,
+    "source": "place_api"
+  },
+  "peterborough::napierplaceoffwistowway": {
+    "authority": "Peterborough",
+    "community": "Orton Wistow",
+    "stop": "Napier Place off Wistow Way",
+    "postcode": "",
+    "geox": -0.31333,
+    "geoy": 52.5548,
+    "source": "place_api"
+  },
+  "peterborough::ortonwistow::fivearches": {
+    "authority": "Peterborough",
+    "community": "Orton Wistow",
+    "stop": "Five Arches",
+    "postcode": "",
+    "geox": -0.31333,
+    "geoy": 52.5548,
+    "source": "place_api"
+  },
+  "peterborough::fivearches": {
+    "authority": "Peterborough",
+    "community": "Orton Wistow",
+    "stop": "Five Arches",
+    "postcode": "",
+    "geox": -0.31333,
+    "geoy": 52.5548,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::keysparkoffparnwellway": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Keys Park off Parnwell Way",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::keysparkoffparnwellway": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Keys Park off Parnwell Way",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::paston::catley": {
+    "authority": "Peterborough",
+    "community": "Paston",
+    "stop": "Catley",
+    "postcode": "",
+    "geox": -0.24634,
+    "geoy": 52.60381,
+    "source": "place_api"
+  },
+  "peterborough::catley": {
+    "authority": "Peterborough",
+    "community": "Paston",
+    "stop": "Catley",
+    "postcode": "",
+    "geox": -0.24634,
+    "geoy": 52.60381,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::honeyhillcommunitycentre": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Honeyhill Community Centre",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::honeyhillcommunitycentre": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Honeyhill Community Centre",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::richardbarnescentre": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Richard Barnes Centre,",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::richardbarnescentre": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Richard Barnes Centre,",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::anchorcourt": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Anchor Court",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::anchorcourt": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Anchor Court",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peakirk::villagehall": {
+    "authority": "Peterborough",
+    "community": "Peakirk",
+    "stop": "village hall",
+    "postcode": "",
+    "geox": -0.27377,
+    "geoy": 52.64267,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::cathedralgreencourt": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Cathedral Green Court",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::cathedralgreencourt": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Cathedral Green Court",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::eaglesthorpeoffstpaulsrd": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Eaglesthorpe off St Pauls Rd",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::eaglesthorpeoffstpaulsrd": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Eaglesthorpe off St Pauls Rd",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::kimboltoncourtoffcobdenave": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Kimbolton Court off Cobden Ave",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::kimboltoncourtoffcobdenave": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Kimbolton Court off Cobden Ave",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::lincolngateoffcobdenave": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Lincoln Gate off Cobden Ave",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::lincolngateoffcobdenave": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Lincoln Gate off Cobden Ave",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::thepeterboroughschool": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "The Peterborough School",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::thepeterboroughschool": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "The Peterborough School",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::stephensoncourtgranbyst": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Stephenson Court Granby St",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::stephensoncourtgranbyst": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Stephenson Court Granby St",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::westtownrichardbarnescentrefitzwilliamcampus": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "West Town Richard Barnes Centre Fitzwilliam Campus",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::westtownrichardbarnescentrefitzwilliamcampus": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "West Town Richard Barnes Centre Fitzwilliam Campus",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::burghleyhousegiftshopentrance": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Burghley House Gift Shop Entrance",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::burghleyhousegiftshopentrance": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Burghley House Gift Shop Entrance",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::stanground::burysteadoffchurchst": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Burystead off Church St.",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::burysteadoffchurchst": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Burystead off Church St.",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::stanground::tuckerscourtsouthstreet": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Tuckers Court South Street",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::tuckerscourtsouthstreet": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Tuckers Court South Street",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::stanground::starsdaynurseryoakdaleavenue": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Stars Day Nursery, Oakdale Avenue",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::starsdaynurseryoakdaleavenue": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Stars Day Nursery, Oakdale Avenue",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::stanground::kingfishercourtoffconeygreeroad": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Kingfisher Court off Coneygree Road",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::kingfishercourtoffconeygreeroad": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Kingfisher Court off Coneygree Road",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::stanground::bellamycourtsouthstreet": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Bellamy Court South Street",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::bellamycourtsouthstreet": {
+    "authority": "Peterborough",
+    "community": "Stanground",
+    "stop": "Bellamy Court South Street",
+    "postcode": "",
+    "geox": -0.21495,
+    "geoy": 52.55523,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::villagemainstreet": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Village Main Street",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::villagemainstreet": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Village Main Street",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::nenewayadjchurch": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Nene Way adj Church",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::nenewayadjchurch": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Nene Way adj Church",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::thornhaugh::villageadjpostbox": {
+    "authority": "Peterborough",
+    "community": "Thornhaugh",
+    "stop": "Village adj Post Box",
+    "postcode": "",
+    "geox": -0.42604,
+    "geoy": 52.59194,
+    "source": "place_api"
+  },
+  "peterborough::villageadjpostbox": {
+    "authority": "Peterborough",
+    "community": "Thornhaugh",
+    "stop": "Village adj Post Box",
+    "postcode": "",
+    "geox": -0.42604,
+    "geoy": 52.59194,
+    "source": "place_api"
+  },
+  "peterborough::ufford::adjnewportway": {
+    "authority": "Peterborough",
+    "community": "Ufford",
+    "stop": "adj Newport Way",
+    "postcode": "",
+    "geox": -0.38529,
+    "geoy": 52.62409,
+    "source": "place_api"
+  },
+  "peterborough::adjnewportway": {
+    "authority": "Peterborough",
+    "community": "Ufford",
+    "stop": "adj Newport Way",
+    "postcode": "",
+    "geox": -0.38529,
+    "geoy": 52.62409,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::queenkatherineacademymountstevenavebishopsfield": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Queen Katherine Academy - Mountsteven Ave / Bishopsfield",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::queenkatherineacademymountstevenavebishopsfield": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Queen Katherine Academy - Mountsteven Ave / Bishopsfield",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::peterborough::cherryblossomcarehome": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Cherry Blossom Care Home",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::cherryblossomcarehome": {
+    "authority": "Peterborough",
+    "community": "Peterborough",
+    "stop": "Cherry Blossom Care Home",
+    "postcode": "",
+    "geox": -0.2425,
+    "geoy": 52.57251,
+    "source": "place_api"
+  },
+  "peterborough::werrington::loxleydavidslane": {
+    "authority": "Peterborough",
+    "community": "Werrington",
+    "stop": "Loxley - David's Lane",
+    "postcode": "",
+    "geox": -0.27948,
+    "geoy": 52.62494,
+    "source": "place_api"
+  },
+  "peterborough::loxleydavidslane": {
+    "authority": "Peterborough",
+    "community": "Werrington",
+    "stop": "Loxley - David's Lane",
+    "postcode": "",
+    "geox": -0.27948,
+    "geoy": 52.62494,
+    "source": "place_api"
+  },
+  "peterborough::werrington::groveresidentialparkcarrondr": {
+    "authority": "Peterborough",
+    "community": "Werrington",
+    "stop": "Grove Residential Park- Carron Dr",
+    "postcode": "",
+    "geox": -0.27948,
+    "geoy": 52.62494,
+    "source": "place_api"
+  },
+  "peterborough::groveresidentialparkcarrondr": {
+    "authority": "Peterborough",
+    "community": "Werrington",
+    "stop": "Grove Residential Park- Carron Dr",
+    "postcode": "",
+    "geox": -0.27948,
+    "geoy": 52.62494,
+    "source": "place_api"
+  },
+  "peterborough::werrington::martincourtofffenbridgerd": {
+    "authority": "Peterborough",
+    "community": "Werrington",
+    "stop": "Martin Court off Fenbridge Rd",
+    "postcode": "",
+    "geox": -0.27948,
+    "geoy": 52.62494,
+    "source": "place_api"
+  },
+  "peterborough::martincourtofffenbridgerd": {
+    "authority": "Peterborough",
+    "community": "Werrington",
+    "stop": "Martin Court off Fenbridge Rd",
+    "postcode": "",
+    "geox": -0.27948,
+    "geoy": 52.62494,
+    "source": "place_api"
+  },
+  "peterborough::wittering::rafwitteringstgeorgesrd": {
+    "authority": "Peterborough",
+    "community": "Wittering",
+    "stop": "RAF Wittering St George's Rd",
+    "postcode": "",
+    "geox": -0.44555,
+    "geoy": 52.60955,
+    "source": "place_api"
+  },
+  "peterborough::rafwitteringstgeorgesrd": {
+    "authority": "Peterborough",
+    "community": "Wittering",
+    "stop": "RAF Wittering St George's Rd",
+    "postcode": "",
+    "geox": -0.44555,
+    "geoy": 52.60955,
+    "source": "place_api"
+  },
+  "peterborough::woodston::sugarwayoutsidekiddicaru": {
+    "authority": "Peterborough",
+    "community": "Woodston",
+    "stop": "Sugar Way - outside Kiddi Caru",
+    "postcode": "",
+    "geox": -0.2518,
+    "geoy": 52.56075,
+    "source": "place_api"
+  },
+  "peterborough::sugarwayoutsidekiddicaru": {
+    "authority": "Peterborough",
+    "community": "Woodston",
+    "stop": "Sugar Way - outside Kiddi Caru",
+    "postcode": "",
+    "geox": -0.2518,
+    "geoy": 52.56075,
+    "source": "place_api"
+  },
+  "peterborough::woodston::earlspencercourtoundleroad": {
+    "authority": "Peterborough",
+    "community": "Woodston",
+    "stop": "Earl Spencer Court Oundle Road",
+    "postcode": "",
+    "geox": -0.2518,
+    "geoy": 52.56075,
+    "source": "place_api"
+  },
+  "peterborough::earlspencercourtoundleroad": {
+    "authority": "Peterborough",
+    "community": "Woodston",
+    "stop": "Earl Spencer Court Oundle Road",
+    "postcode": "",
+    "geox": -0.2518,
+    "geoy": 52.56075,
     "source": "place_api"
   }
 }

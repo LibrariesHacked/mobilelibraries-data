@@ -304,5 +304,29 @@
     "max_lat": 54.0887,
     "min_lon": -1.3447,
     "max_lon": -0.7926
+  },
+  "peterborough": {
+    "min_lat": 52.48,
+    "max_lat": 52.7,
+    "min_lon": -0.55,
+    "max_lon": 0.0
+  },
+  "birmingham": {
+    "min_lat": 52.38,
+    "max_lat": 52.62,
+    "min_lon": -2.05,
+    "max_lon": -1.72
+  },
+  "leicester": {
+    "min_lat": 52.57,
+    "max_lat": 52.69,
+    "min_lon": -1.22,
+    "max_lon": -1.03
+  },
+  "walsall": {
+    "min_lat": 52.55,
+    "max_lat": 52.66,
+    "min_lon": -2.08,
+    "max_lon": -1.87
   }
 }

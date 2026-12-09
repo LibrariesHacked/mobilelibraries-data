@@ -3,83 +3,61 @@
 [![Validate mobile library datasets](https://github.com/librarieshacked/mobilelibraries-data/actions/workflows/monitor.yml/badge.svg)](https://github.com/librarieshacked/mobilelibraries-data/actions/workflows/monitor.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-This project collects and publishes open data about UK mobile library services. It brings together timetables, stop locations, and driving routes across England, Scotland, Wales, and Northern Ireland into clean, consistent files.
+Open data on UK mobile library stops, timetables, driving routes, location accuracy, and council service status across all 210 active UK library authorities (plus 6 abolished historic councils). Part of [Libraries Hacked](https://www.librarieshacked.org); background at [Mobile Library Data Project](https://blog.librarydata.uk/mobile-library-data-project).
 
-It is part of the [Libraries Hacked](https://www.librarieshacked.org) project. For background and analysis, see the [Mobile Library Data Project](https://blog.librarydata.uk/mobile-library-data-project).
+## National summary
 
-## The data at a glance
+* **Council coverage (210 active authorities):** **59 active services** (**54** `Active Verified` with public timetables, **4** `Active (No Public Timetable)`, **1** `Active - On Demand`), **48** `Discontinued` (with closure years), **103** `No Mobile (Urban/Home Delivery)`.
+* **Stops & routes (54 `Active Verified` services):** **8,463 stops**, **1,300 routes**, **109 vehicles**.
+* **Road network:** **57,116.7 km (35,490.7 miles)** across **7,162 road legs** (**1,111.3 driving hours**; avg **7.97 km / 9.3 min** per leg).
+* **Location accuracy:** **41.6%** high confidence (35.4% exact/council map, 6.2% named place), **42.0%** moderate (postcode centre), **16.4%** low (9.0% street estimate, 7.4% village/town centre).
 
-* **8,284 stops** across the UK
-* **1,267 routes** on regular visiting cycles
-* **103 mobile library vehicles** operated by 50 library services
-* **61,255 km (38,062 miles)** of scheduled road routes across 7,016 trip legs
-* **10 minutes (8.7 km)** average driving time between stops
-* **100%** of stop coordinates mapped to an exact building, parking space, or postcode
+## How the data is built
 
-## Published datasets
+```mermaid
+flowchart LR
+    A["Council pages, PDFs & maps"] --> B["Council scripts (scripts/*.py)"]
+    B --> C["Per-council stops (data/*.csv)"]
+    C --> D["Route builder (scripts/routing.py)"]
+    C --> E["Combine & accuracy (scripts/combine.py)"]
+    D --> E
+    E --> F["Combined stops, routes, accuracy & summary.json"]
+    F --> G["Automated checks (scripts/validate.py)"]
+```
 
-* **`data/uk_mobile_library_stops.csv`** and **`.geojson`**: All UK mobile library stops combined with scheduled arrival and departure times, recurrence frequencies, and coordinates.
-* **`data/uk_mobile_library_routes.csv`** and **`.geojson`**: Nationwide driving paths and road trip legs between consecutive stops.
-* **`data/uk_mobile_library_stops_accuracy.csv`**: Quality ratings and estimated precision radiuses for every stop pin.
-* **`data/summary.json`**: Up-to-date counts, travel distances, and accuracy breakdowns by authority and for the whole UK.
-* **`data/<council>.csv`**: Individual datasets for each of the 50 active local authorities.
+## Published files
 
-## Getting started
+* **`data/uk_mobile_library_stops.csv`** / **`.geojson`**: All 8,463 stops (19 columns).
+* **`data/uk_mobile_library_routes.csv`** / **`.geojson`**: 7,162 road legs and 1,204 route lines.
+* **`data/uk_mobile_library_stops_accuracy.csv`**: Location accuracy tier, source, and error radius per stop.
+* **`data/summary.json`**: National and per-council totals, coverage, and accuracy stats.
+* **`data/<council>.csv`**: Individual council stop tables (54 active services).
+* **`services.csv`**: Master list of all 216 UK library authorities, statuses, closure dates, and confidence.
 
-### What you need
-
-* Python 3.10 or later installed on your computer.
-
-### How to install
+## Quick start
 
 ```bash
 git clone https://github.com/librarieshacked/mobilelibraries-data.git
 cd mobilelibraries-data
 pip install -r requirements.txt
+
+python scripts/validate.py       # Check schemas, precision, dates, and routes
+python scripts/combine.py        # Rebuild combined stops, routes, accuracy, and summary.json
+python scripts/routing.py --all  # Recalculate driving routes
+python scripts/<council>.py      # Refresh one council
 ```
-
-### Quick commands
-
-* **Check the data:** `python scripts/validate.py`
-* **Combine all UK stops:** `python scripts/combine.py`
-* **Work out driving routes:** `python scripts/routing.py --all`
-* **Update a single council:** `python scripts/<council_name>.py`
-
-For more details, see [how to run the scripts](docs/usage.md).
 
 ## Documentation
 
-More information is available in these guides:
+* **[Data fields and visit schedules](docs/schema.md)** — 19 columns, unique key, repeat rules, exceptions.
+* **[Location and map coordinates](docs/geocoding.md)** — 5 accuracy tiers, lookup order, manual fixes.
+* **[Driving routes between stops](docs/routing.md)** — Council map lines, OSRM/ORS routing, outputs.
+* **[UK library services list](docs/services-registry.md)** — All 216 council records, statuses, confidence.
+* **[How to run the scripts](docs/usage.md)** — Refreshing councils, combining files, routing, fixing pins.
+* **[Data checking and quality](docs/validation.md)** — Automated checks, Frictionless checks, CI.
+* **[How to contribute](docs/contributing.md)** — Adding council scripts, raw archiving, pull requests.
 
-* **[Data schema and visit frequency](docs/schema.md)** - What each column in the files means and how visit cycles are written.
-* **[Location and map coordinates](docs/geocoding.md)** - How stop locations are found, checked, and kept accurate.
-* **[Driving routes between stops](docs/routing.md)** - How road routes and travel times are worked out.
-* **[List of all UK library services](docs/services-registry.md)** - The master list of all 216 UK library authorities and their mobile status.
-* **[How to run the scripts](docs/usage.md)** - How to update council data, combine stops, and run the route tools.
-* **[Data checking and quality](docs/validation.md)** - How we test that files are complete and correctly formatted.
-* **[How to contribute](docs/contributing.md)** - How to help by adding a council or updating a timetable.
+## License & tools
 
-## Built with
-
-* [Python 3](https://www.python.org/) - Code for collecting and cleaning data
-* [Frictionless Data](https://framework.frictionlessdata.io/) - Data standards and automated checking
-* [Postcodes.io](https://postcodes.io/) - Free UK postcode location service
-* [OpenStreetMap](https://www.openstreetmap.org/) and [OSRM](http://project-osrm.org/) - Map data and road routing
-* [OpenRouteService](https://openrouteservice.org/) - Lorry-friendly road routing
-
-## Authors
-
-* **Libraries Hacked** - [Libraries Hacked](https://www.librarieshacked.org)
-
-See the list of [contributors](https://github.com/librarieshacked/mobilelibraries-data/contributors) who have helped with this project.
-
-## License
-
-* **Code:** Licensed under the [MIT License](LICENSE.md).
-* **Data:** Sourced and adapted from council publications under the [Open Government Licence v3.0](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable.
-
-## Acknowledgments
-
-* Council library services and dedicated mobile library drivers and staff
-* [OpenStreetMap](https://www.openstreetmap.org/) contributors
-* [Ordnance Survey](https://www.ordnancesurvey.co.uk/) OpenData
+* **Code:** [MIT License](LICENSE.md). **Data:** Adapted from council publications under [OGL v3.0](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable.
+* **Tools:** Python 3.10+, Frictionless Data, Postcodes.io, OpenStreetMap/OSRM, OpenRouteService.

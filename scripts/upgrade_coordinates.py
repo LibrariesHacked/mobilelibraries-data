@@ -161,8 +161,10 @@ def upgrade_authority_stops(
 
         # If already has postcode and coordinates, it's already medium/high accuracy.
         # Focus on stops that lack a postcode, or stops that have explicit named facilities
-        landmark_kw = ["school", "hall", "church", "inn", "pub", "centre", "center", "street", "road", "lane", "close", "drive", "avenue", "terrace", "way"]
-        has_landmark = any(kw in stop.lower() for kw in landmark_kw)
+        poi_kw = ["school", "hall", "church", "chapel", "inn", "pub", "centre", "center", "library", "surgery", "clinic", "nursery", "club", "pavilion", "station", "car park"]
+        street_kw = ["street", "road", "lane", "close", "drive", "avenue", "terrace", "way"]
+        has_poi = any(kw in stop.lower() for kw in poi_kw)
+        has_landmark = has_poi or any(kw in stop.lower() for kw in street_kw)
 
         if postcode and not has_landmark:
             continue
@@ -229,7 +231,7 @@ def upgrade_authority_stops(
                     "geox": new_lon,
                     "geoy": new_lat,
                     "source": "osm_search",
-                    "accuracy": "landmark" if has_landmark else "street",
+                    "accuracy": "landmark" if has_poi else "street",
                     "updated_at": "2026-11-22",
                 }
                 ref_stops[full_k] = entry

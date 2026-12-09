@@ -31,6 +31,7 @@ ROUTES_CSV = DATA_DIR / 'uk_mobile_library_routes.csv'
 ROUTES_GEOJSON = DATA_DIR / 'uk_mobile_library_routes.geojson'
 REF_SERVICES_CSV = DATA_DIR / 'library-services.csv'
 MANUAL_PINS_FILE = ROOT_DIR / 'geocache' / 'manual_pins.json'
+STOPS_REF_FILE = ROOT_DIR / 'geocache' / 'stops_reference.json'
 
 
 def normalise_key(text):
@@ -40,18 +41,18 @@ def normalise_key(text):
     return re.sub(r"[^a-z0-9]", "", str(text).lower())
 
 
-def load_manual_pins():
-    """Load manually verified pins if present."""
-    if MANUAL_PINS_FILE.exists():
+def load_json_dict(path):
+    """Load a JSON dictionary file if present."""
+    if path.exists():
         try:
-            return json.loads(MANUAL_PINS_FILE.read_text(encoding='utf-8'))
+            return json.loads(path.read_text(encoding='utf-8'))
         except Exception:
             pass
     return {}
 
 
-def determine_accuracy(row, manual_pins):
-    """Classify stop into accuracy tier, source, estimated error radius, and verified flag."""
+def determine_accuracy(row, manual_pins, ref_stops=None):
+    """Classify stop into honest accuracy tier, source, estimated error radius, and verified flag."""
     auth = row.get("local_authority") or row.get("Local authority", "")
     comm = row.get("community") or row.get("Community", "")
     stop = row.get("stop") or row.get("Stop", "")
@@ -61,9 +62,13 @@ def determine_accuracy(row, manual_pins):
     comm_k = normalise_key(comm)
     stop_k = normalise_key(stop)
     full_k = f"{auth_k}::{comm_k}::{stop_k}"
-    short_k = f"{auth_k}::{stop_k}"
 
-    if full_k in manual_pins or short_k in manual_pins:
+    if full_k in manual_pins and isinstance(manual_pins[full_k], dict):
+        pin = manual_pins[full_k]
+        pin_acc = pin.get("accuracy", "exact")
+        if pin_acc in ("inaccurate", "approximate", "street", "community"):
+            tier = "street" if pin_acc in ("inaccurate", "approximate", "street") else "community"
+            return tier, pin.get("source", "street_approximate"), int(pin.get("estimated_radius_m", 400)), False
         return "exact", "manual_verified", 5, True
 
     gis_authorities = {
@@ -71,45 +76,56 @@ def determine_accuracy(row, manual_pins):
         "lancashire",
         "essex",
         "norfolk",
-        "bath_and_north_east_somerset",
         "worcestershire",
         "north_lincolnshire",
         "york",
         "city_of_edinburgh",
         "edinburgh",
         "cambridgeshire",
+        "bath_and_north_east_somerset",
+        "the_scottish_borders",
+        "portsmouth",
     }
     auth_slug = re.sub(r"[^a-z0-9]+", "_", auth.lower()).strip("_")
     if auth_slug in gis_authorities:
         return "exact", "council_gis", 10, False
 
-    landmark_keywords = [
-        "hall",
-        "school",
-        "pub",
-        "inn",
-        "church",
-        "centre",
-        "center",
-        "car park",
-        "surgery",
-        "court",
-        "house",
-        "club",
-        "nursery",
-        "clinic",
-        "pavilion",
-        "station",
-    ]
-    has_landmark = any(kw in stop.lower() or kw in (row.get("address") or row.get("Address") or "").lower() for kw in landmark_keywords)
+    poi_keywords = (
+        "hall", "school", "church", "chapel", "pub", "inn", "arms",
+        "library", "centre", "center", "car park", "surgery", "clinic",
+        "nursery", "club", "pavilion", "station", "post office", "shop",
+        "stores", "supermarket", "hotel", "care home", "college", "academy",
+    )
+    vague_prefixes = (
+        "opp ", "opp.", "opposite", "near ", "adj ", "adj.", "adjacent",
+        "outside ", "layby", "gate", "footpath", "corner", "junction",
+    )
+    stop_l = stop.lower().strip()
+    is_poi = any(kw in stop_l for kw in poi_keywords) and not any(stop_l.startswith(vp) for vp in vague_prefixes)
+
+    ref_entry = ref_stops.get(full_k) if ref_stops else None
+    ref_src = ref_entry.get("source", "") if isinstance(ref_entry, dict) else ""
+
+    if ref_src in ("osm_search", "nominatim"):
+        if is_poi:
+            return "landmark", "osm_poi", 35, False
+        return "street", "osm_street_approx", 300, False
+
+    if ref_src == "place_api":
+        return "community", "settlement_centroid", 1000, False
+
+    if ref_src == "postcode_api":
+        return "postcode", "postcode_centroid", 200, False
+
+    if ref_src == "highland_gazetteer":
+        if is_poi:
+            return "landmark", "gazetteer_poi", 35, False
+        if pc:
+            return "postcode", "postcode_centroid", 200, False
+        return "community", "settlement_centroid", 1000, False
 
     if pc:
-        if has_landmark:
-            return "landmark", "named_facility", 25, False
-        return "postcode", "postcode_centroid", 100, False
-
-    if has_landmark:
-        return "landmark", "community_facility", 50, False
+        return "postcode", "postcode_centroid", 200, False
 
     return "community", "settlement_centroid", 1000, False
 
@@ -146,7 +162,8 @@ def combine_datasets():
 
     print(f"Combining {len(csv_files)} local authority datasets...")
 
-    manual_pins = load_manual_pins()
+    manual_pins = load_json_dict(MANUAL_PINS_FILE)
+    ref_stops = load_json_dict(STOPS_REF_FILE)
     all_rows = []
     accuracy_rows = []
     fieldnames = None
@@ -166,7 +183,7 @@ def combine_datasets():
                 row = sanitize_row(row)
                 all_rows.append(row)
 
-                tier, source, radius_m, verified = determine_accuracy(row, manual_pins)
+                tier, source, radius_m, verified = determine_accuracy(row, manual_pins, ref_stops)
                 accuracy_rows.append({
                     'local_authority': row.get('local_authority') or row.get('Local authority', ''),
                     'local_authority_code': row.get('local_authority_code') or row.get('Local authority code', ''),
@@ -355,14 +372,29 @@ def generate_summary(all_rows, accuracy_rows):
     exact_c = total_acc.get('exact', 0)
     landmark_c = total_acc.get('landmark', 0)
     postcode_c = total_acc.get('postcode', 0)
+    street_c = total_acc.get('street', 0)
     community_c = total_acc.get('community', 0)
-    high_conf_c = exact_c + landmark_c + postcode_c
+    high_conf_c = exact_c + landmark_c
+    mod_conf_c = postcode_c
+    low_conf_c = street_c + community_c
+
+    # Service coverage and confidence summary from services.csv
+    service_status_counts = Counter()
+    service_confidence_counts = Counter()
+    if SERVICES_CSV.exists():
+        with open(SERVICES_CSV, mode='r', encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                st = r.get('status', '')
+                if st and st != 'Dissolved Historic Council':
+                    service_status_counts[st] += 1
+                    conf = r.get('confidence', 'High')
+                    service_confidence_counts[conf] += 1
 
     # 4. Per-authority list
     authorities_list = []
     for auth in sorted(authorities):
         s_rows = auth_stops[auth]
-        auth_code = s_rows[0].get('Local authority code', '') if s_rows else ''
+        auth_code = (s_rows[0].get('local_authority_code') or s_rows[0].get('Local authority code', '')) if s_rows else ''
         auth_slug = ''
         if auth in services_map:
             auth_slug = services_map[auth].get('dataset_slug', '')
@@ -372,8 +404,8 @@ def generate_summary(all_rows, accuracy_rows):
                     auth_slug = s_info.get('dataset_slug', '')
                     break
 
-        auth_v = {r.get('Mobile name', '') for r in s_rows}
-        auth_r = {(r.get('Mobile name', ''), r.get('Route', '')) for r in s_rows}
+        auth_v = {r.get('mobile_name') or r.get('Mobile name', '') for r in s_rows}
+        auth_r = {(r.get('mobile_name') or r.get('Mobile name', ''), r.get('route') or r.get('Route', '')) for r in s_rows}
         r_info = auth_routes[auth]
         a_acc = auth_acc[auth]
 
@@ -392,6 +424,7 @@ def generate_summary(all_rows, accuracy_rows):
                 'exact': a_acc.get('exact', 0),
                 'landmark': a_acc.get('landmark', 0),
                 'postcode': a_acc.get('postcode', 0),
+                'street': a_acc.get('street', 0),
                 'community': a_acc.get('community', 0)
             }
         })
@@ -411,12 +444,20 @@ def generate_summary(all_rows, accuracy_rows):
             'average_trip_distance_miles': avg_leg_dist_mi,
             'average_trip_duration_minutes': avg_leg_dur_min
         },
+        'service_coverage': {
+            'total_active_library_authorities': sum(service_status_counts.values()),
+            'by_status': dict(service_status_counts),
+            'by_confidence': dict(service_confidence_counts)
+        },
         'coordinate_accuracy': {
             'exact': {'count': exact_c, 'percentage': round(exact_c / total_stops * 100, 1) if total_stops else 0},
             'landmark': {'count': landmark_c, 'percentage': round(landmark_c / total_stops * 100, 1) if total_stops else 0},
             'postcode': {'count': postcode_c, 'percentage': round(postcode_c / total_stops * 100, 1) if total_stops else 0},
+            'street': {'count': street_c, 'percentage': round(street_c / total_stops * 100, 1) if total_stops else 0},
             'community': {'count': community_c, 'percentage': round(community_c / total_stops * 100, 1) if total_stops else 0},
-            'high_confidence_total': {'count': high_conf_c, 'percentage': round(high_conf_c / total_stops * 100, 1) if total_stops else 0}
+            'high_confidence_total': {'count': high_conf_c, 'percentage': round(high_conf_c / total_stops * 100, 1) if total_stops else 0},
+            'moderate_confidence_total': {'count': mod_conf_c, 'percentage': round(mod_conf_c / total_stops * 100, 1) if total_stops else 0},
+            'low_confidence_total': {'count': low_conf_c, 'percentage': round(low_conf_c / total_stops * 100, 1) if total_stops else 0}
         },
         'authorities': authorities_list
     }

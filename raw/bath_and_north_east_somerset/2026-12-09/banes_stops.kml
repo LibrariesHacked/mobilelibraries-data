@@ -1,0 +1,729 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name><![CDATA[B&NES Mobile Libraries Route Map 2025-26]]></name>
+    <description/>
+    <Style id="icon-1498-E65100-normal">
+      <IconStyle>
+        <color>ff0051e6</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1498-E65100-highlight">
+      <IconStyle>
+        <color>ff0051e6</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1498-E65100">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1498-E65100-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1498-E65100-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1499-0097A7-normal">
+      <IconStyle>
+        <color>ffa79700</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1499-0097A7-highlight">
+      <IconStyle>
+        <color>ffa79700</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1499-0097A7">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1499-0097A7-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1499-0097A7-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1500-FFD600-labelson">
+      <IconStyle>
+        <color>ff00d6ff</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="icon-1501-673AB7-normal">
+      <IconStyle>
+        <color>ffb73a67</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1501-673AB7-highlight">
+      <IconStyle>
+        <color>ffb73a67</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1501-673AB7">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1501-673AB7-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1501-673AB7-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1526-0288D1-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1526-0288D1-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1526-0288D1">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1526-0288D1-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1526-0288D1-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1722-7CB342-normal">
+      <IconStyle>
+        <color>ff42b37c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1722-7CB342-highlight">
+      <IconStyle>
+        <color>ff42b37c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1722-7CB342">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1722-7CB342-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1722-7CB342-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1735-0288D1-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1735-0288D1-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1735-0288D1">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1735-0288D1-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1735-0288D1-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1735-7CB342-normal">
+      <IconStyle>
+        <color>ff42b37c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1735-7CB342-highlight">
+      <IconStyle>
+        <color>ff42b37c</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1735-7CB342">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1735-7CB342-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1735-7CB342-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1735-E65100-normal">
+      <IconStyle>
+        <color>ff0051e6</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1735-E65100-highlight">
+      <IconStyle>
+        <color>ff0051e6</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1735-E65100">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1735-E65100-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1735-E65100-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1735-F9A825-normal">
+      <IconStyle>
+        <color>ff25a8f9</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1735-F9A825-highlight">
+      <IconStyle>
+        <color>ff25a8f9</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1735-F9A825">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1735-F9A825-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1735-F9A825-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="icon-1899-F9A825-normal">
+      <IconStyle>
+        <color>ff25a8f9</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1899-F9A825-highlight">
+      <IconStyle>
+        <color>ff25a8f9</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1899-F9A825">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1899-F9A825-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1899-F9A825-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Route 1</name>
+      <Placemark>
+        <name>Manor Park</name>
+        <description><![CDATA[10.35-11.05am<br>Tuesday, Week 1]]></description>
+        <styleUrl>#icon-1500-FFD600-labelson</styleUrl>
+        <Point>
+          <coordinates>
+            -2.429209,51.2905972,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Wellow</name>
+        <description><![CDATA[11.15 - 12.00pm<br>Tuesday, Week 1]]></description>
+        <styleUrl>#icon-1500-FFD600-labelson</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3789831,51.3213552,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Newton St Loe</name>
+        <description><![CDATA[1.15 - 1.45pm<br>Tuesday, Week 1]]></description>
+        <styleUrl>#icon-1500-FFD600-labelson</styleUrl>
+        <Point>
+          <coordinates>
+            -2.4276635,51.381498,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name><![CDATA[St John's Almshouses]]></name>
+        <description><![CDATA[2 - 2.30pm<br>Tuesday, Week 1]]></description>
+        <styleUrl>#icon-1500-FFD600-labelson</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3913643,51.38873,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Newbridge, Partis Way</name>
+        <description><![CDATA[2.40 - 3.10 pm<br>Tuesday, Week 1]]></description>
+        <styleUrl>#icon-1500-FFD600-labelson</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3977144,51.3895512,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Brassmill Lane</name>
+        <description><![CDATA[3.15 - 3.45 pm<br>Tuesday, Week 1]]></description>
+        <styleUrl>#icon-1500-FFD600-labelson</styleUrl>
+        <Point>
+          <coordinates>
+            -2.4026597,51.3872325,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Route 2</name>
+      <Placemark>
+        <name>Hinton Blewett</name>
+        <description><![CDATA[9.30 - 10.00am<br>Wednesday, Week 1<br>Accessible Stop]]></description>
+        <styleUrl>#icon-1735-F9A825</styleUrl>
+        <Point>
+          <coordinates>
+            -2.585509,51.3081425,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>West Harptree</name>
+        <description><![CDATA[10.20 - 10.55am<br>Wednesday, Week 1]]></description>
+        <styleUrl>#icon-1899-F9A825</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6307832,51.3088977,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ubley Parish Hall</name>
+        <description><![CDATA[11.10 - 11.40am<br>Wednesday, Week 1<br>Accessible Stop]]></description>
+        <styleUrl>#icon-1735-F9A825</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6808908,51.3222017,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ubley Primary School</name>
+        <description><![CDATA[11.45am-12.30pm<br>Wednesday, Week 1]]></description>
+        <styleUrl>#icon-1899-F9A825</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6784171,51.3217232,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Compton Martin</name>
+        <description><![CDATA[1.30 - 2.00pm<br>Wednesday, Week 1]]></description>
+        <styleUrl>#icon-1899-F9A825</styleUrl>
+        <Point>
+          <coordinates>
+            -2.658129,51.3111131,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>East Harptree</name>
+        <description><![CDATA[2.10 - 2.50pm<br>Wednesday, Week 1]]></description>
+        <styleUrl>#icon-1899-F9A825</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6237144,51.3013365,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Currell Buildings</name>
+        <description><![CDATA[3.00 - 3.45pm<br>Wednesday, Week 1]]></description>
+        <styleUrl>#icon-1899-F9A825</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6223548,51.3014205,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Route 3</name>
+      <Placemark>
+        <name>The Daglands</name>
+        <description><![CDATA[9.30 - 10.00am<br>Thursday, Week 1]]></description>
+        <styleUrl>#icon-1722-7CB342</styleUrl>
+        <Point>
+          <coordinates>
+            -2.459592,51.3179981,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Sarabeth Drive, Tunley</name>
+        <description><![CDATA[10.10 - 10.40am<br>Thursday, Week 1]]></description>
+        <styleUrl>#icon-1722-7CB342</styleUrl>
+        <Point>
+          <coordinates>
+            -2.4401687,51.3337384,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Odd Down Playing Fields</name>
+        <description><![CDATA[12.10 - 12.40pm<br>Thursday, Week 1<br>Accessible Stop]]></description>
+        <styleUrl>#icon-1735-7CB342</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3773469,51.361618,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>The Hub, Mulberry Park</name>
+        <description><![CDATA[1.20 - 4.00pm<br>Thursday, Week 1<br>Accessible Stop]]></description>
+        <styleUrl>#icon-1735-7CB342</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3546062,51.3622803,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Route 4</name>
+      <Placemark>
+        <name>Stanton Drew Village Hall</name>
+        <description><![CDATA[10.00-10.30am<br>Friday, Week 1]]></description>
+        <styleUrl>#icon-1499-0097A7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.5802466,51.3659943,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Norton Malreward</name>
+        <description><![CDATA[10.45-11.15am<br>Friday, Week 1]]></description>
+        <styleUrl>#icon-1499-0097A7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.5719646,51.3834158,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Pine Court, Chew Magna</name>
+        <description><![CDATA[1.20-2.05pm<br>Friday, Week 1]]></description>
+        <styleUrl>#icon-1499-0097A7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6101162,51.3650159,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Chew Stoke</name>
+        <description><![CDATA[2.20-3.50pm<br>Friday, Week 1]]></description>
+        <styleUrl>#icon-1499-0097A7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6366509,51.3527352,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Lower Batch, Chew Magna</name>
+        <description><![CDATA[11.30-12.15am<br>Friday, Week 1]]></description>
+        <styleUrl>#icon-1499-0097A7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.6055918,51.3671846,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Route 5</name>
+      <Placemark>
+        <name>Hobbs Wall, Farmborough</name>
+        <description><![CDATA[9.30 - 10.15am<br>Tuesday, Week 2]]></description>
+        <styleUrl>#icon-1501-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.5030017,51.3389746,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>High Littleton</name>
+        <description><![CDATA[10.30 - 11.00 am<br>Tuesday, Week 2]]></description>
+        <styleUrl>#icon-1501-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.5082765,51.3254608,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Farrington Gurney</name>
+        <description><![CDATA[11.15 - 11.45am<br>Tuesday, Week 2]]></description>
+        <styleUrl>#icon-1501-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.5262905,51.2967624,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Goldney Way</name>
+        <description><![CDATA[12.40 - 1.10 pm<br>Tuesday, Week 2]]></description>
+        <styleUrl>#icon-1501-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.5379688,51.3211372,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Clutton</name>
+        <description><![CDATA[2.45-4.00pm<br>Tuesday, Week 2]]></description>
+        <styleUrl>#icon-1501-673AB7</styleUrl>
+        <Point>
+          <coordinates>
+            -2.5394639,51.3310588,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Route 6</name>
+      <Placemark>
+        <name>Freshford Village Memorial Hall</name>
+        <description><![CDATA[10.45 - 11.45am<br>Wednesday, Week 2]]></description>
+        <styleUrl>#icon-1498-E65100</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3106629,51.3389845,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bathford Primary School</name>
+        <description><![CDATA[1.00 - 1.45pm<br>Wednesday, Week 2]]></description>
+        <styleUrl>#icon-1498-E65100</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3009256,51.3988909,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Elmhurst Estate, Batheaston</name>
+        <description><![CDATA[2.00 - 2.30pm<br>Wednesday, Week 2]]></description>
+        <styleUrl>#icon-1498-E65100</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3157327,51.4082484,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>George Inn</name>
+        <description><![CDATA[2.50-3.50pm<br>Wednesday, Week 2<br>Accessible Stop]]></description>
+        <styleUrl>#icon-1735-E65100</styleUrl>
+        <Point>
+          <coordinates>
+            -2.322446,51.3970307,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Route 7</name>
+      <Placemark>
+        <name>Hawthorn Grove, Combe Down</name>
+        <description><![CDATA[9.30 - 10.15am<br>Thursday, Week 2]]></description>
+        <styleUrl>#icon-1526-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3602904,51.3600635,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>The Firs, Combe Down</name>
+        <description><![CDATA[10.30 - 11.15am<br>Thursday, Week 2<br>Accessible Stop]]></description>
+        <styleUrl>#icon-1735-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3473249,51.360694,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Upper Bloomfield Road, Odd Down</name>
+        <description><![CDATA[11.30 - 12.45pm<br>Thursday, Week 2]]></description>
+        <styleUrl>#icon-1526-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3798531,51.3591626,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>The Hub, Mulberry Park</name>
+        <description><![CDATA[2.00 - 4.00pm<br>Thursday, Week 2<br>Accessible Stop]]></description>
+        <styleUrl>#icon-1735-0288D1</styleUrl>
+        <Point>
+          <coordinates>
+            -2.3545499,51.3621446,0
+          </coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

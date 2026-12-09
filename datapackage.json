@@ -85,6 +85,15 @@
       "schema": "schemas/mobile-library-stops.json"
     },
     {
+      "name": "stops-birmingham",
+      "title": "Birmingham Mobile Library Stops",
+      "path": "data/birmingham.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": "schemas/mobile-library-stops.json"
+    },
+    {
       "name": "stops-cambridgeshire",
       "title": "Cambridgeshire Mobile Library Stops",
       "path": "data/cambridgeshire.csv",
@@ -364,6 +373,15 @@
       "schema": "schemas/mobile-library-stops.json"
     },
     {
+      "name": "stops-peterborough",
+      "title": "Peterborough Mobile Library Stops",
+      "path": "data/peterborough.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": "schemas/mobile-library-stops.json"
+    },
+    {
       "name": "stops-portsmouth",
       "title": "Portsmouth Mobile Library Stops",
       "path": "data/portsmouth.csv",
@@ -502,6 +520,24 @@
       "name": "stops-stockton_on_tees",
       "title": "Stockton-on-Tees Mobile Library Stops",
       "path": "data/stockton_on_tees.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": "schemas/mobile-library-stops.json"
+    },
+    {
+      "name": "stops-leicester",
+      "title": "Leicester Children's BookBus Stops",
+      "path": "data/leicester.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": "schemas/mobile-library-stops.json"
+    },
+    {
+      "name": "stops-walsall",
+      "title": "Walsall Mobile Library Stops",
+      "path": "data/walsall.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
