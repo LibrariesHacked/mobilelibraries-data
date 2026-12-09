@@ -271,7 +271,7 @@ Bedford,E06000055,Bedford Borough Mobile Library,Saturday Week 2,Riseley,Fox & H
 Bedford,E06000055,Bedford Borough Mobile Library,Saturday Week 2,Thurleigh,The Jackal,"The Jackal, Thurleigh",MK44 2DS,-0.45871,52.21478,postcode,postcode_centroid,200,False
 Bedford,E06000055,Bedford Borough Mobile Library,Saturday Week 2,Thurleigh,The Close,"The Close, Thurleigh",MK44 2DS,-0.45669,52.21525,street,osm_street_approx,300,False
 Birmingham,E08000025,Birmingham Mobile Library,Friday,Aston,Sycamore Road (Wisdom Academy),"Sycamore Road (Wisdom Academy), Aston, Birmingham",,-1.87886,52.50394,community,settlement_centroid,1000,False
-Birmingham,E08000025,Birmingham Mobile Library,Friday,Falcon Lodge,Churchill Road (layby opposite shops),"Churchill Road (layby opposite shops), Falcon Lodge, Birmingham",,,,community,settlement_centroid,1000,False
+Birmingham,E08000025,Birmingham Mobile Library,Friday,Falcon Lodge,Churchill Road (layby opposite shops),"Churchill Road (layby opposite shops), Falcon Lodge, Birmingham",,-1.78320,52.56309,community,settlement_centroid,1000,False
 Birmingham,E08000025,Birmingham Mobile Library,Friday,Sutton Coldfield,The Parade,"The Parade, Sutton Coldfield, Birmingham",,-1.82313,52.56310,community,settlement_centroid,1000,False
 Birmingham,E08000025,Birmingham Mobile Library,Monday,Banners Gate,Coppice View Road,"Coppice View Road, Banners Gate, Birmingham",,-1.87648,52.56278,community,settlement_centroid,1000,False
 Birmingham,E08000025,Birmingham Mobile Library,Monday,Erdington,Gunter Road,"Gunter Road, Erdington, Birmingham",,-1.83230,52.52734,community,settlement_centroid,1000,False
@@ -6038,135 +6038,255 @@ Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route H: Hayscastle Cross -
 Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route H: Hayscastle Cross - Keeston,Roch,shop,"shop, Roch, Pembrokeshire",SA62 6BG,-5.08269,51.84814,postcode,postcode_centroid,200,False
 Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route H: Hayscastle Cross - Keeston,Simpson Cross,Castle View,"Castle View, Simpson Cross, Pembrokeshire",SA62 6BG,-5.08269,51.84814,postcode,postcode_centroid,200,False
 Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route H: Hayscastle Cross - Keeston,Keeston,The Green,"The Green, Keeston, Pembrokeshire",SA62 6EH,-5.04975,51.83365,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Tuesday,Blackford,Moray Institute,"Moray Institute, Blackford",PH4 1QF,-3.78313,56.26001,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Tuesday,Blackford,near shop,"near shop, Blackford",PH4 1PY,-3.77968,56.26106,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Tuesday,Greenloaning,bottom of Mill Road,"bottom of Mill Road, Greenloaning",FK15 0LZ,-3.87843,56.24231,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Tuesday,Braco,Gentlecroft,"Gentlecroft, Braco",FK15 9PN,-3.87822,56.26417,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Tuesday,Braco,Grinnan Road,"Grinnan Road, Braco",FK15 9PN,-3.88309,56.26565,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile One,Week One Tuesday,Muthill,Drummond Street,"Drummond Street, Muthill",PH5 2AU,-3.83484,56.33203,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile One,Week One Tuesday,Dunning,Tron Square,"Tron Square, Dunning",PH2 0RG,-3.58762,56.31236,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Wednesday,Redgorton,Redgorton,Redgorton,PH1 3EL,-3.47986,56.44292,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Wednesday,Luncarty,Westfield,"Westfield, Luncarty",PH1 3HQ,-3.46903,56.44871,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Wednesday,Stanley,Percy Street,"Percy Street, Stanley",PH1 4LU,-3.44833,56.48086,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile One,Week One Wednesday,Bankfoot,Prieston Road,"Prieston Road, Bankfoot",PH1 4DB,-3.51853,56.50000,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile One,Week One Wednesday,Bankfoot,Main Street,"Main Street, Bankfoot",PH1 4DB,-3.51511,56.50066,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile One,Week One Thursday,Bridge of Earn,Main Street,"Main Street, Bridge of Earn",PH2 9PN,-3.40611,56.34794,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile One,Week One Thursday,Oudenarde,Community Cabin,"Community Cabin, Oudenarde",PH2 9FR,-3.39180,56.34571,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Thursday,EarnbankRetirement Home,EarnbankRetirement Home,EarnbankRetirement Home,PH2 9XA,-3.40314,56.34938,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Thursday,Caledonia Housing,Muirmont Place,"Muirmont Place, Caledonia Housing",PH2 9RE,-3.40042,56.34257,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week One Thursday,Kintillo,Kintillo Road,"Kintillo Road, Kintillo",PH2 9AY,-3.40585,56.34126,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile One,Week Two Tuesday,Glenfarg,Main Street,"Main Street, Glenfarg",PH2 9NT,-3.39830,56.27968,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile One,Week Two Tuesday,Abernethy,Main St.,"Main St., Abernethy",PH2 9JH,-3.31208,56.33239,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Tuesday,Forgandenny,Rossie Place,"Rossie Place, Forgandenny",PH2 9EJ,-3.47943,56.34815,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Tuesday,Dunning,Tron Square,"Tron Square, Dunning",PH2 0RG,-3.58762,56.31236,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Wednesday,Kinloch Rannoch,Square,"Square, Kinloch Rannoch",PH16 5PS,-4.20178,56.70217,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Wednesday,Rannoch,School,"School, Rannoch",PH16 5PS,-4.18434,56.70169,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile One,Week Two Wednesday,Rannoch,Station,"Station, Rannoch",PH16 5PS,-4.20178,56.70217,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Wednesday,Bridge of Gaur,Farm House,"Farm House, Bridge of Gaur",PH17 2QE,-4.44244,56.67671,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Wednesday,Loch View,Loch View,Loch View,PH16 5AP,-3.73957,56.70241,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Wednesday,Kinloch Rannoch Primary School,Kinloch Rannoch Primary School,Kinloch Rannoch Primary School,PH16 5PW,-4.18848,56.70055,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile One,Week Two Wednesday,Trinafour,Trinafour,Trinafour,PH18 5UG,-4.08460,56.75266,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Wednesday,Strathtummel,Strathtummel,Strathtummel,PH16 5RP,-3.93361,56.71808,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Strathearn Court,Strathearn Court,Strathearn Court,PH7 3DS,-3.83651,56.37463,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Duchlage Court,Duchlage Court,Duchlage Court,PH7 3PZ,-3.84008,56.36880,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Glenogle Court,Glenogle Court,Glenogle Court,PH7 4EF,-3.84792,56.37307,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Thursday,St Fillans,village shop,"village shop, St Fillans",PH6 2NF,-4.11698,56.39235,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Cameron Court,Cameron Court,Cameron Court,PH6 2BB,-3.97817,56.37107,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Fowlis Wester,Fowlis Wester,Fowlis Wester,PH7 3NL,-3.73794,56.39750,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Harrietfield,Harrietfield,Harrietfield,PH1 3TD,-3.65220,56.44940,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Saturday,Bridge of Earn,Main Rd,"Main Rd, Bridge of Earn",PH2 9PN,-3.40561,56.34802,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Two Saturday,Kintillo,Kintillo Rd,"Kintillo Rd, Kintillo",PH2 9AZ,-3.40802,56.34094,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Dull,Dull,Dull,PH15 2NB,-3.96181,56.62242,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Keltneyburn,Smiddy,"Smiddy, Keltneyburn",PH15 2LF,-3.99979,56.61773,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Fortingall,Hotel,"Hotel, Fortingall",PH15 2NQ,-4.05170,56.59818,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Invervar,Invervar,Invervar,PH15 2PL,-4.17446,56.60840,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Glen Lyon,School,"School, Glen Lyon",PH15 2PP,-4.31144,56.59450,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Bridge of Balgie,Post Office,"Post Office, Bridge of Balgie",PH15 2PP,-4.31144,56.59450,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Fearnan,Hall,"Hall, Fearnan",PH15 2PF,-4.08228,56.57724,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Tombreck,Tombreck,Tombreck,PH15 2PB,-4.19255,56.51167,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Kenmore,Church,"Church, Kenmore",PH15 2NU,-4.00062,56.58455,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Acharn,Acharn,Acharn,PH15 2HS,-4.02574,56.56992,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Huntingtowerfield,Bleachers Way,"Bleachers Way, Huntingtowerfield",PH1 3NY,-3.50452,56.41413,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Lochty,Honeypot Nursery,"Honeypot Nursery, Lochty",PH1 3XZ,-3.51598,56.40989,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Almondbank,Main Rd,"Main Rd, Almondbank",PH1 3LE,-3.51288,56.41962,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Almondbank,Gellyburn Rd,"Gellyburn Rd, Almondbank",PH1 3LE,-3.51288,56.41962,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,PitcairngreenPrimary School,PitcairngreenPrimary School,PitcairngreenPrimary School,PH1 3LR,-3.51537,56.42651,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Pitcairngreen,on road to Dalcrue,"on road to Dalcrue, Pitcairngreen",PH1 3EA,-3.52141,56.42770,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Methven,Main St,"Main St, Methven",PH1 3PU,-3.57812,56.41588,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Methven,Skelton Rd,"Skelton Rd, Methven",PH1 3PJ,-3.57780,56.41738,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Thursday,Scone,Hanover Gdns,"Hanover Gdns, Scone",PH2 6PR,-3.41127,56.42295,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Thursday,Gannochy,Housing Office,"Housing Office, Gannochy",PH2 7JR,-3.41842,56.40587,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Thursday,Bridgend,Sheltered Housing,"Sheltered Housing,, Bridgend",PH2 7GD,-3.42214,56.40084,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile One,Week Three Thursday,Connacher Court,Connacher Court,Connacher Court,PH16 5HS,-3.72524,56.70348,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile One,Week Three Saturday,Dunning,Dunning,Dunning,PH2 0RG,-3.58762,56.31236,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Rait,centre of village,"centre of village, Rait",PH2 7RT,-3.25654,56.42723,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Leetown,Yard Entrance,"Yard Entrance, Leetown",PH2 7NP,-3.27530,56.38310,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,St Madoes,Madoch Centre,"Madoch Centre, St Madoes",PH2 7NJ,-3.29925,56.37619,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Glendoick,Red Squirrel Nursery,"Red Squirrel Nursery, Glendoick",PH2 7NR,-3.28124,56.38933,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Westown,Treetops,"Treetops, Westown",PH2 7SU,-3.21738,56.43041,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Knapp,phone box,"phone box, Knapp",PH14 9SG,-3.16279,56.46398,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Inchture,Main Street,"Main Street, Inchture",PH14 9RN,-3.16963,56.44509,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Grange,Abbey Lane,"Abbey Lane, Grange",PH2 7GA,-3.18163,56.41830,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Grange,Gourdiehill,"Gourdiehill, Grange",PH2 7TB,-3.18606,56.41163,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Wednesday,Kinnesswood,opposite shop,"opposite shop, Kinnesswood",KY13 9HS,-3.32893,56.21177,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Wednesday,Portmoak,Hall,"Hall, Portmoak",KY13 9HY,-3.32047,56.20394,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile Two,Week One Wednesday,Scotlandwell,Bankfoot Park,"Bankfoot Park, Scotlandwell",KY13 9JE,-3.31075,56.20050,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Wednesday,Levenmouth Farm,Levenmouth Farm,Levenmouth Farm,KY13 9JH,-3.32649,56.18742,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Wednesday,Causeway Court,Sheltered Housing,"Sheltered Housing, Causeway Court",KY13 8TG,-3.42547,56.20575,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile Two,Week One Wednesday,Powmill,Mill Gdns,"Mill Gdns, Powmill",FK14 7LQ,-3.58165,56.16547,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Wednesday,Crook of Devon,Village Inn,"Village Inn, Crook of Devon",KY13 0UL,-3.54879,56.18766,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Wednesday,Carnbo,Pitcairnie Lane,"Pitcairnie Lane, Carnbo",KY13 0NA,-3.52653,56.21102,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Wednesday,Kinross,Whyte Court,"Whyte Court,, Kinross",KY13 8EQ,-3.42479,56.20366,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Pitlochry,Aldour Gardens Housing,"Aldour Gardens Housing, Pitlochry",PH16 5HR,-3.72613,56.70399,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Pitlochry,Fisher’s View Housing,"Fisher’s View Housing, Pitlochry",PH16 5JY,-3.74682,56.70593,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Dunkeld,Willowbank Housing,"Willowbank Housing, Dunkeld",PH8 0AR,-3.58573,56.56627,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Dunkeld,Dunkeld,Dunkeld,PH8 0AR,-3.58573,56.56627,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Inver,Inver,Inver,PH8 0JR,-3.60143,56.56141,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Corbenic,Corbenic,Corbenic,PH8 0DY,-3.67198,56.54005,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday,MeigleVillage,The Square (near Community Garden),"The Square (near Community Garden), MeigleVillage",PH12 8RN,-3.16268,56.58829,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday,Coupar Angus,Outside Town Hall,"Outside Town Hall, Coupar Angus",PH13 9AE,-3.26616,56.54648,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday,ErrolVillage,(near school),"(near school), ErrolVillage",PH2 7QH,-3.21488,56.39205,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Wolfhill,Bus stop,"Bus stop, Wolfhill",PH2 6TJ,-3.37045,56.48357,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Guildtown,Phone box,"Phone box, Guildtown",PH2 6BZ,-3.40929,56.46867,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Carsie,Whiteloch Avenue,"Whiteloch Avenue, Carsie",PH10 6QD,-3.34969,56.56804,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Meiklour,Monument,"Monument, Meiklour",PH2 6EB,-3.37168,56.54157,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Marlee,Palace Rd,"Palace Rd, Marlee",PH10 6SB,-3.37914,56.58233,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Butterstone,Village,"Village, Butterstone",PH8 0HA,-3.52719,56.59571,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Spittalfield,Near shop,"Near shop, Spittalfield",PH1 4JT,-3.45268,56.55197,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Caputh,Cemetery,"Cemetery, Caputh",PH1 4JH,-3.49106,56.54353,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Murthly,Broompark,"Broompark, Murthly",PH1 4HH,-3.47228,56.53570,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Murthly,Kinclaven Cresc/MacDuff Way,"Kinclaven Cresc/MacDuff Way, Murthly",PH1 4HH,-3.47228,56.53570,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Thursday,Invergowrie,Johnstone Ave (near park entrance),"Johnstone Ave (near park entrance), Invergowrie",DD2 5AL,-3.05659,56.45761,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Thursday,Kingoodie,Kingsmason,"Kingsmason, Kingoodie",DD2 5DJ,-3.07613,56.45164,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Thursday,Longforgan,Near Station Rd,"Near Station Rd, Longforgan",DD2 5AP,-3.05823,56.45682,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Thursday,Errol Primary,(School pupils only),"(School pupils only), Errol Primary",PH2 7QQ,-3.21308,56.39238,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile Two,Week Two Thursday,Errol,"Sheltered Housing, Viewlands Pl","Sheltered Housing, Viewlands Pl, Errol",PH2 7QB,-3.20928,56.39351,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Thursday,Bridge of Earn,Doodlebugs Nursery,"Doodlebugs Nursery, Bridge of Earn",PH2 9PN,-3.40561,56.34802,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Saturday,Inchture,Main St,"Main St, Inchture",PH14 9RN,-3.16963,56.44509,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Saturday,ErrolVillage,(near school),"(near school), ErrolVillage",PH2 7QH,-3.21488,56.39205,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Saturday,St Madoes,Madoch Centre,"Madoch Centre, St Madoes",PH2 7NJ,-3.29925,56.37619,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday,Grandtully,Aultbeag Road,"Aultbeag Road, Grandtully",PH15 2QU,-3.77966,56.65215,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday,Balnaguard,bus stop,"bus stop, Balnaguard",PH9 0PY,-3.72256,56.64664,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday,Dalguise,Dalguise,Dalguise,PH8 0JU,-3.63503,56.60272,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday,Ald Clune,Ald Clune,Ald Clune,PH16 5LR,-3.79812,56.75339,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday,Killiecrankie,Killiecrankie,Killiecrankie,PH16 5LQ,-3.77893,56.74215,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday,Strathtay,Golf Club,"Golf Club, Strathtay",PH9 0PJ,-3.78245,56.65823,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday,Weem,Bunkhouse,"Bunkhouse, Weem",PH15 2LD,-3.88716,56.62601,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday,Alyth,Burnside Court,"Burnside Court, Alyth",PH11 8LP,-3.22712,56.62169,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday,Rattray,Ashgrove Court,"Ashgrove Court, Rattray",PH10 7BQ,-3.33337,56.59187,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday,Dalrulzion,Dalrulzion,Dalrulzion,PH10 7LJ,-3.41459,56.70782,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday,Bridge of Cally,Village Hall,"Village Hall, Bridge of Cally",PH10 7JL,-3.40073,56.64888,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday,Ballintuim,phonebox,"phonebox, Ballintuim",PH10 7NH,-3.46292,56.67515,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday,Kirkmichael,bridge,"bridge, Kirkmichael",PH10 7NT,-3.50240,56.72515,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday,Straloch,School,"School, Straloch",PH10 7PH,-3.56393,56.75687,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Thursday,Balbeggie,JB Groundsource,"JB Groundsource, Balbeggie",PH2 6EZ,-3.34858,56.45085,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Thursday,Collace,village noticeboard,"village noticeboard, Collace",PH2 6HU,-3.30518,56.47364,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Thursday,Burrelton,Burrelton,Burrelton,PH13 9NX,-3.30190,56.51846,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Thursday,Ardler,bus stop,"bus stop, Ardler",PH12 8SR,-3.19894,56.56412,postcode,postcode_centroid,200,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Thursday,Cleish Primary School,Cleish Primary School,Cleish Primary School,KY13 0LR,-3.45859,56.16627,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile Two,Week Three Saturday,Bridge of TiltStore,Bridge of TiltStore,Bridge of TiltStore,PH18 5SU,-3.83851,56.76715,exact,manual_verified,5,True
-Perth and Kinross,S12000048,Mobile Two,Week Three Saturday,Blair Atholl,School,"School, Blair Atholl",PH18 5TD,-3.84247,56.76699,landmark,osm_poi,35,False
-Perth and Kinross,S12000048,Mobile Two,Week Three Saturday,Blair Atholl,Ford Road,"Ford Road, Blair Atholl",PH18 5SJ,-3.84820,56.76388,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2026,Bridge of Earn,Main Street,"Main Street, Bridge of Earn",PH2 9PN,-3.40611,56.34794,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2026,Oudenarde,Community Cabin,"Community Cabin, Oudenarde",PH2 9FR,-3.39180,56.34571,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2026,Earnbank Retirement Home,Earnbank Retirement Home,Earnbank Retirement Home,PH2 9XA,-3.40314,56.34938,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2026,Caledonia Housing,Muirmont Place,"Muirmont Place, Caledonia Housing",PH2 9RE,-3.40042,56.34257,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2026,Kintillo,Kintillo Road,"Kintillo Road, Kintillo",PH2 9AY,-3.40529,56.34198,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2027,Bridge of Earn,Main Street,"Main Street, Bridge of Earn",PH2 9PN,-3.40611,56.34794,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2027,Oudenarde,Community Cabin,"Community Cabin, Oudenarde",PH2 9FR,-3.39180,56.34571,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2027,Earnbank Retirement Home,Earnbank Retirement Home,Earnbank Retirement Home,PH2 9XA,-3.40314,56.34938,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2027,Caledonia Housing,Muirmont Place,"Muirmont Place, Caledonia Housing",PH2 9RE,-3.40042,56.34257,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Thursday 2027,Kintillo,Kintillo Road,"Kintillo Road, Kintillo",PH2 9AY,-3.40529,56.34198,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2026,Blackford,Moray Institute,"Moray Institute, Blackford",PH4 1QF,-3.78313,56.26001,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2026,Blackford,near shop,"near shop, Blackford",PH4 1PY,-3.77968,56.26106,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2026,Greenloaning,bottom of Mill Road,"bottom of Mill Road, Greenloaning",FK15 0LZ,-3.87843,56.24231,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2026,Braco,Gentlecroft,"Gentlecroft, Braco",FK15 9PN,-3.87822,56.26417,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2026,Braco,Grinnan Road,"Grinnan Road, Braco",FK15 9PN,-3.88309,56.26565,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2026,Muthill,Drummond Street,"Drummond Street, Muthill",PH5 2AU,-3.83484,56.33203,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2026,Dunning,Tron Square,"Tron Square, Dunning",PH2 0RG,-3.58762,56.31236,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2027,Blackford,Moray Institute,"Moray Institute, Blackford",PH4 1QF,-3.78313,56.26001,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2027,Blackford,near shop,"near shop, Blackford",PH4 1PY,-3.77968,56.26106,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2027,Greenloaning,bottom of Mill Road,"bottom of Mill Road, Greenloaning",FK15 0LZ,-3.87843,56.24231,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2027,Braco,Gentlecroft,"Gentlecroft, Braco",FK15 9PN,-3.87822,56.26417,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2027,Braco,Grinnan Road,"Grinnan Road, Braco",FK15 9PN,-3.88309,56.26565,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2027,Muthill,Drummond Street,"Drummond Street, Muthill",PH5 2AU,-3.83484,56.33203,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Tuesday 2027,Dunning,Tron Square,"Tron Square, Dunning",PH2 0RG,-3.58762,56.31236,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2026,Redgorton,Redgorton,Redgorton,PH1 3EL,-3.47986,56.44292,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2026,Luncarty,Westfield,"Westfield, Luncarty",PH1 3HQ,-3.46903,56.44871,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2026,Stanley,Percy Street,"Percy Street, Stanley",PH1 4LU,-3.44833,56.48086,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2026,Bankfoot,Prieston Road,"Prieston Road, Bankfoot",PH1 4DB,-3.51853,56.50000,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2026,Bankfoot,Main Street,"Main Street, Bankfoot",PH1 4DB,-3.51511,56.50066,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2027,Redgorton,Redgorton,Redgorton,PH1 3EL,-3.47986,56.44292,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2027,Luncarty,Westfield,"Westfield, Luncarty",PH1 3HQ,-3.46903,56.44871,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2027,Stanley,Percy Street,"Percy Street, Stanley",PH1 4LU,-3.44833,56.48086,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2027,Dunkeld,Car Park,"Car Park, Dunkeld",PH8 0AR,-3.58573,56.56627,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2027,Bankfoot,Prieston Road,"Prieston Road, Bankfoot",PH1 4DB,-3.51853,56.50000,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week One Wednesday 2027,Bankfoot,Main Street,"Main Street, Bankfoot",PH1 4DB,-3.51511,56.50066,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week Three Saturday 2026,Dunning,Dunning,Dunning,PH2 0RG,-3.58762,56.31236,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Thursday 2026,Scone,Hanover Gdns,"Hanover Gdns, Scone",PH2 6PR,-3.41127,56.42295,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Thursday 2026,Gannochy,Housing Office,"Housing Office, Gannochy",PH2 7JR,-3.41842,56.40587,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Thursday 2026,Bridgend,"Sheltered Housing,","Sheltered Housing,, Bridgend",PH2 7GD,-3.42214,56.40084,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Thursday 2026,Connacher Court,Connacher Court,Connacher Court,PH16 5HS,-3.72524,56.70348,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Dull,Dull,Dull,PH15 2NB,-3.96181,56.62242,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Keltneyburn,Smiddy,"Smiddy, Keltneyburn",PH15 2LF,-3.99979,56.61773,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Fortingall,Hotel,"Hotel, Fortingall",PH15 2NQ,-4.05170,56.59818,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Invervar,Invervar,Invervar,PH15 2PL,-4.17446,56.60840,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Glen Lyon,School,"School, Glen Lyon",PH15 2PP,-4.31144,56.59450,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Bridge of Balgie,Post Office,"Post Office, Bridge of Balgie",PH15 2PP,-4.31144,56.59450,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Fearnan,Hall,"Hall, Fearnan",PH15 2PF,-4.07828,56.57518,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Tombreck,Tombreck,Tombreck,PH15 2PB,-4.19255,56.51167,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Kenmore,Church,"Church, Kenmore",PH15 2NU,-3.99926,56.58523,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2026,Acharn,Acharn,Acharn,PH15 2HS,-4.02574,56.56992,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Dull,Dull,Dull,PH15 2NB,-3.96181,56.62242,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Keltneyburn,Smiddy,"Smiddy, Keltneyburn",PH15 2LF,-3.99979,56.61773,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Fortingall,Hotel,"Hotel, Fortingall",PH15 2NQ,-4.05170,56.59818,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Invervar,Invervar,Invervar,PH15 2PL,-4.17446,56.60840,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Glen Lyon,School,"School, Glen Lyon",PH15 2PP,-4.31144,56.59450,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Bridge of Balgie,Post Office,"Post Office, Bridge of Balgie",PH15 2PP,-4.31144,56.59450,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Fearnan,Hall,"Hall, Fearnan",PH15 2PF,-4.07828,56.57518,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Tombreck,Tombreck,Tombreck,PH15 2PB,-4.19255,56.51167,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Kenmore,Church,"Church, Kenmore",PH15 2NU,-3.99926,56.58523,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Acharn,Acharn,Acharn,PH15 2HS,-4.02574,56.56992,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Tuesday 2027,Weem,Weem,Weem,PH15 2LD,-3.88716,56.62601,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2026,Huntingtowerfield,Bleachers Way,"Bleachers Way, Huntingtowerfield",PH1 3NY,-3.50499,56.41577,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2026,Lochty,Honeypot Nursery,"Honeypot Nursery, Lochty",PH1 3XZ,-3.51598,56.40989,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2026,Almondbank,Main Rd,"Main Rd, Almondbank",PH1 3LE,-3.51288,56.41962,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2026,Almondbank,Gellyburn Rd,"Gellyburn Rd, Almondbank",PH1 3LE,-3.51288,56.41962,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2026,Pitcairngreen Primary School,Pitcairngreen Primary School,Pitcairngreen Primary School,PH1 3LR,-3.51537,56.42651,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2026,Pitcairngreen,on road to Dalcrue,"on road to Dalcrue, Pitcairngreen",PH1 3EA,-3.52141,56.42770,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2026,Methven,Main St,"Main St, Methven",PH1 3PU,-3.57812,56.41588,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2026,Methven,Skelton Rd,"Skelton Rd, Methven",PH1 3PJ,-3.57780,56.41738,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2027,Huntingtowerfield,Bleachers Way,"Bleachers Way, Huntingtowerfield",PH1 3NY,-3.50499,56.41577,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2027,Lochty,Honeypot Nursery,"Honeypot Nursery, Lochty",PH1 3XZ,-3.51598,56.40989,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2027,Almondbank,Main Rd,"Main Rd, Almondbank",PH1 3LE,-3.51288,56.41962,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2027,Almondbank,Gellyburn Rd,"Gellyburn Rd, Almondbank",PH1 3LE,-3.51288,56.41962,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2027,Pitcairngreen Primary School,Pitcairngreen Primary School,Pitcairngreen Primary School,PH1 3LR,-3.51537,56.42651,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2027,Pitcairngreen,on the road to Dalcrue,"on the road to Dalcrue, Pitcairngreen",PH1 3EA,-3.52141,56.42770,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2027,Methven,Main St,"Main St, Methven",PH1 3PU,-3.57812,56.41588,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday 2027,Methven,Skelton Rd,"Skelton Rd, Methven",PH1 3PJ,-3.57780,56.41738,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Saturday 2026,Bridge of Earn,Main Rd,"Main Rd, Bridge of Earn",PH2 9PN,-3.40561,56.34802,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Saturday 2026,Kintillo,Kintillo Rd,"Kintillo Rd, Kintillo",PH2 9AZ,-3.40802,56.34094,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Saturday 2027,Dunning,Tron Square,"Tron Square, Dunning",PH2 0RG,-3.58762,56.31236,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Saturday 2027,Kintillo,Kintillo Rd,"Kintillo Rd, Kintillo",PH2 9AZ,-3.40802,56.34094,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Saturday 2027,Bridge of Earn,Main Rd,"Main Rd, Bridge of Earn",PH2 9PN,-3.40561,56.34802,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2026,Strathearn Court,Strathearn Court,Strathearn Court,PH7 3DS,-3.83651,56.37463,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2026,Duchlage Court,Duchlage Court,Duchlage Court,PH7 3PZ,-3.84008,56.36880,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2026,Glenogle Court,Glenogle Court,Glenogle Court,PH7 4EF,-3.84792,56.37307,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2026,St Fillans,village shop,"village shop, St Fillans",PH6 2NF,-4.11698,56.39235,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2026,Cameron Court,Cameron Court,Cameron Court,PH6 2BB,-3.97817,56.37107,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2026,Fowlis Wester,Fowlis Wester,Fowlis Wester,PH7 3NL,-3.73794,56.39750,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2026,Harrietfield,Harrietfield,Harrietfield,PH1 3TD,-3.65220,56.44940,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2027,Strathearn Court,Strathearn Court,Strathearn Court,PH7 3DS,-3.83651,56.37463,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2027,Duchlage Court,Duchlage Court,Duchlage Court,PH7 3PZ,-3.84008,56.36880,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2027,St Fillans,village shop,"village shop, St Fillans",PH6 2NF,-4.11698,56.39235,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2027,Cameron Court,Cameron Court,Cameron Court,PH6 2BB,-3.97817,56.37107,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2027,Fowlis Wester,Fowlis Wester,Fowlis Wester,PH7 3NL,-3.73794,56.39750,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday 2027,Harrietfield,Harrietfield,Harrietfield,PH1 3TD,-3.65220,56.44940,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Tuesday 2026,Glenfarg,Main Street,"Main Street, Glenfarg",PH2 9NT,-3.39769,56.28319,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week Two Tuesday 2026,Abernethy,Main St.,"Main St., Abernethy",PH2 9JH,-3.31208,56.33239,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Tuesday 2026,Forgandenny,Rossie Place,"Rossie Place, Forgandenny",PH2 9EJ,-3.47943,56.34815,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Tuesday 2026,Dunning,Tron Square,"Tron Square, Dunning",PH2 0RG,-3.58762,56.31236,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Tuesday 2027,Glenfarg,Main Street,"Main Street, Glenfarg",PH2 9NT,-3.39769,56.28319,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile One,Week Two Tuesday 2027,Abernethy,Main St.,"Main St., Abernethy",PH2 9JH,-3.31208,56.33239,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Tuesday 2027,Forgandenny,Rossie Place,"Rossie Place, Forgandenny",PH2 9EJ,-3.47943,56.34815,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Tuesday 2027,Dunning,Tron Square,"Tron Square, Dunning",PH2 0RG,-3.58762,56.31236,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2026,Kinloch Rannoch,Square,"Square, Kinloch Rannoch",PH16 5PS,-4.20178,56.70217,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2026,Rannoch,School,"School, Rannoch",PH16 5PS,-4.18434,56.70169,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2026,Rannoch,Station,"Station, Rannoch",PH16 5PS,-4.20178,56.70217,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2026,Bridge of Gaur,Farm House,"Farm House, Bridge of Gaur",PH17 2QE,-4.44244,56.67671,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2026,Loch View,Loch View,Loch View,PH16 5AP,-3.73957,56.70241,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2026,Kinloch Rannoch Primary School,Kinloch Rannoch Primary School,Kinloch Rannoch Primary School,PH16 5PW,-4.18848,56.70055,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2026,Trinafour,Trinafour,Trinafour,PH18 5UG,-4.08460,56.75266,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2026,Strathtummel,Strathtummel,Strathtummel,PH16 5RP,-3.93361,56.71808,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2027,Kinloch Rannoch,Square,"Square, Kinloch Rannoch",PH16 5PS,-4.20178,56.70217,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2027,Rannoch,School,"School, Rannoch",PH16 5PS,-4.18434,56.70169,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2027,Rannoch,Station,"Station, Rannoch",PH16 5PS,-4.20178,56.70217,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2027,Bridge of Gaur,Farm House,"Farm House, Bridge of Gaur",PH17 2QE,-4.44244,56.67671,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2027,Loch View,Loch View,Loch View,PH16 5AP,-3.73957,56.70241,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2027,Kinloch Rannoch Primary School,Kinloch Rannoch Primary School,Kinloch Rannoch Primary School,PH16 5PW,-4.18848,56.70055,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2027,Trinafour,Trinafour,Trinafour,PH18 5UG,-4.08460,56.75266,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile One,Week Two Wednesday 2027,Strathtummel,Strathtummel,Strathtummel,PH16 5RP,-3.93361,56.71808,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2026,Pitlochry,Aldour Gardens Housing,"Aldour Gardens Housing, Pitlochry",PH16 5AB,-3.73551,56.70362,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2026,Pitlochry,Fisher’s View Housing,"Fisher’s View Housing, Pitlochry",PH16 5AB,-3.73551,56.70362,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2026,Dunkeld,Willowbank Housing,"Willowbank Housing, Dunkeld",PH8 0AR,-3.58573,56.56627,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2026,Dunkeld,Dunkeld,Dunkeld,PH8 0AR,-3.58573,56.56627,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2026,Inver,Inver,Inver,PH8 0JR,-3.60143,56.56141,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2026,Corbenic,Corbenic,Corbenic,PH8 0DY,-3.67198,56.54005,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2027,Balbeggie,Balbeggie,Balbeggie,PH2 6EZ,-3.34858,56.45085,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2027,Kinrossie,Kinrossie,Kinrossie,PH2 6HR,-3.32098,56.47544,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2027,Collace,Collace,Collace,PH2 6HU,-3.30518,56.47364,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2027,Burrelton,Burrelton,Burrelton,PH13 9NX,-3.30190,56.51846,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2027,Hanover Gardens,Hanover Gardens,Hanover Gardens,,,,community,settlement_centroid,1000,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2027,Gannochy,Housing Office,"Housing Office, Gannochy",PH2 7JR,-3.41842,56.40587,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday 2027,Connacher Court,Connacher Court,Connacher Court,PH16 5HS,-3.72524,56.70348,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2026,Rait,centre of village,"centre of village, Rait",PH2 7RT,-3.25654,56.42723,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2026,Leetown,Yard Entrance,"Yard Entrance, Leetown",PH2 7NP,-3.27530,56.38310,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2026,St Madoes,Madoch Centre,"Madoch Centre, St Madoes",PH2 8PY,-3.43412,56.35733,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2026,Glendoick,Red Squirrel Nursery,"Red Squirrel Nursery, Glendoick",PH2 7NR,-3.28124,56.38933,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2026,Westown,Treetops,"Treetops, Westown",PH2 7SU,-3.21738,56.43041,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2026,Knapp,phone box,"phone box, Knapp",PH14 9SG,-3.16279,56.46398,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2026,Inchture,Main Street,"Main Street, Inchture",PH14 9RN,-3.16963,56.44509,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2026,Grange,Abbey Lane,"Abbey Lane, Grange",PH2 7GA,-3.18186,56.41837,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2026,Grange,Gourdiehill,"Gourdiehill, Grange",PH2 7TB,-3.18606,56.41163,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2027,Rait,centre of village,"centre of village, Rait",PH2 7RT,-3.25654,56.42723,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2027,Leetown,Yard Entrance,"Yard Entrance, Leetown",PH2 7NP,-3.27530,56.38310,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2027,St Madoes,Madoch Centre,"Madoch Centre, St Madoes",PH2 8PY,-3.43412,56.35733,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2027,Glendoick,Red Squirrel Nursery,"Red Squirrel Nursery, Glendoick",PH2 7NR,-3.28124,56.38933,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2027,Westown,Treetops,"Treetops, Westown",PH2 7SU,-3.21738,56.43041,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2027,Knapp,phone box,"phone box, Knapp",PH14 9SG,-3.16279,56.46398,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2027,Inchture,Main Street,"Main Street, Inchture",PH14 9RN,-3.16963,56.44509,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2027,Grange,Abbey Lane,"Abbey Lane, Grange",PH2 7GA,-3.18186,56.41837,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile Two,Week One Tuesday 2027,Grange,Gourdiehill,"Gourdiehill, Grange",PH2 7TB,-3.18606,56.41163,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2026,Kinnesswood,opposite shop,"opposite shop, Kinnesswood",KY13 9HS,-3.32893,56.21177,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2026,Portmoak,Hall,"Hall, Portmoak",KY13 9HY,-3.32047,56.20394,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2026,Scotlandwell,Bankfoot Park,"Bankfoot Park, Scotlandwell",KY13 9JE,-3.31075,56.20050,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2026,Levenmouth Farm,Levenmouth Farm,Levenmouth Farm,KY13 9JH,-3.32649,56.18742,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2026,Causeway Court,Sheltered Housing,"Sheltered Housing, Causeway Court",KY13 8TG,-3.42547,56.20575,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2026,Powmill,Mill Gdns,"Mill Gdns, Powmill",FK14 7LQ,-3.58165,56.16547,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2026,Crook of Devon,Village Inn,"Village Inn, Crook of Devon",KY13 0UL,-3.54879,56.18766,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2026,Carnbo,Pitcairnie Lane,"Pitcairnie Lane, Carnbo",KY13 0NA,-3.52653,56.21102,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2026,Kinross,"Whyte Court,","Whyte Court,, Kinross",KY13 8EQ,-3.42479,56.20366,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2027,Kinnesswood,opposite shop,"opposite shop, Kinnesswood",KY13 9HS,-3.32893,56.21177,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2027,Portmoak,Hall,"Hall, Portmoak",KY13 9HY,-3.32047,56.20394,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2027,Scotlandwell,Bankfoot Park,"Bankfoot Park, Scotlandwell",KY13 9JE,-3.31075,56.20050,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2027,Levenmouth Farm,Levenmouth Farm,Levenmouth Farm,KY13 9JH,-3.32649,56.18742,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2027,Whyte Court,Whyte Court,Whyte Court,KY13 8EQ,-3.42479,56.20366,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2027,Powmill,Mill Gardens,"Mill Gardens, Powmill",FK14 7LQ,-3.58165,56.16547,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2027,Crook of Devon,Village Inn,"Village Inn, Crook of Devon",KY13 0UL,-3.54879,56.18766,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2027,Carnbo,Pitcairnie Lane,"Pitcairnie Lane, Carnbo",KY13 0NA,-3.52653,56.21102,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week One Wednesday 2027,Cleish School,Cleish School,Cleish School,KY13 0LR,-3.45881,56.16670,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Saturday 2026,Bridge of Tilt Store,Bridge of Tilt Store,Bridge of Tilt Store,PH18 5SU,-3.83851,56.76715,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week Three Saturday 2026,Blair Atholl,School,"School, Blair Atholl",PH18 5TD,-3.83878,56.76563,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Saturday 2026,Blair Atholl,Ford Road,"Ford Road, Blair Atholl",PH18 5SJ,-3.84823,56.76424,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Thursday 2026,Balbeggie,JB Groundsource,"JB Groundsource, Balbeggie",PH2 6EZ,-3.34858,56.45085,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Thursday 2026,Collace,village noticeboard,"village noticeboard, Collace",PH2 6HU,-3.30518,56.47364,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Thursday 2026,Burrelton,Burrelton,Burrelton,PH13 9NX,-3.30190,56.51846,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Thursday 2026,Ardler,bus stop,"bus stop, Ardler",PH12 8SR,-3.19894,56.56412,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Thursday 2026,Cleish Primary School,Cleish Primary School,Cleish Primary School,KY13 0LR,-3.45859,56.16627,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2026,Grandtully,Aultbeag Road,"Aultbeag Road, Grandtully",PH15 2QU,-3.77966,56.65215,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2026,Balnaguard,bus stop,"bus stop, Balnaguard",PH9 0PY,-3.72256,56.64664,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2026,Dalguise,Dalguise,Dalguise,PH8 0JU,-3.63503,56.60272,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2026,Ald Clune,Ald Clune,Ald Clune,PH16 5LR,-3.79812,56.75339,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2026,Killiecrankie,Killiecrankie,Killiecrankie,PH16 5LQ,-3.77893,56.74215,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2026,Strathtay,Golf Club,"Golf Club, Strathtay",PH9 0PJ,-3.78245,56.65823,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2026,Weem,Bunkhouse,"Bunkhouse, Weem",PH15 2LD,-3.88716,56.62601,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2027,Inver,Inver,Inver,PH8 0JR,-3.60143,56.56141,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2027,Corbenic,Corbenic,Corbenic,PH8 0DY,-3.67198,56.54005,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2027,Strathtay,Strathtay,Strathtay,PH9 0PJ,-3.78245,56.65823,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2027,Ald Clune,Ald Clune,Ald Clune,PH16 5LR,-3.79812,56.75339,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2027,Bridge of Tilt,store,"store, Bridge of Tilt",PH18 5SX,-3.83643,56.76644,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2027,Blair Atholl,near school,"near school, Blair Atholl",PH18 5SJ,-3.84823,56.76424,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2027,Blair Atholl,working mill,"working mill, Blair Atholl",PH18 5SJ,-3.84823,56.76424,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Tuesday 2027,Blair Atholl,Ford Road,"Ford Road, Blair Atholl",PH18 5SJ,-3.84823,56.76424,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2026,Alyth,Burnside Court,"Burnside Court, Alyth",PH11 8LP,-3.22712,56.62169,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2026,Rattray,Ashgrove Court,"Ashgrove Court, Rattray",PH10 7BQ,-3.33337,56.59187,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2026,Dalrulzion,Dalrulzion,Dalrulzion,PH10 7LJ,-3.41459,56.70782,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2026,Bridge of Cally,Village Hall,"Village Hall, Bridge of Cally",PH10 7JL,-3.40203,56.64858,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2026,Ballintuim,phonebox,"phonebox, Ballintuim",PH10 7NH,-3.46292,56.67515,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2026,Kirkmichael,bridge,"bridge, Kirkmichael",PH10 7NT,-3.50240,56.72515,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2026,Straloch,School,"School, Straloch",PH10 7PH,-3.56966,56.75953,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2027,Dalguise,Dalguise,Dalguise,PH8 0JU,-3.63503,56.60272,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2027,Kinnaird,Kinnaird House,"Kinnaird House, Kinnaird",PH16 5JL,-3.70940,56.71276,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2027,Balnaguard,Balnaguard,Balnaguard,PH9 0PY,-3.72256,56.64664,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2027,Aldour Gardens,Aldour Gardens,Aldour Gardens,PH16 5BG,-3.71669,56.69684,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2027,Kirkmichael,Kirkmichael,Kirkmichael,PH10 7NT,-3.50240,56.72515,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2027,Ballintuim,Ballintuim,Ballintuim,PH10 7NH,-3.46292,56.67515,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Three Wednesday 2027,Bridge of Cally,Bridge of Cally,Bridge of Cally,PH10 7JL,-3.40203,56.64858,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Saturday 2026,Inchture,Main St,"Main St, Inchture",PH14 9RN,-3.16963,56.44509,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Saturday 2026,Errol Village,(near school),"(near school), Errol Village",PH2 7QH,-3.21488,56.39205,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Saturday 2026,St Madoes,Madoch Centre,"Madoch Centre, St Madoes",PH2 8PY,-3.43412,56.35733,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Saturday 2027,Inchture,Main St,"Main St, Inchture",PH14 9RN,-3.16963,56.44509,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Saturday 2027,Errol (near school),Errol (near school),Errol (near school),PH2 7PU,-3.21259,56.39237,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Saturday 2027,St Madoes,Madoch Centre,"Madoch Centre, St Madoes",PH2 8PY,-3.43412,56.35733,landmark,osm_poi,35,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2026,Invergowrie,Johnstone Ave (near park entrance),"Johnstone Ave (near park entrance), Invergowrie",DD2 5AL,-3.05659,56.45761,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2026,Kingoodie,Kingsmason,"Kingsmason, Kingoodie",DD2 5DJ,-3.07613,56.45164,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2026,Longforgan,Near Station Rd,"Near Station Rd, Longforgan",DD2 5AP,-3.05823,56.45682,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2026,Errol Primary,(School pupils only),"(School pupils only), Errol Primary",PH2 7QQ,-3.21308,56.39238,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2026,Errol,"Sheltered Housing, Viewlands Pl","Sheltered Housing, Viewlands Pl, Errol",PH2 7QB,-3.20928,56.39351,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2026,Bridge of Earn,Doodlebugs Nursery,"Doodlebugs Nursery, Bridge of Earn",PH2 9PN,-3.40561,56.34802,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2027,Invergowrie,Johnstone Ave (near park entrance),"Johnstone Ave (near park entrance), Invergowrie",DD2 5AL,-3.05659,56.45761,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2027,Invergowrie,Carse Place,"Carse Place, Invergowrie",DD2 5AL,-3.05659,56.45761,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2027,Kingoodie,Kingsmason,"Kingsmason, Kingoodie",DD2 5DJ,-3.07613,56.45164,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2027,Longforgan,near Station Road,"near Station Road, Longforgan",DD2 5AP,-3.05823,56.45682,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Thursday 2027,Errol Primary (School pupils only),Errol Primary (School pupils only),Errol Primary (School pupils only),PH2 7PU,-3.21259,56.39237,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday 2026,Meigle Village,The Square (near Community Garden),"The Square (near Community Garden), Meigle Village",PH12 8RN,-3.16268,56.58829,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday 2026,Coupar Angus,Outside Town Hall,"Outside Town Hall, Coupar Angus",PH13 9AE,-3.26616,56.54648,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday 2026,Errol Village,(near school),"(near school), Errol Village",PH2 7QH,-3.21488,56.39205,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday 2027,Ardler,Ardler,Ardler,PH12 8SR,-3.19894,56.56412,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday 2027,Meigle,The Square (near Community Garden),"The Square (near Community Garden), Meigle",PH12 8RN,-3.16268,56.58829,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday 2027,Coupar Angus,Outside Town Hall,"Outside Town Hall, Coupar Angus",PH13 9AE,-3.26616,56.54648,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday 2027,Errol (near school),Errol (near school),Errol (near school),PH2 7PU,-3.21259,56.39237,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Wolfhill,Bus stop,"Bus stop, Wolfhill",PH2 6TJ,-3.37045,56.48357,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Guildtown,Phone box,"Phone box, Guildtown",PH2 6BZ,-3.40929,56.46867,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Carsie,Whiteloch Avenue,"Whiteloch Avenue, Carsie",PH10 6QD,-3.34969,56.56804,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Meiklour,Monument,"Monument, Meiklour",PH2 6EB,-3.37168,56.54157,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Marlee,Palace Rd,"Palace Rd, Marlee",PH10 6SB,-3.37914,56.58233,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Butterstone,Village,"Village, Butterstone",PH8 0HA,-3.52719,56.59571,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Spittalfield,Near shop,"Near shop, Spittalfield",PH1 4JT,-3.45268,56.55197,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Caputh,Cemetery,"Cemetery, Caputh",PH1 4JH,-3.49106,56.54353,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Murthly,Broompark,"Broompark, Murthly",PH1 4HH,-3.47228,56.53570,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2026,Murthly,Kinclaven Cresc/MacDuff Way,"Kinclaven Cresc/MacDuff Way, Murthly",PH1 4HH,-3.47228,56.53570,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Wolfhill,Bus stop,"Bus stop, Wolfhill",PH2 6TJ,-3.37045,56.48357,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Guildtown,Phone box,"Phone box, Guildtown",PH2 6BZ,-3.40929,56.46867,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Carsie,Whiteloch Avenue,"Whiteloch Avenue, Carsie",PH10 6QD,-3.34969,56.56804,street,osm_street_approx,300,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Meiklour,Monument,"Monument, Meiklour",PH2 6EB,-3.37168,56.54157,exact,manual_verified,5,True
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Marlee,Palace Rd,"Palace Rd, Marlee",PH10 6SB,-3.37914,56.58233,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Forneth,Forneth,Forneth,PH10 6SW,-3.47321,56.59438,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Spittalfield,near shop,"near shop, Spittalfield",PH1 4JT,-3.45268,56.55197,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Caputh,Cemetery,"Cemetery, Caputh",PH1 4JH,-3.49106,56.54353,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Murthly,Broompark,"Broompark, Murthly",PH1 4HH,-3.47228,56.53570,postcode,postcode_centroid,200,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday 2027,Murthly,Kinclaven Crescent,"Kinclaven Crescent, Murthly",PH1 4HH,-3.47228,56.53570,postcode,postcode_centroid,200,False
 Peterborough,E06000031,Peterborough Mobile Library,Week 1 - Thursday,Paston Ridings,Honeyhill Community Centre,"Honeyhill Community Centre, Paston Ridings, Peterborough",,-0.24250,52.57251,community,settlement_centroid,1000,False
 Peterborough,E06000031,Peterborough Mobile Library,Week 1 - Thursday,Gunthorpe,Bala Court,"Bala Court, Gunthorpe, Peterborough",,-0.25211,52.61173,community,settlement_centroid,1000,False
 Peterborough,E06000031,Peterborough Mobile Library,Week 1 - Thursday,Eastfield,Heritage Court off Eastfield Rd,"Heritage Court off Eastfield Rd, Peterborough",,-0.24250,52.57251,community,settlement_centroid,1000,False

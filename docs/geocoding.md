@@ -6,15 +6,15 @@ Every stop in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_li
 
 | Tier | Confidence | Source | Radius (m) | Stops | Share |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `exact` | High | `manual_verified` (5m) or `council_gis` (10m) | 5–10 | 2,998 | 35.4% |
-| `landmark` | High | Matched named place (`osm_poi`, `gazetteer_poi`) | 35 | 526 | 6.2% |
-| `postcode` | Moderate | Postcode centre (`postcode_centroid`) | 200 | 3,551 | 42.0% |
-| `street` | Low | Street midpoint or approximate pin (`osm_street_approx`, `street_approximate`) | 300–400 | 761 | 9.0% |
-| `community` | Low | Village/town centre (`settlement_centroid`) | 1,000 | 627 | 7.4% |
+| `exact` | High | `manual_verified` (5m) or `council_gis` (10m) | 5–10 | 3,004 | 35.0% |
+| `landmark` | High | Matched named place (`osm_poi`, `gazetteer_poi`) | 35 | 533 | 6.2% |
+| `postcode` | Moderate | Postcode centre (`postcode_centroid`) | 200 | 3,646 | 42.5% |
+| `street` | Low | Street midpoint or approximate pin (`osm_street_approx`, `street_approximate`) | 300–400 | 772 | 9.0% |
+| `community` | Low | Village/town centre (`settlement_centroid`) | 1,000 | 628 | 7.3% |
 
-* **High confidence (`exact` + `landmark`):** 41.6% (3,524 stops)
-* **Moderate confidence (`postcode`):** 42.0% (3,551 stops)
-* **Low confidence (`street` + `community`):** 16.4% (1,388 stops)
+* **High confidence (`exact` + `landmark`):** 41.2% (3,537 stops)
+* **Moderate confidence (`postcode`):** 42.5% (3,646 stops)
+* **Low confidence (`street` + `community`):** 16.3% (1,400 stops)
 
 Coordinates use 5 decimal places (~1.1 m precision) and are checked against council area boxes in [`geocache/authority_bboxes.json`](../geocache/authority_bboxes.json).
 

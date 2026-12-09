@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-09T21:05:54.977186+00:00",
+  "generated_at": "2026-12-09T21:54:42.271219+00:00",
   "national_totals": {
     "authorities_with_mobile_service": 54,
     "active_vehicles": 109,
-    "routes": 1300,
-    "stops": 8463,
-    "trips": 7162,
-    "distance_km": 57116.7,
-    "distance_miles": 35490.7,
-    "duration_hours": 1111.3,
-    "average_trip_distance_km": 7.97,
-    "average_trip_distance_miles": 4.95,
+    "routes": 1318,
+    "stops": 8583,
+    "trips": 7264,
+    "distance_km": 58073.8,
+    "distance_miles": 36085.4,
+    "duration_hours": 1129.1,
+    "average_trip_distance_km": 7.99,
+    "average_trip_distance_miles": 4.96,
     "average_trip_duration_minutes": 9.3
   },
   "service_coverage": {
@@ -29,36 +29,36 @@
   },
   "coordinate_accuracy": {
     "exact": {
-      "count": 2998,
-      "percentage": 35.4
+      "count": 3004,
+      "percentage": 35.0
     },
     "landmark": {
-      "count": 526,
+      "count": 533,
       "percentage": 6.2
     },
     "postcode": {
-      "count": 3551,
-      "percentage": 42.0
+      "count": 3646,
+      "percentage": 42.5
     },
     "street": {
-      "count": 761,
+      "count": 772,
       "percentage": 9.0
     },
     "community": {
-      "count": 627,
-      "percentage": 7.4
+      "count": 628,
+      "percentage": 7.3
     },
     "high_confidence_total": {
-      "count": 3524,
-      "percentage": 41.6
+      "count": 3537,
+      "percentage": 41.2
     },
     "moderate_confidence_total": {
-      "count": 3551,
-      "percentage": 42.0
+      "count": 3646,
+      "percentage": 42.5
     },
     "low_confidence_total": {
-      "count": 1388,
-      "percentage": 16.4
+      "count": 1400,
+      "percentage": 16.3
     }
   },
   "authorities": [
@@ -126,10 +126,10 @@
       "vehicles": 3,
       "routes": 7,
       "stops": 23,
-      "trips": 15,
-      "distance_km": 131.4,
-      "distance_miles": 81.6,
-      "duration_hours": 3.6,
+      "trips": 16,
+      "distance_km": 136.3,
+      "distance_miles": 84.7,
+      "duration_hours": 3.8,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
@@ -751,18 +751,18 @@
       "local_authority_code": "S12000048",
       "dataset_slug": "perth_and_kinross",
       "vehicles": 2,
-      "routes": 22,
-      "stops": 129,
-      "trips": 107,
-      "distance_km": 893.3,
-      "distance_miles": 555.1,
-      "duration_hours": 16.9,
+      "routes": 40,
+      "stops": 249,
+      "trips": 208,
+      "distance_km": 1845.5,
+      "distance_miles": 1146.7,
+      "duration_hours": 34.6,
       "accuracy": {
-        "exact": 13,
-        "landmark": 10,
-        "postcode": 94,
-        "street": 12,
-        "community": 0
+        "exact": 19,
+        "landmark": 17,
+        "postcode": 189,
+        "street": 23,
+        "community": 1
       }
     },
     {

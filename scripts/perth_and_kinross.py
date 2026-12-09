@@ -5,7 +5,8 @@ cross-references historical geocache and Nominatim/postcodes.io, validates schem
 and updates services.csv and geocache.
 """
 
-from _common import clean_time, get_html, parse_time_range, reverse_geocode_postcode
+from _common import clean_time, create_mobile_library_file, get_html, parse_time_range, reverse_geocode_postcode
+from geocoder import Geocoder
 import os
 import re
 import csv
@@ -85,16 +86,17 @@ def main():
             f"perthandkinross::{c_clean}"
         ]
         for cand in candidates:
-            if cand in geocache:
-                res = geocache[cand]
+            res = geocache.get(cand)
+            if isinstance(res, dict):
                 return res.get("geoy") or res.get("latitude"), res.get("geox") or res.get("longitude"), res.get("postcode", "")
         # partial check
         for k, v in geocache.items():
-            if "perth" in k and c_clean in k:
+            if "perth" in k and c_clean in k and isinstance(v, dict):
                 return v.get("geoy") or v.get("latitude"), v.get("geox") or v.get("longitude"), v.get("postcode", "")
         return None, None, ""
 
     postcode_cache = {}
+    shared_geocoder = Geocoder()
     stops_records = []
 
     tables = soup.find_all("table")
@@ -125,15 +127,27 @@ def main():
         day_str = m_day.group(1).title() if m_day else "Monday"
 
         route_name = f"{week_str} {day_str}"
+        m_year = re.search(r"\b(20\d\d)\b", h4_text)
+        block_year = int(m_year.group(1)) if m_year else None
+        if block_year:
+            # The council publishes separate seasonal blocks (e.g. 2026, 2027) with different dates
+            route_name = f"{route_name} {block_year}"
 
         # Parse dates
         # e.g. '2 Jun / 23 Jun / 14 Jul / 4 Aug / 25 Aug / 15 Sep / 6 Oct / 27 Oct / 17 Nov / 8 Dec'
         date_tokens = [d.strip() for d in re.split(r"[/,]", p_text) if re.search(r"\d+\s+[A-Za-z]+", d)]
         parsed_dates = []
+        today = datetime.now()
         for dt_str in date_tokens:
             try:
-                # Add current 2026 year context
-                d_obj = datetime.strptime(f"{dt_str} 2026", "%d %b %Y")
+                # The page gives day and month only: use the year in the block heading
+                year = block_year or today.year
+                d_obj = datetime.strptime(f"{' '.join(dt_str.split())} {year}", "%d %b %Y")
+                if not block_year:
+                    if (today - d_obj).days > 180:
+                        d_obj = d_obj.replace(year=today.year + 1)
+                    elif (d_obj - today).days > 180:
+                        d_obj = d_obj.replace(year=today.year - 1)
                 parsed_dates.append(d_obj)
             except Exception:
                 pass
@@ -146,15 +160,17 @@ def main():
             start_date = "2026-06-01"
             end_date = "2026-12-31"
 
-        frequency = "3 weekly"
+        frequency = "FREQ=WEEKLY;INTERVAL=3"
 
         for tr in t.find_all("tr"):
-            tds = [td.get_text(strip=True) for td in tr.find_all(["td", "th"])]
+            tds = [" ".join(td.get_text(" ", strip=True).replace("\xa0", " ").split()) for td in tr.find_all(["td", "th"])]
             if len(tds) < 2 or "stop name" in tds[0].lower():
                 continue
 
-            raw_stop = tds[0].replace("\xa0", " ").strip()
-            raw_time = tds[1].replace("\xa0", " ").strip()
+            # Tidy council typing: drop notes like "*6 month trial*", stray spaces before commas
+            raw_stop = re.sub(r"\s*\*[^*]*\*", "", tds[0]).replace(" ,", ",").strip()
+            # Fix split digits such as "15.30 -1 6.00" (council typo for 16.00)
+            raw_time = re.sub(r"(?<=\d)\s*([:.])\s*(?=\d)", r"\1", re.sub(r"(?<=\d)\s+(?=\d)", "", tds[1])).strip()
 
             if not raw_stop or not raw_time:
                 continue
@@ -174,6 +190,16 @@ def main():
             # Match coordinates
             lat, lng, pc = match_geocache(community, stop_name)
 
+            if not lat or not lng:
+                # Fallback to the shared geocoder (postcode, street/landmark, then town centre),
+                # retrying with the place name alone, then its first word (e.g. "Errol (near school)" -> "Errol")
+                base = re.sub(r"\s*\(.*?\)", "", community).strip() or community
+                for comm_try in dict.fromkeys([community, base, base.split()[0]]):
+                    res = shared_geocoder.resolve(AUTHORITY_NAME, comm_try, stop_name)
+                    lat, lng = res.get("geoy") or None, res.get("geox") or None
+                    if lat and lng:
+                        pc = pc or res.get("postcode", "")
+                        break
             if not lat or not lng:
                 # Fallback to Nominatim
                 lat, lng = geocode_nominatim(f"{stop_name}, {community}, Perth and Kinross, Scotland")
@@ -216,10 +242,7 @@ def main():
         "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
     ]
 
-    with open(output_path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stops_records)
+    create_mobile_library_file(f"{DATASET_SLUG}.csv", stops_records)
 
     print(f"[{DATASET_SLUG}] Saved dataset to {output_path}")
 
@@ -265,12 +288,12 @@ def main():
             for row in reader:
                 if row.get("dataset_slug") == DATASET_SLUG or row.get("local_authority_code") == GSS_CODE:
                     row["has_mobile_service"] = "Yes"
-                    row["status"] = "Active"
+                    row["status"] = "Active Verified"
                     row["source_url"] = SOURCE_URL
                     row["source_format"] = "HTML"
                     row["last_checked"] = date_stamp
                     row["last_updated"] = date_stamp
-                    row["notes"] = f"Harvested {len(stops_records)} stops across 22 routes from Culture Perth & Kinross on {date_stamp}."
+                    row["notes"] = f"Harvested {len(stops_records)} stops across {len({s['Mobile name'] + s['Route'] for s in stops_records})} routes from Culture Perth & Kinross on {date_stamp}."
                 rows.append(row)
         with open(services_path, "w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=fn)

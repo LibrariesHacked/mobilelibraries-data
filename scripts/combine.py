@@ -143,7 +143,7 @@ def sync_library_services_reference():
             if code:
                 rows.append({'local_authority_code': code, 'local_authority': name})
     with open(REF_SERVICES_CSV, mode='w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=['local_authority_code', 'local_authority'])
+        writer = csv.DictWriter(f, fieldnames=['local_authority_code', 'local_authority'], lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
@@ -245,7 +245,7 @@ def combine_datasets():
 
     # 1. Write unified CSV
     with open(OUTPUT_CSV, mode='w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator='\n')
         writer.writeheader()
         writer.writerows(all_rows)
 
@@ -271,7 +271,7 @@ def combine_datasets():
         'accuracy_tier', 'geocoding_source', 'estimated_radius_m', 'verified'
     ]
     with open(OUTPUT_ACCURACY_CSV, mode='w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=accuracy_fieldnames)
+        writer = csv.DictWriter(f, fieldnames=accuracy_fieldnames, lineterminator='\n')
         writer.writeheader()
         writer.writerows(accuracy_rows)
 
@@ -462,7 +462,16 @@ def generate_summary(all_rows, accuracy_rows):
         'authorities': authorities_list
     }
 
-    with open(SUMMARY_JSON, mode='w', encoding='utf-8') as f:
+    # Preserve generated_at if summary contents (excluding timestamp) are unchanged
+    if SUMMARY_JSON.exists():
+        try:
+            existing = json.loads(SUMMARY_JSON.read_text(encoding='utf-8'))
+            if {k: v for k, v in existing.items() if k != 'generated_at'} == {k: v for k, v in summary_data.items() if k != 'generated_at'}:
+                summary_data['generated_at'] = existing.get('generated_at', summary_data['generated_at'])
+        except Exception:
+            pass
+
+    with open(SUMMARY_JSON, mode='w', encoding='utf-8', newline='\n') as f:
         json.dump(summary_data, f, indent=2)
 
     print(f"✓ Saved national statistics summary to {SUMMARY_JSON.name}")

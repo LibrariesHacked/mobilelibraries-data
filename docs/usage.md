@@ -18,7 +18,7 @@ python scripts/combine.py
 
 Builds:
 
-* `data/uk_mobile_library_stops.csv` / `.geojson` (8,463 stops)
+* `data/uk_mobile_library_stops.csv` / `.geojson` (8,583 stops)
 * `data/uk_mobile_library_stops_accuracy.csv` (5-tier location accuracy)
 * `data/uk_mobile_library_routes.csv` / `.geojson` (combined road routes)
 * `data/library-services.csv` (council lookup copied from `services.csv`)

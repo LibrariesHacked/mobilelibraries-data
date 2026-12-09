@@ -33,5 +33,5 @@ python scripts/routing.py --authority lancashire --force-engine  # Ignore offici
 
 * **`data/routes/<council>_routes.csv`** / **`.geojson`**: Per-council road legs and route lines.
 * **`data/routes/official/`**: Council route lines (`*_official_routes.geojson`) and service areas (`*_official_route_areas.geojson`).
-* **`data/uk_mobile_library_routes.csv`**: **7,162** road legs across **54** active services (**57,116.7 km**, **1,111.3 hrs**).
-* **`data/uk_mobile_library_routes.geojson`**: **1,204** combined route lines.
+* **`data/uk_mobile_library_routes.csv`**: **7,264** road legs across **54** active services (**58,073.8 km**, **1,129.1 hrs**).
+* **`data/uk_mobile_library_routes.geojson`**: **1,222** combined route lines.

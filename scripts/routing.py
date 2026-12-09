@@ -412,7 +412,7 @@ def generate_routes_for_authority(
         "origin_stop_longitude", "route",
     ]
     with open(output_csv, mode="w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows([sanitize_row(t) for t in trip_rows])
 
@@ -488,7 +488,7 @@ def combine_routes() -> None:
 
     out_csv = DATA_DIR / "uk_mobile_library_routes.csv"
     with open(out_csv, mode="w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows([sanitize_row(t) for t in all_trips])
     print(f"✓ Combined {len(all_trips)} trip legs into {out_csv.name}")
