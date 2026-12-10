@@ -158,7 +158,7 @@ def main():
             end_date = sorted_dates[-1].strftime("%Y-%m-%d")
         else:
             start_date = "2026-06-01"
-            end_date = "2026-12-31"
+            end_date = ""
 
         frequency = "FREQ=WEEKLY;INTERVAL=3"
 
@@ -182,6 +182,10 @@ def main():
             else:
                 community = raw_stop
                 stop_name = raw_stop
+
+            # The 2027 block lists "Hanover Gardens" without its town; the 2026 block has it as Scone
+            if raw_stop.lower() == "hanover gardens":
+                community, stop_name = "Scone", "Hanover Gardens"
 
             address = f"{stop_name}, {community}" if stop_name != community else community
 
@@ -231,6 +235,26 @@ def main():
                 "Exceptions": "",
                 "Timetable": SOURCE_URL
             })
+
+    # Keep only the latest non-expired seasonal block per (Mobile name, base Route) so miles/stops are never double-counted
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    best_end_by_route = {}
+    for s in stops_records:
+        base_route = re.sub(r"\s+20\d\d$", "", s["Route"])
+        k = (s["Mobile name"], base_route)
+        end_v = s.get("End", "") or ""
+        if k not in best_end_by_route or end_v > best_end_by_route[k]:
+            best_end_by_route[k] = end_v
+
+    filtered_records = []
+    for s in stops_records:
+        base_route = re.sub(r"\s+20\d\d$", "", s["Route"])
+        k = (s["Mobile name"], base_route)
+        end_v = s.get("End", "") or ""
+        if end_v == best_end_by_route[k] and (not end_v or end_v >= today_str):
+            s["Route"] = base_route
+            filtered_records.append(s)
+    stops_records = filtered_records
 
     print(f"[{DATASET_SLUG}] Extracted {len(stops_records)} stop records.")
 

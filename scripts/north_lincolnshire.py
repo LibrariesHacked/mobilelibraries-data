@@ -106,7 +106,7 @@ def run():
             "Departure": dep,
             "Frequency": (f"FREQ=WEEKLY;INTERVAL={freq}" if str(freq).isdigit() else freq),
             "Start": "2026-01-05",
-            "End": "2026-12-31",
+            "End": "",
             "Exceptions": '',
             "Timetable": BASE_TIMETABLE_URL
         })

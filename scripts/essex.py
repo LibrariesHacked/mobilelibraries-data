@@ -196,7 +196,7 @@ def main():
             "Departure": dep,
             "Frequency": "FREQ=WEEKLY;INTERVAL=3",
             "Start": "2026-01-05",
-            "End": "2026-12-31",
+            "End": "",
             "Exceptions": '',
             "Timetable": f"{BASE_URL}{p['district'].replace('_', '-')}"
         })

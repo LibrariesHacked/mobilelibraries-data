@@ -317,7 +317,7 @@ def run():
             "Departure": rec["end"],
             "Frequency": (f"FREQ=WEEKLY;INTERVAL={rec["frequency"]}" if str(rec["frequency"]).isdigit() else rec["frequency"]),
             "Start": "2026-01-01",
-            "End": "2026-12-31",
+            "End": "",
             "Exceptions": '',
             "Timetable": rec["url"]
         })

@@ -23,12 +23,12 @@ HEADERS = {
 }
 
 DAY_SCHEDULE = {
-    'Monday': ('FREQ=WEEKLY;INTERVAL=2', '2026-12-07', '2027-06-30'),
-    'Tuesday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-08', '2027-06-30'),
-    'Wednesday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-09', '2027-06-30'),
-    'Thursday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-10', '2027-06-30'),
-    'Friday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-11', '2027-06-30'),
-    'Saturday': ('FREQ=WEEKLY;INTERVAL=4', '2027-01-16', '2027-06-30'),
+    'Monday': ('FREQ=WEEKLY;INTERVAL=2', '2026-12-07', ''),
+    'Tuesday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-08', ''),
+    'Wednesday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-09', ''),
+    'Thursday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-10', ''),
+    'Friday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-11', ''),
+    'Saturday': ('FREQ=WEEKLY;INTERVAL=4', '2027-01-16', ''),
 }
 
 

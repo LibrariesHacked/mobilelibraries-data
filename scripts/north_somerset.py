@@ -118,7 +118,7 @@ def run():
             'Departure': dep,
             'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
             'Start': '2026-08-01',
-            'End': '2027-03-31',
+            'End': '',
             'Exceptions': '',
             'Timetable': PDF_URL
         })

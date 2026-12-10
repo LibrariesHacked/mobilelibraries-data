@@ -169,7 +169,7 @@ def run():
             'Departure': s['departure'],
             'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
             'Start': '2026-01-01',
-            'End': '2026-12-31',
+            'End': '',
             'Exceptions': '',
             'Timetable': BASE_URL
         })

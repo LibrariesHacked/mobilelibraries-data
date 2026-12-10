@@ -22,7 +22,7 @@ Schema file: [`schemas/mobile-library-stops.json`](../schemas/mobile-library-sto
 | `departure` | time | Yes | 24-hour departure (`HH:MM`) | `11:00` |
 | `frequency` | string | Yes | RFC 5545 repeat rule | `FREQ=WEEKLY;INTERVAL=3` |
 | `start` | date | Yes | Timetable start date (`YYYY-MM-DD`) | `2026-01-05` |
-| `end` | date | No | Timetable end date (`YYYY-MM-DD`) | `2026-12-23` |
+| `end` | date | No | Timetable end date (`YYYY-MM-DD`). Blank unless the council publishes one | `2026-12-23` |
 | `exceptions` | string | No | Comma-separated dates (`YYYY-MM-DD,YYYY-MM-DD`) | `2026-05-04,2026-05-25` |
 | `timetable` | uri | No | Source timetable link | `https://www.conwy.gov.uk/...` |
 

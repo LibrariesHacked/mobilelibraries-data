@@ -6,13 +6,13 @@
 python scripts/validate.py
 ```
 
-Checks all 56 files in [`datapackage.json`](../datapackage.json) and all 8,583 stops:
+Checks all 56 files in [`datapackage.json`](../datapackage.json) and all 8,463 stops:
 
 * **Table schema:** Checks column types, required fields, formats, and council links (`data/library-services.csv`).
 * **Coordinates:** Requires 5 decimal places (`^-?\d+\.\d{5}$`) within UK/Ireland bounds.
 * **Visit rules:** Checks `frequency` matches RFC 5545 RRULEs (`FREQ=WEEKLY;INTERVAL=N` or `FREQ=MONTHLY;BYDAY=...`).
 * **Exceptions:** Allows only empty values or comma-separated `YYYY-MM-DD` dates (no free text).
-* **Times & dates:** Checks `arrival <= departure`, `start <= end`, and warns on expired or <30-day expiring timetables.
+* **Times & dates:** Checks `arrival <= departure`, `start <= end` (when `end` is given), and warns on expired or <30-day expiring timetables (a blank `end` is never flagged).
 * **Clean text:** Rejects multi-line cells, unmatched brackets `(` / `)`, and broken characters (`â€™`, `â€“`, `Â`, `RichaRoad`, `UndeRoad`).
 * **Route links:** Confirms every road leg in `uk_mobile_library_routes.csv` matches a known route and stop.
 

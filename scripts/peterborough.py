@@ -189,7 +189,7 @@ def run():
             'Departure': item['departure'],
             'Frequency': 'FREQ=WEEKLY;INTERVAL=4',
             'Start': item['start'],
-            'End': '2027-06-30',
+            'End': '',
             'Exceptions': '',
             'Timetable': TIMETABLE_URL,
         })

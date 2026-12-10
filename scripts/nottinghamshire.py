@@ -417,7 +417,7 @@ def run():
             'Departure': s['departure'],
             'Frequency': s['frequency'],
             'Start': '2026-01-05',
-            'End': '2026-12-31',
+            'End': '',
             'Exceptions': '',
             'Timetable': s.get('timetable_url', BASE_URL)
         })

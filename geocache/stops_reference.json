@@ -150787,5 +150787,13 @@
     "easting": null,
     "northing": null,
     "updated": "2026-12-09"
+  },
+  "perth and kinross|scone|hanover gardens|ph2 6pr": {
+    "latitude": 56.422951,
+    "longitude": -3.411275,
+    "postcode": "PH2 6PR",
+    "easting": null,
+    "northing": null,
+    "updated": "2026-12-10"
   }
 }

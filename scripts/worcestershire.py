@@ -166,7 +166,7 @@ def main():
             "Departure": departure,
             "Frequency": freq_rrule,
             "Start": "2026-01-01",
-            "End": "2027-12-31",
+            "End": "",
             "Exceptions": "",
             "Timetable": TIMETABLE_URL
         })

@@ -8,9 +8,9 @@ Open data on UK mobile library stops, timetables, driving routes, location accur
 ## National summary
 
 * **Council coverage (210 active authorities):** **59 active services** (**54** `Active Verified` with public timetables, **4** `Active (No Public Timetable)`, **1** `Active - On Demand`), **48** `Discontinued` (with closure years), **103** `No Mobile (Urban/Home Delivery)`.
-* **Stops & routes (54 `Active Verified` services):** **8,583 stops**, **1,318 routes**, **109 vehicles**.
-* **Road network:** **58,073.8 km (36,085.4 miles)** across **7,264 road legs** (**1,129.1 driving hours**; avg **7.99 km / 9.3 min** per leg).
-* **Location accuracy:** **41.2%** high confidence (35.0% exact/council map, 6.2% named place), **42.5%** moderate (postcode centre), **16.3%** low (9.0% street estimate, 7.3% village/town centre).
+* **Stops & routes (54 `Active Verified` services):** **8,275 distinct stop locations** (**8,463 scheduled stops on routes**), **1,298 routes**, **109 vehicles**.
+* **Road network:** **57,260.1 km (35,579.8 miles)** across **7,165 road legs** (**1,113.6 driving hours**; avg **7.99 km / 9.3 min** per leg).
+* **Location accuracy:** **41.5%** high confidence (35.4% exact/council map, 6.2% named place), **42.1%** moderate (postcode centre), **16.4%** low (9.0% street estimate, 7.4% village/town centre).
 
 ## How the data is built
 
@@ -27,8 +27,8 @@ flowchart LR
 
 ## Published files
 
-* **`data/uk_mobile_library_stops.csv`** / **`.geojson`**: All 8,583 stops (19 columns).
-* **`data/uk_mobile_library_routes.csv`** / **`.geojson`**: 7,264 road legs and 1,222 route lines.
+* **`data/uk_mobile_library_stops.csv`** / **`.geojson`**: All 8,463 scheduled stops across 8,275 distinct locations (19 columns).
+* **`data/uk_mobile_library_routes.csv`** / **`.geojson`**: 7,165 road legs and 1,203 route lines.
 * **`data/uk_mobile_library_stops_accuracy.csv`**: Location accuracy tier, source, and error radius per stop.
 * **`data/summary.json`**: National and per-council totals, coverage, and accuracy stats.
 * **`data/<council>.csv`**: Individual council stop tables (54 active services).
@@ -49,6 +49,7 @@ python scripts/<council>.py      # Refresh one council
 
 ## Documentation
 
+* **[UK mobile libraries data briefing](docs/briefing.md)** — Nation totals, closure timeline, accuracy summary, and data limits.
 * **[Data fields and visit schedules](docs/schema.md)** — 19 columns, unique key, repeat rules, exceptions.
 * **[Location and map coordinates](docs/geocoding.md)** — 5 accuracy tiers, lookup order, manual fixes.
 * **[Driving routes between stops](docs/routing.md)** — Council map lines, OSRM/ORS routing, outputs.

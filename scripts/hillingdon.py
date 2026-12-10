@@ -235,7 +235,7 @@ def run():
             "Frequency": (f"FREQ=WEEKLY;INTERVAL={s["freq"]}" if str(s["freq"]).isdigit() else s["freq"]),
             # First Monday of 2026 used as baseline rota start date
             "Start": "2026-01-05",
-            "End": "2026-12-31",
+            "End": "",
             "Exceptions": '',
             "Timetable": TIMETABLE_URL
         })

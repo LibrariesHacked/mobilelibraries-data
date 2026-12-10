@@ -28,7 +28,7 @@ DAY_START = {
     'Wednesday': '2026-12-09',
     'Thursday': '2026-12-10',
 }
-END_DATE = '2027-06-30'
+END_DATE = ''  # no end date published
 
 
 def parse_time_str(t_str):

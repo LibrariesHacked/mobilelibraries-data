@@ -131,7 +131,7 @@ def parse_shropshire_features(data):
             'Departure': dep,
             'Frequency': frequency,
             'Start': start_date,
-            'End': '2026-12-31',
+            'End': '',
             'Exceptions': '',
             'Timetable': BASE_URL
         })

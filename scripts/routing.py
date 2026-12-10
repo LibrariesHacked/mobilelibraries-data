@@ -432,7 +432,7 @@ def combine_routes() -> None:
             reader = csv.DictReader(f)
             for row in reader:
                 slug = row.get("dataset_slug")
-                if slug:
+                if slug and row.get("status") != "Dissolved Historic Council":
                     slug_to_auth[slug] = {
                         "name": row.get("local_authority", ""),
                         "code": row.get("local_authority_code", ""),

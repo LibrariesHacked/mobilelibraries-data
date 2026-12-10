@@ -34,7 +34,7 @@ TABLE_CONFIG = [
     ('Thursday Afternoon', 'Thursday', 'FREQ=WEEKLY;INTERVAL=1', '2026-12-10'),
     ('Friday', 'Friday', 'FREQ=WEEKLY;INTERVAL=1', '2026-12-11'),
 ]
-END_DATE = '2027-06-30'
+END_DATE = ''  # no end date published
 
 
 def parse_time_str(t_str):

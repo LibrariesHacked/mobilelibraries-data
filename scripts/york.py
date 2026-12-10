@@ -259,7 +259,7 @@ def main():
             "Departure": item["dep"],
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
             "Start": "2026-01-12",
-            "End": "2026-12-31",
+            "End": "",
             "Exceptions": '',
             "Timetable": BASE_URL
         })

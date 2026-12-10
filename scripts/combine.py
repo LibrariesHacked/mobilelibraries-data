@@ -285,8 +285,13 @@ def combine_datasets():
     except Exception as e:
         print(f"Notice: Route combination skipped: {e}")
 
-    # 5. Generate comprehensive summary JSON
+    # 5. Generate comprehensive summary JSON and briefing doc
     generate_summary(all_rows, accuracy_rows)
+    try:
+        from generate_briefing import generate_briefing
+        generate_briefing()
+    except Exception as e:
+        print(f"Notice: Briefing generation skipped: {e}")
 
     # 6. Validate combined CSV against Frictionless Schema
     try:
@@ -342,6 +347,14 @@ def generate_summary(all_rows, accuracy_rows):
         auth_acc[auth][tier] += 1
 
     total_stops = len(all_rows)
+    distinct_stop_locations = len({
+        (
+            r.get('local_authority') or r.get('Local authority', ''),
+            (r.get('community') or r.get('Community', '')).strip().lower(),
+            (r.get('stop') or r.get('Stop', '')).strip().lower(),
+        )
+        for r in all_rows
+    })
 
     # 3. Route & travel metrics
     auth_routes = defaultdict(lambda: {'trips': 0, 'dist': 0.0, 'dur': 0.0})
@@ -406,6 +419,13 @@ def generate_summary(all_rows, accuracy_rows):
 
         auth_v = {r.get('mobile_name') or r.get('Mobile name', '') for r in s_rows}
         auth_r = {(r.get('mobile_name') or r.get('Mobile name', ''), r.get('route') or r.get('Route', '')) for r in s_rows}
+        auth_distinct_stops = {
+            (
+                (r.get('community') or r.get('Community', '')).strip().lower(),
+                (r.get('stop') or r.get('Stop', '')).strip().lower(),
+            )
+            for r in s_rows
+        }
         r_info = auth_routes[auth]
         a_acc = auth_acc[auth]
 
@@ -416,6 +436,7 @@ def generate_summary(all_rows, accuracy_rows):
             'vehicles': len(auth_v),
             'routes': len(auth_r),
             'stops': len(s_rows),
+            'distinct_stop_locations': len(auth_distinct_stops),
             'trips': r_info['trips'],
             'distance_km': round(r_info['dist'] / 1000.0, 1),
             'distance_miles': round((r_info['dist'] / 1000.0) * 0.621371, 1),
@@ -436,6 +457,7 @@ def generate_summary(all_rows, accuracy_rows):
             'active_vehicles': len(vehicles),
             'routes': len(routes),
             'stops': total_stops,
+            'distinct_stop_locations': distinct_stop_locations,
             'trips': total_trips,
             'distance_km': total_dist_km,
             'distance_miles': total_dist_mi,

@@ -230,7 +230,7 @@ def main():
             "Departure": departure,
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
             "Start": "2026-05-11",
-            "End": "2027-05-10",
+            "End": "",
             "Exceptions": "",
             "Timetable": SOURCE_URL
         })

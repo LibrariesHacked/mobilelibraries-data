@@ -69,7 +69,7 @@ def main():
             'GeoX': lng, 'GeoY': lat, 'Day': day, 'Type': 'Public',
             'Arrival': arrival, 'Departure': departure,
             'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
-            'Start': '2023-05-05', 'End': '2027-06-27',
+            'Start': '2023-05-05', 'End': '',
             'Exceptions': '', 'Timetable': LIVE_URL,
         })
 
