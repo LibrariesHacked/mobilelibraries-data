@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T18:48:47.816790+00:00",
+  "generated_at": "2026-12-10T19:08:27.584923+00:00",
   "national_totals": {
     "authorities_with_mobile_service": 54,
     "active_vehicles": 109,
@@ -7,12 +7,12 @@
     "stops": 8463,
     "distinct_stop_locations": 8275,
     "trips": 7165,
-    "distance_km": 57260.1,
-    "distance_miles": 35579.8,
-    "duration_hours": 1113.6,
-    "average_trip_distance_km": 7.99,
-    "average_trip_distance_miles": 4.96,
-    "average_trip_duration_minutes": 9.3
+    "distance_km": 57637.8,
+    "distance_miles": 35814.5,
+    "duration_hours": 1125.7,
+    "average_trip_distance_km": 8.04,
+    "average_trip_distance_miles": 5.0,
+    "average_trip_duration_minutes": 9.4
   },
   "service_coverage": {
     "total_active_library_authorities": 210,
@@ -492,9 +492,9 @@
       "stops": 498,
       "distinct_stop_locations": 481,
       "trips": 432,
-      "distance_km": 768.2,
-      "distance_miles": 477.3,
-      "duration_hours": 19.2,
+      "distance_km": 1145.9,
+      "distance_miles": 712.0,
+      "duration_hours": 31.3,
       "accuracy": {
         "exact": 498,
         "landmark": 0,

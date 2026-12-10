@@ -248,7 +248,8 @@ def run():
     geocoder.save_caches()
     print(f"Extracted {len(stops)} stops for Lancashire.")
     create_mobile_library_file('lancashire.csv', stops)
-    fetch_official_routes()
+    # Note: MobileLibraryRoutePath ArcGIS layer stores straight point-to-point lines (avg 7.6 vertices/route),
+    # so we skip writing data/routes/official/lancashire_official_routes.geojson and use OSRM road routing instead.
 
 
 if __name__ == '__main__':

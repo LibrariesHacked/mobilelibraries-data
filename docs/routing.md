@@ -16,7 +16,7 @@ flowchart TD
     F --> G
 ```
 
-* **Official lines:** Stored in [`data/routes/official/`](../data/routes/official/) (e.g. Lancashire, Norfolk).
+* **Official lines:** Stored in [`data/routes/official/`](../data/routes/official/) (`*_official_routes.geojson`) when councils publish real road geometry.
 * **Estimated road routing:** Uses **OSRM** (`http://router.project-osrm.org/route/v1/driving`, or `--osrm-url` / `OSRM_URL`) or **OpenRouteService** HGV (`ORS_API_KEY`) to avoid low bridges and weight limits.
 
 ## Commands
@@ -33,5 +33,5 @@ python scripts/routing.py --authority lancashire --force-engine  # Ignore offici
 
 * **`data/routes/<council>_routes.csv`** / **`.geojson`**: Per-council road legs and route lines.
 * **`data/routes/official/`**: Council route lines (`*_official_routes.geojson`) and service areas (`*_official_route_areas.geojson`).
-* **`data/uk_mobile_library_routes.csv`**: **7,165** road legs across **54** active services (**57,260.1 km**, **1,113.6 hrs**).
+* **`data/uk_mobile_library_routes.csv`**: **7,165** road legs across **54** active services (**57,637.8 km**, **1,125.7 hrs**).
 * **`data/uk_mobile_library_routes.geojson`**: **1,203** combined route lines.

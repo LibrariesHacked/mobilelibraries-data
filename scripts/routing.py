@@ -238,7 +238,8 @@ def generate_routes_for_authority(
         if len(valid_stops) < 2:
             continue
 
-        # Priority 1: Use official council route polyline if available
+        # Priority 1: Use official council route polyline if it contains real road geometry (not straight stop-to-stop lines)
+        use_official = False
         if (mobile, route) in official_map:
             off_feat = official_map[(mobile, route)]
             off_geom = off_feat.get("geometry", {})
@@ -248,6 +249,10 @@ def generate_routes_for_authority(
                 coords = [pt for sub in raw_coords for pt in sub]
             else:
                 coords = raw_coords
+            if len(coords) > len(valid_stops) + 2:
+                use_official = True
+
+        if use_official:
 
             curr_idx = 0
             for i in range(len(valid_stops) - 1):

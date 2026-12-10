@@ -9,7 +9,7 @@ Open data on UK mobile library stops, timetables, driving routes, location accur
 
 * **Council coverage (210 active authorities):** **59 active services** (**54** `Active Verified` with public timetables, **4** `Active (No Public Timetable)`, **1** `Active - On Demand`), **48** `Discontinued` (with closure years), **103** `No Mobile (Urban/Home Delivery)`.
 * **Stops & routes (54 `Active Verified` services):** **8,275 distinct stop locations** (**8,463 scheduled stops on routes**), **1,298 routes**, **109 vehicles**.
-* **Road network:** **57,260.1 km (35,579.8 miles)** across **7,165 road legs** (**1,113.6 driving hours**; avg **7.99 km / 9.3 min** per leg).
+* **Road network:** **57,637.8 km (35,814.5 miles)** across **7,165 road legs** (**1,125.7 driving hours**; avg **8.04 km / 9.4 min** per leg).
 * **Location accuracy:** **41.5%** high confidence (35.4% exact/council map, 6.2% named place), **42.1%** moderate (postcode centre), **16.4%** low (9.0% street estimate, 7.4% village/town centre).
 
 ## How the data is built

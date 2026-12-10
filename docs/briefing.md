@@ -7,17 +7,17 @@ Summary of UK mobile library provision, routes, location accuracy, and known dat
 * **Active services:** **59** of **210** UK library authorities run a mobile library (**54** with published timetables, **4** active without public timetables, **1** on-demand).
 * **Closed & non-mobile authorities:** **48** have closed a mobile service since 2011; **103** run static branches and/or home delivery only.
 * **Stops & fleet (54 published services):** **8,275** distinct stop locations (**8,463** scheduled route stops), **1,298** routes, and **109** vehicles (~**118** active vans UK-wide including the 5 non-public services).
-* **Road travel:** **57,260.1 km (35,579.8 miles)** across **7,165** road legs (**1,113.6** driving hours; avg **7.99 km / 9.3 min** per leg).
+* **Road travel:** **57,637.8 km (35,814.5 miles)** across **7,165** road legs (**1,125.7** driving hours; avg **8.04 km / 9.4 min** per leg).
 
 ## Breakdown by nation
 
 | Nation | Authorities | Active (Published) | Active (Other) | Closed | No Mobile | Vans | Distinct stops | Route stops | Road km |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 155 | 35 | 2 | 36 | 82 | 68 | 6,313 | 6,432 | 35,633.3 |
+| England | 155 | 35 | 2 | 36 | 82 | 68 | 6,313 | 6,432 | 36,011.0 |
 | Scotland | 32 | 13 | 1 | 8 | 10 | 23 | 1,432 | 1,494 | 18,133.4 |
 | Wales | 22 | 5 | 2 | 4 | 11 | 5 | 246 | 250 | 1,796.8 |
 | Northern Ireland | 1 | 1 | 0 | 0 | 0 | 13 | 284 | 287 | 1,696.7 |
-| **UK total** | **210** | **54** | **5** | **48** | **103** | **109** | **8,275** | **8,463** | **57,260.1** |
+| **UK total** | **210** | **54** | **5** | **48** | **103** | **109** | **8,275** | **8,463** | **57,637.8** |
 
 ## Service provision over time (2010–2026)
 
@@ -61,7 +61,7 @@ xychart-beta
 | :--- | :--- | :--- | :--- | :--- |
 | Norfolk | 950 | 952 | 3 | 2,143.6 |
 | Suffolk | 487 | 487 | 3 | 2,271.6 |
-| Lancashire | 481 | 498 | 5 | 768.2 |
+| Lancashire | 481 | 498 | 5 | 1,145.9 |
 | Highland | 453 | 469 | 5 | 11,704.7 |
 | Nottinghamshire | 398 | 398 | 3 | 3,229.5 |
 | Cambridgeshire | 375 | 387 | 1 | 1,449.7 |
