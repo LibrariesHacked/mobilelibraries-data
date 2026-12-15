@@ -32,6 +32,7 @@ ROUTES_GEOJSON = DATA_DIR / 'uk_mobile_library_routes.geojson'
 REF_SERVICES_CSV = DATA_DIR / 'library-services.csv'
 MANUAL_PINS_FILE = ROOT_DIR / 'geocache' / 'manual_pins.json'
 STOPS_REF_FILE = ROOT_DIR / 'geocache' / 'stops_reference.json'
+POSTCODE_RADII_FILE = ROOT_DIR / 'geocache' / 'postcode_radii.json'
 
 
 def normalise_key(text):
@@ -91,10 +92,12 @@ def determine_accuracy(row, manual_pins, ref_stops=None):
         return "exact", "council_gis", 10, False
 
     poi_keywords = (
-        "hall", "school", "church", "chapel", "pub", "inn", "arms",
-        "library", "centre", "center", "car park", "surgery", "clinic",
+        "hall", "school", "church", "chapel", "pub", "inn", "arms", "tavern",
+        "library", "centre", "center", "car park", "surgery", "clinic", "health",
         "nursery", "club", "pavilion", "station", "post office", "shop",
         "stores", "supermarket", "hotel", "care home", "college", "academy",
+        "memorial", "playing field", "recreation ground", "institute",
+        "reading room", "almshouses", "methodist", "baptist", "museum",
     )
     vague_prefixes = (
         "opp ", "opp.", "opposite", "near ", "adj ", "adj.", "adjacent",
@@ -164,6 +167,7 @@ def combine_datasets():
 
     manual_pins = load_json_dict(MANUAL_PINS_FILE)
     ref_stops = load_json_dict(STOPS_REF_FILE)
+    postcode_radii = load_json_dict(POSTCODE_RADII_FILE)
     all_rows = []
     accuracy_rows = []
     fieldnames = None
@@ -184,6 +188,10 @@ def combine_datasets():
                 all_rows.append(row)
 
                 tier, source, radius_m, verified = determine_accuracy(row, manual_pins, ref_stops)
+                if source == 'postcode_centroid':
+                    pc_clean = (row.get('postcode') or row.get('Postcode') or '').strip().upper()
+                    if pc_clean in postcode_radii:
+                        radius_m = postcode_radii[pc_clean]
                 accuracy_rows.append({
                     'local_authority': row.get('local_authority') or row.get('Local authority', ''),
                     'local_authority_code': row.get('local_authority_code') or row.get('Local authority code', ''),
@@ -285,8 +293,15 @@ def combine_datasets():
     except Exception as e:
         print(f"Notice: Route combination skipped: {e}")
 
-    # 5. Generate comprehensive summary JSON and briefing doc
-    generate_summary(all_rows, accuracy_rows)
+    # 5. Run plausibility audit, then generate summary JSON and briefing doc
+    plausibility_flags = []
+    try:
+        import audit_plausibility
+        plausibility_flags = audit_plausibility.run()
+    except Exception as e:
+        print(f"Notice: Plausibility audit skipped: {e}")
+
+    generate_summary(all_rows, accuracy_rows, plausibility_flags)
     try:
         from generate_briefing import generate_briefing
         generate_briefing()
@@ -310,10 +325,11 @@ def combine_datasets():
         print("Frictionless not installed; skipped schema validation.")
 
 
-def generate_summary(all_rows, accuracy_rows):
+def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
     """Calculates nationwide service metrics and saves data/summary.json."""
     from collections import Counter, defaultdict
     from datetime import datetime, timezone
+    import statistics
 
     # 1. Authority mappings
     services_map = {}
@@ -450,6 +466,66 @@ def generate_summary(all_rows, accuracy_rows):
             }
         })
 
+    # Nation-level accuracy aggregation
+    code_to_nation = {}
+    if SERVICES_CSV.exists():
+        with open(SERVICES_CSV, mode='r', encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                if r.get('local_authority_code') and r.get('status') != 'Dissolved Historic Council':
+                    code_to_nation[r['local_authority_code']] = r.get('nation', '')
+
+    nat_acc = defaultdict(Counter)
+    for a in authorities_list:
+        nat = code_to_nation.get(a['local_authority_code'], 'Unknown')
+        nat_acc[nat]['stops'] += a['stops']
+        for tk, tv in a['accuracy'].items():
+            nat_acc[nat][tk] += tv
+
+    acc_by_nation = {}
+    for nat in ('England', 'Scotland', 'Wales', 'Northern Ireland'):
+        d = nat_acc[nat]
+        t = d['stops']
+        hi = d['exact'] + d['landmark']
+        mod = d['postcode']
+        lo = d['street'] + d['community']
+        acc_by_nation[nat] = {
+            'stops': t,
+            'exact': {'count': d['exact'], 'percentage': round(d['exact'] / t * 100, 1) if t else 0},
+            'landmark': {'count': d['landmark'], 'percentage': round(d['landmark'] / t * 100, 1) if t else 0},
+            'postcode': {'count': mod, 'percentage': round(mod / t * 100, 1) if t else 0},
+            'street': {'count': d['street'], 'percentage': round(d['street'] / t * 100, 1) if t else 0},
+            'community': {'count': d['community'], 'percentage': round(d['community'] / t * 100, 1) if t else 0},
+            'high_confidence_total': {'count': hi, 'percentage': round(hi / t * 100, 1) if t else 0},
+            'moderate_confidence_total': {'count': mod, 'percentage': round(mod / t * 100, 1) if t else 0},
+            'low_confidence_total': {'count': lo, 'percentage': round(lo / t * 100, 1) if t else 0},
+        }
+
+    # Nation-level plausibility aggregation
+    auth_to_nation = {}
+    if SERVICES_CSV.exists():
+        with open(SERVICES_CSV, mode='r', encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                if r.get('local_authority') and r.get('status') != 'Dissolved Historic Council':
+                    auth_to_nation[r['local_authority']] = r.get('nation', '')
+
+    plaus_by_nat = defaultdict(Counter)
+    for pf in (plausibility_flags or []):
+        pnat = auth_to_nation.get(pf.get('local_authority', ''), 'Unknown')
+        plaus_by_nat[pnat]['total_flags'] += 1
+        plaus_by_nat[pnat][pf.get('check_type', '')] += 1
+        if pf.get('accuracy_tier') in ('postcode', 'street', 'community'):
+            plaus_by_nat[pnat]['non_exact_flagged'] += 1
+
+    plaus_nation_summary = {
+        nat: {
+            'total_flags': plaus_by_nat[nat]['total_flags'],
+            'travel_time_mismatch': plaus_by_nat[nat]['travel_time_mismatch'],
+            'route_detour_reversal': plaus_by_nat[nat]['route_detour_reversal'],
+            'non_exact_flagged': plaus_by_nat[nat]['non_exact_flagged'],
+        }
+        for nat in ('England', 'Scotland', 'Wales', 'Northern Ireland')
+    }
+
     summary_data = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
         'national_totals': {
@@ -479,7 +555,20 @@ def generate_summary(all_rows, accuracy_rows):
             'community': {'count': community_c, 'percentage': round(community_c / total_stops * 100, 1) if total_stops else 0},
             'high_confidence_total': {'count': high_conf_c, 'percentage': round(high_conf_c / total_stops * 100, 1) if total_stops else 0},
             'moderate_confidence_total': {'count': mod_conf_c, 'percentage': round(mod_conf_c / total_stops * 100, 1) if total_stops else 0},
-            'low_confidence_total': {'count': low_conf_c, 'percentage': round(low_conf_c / total_stops * 100, 1) if total_stops else 0}
+            'low_confidence_total': {'count': low_conf_c, 'percentage': round(low_conf_c / total_stops * 100, 1) if total_stops else 0},
+            'postcode_radius_stats_m': (lambda rs: {
+                'median': round(statistics.median(rs)) if rs else 200,
+                'min': min(rs) if rs else 200,
+                'max': max(rs) if rs else 200,
+            })([int(r.get('estimated_radius_m', 200)) for r in accuracy_rows if r.get('geocoding_source') == 'postcode_centroid']),
+            'by_nation': acc_by_nation,
+        },
+        'plausibility_audit': {
+            'total_flags': len(plausibility_flags or []),
+            'travel_time_mismatch': sum(1 for x in (plausibility_flags or []) if x.get('check_type') == 'travel_time_mismatch'),
+            'route_detour_reversal': sum(1 for x in (plausibility_flags or []) if x.get('check_type') == 'route_detour_reversal'),
+            'non_exact_flagged': sum(1 for x in (plausibility_flags or []) if x.get('accuracy_tier') in ('postcode', 'street', 'community')),
+            'by_nation': plaus_nation_summary,
         },
         'authorities': authorities_list
     }

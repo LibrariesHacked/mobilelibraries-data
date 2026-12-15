@@ -209,9 +209,61 @@ def generate_briefing():
         '',
         'Every stop is graded in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv) rather than assuming all coordinates are exact:',
         '',
-        f"* **High confidence (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stops):** **{acc['exact']['count']:,}** exact council GIS or verified pins (`5–10 m`) + **{acc['landmark']['count']:,}** matched landmarks (`35 m`).",
-        f"* **Moderate confidence (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` stops):** Postcode centres (`200 m`).",
+        f"* **High confidence (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stops UK-wide):** **{acc['exact']['count']:,}** exact council GIS or verified pins (`5–10 m`) + **{acc['landmark']['count']:,}** matched landmarks (`35 m`).",
+        f"* **Moderate confidence (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` stops):** Published postcode centres (Voronoi half-neighbour radius `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`).",
         f"* **Low confidence (`{acc['low_confidence_total']['percentage']}%`, `{acc['low_confidence_total']['count']:,}` stops):** **{acc['street']['count']:,}** street estimates (`300–400 m`) + **{acc['community']['count']:,}** village/town centres (`1,000 m`).",
+        '',
+        '### Location accuracy by nation',
+        '',
+        '| Nation | Stops | Exact | Landmark | High total | Moderate (Postcode) | Street | Community | Low total |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
+    ])
+
+    by_nat_acc = acc.get('by_nation', {})
+    for nat in nations_order:
+        na = by_nat_acc.get(nat)
+        if not na:
+            continue
+        lines.append(
+            f"| {nat} | {na['stops']:,} | {na['exact']['count']:,} ({na['exact']['percentage']}%) | "
+            f"{na['landmark']['count']:,} ({na['landmark']['percentage']}%) | "
+            f"**{na['high_confidence_total']['percentage']}%** ({na['high_confidence_total']['count']:,}) | "
+            f"{na['moderate_confidence_total']['percentage']}% ({na['moderate_confidence_total']['count']:,}) | "
+            f"{na['street']['count']:,} | {na['community']['count']:,} | "
+            f"{na['low_confidence_total']['percentage']}% ({na['low_confidence_total']['count']:,}) |"
+        )
+
+    lines.extend([
+        f"| **UK total** | **{nt['stops']:,}** | **{acc['exact']['count']:,} ({acc['exact']['percentage']}%)** | "
+        f"**{acc['landmark']['count']:,} ({acc['landmark']['percentage']}%)** | "
+        f"**{acc['high_confidence_total']['percentage']}% ({acc['high_confidence_total']['count']:,})** | "
+        f"**{acc['moderate_confidence_total']['percentage']}% ({acc['moderate_confidence_total']['count']:,})** | "
+        f"**{acc['street']['count']:,}** | **{acc['community']['count']:,}** | "
+        f"**{acc['low_confidence_total']['percentage']}% ({acc['low_confidence_total']['count']:,})** |",
+        '',
+        '### Routing & timetable plausibility by nation',
+        '',
+        '| Nation | Total flags | Travel-time mismatches | Detour reversals | Non-exact flagged | Share of stops |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- |',
+    ])
+
+    plaus = summary.get('plausibility_audit', {})
+    by_nat_plaus = plaus.get('by_nation', {})
+    for nat in nations_order:
+        pn = by_nat_plaus.get(nat, {})
+        st_tot = nation_metrics[nat]['stops']
+        ne = pn.get('non_exact_flagged', 0)
+        pct_ne = round(ne / st_tot * 100, 1) if st_tot else 0.0
+        lines.append(
+            f"| {nat} | {pn.get('total_flags', 0):,} | {pn.get('travel_time_mismatch', 0):,} | "
+            f"{pn.get('route_detour_reversal', 0):,} | {ne:,} | {pct_ne}% |"
+        )
+
+    uk_ne = plaus.get('non_exact_flagged', 0)
+    uk_pct_ne = round(uk_ne / nt['stops'] * 100, 1) if nt['stops'] else 0.0
+    lines.extend([
+        f"| **UK total** | **{plaus.get('total_flags', 0):,}** | **{plaus.get('travel_time_mismatch', 0):,}** | "
+        f"**{plaus.get('route_detour_reversal', 0):,}** | **{uk_ne:,}** | **{uk_pct_ne}%** |",
         '',
         '## Data gaps & limits',
         '',

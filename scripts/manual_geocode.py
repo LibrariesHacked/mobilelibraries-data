@@ -233,9 +233,35 @@ def export_review_queue(output_path: Path) -> None:
     with open(stops_file, mode="r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
+    # Load authoritative 5-tier accuracy and plausibility flags when available
+    acc_lookup = {}
+    acc_file = DATA_DIR / "uk_mobile_library_stops_accuracy.csv"
+    if acc_file.exists():
+        with open(acc_file, mode="r", encoding="utf-8") as f:
+            for ar in csv.DictReader(f):
+                acc_lookup[(ar["local_authority"], ar["mobile_name"], ar["route"], ar["stop"])] = (
+                    ar["accuracy_tier"], ar["geocoding_source"], int(ar.get("estimated_radius_m") or 200)
+                )
+
+    plaus_flagged = {}
+    plaus_file = DATA_DIR / "uk_mobile_library_plausibility.csv"
+    if plaus_file.exists():
+        with open(plaus_file, mode="r", encoding="utf-8") as f:
+            for pr in csv.DictReader(f):
+                k = (pr["local_authority"], pr["mobile_name"], pr["route"], pr["stop"])
+                plaus_flagged.setdefault(k, []).append(pr["detail"])
+                if " -> " in pr["stop"]:
+                    a_s, b_s = pr["stop"].split(" -> ", 1)
+                    plaus_flagged.setdefault((pr["local_authority"], pr["mobile_name"], pr["route"], a_s), []).append(pr["detail"])
+                    plaus_flagged.setdefault((pr["local_authority"], pr["mobile_name"], pr["route"], b_s), []).append(pr["detail"])
+
+    short_street_words = ("close", "court", "mews", "gardens", "cul-de-sac", "crescent", "walk", "grove", "place")
+
     queue = []
     for r in rows:
         auth = r.get("local_authority") or r.get("Local authority", "")
+        mob = r.get("mobile_name") or r.get("Mobile name", "")
+        rt = r.get("route") or r.get("Route", "")
         comm = r.get("community") or r.get("Community", "")
         stop = r.get("stop") or r.get("Stop", "")
         addr = r.get("address") or r.get("Address", "")
@@ -245,7 +271,21 @@ def export_review_queue(output_path: Path) -> None:
         freq_raw = r.get("frequency") or r.get("Frequency", "")
         visit_freq = describe_frequency(freq_raw)
 
-        tier, source, radius_m, priority = determine_accuracy_tier(r, manual_pins)
+        k4 = (auth, mob, rt, stop)
+        if k4 in acc_lookup:
+            tier, source, radius_m = acc_lookup[k4]
+        else:
+            tier, source, radius_m, _ = determine_accuracy_tier(r, manual_pins)
+
+        plaus_notes = "; ".join(plaus_flagged.get(k4, [])[:2])
+        if k4 in plaus_flagged and tier in ("postcode", "street", "community"):
+            priority = "Critical"
+        elif tier == "community":
+            priority = "High"
+        elif tier == "street" and not any(w in stop.lower() for w in short_street_words):
+            priority = "Medium"
+        else:
+            priority = "Low"
 
         # Build helpful Google search and Street View URLs
         query = f"{stop}, {comm}, {pc}, {auth}, UK".strip(", ")
@@ -269,12 +309,12 @@ def export_review_queue(output_path: Path) -> None:
             "streetview_link": streetview_link,
             "new_latitude": "",
             "new_longitude": "",
-            "notes": ""
+            "notes": plaus_notes
         })
 
-    # Sort high priority first, then medium, then low
-    priority_order = {"High": 0, "Medium": 1, "Low": 2}
-    queue.sort(key=lambda q: (priority_order.get(q["review_priority"], 3), q["local_authority"], q["community"]))
+    # Sort Critical -> High -> Medium -> Low
+    priority_order = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
+    queue.sort(key=lambda q: (priority_order.get(q["review_priority"], 4), q["local_authority"], q["community"]))
 
     fieldnames = [
         "review_priority", "accuracy_tier", "estimated_radius_m", "local_authority",
@@ -284,15 +324,16 @@ def export_review_queue(output_path: Path) -> None:
     ]
 
     with open(output_path, mode="w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(queue)
 
+    crit_c = sum(1 for q in queue if q["review_priority"] == "Critical")
     high_c = sum(1 for q in queue if q["review_priority"] == "High")
     med_c = sum(1 for q in queue if q["review_priority"] == "Medium")
     low_c = sum(1 for q in queue if q["review_priority"] == "Low")
     print(f"✓ Exported {len(queue)} stops to {output_path}")
-    print(f"  Priority breakdown: High={high_c} (community level), Medium={med_c} (postcode level), Low={low_c} (verified/exact)")
+    print(f"  Priority breakdown: Critical={crit_c} (plausibility-flagged), High={high_c} (community), Medium={med_c} (unflagged streets), Low={low_c} (short cul-de-sacs/postcode/exact)")
 
 
 def import_review_queue(queue_path: Path) -> None:

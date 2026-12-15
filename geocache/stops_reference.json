@@ -10638,11 +10638,11 @@
     "authority": "East Riding of Yorkshire",
     "community": "Barmston",
     "stop": "Barmston",
-    "address": "Barmston, YO25 4SN",
-    "postcode": "YO25 4SN",
-    "geox": -0.3789278,
-    "geoy": 54.0632748,
-    "source": "east_riding_of_yorkshire.csv"
+    "postcode": "",
+    "geox": -0.39066,
+    "geoy": 53.83397,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (44.4 -> 15.4 km excess)"
   },
   "eastridingofyorkshire::barmston": {
     "authority": "East Riding of Yorkshire",
@@ -10698,11 +10698,11 @@
     "authority": "East Riding of Yorkshire",
     "community": "Bempton",
     "stop": "Bempton",
-    "address": "Bempton, YO15 1HB",
-    "postcode": "YO15 1HB",
-    "geox": -0.1823918,
-    "geoy": 54.131699,
-    "source": "east_riding_of_yorkshire.csv"
+    "postcode": "",
+    "geox": -0.18071,
+    "geoy": 54.12779,
+    "source": "nominatim",
+    "notes": "Restored village centroid (Bempton, East Riding of Yorkshire, UK)"
   },
   "eastridingofyorkshire::bempton": {
     "authority": "East Riding of Yorkshire",
@@ -11238,11 +11238,11 @@
     "authority": "East Riding of Yorkshire",
     "community": "Coniston",
     "stop": "Coniston",
-    "address": "Coniston, HU11 4JT",
-    "postcode": "HU11 4JT",
-    "geox": -0.247268,
-    "geoy": 53.799849,
-    "source": "east_riding_of_yorkshire.csv"
+    "postcode": "",
+    "geox": -0.19615,
+    "geoy": 54.10577,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (48.8 -> 17.0 km excess)"
   },
   "eastridingofyorkshire::coniston": {
     "authority": "East Riding of Yorkshire",
@@ -11958,11 +11958,11 @@
     "authority": "East Riding of Yorkshire",
     "community": "Langtoft",
     "stop": "Langtoft",
-    "address": "Langtoft, YO25 3TA",
-    "postcode": "YO25 3TA",
-    "geox": -0.456181,
-    "geoy": 54.085296,
-    "source": "east_riding_of_yorkshire.csv"
+    "postcode": "",
+    "geox": -0.45783,
+    "geoy": 54.08813,
+    "source": "nominatim",
+    "notes": "Restored village centroid (Langtoft, East Riding of Yorkshire, UK)"
   },
   "eastridingofyorkshire::langtoft": {
     "authority": "East Riding of Yorkshire",
@@ -11998,11 +11998,11 @@
     "authority": "East Riding of Yorkshire",
     "community": "Lissett",
     "stop": "Lissett",
-    "address": "Lissett, YO25 8PT",
-    "postcode": "YO25 8PT",
-    "geox": -0.255008,
-    "geoy": 54.006019,
-    "source": "east_riding_of_yorkshire.csv"
+    "postcode": "",
+    "geox": -0.36132,
+    "geoy": 53.78288,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (36.4 -> 0.0 km excess)"
   },
   "eastridingofyorkshire::lissett": {
     "authority": "East Riding of Yorkshire",
@@ -12688,11 +12688,11 @@
     "authority": "East Riding of Yorkshire",
     "community": "Rudston",
     "stop": "Rudston",
-    "address": "Rudston, YO25 4US",
-    "postcode": "YO25 4US",
-    "geox": -0.327685,
-    "geoy": 54.094337,
-    "source": "east_riding_of_yorkshire.csv"
+    "postcode": "",
+    "geox": -0.3247,
+    "geoy": 54.09297,
+    "source": "nominatim",
+    "notes": "Restored village centroid (Rudston, East Riding of Yorkshire, UK)"
   },
   "eastridingofyorkshire::rudston": {
     "authority": "East Riding of Yorkshire",
@@ -16856,11 +16856,11 @@
     "authority": "Leicestershire",
     "community": "Frisby",
     "stop": "Hall Orchard Lane",
-    "address": "Hall Orchard Lane, Frisby, Leicestershire",
     "postcode": "",
-    "geox": -0.957154,
-    "geoy": 52.605601,
-    "source": "leicestershire.csv"
+    "geox": -0.97049,
+    "geoy": 52.75064,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (25.2 -> 0.0 km excess)"
   },
   "leicestershire::thrussington::school": {
     "authority": "Leicestershire",
@@ -17084,11 +17084,11 @@
     "authority": "Leicestershire",
     "community": "Easthorpe",
     "stop": "Castle View Road",
-    "address": "Castle View Road, Easthorpe, Leicestershire",
     "postcode": "",
-    "geox": -0.945099,
-    "geoy": 53.075194,
-    "source": "leicestershire.csv"
+    "geox": -0.79166,
+    "geoy": 52.93605,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (36.1 -> 0.9 km excess)"
   },
   "leicestershire::redmile::mainstreet": {
     "authority": "Leicestershire",
@@ -17899,11 +17899,11 @@
     "authority": "Leicestershire",
     "community": "Upton",
     "stop": "Main Street\u2014Post box",
-    "address": "Main Street\u2014Post box, Upton, Leicestershire",
     "postcode": "",
-    "geox": -0.901486,
-    "geoy": 53.081506,
-    "source": "leicestershire.csv"
+    "geox": -1.4637,
+    "geoy": 52.59353,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (126.7 -> 0.6 km excess)"
   },
   "leicestershire::sibson::stbotolphschurchsheepyroad": {
     "authority": "Leicestershire",
@@ -18106,11 +18106,11 @@
     "authority": "Leicestershire",
     "community": "Drayton",
     "stop": "Manor Farm Lane Main Street",
-    "address": "Manor Farm Lane Main Street, Drayton, Leicestershire",
     "postcode": "",
-    "geox": -1.171334,
-    "geoy": 52.26025,
-    "source": "leicestershire.csv"
+    "geox": -0.78836,
+    "geoy": 52.52246,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (74.3 -> 0.0 km excess)"
   },
   "leicestershire::medbourne::oldschoolcentre": {
     "authority": "Leicestershire",
@@ -18402,11 +18402,11 @@
     "authority": "Leicestershire",
     "community": "Walton",
     "stop": "The Cross",
-    "address": "The Cross, Walton, Leicestershire",
     "postcode": "",
-    "geox": -1.326816,
-    "geoy": 53.92389,
-    "source": "leicestershire.csv"
+    "geox": -1.1237,
+    "geoy": 52.47983,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (15.7 -> 0.1 km excess)"
   },
   "leicestershire::kimcote::poultneylane": {
     "authority": "Leicestershire",
@@ -19326,11 +19326,11 @@
     "authority": "Leicestershire",
     "community": "Peggs Green",
     "stop": "New Inn Car Park",
-    "address": "New Inn Car Park, Peggs Green, Leicestershire",
     "postcode": "",
-    "geox": -1.389503,
-    "geoy": 52.754306,
-    "source": "leicestershire.csv"
+    "geox": -1.38814,
+    "geoy": 52.75381,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (71.1 -> 1.2 km excess)"
   },
   "leicestershire::griffydam::oppositeschool": {
     "authority": "Leicestershire",
@@ -44634,12 +44634,12 @@
   "northyorkshire::sleights::coachpark": {
     "authority": "North Yorkshire",
     "community": "Sleights",
-    "stop": "Coach park",
-    "address": "Coach park, Sleights",
+    "stop": "coach park",
     "postcode": "",
-    "geox": -0.663082,
-    "geoy": 54.460489,
-    "source": "north_yorkshire.csv"
+    "geox": -1.49888,
+    "geoy": 53.8945,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (123.4 -> 10.1 km excess)"
   },
   "northyorkshire::weaverthorpe::oppositevillagehall": {
     "authority": "North Yorkshire",
@@ -53115,11 +53115,11 @@
     "authority": "Suffolk",
     "community": "Denham",
     "stop": "Denham Abbots",
-    "address": "Denham Abbots, Denham",
     "postcode": "",
-    "geox": 1.21683,
-    "geoy": 52.32454,
-    "source": "suffolk.csv"
+    "geox": 0.56573,
+    "geoy": 52.2309,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (89.3 -> 3.7 km excess)"
   },
   "suffolk::denhamabbots": {
     "authority": "Suffolk",
@@ -53685,11 +53685,11 @@
     "authority": "Suffolk",
     "community": "Great & Little Thurlow",
     "stop": "Thurlow Sports Club",
-    "address": "Thurlow Sports Club, Great & Little Thurlow",
     "postcode": "",
-    "geox": 0.78117,
-    "geoy": 52.05797,
-    "source": "suffolk.csv"
+    "geox": 0.44657,
+    "geoy": 52.14028,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (41.6 -> 0.0 km excess)"
   },
   "suffolk::thurlowsportsclub": {
     "authority": "Suffolk",
@@ -54155,11 +54155,11 @@
     "authority": "Suffolk",
     "community": "Smallbridge",
     "stop": "Flint Cottages",
-    "address": "Flint Cottages, Smallbridge",
     "postcode": "",
-    "geox": 0.794328,
-    "geoy": 52.17387,
-    "source": "suffolk.csv"
+    "geox": 0.80677,
+    "geoy": 51.96698,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (39.1 -> 0.1 km excess)"
   },
   "suffolk::barningham::royalgeorgecarpark": {
     "authority": "Suffolk",
@@ -58805,11 +58805,11 @@
     "authority": "Suffolk",
     "community": "Ashfield",
     "stop": "Village Hall",
-    "address": "Village Hall, Ashfield",
     "postcode": "",
-    "geox": 1.36329,
-    "geoy": 52.30131,
-    "source": "suffolk.csv"
+    "geox": 1.23524,
+    "geoy": 52.21798,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (19.0 -> 0.3 km excess)"
   },
   "suffolk::aspall::church": {
     "authority": "Suffolk",
@@ -65391,11 +65391,11 @@
     "authority": "Wiltshire",
     "community": "Shaw",
     "stop": "Mavern House",
-    "address": "Mavern House, Shaw",
     "postcode": "",
-    "geox": -1.83408,
-    "geoy": 51.56763,
-    "source": "wiltshire.csv"
+    "geox": -2.16356,
+    "geoy": 51.39098,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (30.2 -> 2.7 km)"
   },
   "wiltshire::brinkworth::littlefoxes": {
     "authority": "Wiltshire",
@@ -67513,11 +67513,11 @@
     "authority": "Wiltshire",
     "community": "Ansty",
     "stop": "The Maypole",
-    "address": "The Maypole, Ansty",
     "postcode": "",
-    "geox": -2.06296,
-    "geoy": 51.03716,
-    "source": "wiltshire.csv"
+    "geox": -2.0707,
+    "geoy": 51.03126,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (43.7 -> 1.1 km excess)"
   },
   "wiltshire::themaypole": {
     "authority": "Wiltshire",
@@ -73558,9 +73558,10 @@
     "community": "Biggin",
     "stop": "Drury Lane",
     "postcode": "",
-    "geox": -1.614279,
-    "geoy": 53.031493,
-    "source": "place_api"
+    "geox": -1.77016,
+    "geoy": 53.12998,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (29.9 -> 5.3 km)"
   },
   "derbyshire::birchover::redlion": {
     "authority": "Derbyshire",
@@ -74721,12 +74722,11 @@
     "authority": "Derbyshire",
     "community": "Repton",
     "stop": "Askew Grove",
-    "postcode": "DE65 6PZ",
-    "geox": -1.54488,
-    "geoy": 52.83863,
-    "source": "osm_search",
-    "accuracy": "street",
-    "updated_at": "2026-11-22"
+    "postcode": "",
+    "geox": -1.47259,
+    "geoy": 53.24775,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (57.6 -> 1.7 km excess)"
   },
   "derbyshire::askewgrove": {
     "authority": "Derbyshire",
@@ -74830,9 +74830,10 @@
     "community": "Stanley",
     "stop": "Coronation Road/Hurst Drive",
     "postcode": "",
-    "geox": -1.477792,
-    "geoy": 53.710438,
-    "source": "place_api"
+    "geox": -1.37875,
+    "geoy": 52.95917,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (82.2 -> 3.2 km)"
   },
   "derbyshire::stanleycommon::commonlane": {
     "authority": "Derbyshire",
@@ -75258,9 +75259,10 @@
     "community": "Aisby",
     "stop": "Village Green",
     "postcode": "",
-    "geox": -0.68909,
-    "geoy": 53.426025,
-    "source": "place_api"
+    "geox": -0.49543,
+    "geoy": 52.93719,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (98.9 -> 0.0 km excess)"
   },
   "lincolnshire::allington::busshelter": {
     "authority": "Lincolnshire",
@@ -81494,9 +81496,10 @@
     "community": "Weston",
     "stop": "The Woolpack",
     "postcode": "",
-    "geox": -2.400936,
-    "geoy": 53.066643,
-    "source": "place_api"
+    "geox": -2.03931,
+    "geoy": 52.842,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (66.5 -> 0.3 km excess)"
   },
   "staffordshire::thewoolpack": {
     "authority": "Staffordshire",
@@ -81883,18 +81886,20 @@
     "community": "Upper Broughton",
     "stop": "Sulney Close",
     "postcode": "",
-    "geox": -0.989327,
-    "geoy": 52.828723,
-    "source": "place_api"
+    "geox": -0.99579,
+    "geoy": 52.82802,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (69.4 -> 2.1 km)"
   },
   "nottinghamshire::upperbroughton::topgreen": {
     "authority": "Nottinghamshire",
     "community": "Upper Broughton",
     "stop": "Top Green",
     "postcode": "",
-    "geox": -0.989327,
-    "geoy": 52.828723,
-    "source": "place_api"
+    "geox": -0.98915,
+    "geoy": 52.82899,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (69.4 -> 2.5 km)"
   },
   "nottinghamshire::kinoulton::pinfoldclose": {
     "authority": "Nottinghamshire",
@@ -83143,9 +83148,10 @@
     "community": "Barnby",
     "stop": "Penny Patch",
     "postcode": "",
-    "geox": -1.005678,
-    "geoy": 53.352476,
-    "source": "place_api"
+    "geox": -0.78668,
+    "geoy": 53.06832,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (64.3 -> 0.6 km excess)"
   },
   "nottinghamshire::pennypatch": {
     "authority": "Nottinghamshire",
@@ -83181,9 +83187,10 @@
     "community": "Stapleford",
     "stop": "Stapleford Woods",
     "postcode": "",
-    "geox": -1.274383,
-    "geoy": 52.929512,
-    "source": "place_api"
+    "geox": -0.70253,
+    "geoy": 53.11554,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (38.8 -> 4.9 km)"
   },
   "nottinghamshire::staplefordwoods": {
     "authority": "Nottinghamshire",
@@ -85276,9 +85283,10 @@
     "community": "Kirkby",
     "stop": "Forest Cottage",
     "postcode": "",
-    "geox": -0.399778,
-    "geoy": 53.420405,
-    "source": "place_api"
+    "geox": -1.24485,
+    "geoy": 53.09994,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (68.1 -> 9.6 km)"
   },
   "nottinghamshire::forestcottage": {
     "authority": "Nottinghamshire",
@@ -85926,9 +85934,10 @@
     "community": "Holme Pierrepont",
     "stop": "Greenacres",
     "postcode": "",
-    "geox": -1.07513,
-    "geoy": 52.94467,
-    "source": "place_api"
+    "geox": -1.10292,
+    "geoy": 52.93769,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (46.2 -> 0.3 km excess)"
   },
   "nottinghamshire::abbeypark::boltonclosecommunitycentre": {
     "authority": "Nottinghamshire",
@@ -86021,12 +86030,11 @@
     "authority": "Nottinghamshire",
     "community": "Normanton-on-Soar",
     "stop": "75 Main Street",
-    "postcode": "LE12 5HB",
-    "geox": -1.23227,
-    "geoy": 52.8022,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
+    "postcode": "",
+    "geox": -0.98595,
+    "geoy": 52.98737,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (55.5 -> 8.6 km excess)"
   },
   "nottinghamshire::thrumpton::village": {
     "authority": "Nottinghamshire",
@@ -86362,9 +86370,10 @@
     "community": "Rame",
     "stop": "Park Pedrek",
     "postcode": "",
-    "geox": -4.213433,
-    "geoy": 50.323049,
-    "source": "place_api"
+    "geox": -5.18424,
+    "geoy": 50.16307,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (135.7 -> 0.0 km excess)"
   },
   "cornwall::penmarth::oldpostoffice": {
     "authority": "Cornwall",
@@ -86472,9 +86481,10 @@
     "community": "Flushing",
     "stop": "Luce's Beach",
     "postcode": "",
-    "geox": -5.101471,
-    "geoy": 50.082741,
-    "source": "place_api"
+    "geox": -5.07023,
+    "geoy": 50.16542,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (22.9 -> 4.1 km excess)"
   },
   "cornwall::lucesbeach": {
     "authority": "Cornwall",
@@ -87291,9 +87301,10 @@
     "community": "Coombe",
     "stop": "Recreation Ground",
     "postcode": "",
-    "geox": -4.547856,
-    "geoy": 50.877306,
-    "source": "place_api"
+    "geox": -4.88008,
+    "geoy": 50.32824,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (128.2 -> 0.5 km excess)"
   },
   "cornwall::ststephen::inbrannelbrannelrooms": {
     "authority": "Cornwall",
@@ -87923,12 +87934,11 @@
     "authority": "Highland",
     "community": "Blairmore",
     "stop": "nr 46",
-    "postcode": "IV27 4RT",
-    "geox": -5.09753,
-    "geoy": 58.49092,
-    "source": "osm_search",
-    "accuracy": "street",
-    "updated_at": "2026-11-22"
+    "postcode": "",
+    "geox": -4.12877,
+    "geoy": 58.0076,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (154.9 -> 0.6 km excess)"
   },
   "highland::nr46": {
     "authority": "Highland",
@@ -87965,11 +87975,11 @@
     "authority": "Highland",
     "community": "Achnagarron",
     "stop": "Croft",
-    "address": "Croft, Achnagarron, Highland",
     "postcode": "",
-    "geox": -4.210871,
-    "geoy": 57.70267,
-    "source": "highland_gazetteer"
+    "geox": -4.14381,
+    "geoy": 58.01377,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (62.3 -> 0.3 km)"
   },
   "highland::croft": {
     "authority": "Highland",
@@ -87985,11 +87995,11 @@
     "authority": "Highland",
     "community": "Glenelg",
     "stop": "Glenelg",
-    "address": "Glenelg, Glenelg, Highland",
     "postcode": "",
-    "geox": -5.622011,
-    "geoy": 57.212346,
-    "source": "highland_gazetteer"
+    "geox": -4.13797,
+    "geoy": 58.01681,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (188.3 -> 7.3 km)"
   },
   "highland::glenelg": {
     "authority": "Highland",
@@ -88226,11 +88236,11 @@
     "authority": "Highland",
     "community": "Elphin",
     "stop": "Viewpoint",
-    "address": "Viewpoint, Elphin, Highland",
     "postcode": "",
-    "geox": -5.026071,
-    "geoy": 58.059159,
-    "source": "highland_gazetteer"
+    "geox": -5.27425,
+    "geoy": 58.17693,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (49.4 -> 10.2 km excess)"
   },
   "highland::viewpoint": {
     "authority": "Highland",
@@ -88652,11 +88662,11 @@
     "authority": "Highland",
     "community": "Midtown",
     "stop": "Midtown",
-    "address": "Midtown, Midtown, Highland",
     "postcode": "",
-    "geox": -4.438713,
-    "geoy": 58.513534,
-    "source": "highland_gazetteer"
+    "geox": -5.66897,
+    "geoy": 57.80316,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (212.4 -> 0.0 km)"
   },
   "highland::midtown": {
     "authority": "Highland",
@@ -88872,11 +88882,11 @@
     "authority": "Highland",
     "community": "Laggan",
     "stop": "Cluny Square",
-    "address": "Cluny Square, Laggan, Highland",
     "postcode": "",
-    "geox": -4.803371,
-    "geoy": 57.043185,
-    "source": "highland_gazetteer"
+    "geox": -4.28294,
+    "geoy": 57.01928,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (51.0 -> 7.6 km)"
   },
   "highland::laggan::catlodge": {
     "authority": "Highland",
@@ -89155,11 +89165,11 @@
     "authority": "Highland",
     "community": "Park Road",
     "stop": "Park Road",
-    "address": "Park Road, Park Road, Highland",
     "postcode": "",
-    "geox": -4.056796,
-    "geoy": 55.976092,
-    "source": "highland_gazetteer"
+    "geox": -4.96516,
+    "geoy": 56.71254,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (199.3 -> 22.5 km excess)"
   },
   "highland::rhubanaview::rhubanaview": {
     "authority": "Highland",
@@ -89320,13 +89330,13 @@
   },
   "highland::camusnagaul::camusnagaul": {
     "authority": "Highland",
-    "community": "Camus na Gaul",
-    "stop": "Camus na Gaul",
-    "address": "Camus na Gaul, Camus na Gaul, Highland",
+    "community": "Camusnagaul",
+    "stop": "Camusnagaul",
     "postcode": "",
-    "geox": -5.261951,
-    "geoy": 57.850206,
-    "source": "highland_gazetteer"
+    "geox": -5.12386,
+    "geoy": 56.82721,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (223.6 -> 1.7 km excess)"
   },
   "highland::camusnagaul": {
     "authority": "Highland",
@@ -89876,11 +89886,11 @@
     "authority": "Highland",
     "community": "Clachan",
     "stop": "Clachan",
-    "address": "Clachan, Clachan, Highland",
     "postcode": "",
-    "geox": -4.205202,
-    "geoy": 58.527821,
-    "source": "highland_gazetteer"
+    "geox": -5.07164,
+    "geoy": 57.81612,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (92.8 -> 2.9 km)"
   },
   "highland::clachan": {
     "authority": "Highland",
@@ -90026,12 +90036,11 @@
     "authority": "Highland",
     "community": "Midtown",
     "stop": "No. 4",
-    "postcode": "IV27 4YR",
-    "geox": -4.43596,
-    "geoy": 58.51531,
-    "source": "osm_search",
-    "accuracy": "street",
-    "updated_at": "2026-11-22"
+    "postcode": "",
+    "geox": -5.66897,
+    "geoy": 57.80316,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (212.9 -> 0.0 km)"
   },
   "highland::no4": {
     "authority": "Highland",
@@ -90159,11 +90168,11 @@
     "authority": "Highland",
     "community": "Opinan",
     "stop": "Opinan",
-    "address": "Opinan, Opinan, Highland",
     "postcode": "",
-    "geox": -5.782546,
-    "geoy": 57.685416,
-    "source": "highland_gazetteer"
+    "geox": -5.78336,
+    "geoy": 57.68745,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (28.6 -> 1.3 km)"
   },
   "highland::opinan": {
     "authority": "Highland",
@@ -94010,9 +94019,10 @@
     "community": "Glaisdale",
     "stop": "The Robinson Institute",
     "postcode": "",
-    "geox": -0.806284,
-    "geoy": 54.438614,
-    "source": "place_api"
+    "geox": -0.8078,
+    "geoy": 54.44081,
+    "source": "nominatim",
+    "notes": "Restored village centroid (Glaisdale, North Yorkshire, UK)"
   },
   "northyorkshire::therobinsoninstitute": {
     "authority": "North Yorkshire",
@@ -94082,9 +94092,10 @@
     "community": "Weaverthorpe",
     "stop": "opposite the village hall",
     "postcode": "",
-    "geox": -0.519369,
-    "geoy": 54.124538,
-    "source": "place_api"
+    "geox": -0.51181,
+    "geoy": 54.11939,
+    "source": "nominatim",
+    "notes": "Weaverthorpe settlement centroid (North Yorkshire)"
   },
   "northyorkshire::brotherton::nearunitedreformedchurch": {
     "authority": "North Yorkshire",
@@ -102900,11 +102911,11 @@
     "authority": "Stirling",
     "community": "Braeval",
     "stop": "Braeval",
-    "address": "Braeval",
-    "postcode": "FK8 3TU",
-    "geox": -4.6687,
-    "geoy": 56.249163,
-    "source": "stirling.csv"
+    "postcode": "",
+    "geox": -4.35108,
+    "geoy": 56.17636,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (35.3 -> 0.0 km excess)"
   },
   "stirling::aberfoyle::nursery": {
     "authority": "Stirling",
@@ -105370,11 +105381,11 @@
     "authority": "Bedford",
     "community": "Wootton",
     "stop": "Blue Orkids Nursery",
-    "address": "Blue Orkids Nursery, Wootton",
-    "postcode": "NN4 6HE",
-    "geox": -0.883492,
-    "geoy": 52.204538,
-    "source": "bedford.csv"
+    "postcode": "",
+    "geox": -0.53056,
+    "geoy": 52.09605,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (50.5 -> 1.2 km excess)"
   },
   "bedford::stewartby::kilndriveplayground": {
     "authority": "Bedford",
@@ -135535,9 +135546,10 @@
     "community": "East Keal",
     "stop": "Old School",
     "postcode": "",
-    "geox": 0.058597,
-    "geoy": 53.152194,
-    "source": "place_api"
+    "geox": -0.5199,
+    "geoy": 53.45315,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (107.6 -> 10.6 km excess)"
   },
   "lincolnshire::eastkirkby::redlioneastkirkby": {
     "authority": "Lincolnshire",
@@ -137133,11 +137145,11 @@
     "authority": "Highland",
     "community": "Forsinard RSPB",
     "stop": "Forsinard RSPB",
-    "address": "Forsinard RSPB, Forsinard RSPB, Highland",
-    "postcode": "KW13 6YT",
-    "geox": -3.892304,
-    "geoy": 58.450666,
-    "source": "highland_gazetteer"
+    "postcode": "",
+    "geox": -3.90362,
+    "geoy": 58.35469,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (29.3 -> 11.4 km excess)"
   },
   "highland::forsinardrspb": {
     "authority": "Highland",
@@ -137233,11 +137245,11 @@
     "authority": "Highland",
     "community": "West Shinness",
     "stop": "Croft",
-    "address": "Croft, West Shinness, Highland",
     "postcode": "",
-    "geox": -4.210871,
-    "geoy": 57.70267,
-    "source": "highland_gazetteer"
+    "geox": -4.48399,
+    "geoy": 58.09802,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (119.1 -> 30.0 km excess)"
   },
   "highland::westshinness::lodge": {
     "authority": "Highland",
@@ -137403,11 +137415,11 @@
     "authority": "Highland",
     "community": "Talmine 1",
     "stop": "Talmine 1",
-    "address": "Talmine 1, Talmine 1, Highland",
-    "postcode": "KW14 8XP",
-    "geox": -3.305577,
-    "geoy": 58.640941,
-    "source": "highland_gazetteer"
+    "postcode": "",
+    "geox": -4.43395,
+    "geoy": 58.53017,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (127.1 -> 0.0 km)"
   },
   "highland::talmine1": {
     "authority": "Highland",
@@ -137423,11 +137435,11 @@
     "authority": "Highland",
     "community": "Talmine 2",
     "stop": "Talmine 2",
-    "address": "Talmine 2, Talmine 2, Highland",
-    "postcode": "KW14 8XP",
-    "geox": -3.305577,
-    "geoy": 58.640941,
-    "source": "highland_gazetteer"
+    "postcode": "",
+    "geox": -4.43395,
+    "geoy": 58.53017,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (127.1 -> 0.0 km)"
   },
   "highland::talmine2": {
     "authority": "Highland",
@@ -137653,11 +137665,11 @@
     "authority": "Highland",
     "community": "Manse Road",
     "stop": "Manse Road",
-    "address": "Manse Road, Manse Road, Highland",
-    "postcode": "IV28 3XA",
-    "geox": -4.154741,
-    "geoy": 57.987918,
-    "source": "highland_gazetteer"
+    "postcode": "",
+    "geox": -3.3086,
+    "geoy": 58.53225,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (80.2 -> 16.1 km)"
   },
   "highland::kinlochberviegarage::kinlochberviegarage": {
     "authority": "Highland",
@@ -138633,11 +138645,11 @@
     "authority": "Highland",
     "community": "Upper Inverroy",
     "stop": "Upper Inverroy",
-    "address": "Upper Inverroy, Upper Inverroy, Highland",
-    "postcode": "PH19 1AB",
-    "geox": -4.242624,
-    "geoy": 56.938426,
-    "source": "highland_gazetteer"
+    "postcode": "",
+    "geox": -4.86661,
+    "geoy": 56.89467,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (36.7 -> 1.6 km)"
   },
   "highland::upperinverroy": {
     "authority": "Highland",
@@ -139263,11 +139275,11 @@
     "authority": "Highland",
     "community": "Gairlochy Canal Bridge",
     "stop": "Gairlochy Canal Bridge",
-    "address": "Gairlochy Canal Bridge, Gairlochy Canal Bridge, Highland",
     "postcode": "",
-    "geox": -5.690343,
-    "geoy": 57.728012,
-    "source": "highland_gazetteer"
+    "geox": -4.99769,
+    "geoy": 56.91325,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (192.2 -> 1.3 km excess)"
   },
   "highland::gairlochycanalbridge": {
     "authority": "Highland",
@@ -139693,11 +139705,11 @@
     "authority": "Highland",
     "community": "Armadale Pier",
     "stop": "Armadale Pier",
-    "address": "Armadale Pier, Armadale Pier, Highland",
-    "postcode": "KW14 7SA",
-    "geox": -4.085627,
-    "geoy": 58.551196,
-    "source": "highland_gazetteer"
+    "postcode": "",
+    "geox": -5.89574,
+    "geoy": 57.06425,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (394.9 -> 1.0 km excess)"
   },
   "highland::armadalepier": {
     "authority": "Highland",
@@ -140003,11 +140015,11 @@
     "authority": "Highland",
     "community": "The Square",
     "stop": "The Square",
-    "address": "The Square, The Square, Highland",
     "postcode": "",
-    "geox": -5.130459,
-    "geoy": 56.677657,
-    "source": "highland_gazetteer"
+    "geox": -5.64215,
+    "geoy": 57.29252,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (145.9 -> 0.3 km excess)"
   },
   "highland::airdferrycentre::airdferrycentre": {
     "authority": "Highland",
@@ -140683,11 +140695,11 @@
     "authority": "Highland",
     "community": "Gruinard Garage Cottage",
     "stop": "Gruinard Garage Cottage",
-    "address": "Gruinard Garage Cottage, Gruinard Garage Cottage, Highland",
-    "postcode": "IV22 2PA",
-    "geox": -5.299422,
-    "geoy": 57.605462,
-    "source": "highland_gazetteer"
+    "postcode": "",
+    "geox": -5.43992,
+    "geoy": 57.87253,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (30.7 -> 5.2 km)"
   },
   "highland::gruinardgaragecottage": {
     "authority": "Highland",
@@ -141003,11 +141015,11 @@
     "authority": "Highland",
     "community": "Grudie Bridge",
     "stop": "Grudie Bridge",
-    "address": "Grudie Bridge, Grudie Bridge, Highland",
-    "postcode": "PH34 4EU",
-    "geox": -4.913777,
-    "geoy": 56.893765,
-    "source": "highland_gazetteer"
+    "postcode": "",
+    "geox": -4.83099,
+    "geoy": 57.61946,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (154.4 -> 0.1 km excess)"
   },
   "highland::grudiebridge": {
     "authority": "Highland",
@@ -150795,5 +150807,935 @@
     "easting": null,
     "northing": null,
     "updated": "2026-12-10"
+  },
+  "angus::tannadice::mainstreet": {
+    "authority": "Angus",
+    "community": "Tannadice",
+    "stop": "main street",
+    "postcode": "",
+    "geox": -2.85913,
+    "geoy": 56.71245,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (40.0 -> 0.2 km excess)"
+  },
+  "angus::newtyle::churchstreet": {
+    "authority": "Angus",
+    "community": "Newtyle",
+    "stop": "Church Street",
+    "postcode": "",
+    "geox": -3.14428,
+    "geoy": 56.55873,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (65.9 -> 0.3 km excess)"
+  },
+  "carmarthenshire::drefach::brynglasestatecarparknearthepark": {
+    "authority": "Carmarthenshire",
+    "community": "Drefach",
+    "stop": "Bryn Glas Estate car park (near the park)",
+    "postcode": "",
+    "geox": -4.13725,
+    "geoy": 51.79945,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (56.4 -> 0.1 km excess)"
+  },
+  "cheshireeast::marton::oakview": {
+    "authority": "Cheshire East",
+    "community": "Marton",
+    "stop": "Oak View",
+    "postcode": "",
+    "geox": -2.22446,
+    "geoy": 53.21125,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (35.8 -> 0.5 km excess)"
+  },
+  "cheshireeast::willaston::willastonclub": {
+    "authority": "Cheshire East",
+    "community": "Willaston",
+    "stop": "Willaston Club",
+    "postcode": "",
+    "geox": -2.48011,
+    "geoy": 53.06869,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (40.3 -> 6.0 km excess)"
+  },
+  "countydurham::burnhope::stripeheadcottage": {
+    "authority": "County Durham",
+    "community": "Burnhope",
+    "stop": "Stripe Head Cottage",
+    "postcode": "",
+    "geox": -2.33632,
+    "geoy": 54.73261,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (62.4 -> 15.8 km excess)"
+  },
+  "derbyshire::thornsett::mainroad": {
+    "authority": "Derbyshire",
+    "community": "Thornsett",
+    "stop": "Main Road",
+    "postcode": "",
+    "geox": -1.98215,
+    "geoy": 53.37992,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (41.9 -> 1.0 km excess)"
+  },
+  "derbyshire::westhallam::communitycentre": {
+    "authority": "Derbyshire",
+    "community": "West Hallam",
+    "stop": "Community Centre",
+    "postcode": "",
+    "geox": -1.36864,
+    "geoy": 52.97145,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (41.5 -> 0.0 km excess)"
+  },
+  "derbyshire::repton::thesquare": {
+    "authority": "Derbyshire",
+    "community": "Repton",
+    "stop": "The Square",
+    "postcode": "",
+    "geox": -1.54882,
+    "geoy": 52.83955,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (96.6 -> 0.0 km excess)"
+  },
+  "eastayrshire::waterside::waterside": {
+    "authority": "East Ayrshire",
+    "community": "Waterside",
+    "stop": "Waterside",
+    "postcode": "",
+    "geox": -4.40933,
+    "geoy": 55.66287,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (63.3 -> 1.5 km excess)"
+  },
+  "fife::kirktonofbalmerino::kirktonofbalmerino": {
+    "authority": "Fife",
+    "community": "Kirkton of Balmerino",
+    "stop": "Kirkton of Balmerino",
+    "postcode": "",
+    "geox": -3.03565,
+    "geoy": 56.41399,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (45.9 -> 2.6 km excess)"
+  },
+  "fife::letham::thesquare": {
+    "authority": "Fife",
+    "community": "Letham",
+    "stop": "The Square",
+    "postcode": "",
+    "geox": -3.12103,
+    "geoy": 56.31721,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (43.0 -> 4.6 km excess)"
+  },
+  "fife::nqueensferry::brockstreet": {
+    "authority": "Fife",
+    "community": "N. Queensferry",
+    "stop": "Brock Street",
+    "postcode": "",
+    "geox": -3.39734,
+    "geoy": 56.01306,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (49.3 -> 0.0 km excess)"
+  },
+  "fife::stleonards::stleonardsprimaryschool": {
+    "authority": "Fife",
+    "community": "St. Leonards",
+    "stop": "St. Leonards Primary School",
+    "postcode": "",
+    "geox": -3.45034,
+    "geoy": 56.06338,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (46.0 -> 1.4 km excess)"
+  },
+  "highland::aultgrishan::no4": {
+    "authority": "Highland",
+    "community": "Aultgrishan",
+    "stop": "No. 4",
+    "postcode": "",
+    "geox": -5.80112,
+    "geoy": 57.80359,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (220.5 -> 0.0 km excess)"
+  },
+  "kent::tunstall::cromarscorner": {
+    "authority": "Kent",
+    "community": "Tunstall",
+    "stop": "Cromar's Corner",
+    "postcode": "",
+    "geox": 0.72063,
+    "geoy": 51.31902,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (44.5 -> 1.6 km excess)"
+  },
+  "librariesni::kilcooley::thesquare": {
+    "authority": "LibrariesNI",
+    "community": "Kilcooley",
+    "stop": "The Square",
+    "postcode": "",
+    "geox": -5.69672,
+    "geoy": 54.64855,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (135.4 -> 0.2 km excess)"
+  },
+  "lincolnshire::northcotes::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "North Cotes",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": 0.03353,
+    "geoy": 53.48654,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (85.2 -> 0.1 km excess)"
+  },
+  "lincolnshire::marshchapel::school": {
+    "authority": "Lincolnshire",
+    "community": "Marshchapel",
+    "stop": "School",
+    "postcode": "",
+    "geox": 0.04744,
+    "geoy": 53.47234,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (56.7 -> 0.1 km excess)"
+  },
+  "lincolnshire::westkeal::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "West Keal",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": 0.03197,
+    "geoy": 53.14575,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (41.9 -> 1.2 km excess)"
+  },
+  "lincolnshire::stickford::councilhouses": {
+    "authority": "Lincolnshire",
+    "community": "Stickford",
+    "stop": "Council Houses",
+    "postcode": "",
+    "geox": 0.03711,
+    "geoy": 53.11792,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (103.2 -> 6.0 km excess)"
+  },
+  "lincolnshire::chapelstleonards::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Chapel St Leonards",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": 0.33302,
+    "geoy": 53.2247,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (61.8 -> 0.0 km excess)"
+  },
+  "lincolnshire::gaytonlemarsh::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Gayton le Marsh",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": 0.14155,
+    "geoy": 53.3367,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (76.3 -> 1.8 km excess)"
+  },
+  "lincolnshire::northsomercotes::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "North Somercotes",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": 0.14521,
+    "geoy": 53.44517,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (93.2 -> 1.4 km excess)"
+  },
+  "lincolnshire::swaby::churchlane": {
+    "authority": "Lincolnshire",
+    "community": "Swaby",
+    "stop": "Church Lane",
+    "postcode": "",
+    "geox": 0.07876,
+    "geoy": 53.27533,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (95.1 -> 7.3 km excess)"
+  },
+  "lincolnshire::longbennington::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Long Bennington",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -0.75852,
+    "geoy": 52.99444,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (53.4 -> 0.9 km excess)"
+  },
+  "lincolnshire::haddington::councilhouses": {
+    "authority": "Lincolnshire",
+    "community": "Haddington",
+    "stop": "Council Houses",
+    "postcode": "",
+    "geox": -0.63289,
+    "geoy": 53.15668,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (57.0 -> 0.2 km excess)"
+  },
+  "lincolnshire::nortondisney::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Norton Disney",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -0.67453,
+    "geoy": 53.12203,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (38.2 -> 4.6 km excess)"
+  },
+  "lincolnshire::glentworth::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Glentworth",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -0.5795,
+    "geoy": 53.38141,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (48.2 -> 0.1 km excess)"
+  },
+  "lincolnshire::swayfield::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Swayfield",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -0.53239,
+    "geoy": 52.79373,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (86.6 -> 17.8 km excess)"
+  },
+  "lincolnshire::pointon::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Pointon",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -0.34168,
+    "geoy": 52.87128,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (48.9 -> 0.9 km excess)"
+  },
+  "lincolnshire::fleethargate::communitycentre": {
+    "authority": "Lincolnshire",
+    "community": "Fleet Hargate",
+    "stop": "Community Centre",
+    "postcode": "",
+    "geox": 0.06607,
+    "geoy": 52.80336,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (101.2 -> 0.1 km excess)"
+  },
+  "lincolnshire::sibsey::church": {
+    "authority": "Lincolnshire",
+    "community": "Sibsey",
+    "stop": "Church",
+    "postcode": "",
+    "geox": 0.01765,
+    "geoy": 53.03881,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (46.3 -> 0.0 km excess)"
+  },
+  "lincolnshire::littlehumby::villagegreen": {
+    "authority": "Lincolnshire",
+    "community": "Little Humby",
+    "stop": "Village Green",
+    "postcode": "",
+    "geox": -0.46174,
+    "geoy": 53.03703,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (54.9 -> 6.6 km excess)"
+  },
+  "nottinghamshire::elston::preschool": {
+    "authority": "Nottinghamshire",
+    "community": "Elston",
+    "stop": "Pre School",
+    "postcode": "",
+    "geox": -0.86935,
+    "geoy": 53.02466,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (46.2 -> 0.2 km excess)"
+  },
+  "nottinghamshire::southscarle::church": {
+    "authority": "Nottinghamshire",
+    "community": "South Scarle",
+    "stop": "Church",
+    "postcode": "",
+    "geox": -0.73152,
+    "geoy": 53.16644,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (36.5 -> 5.1 km excess)"
+  },
+  "nottinghamshire::elkesley::school": {
+    "authority": "Nottinghamshire",
+    "community": "Elkesley",
+    "stop": "School",
+    "postcode": "",
+    "geox": -0.95452,
+    "geoy": 53.26621,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (71.5 -> 2.6 km excess)"
+  },
+  "nottinghamshire::kneesall::school": {
+    "authority": "Nottinghamshire",
+    "community": "Kneesall",
+    "stop": "School",
+    "postcode": "",
+    "geox": -0.94636,
+    "geoy": 53.17094,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (44.2 -> 0.3 km excess)"
+  },
+  "nottinghamshire::bole::postbox": {
+    "authority": "Nottinghamshire",
+    "community": "Bole",
+    "stop": "Post Box",
+    "postcode": "",
+    "geox": -0.81318,
+    "geoy": 53.3758,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (57.2 -> 0.0 km excess)"
+  },
+  "nottinghamshire::beckingham::school": {
+    "authority": "Nottinghamshire",
+    "community": "Beckingham",
+    "stop": "School",
+    "postcode": "",
+    "geox": -0.82934,
+    "geoy": 53.40174,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (99.8 -> 0.2 km excess)"
+  },
+  "nottinghamshire::southwheatley::school": {
+    "authority": "Nottinghamshire",
+    "community": "South Wheatley",
+    "stop": "School",
+    "postcode": "",
+    "geox": -0.85554,
+    "geoy": 53.36264,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (85.1 -> 0.2 km excess)"
+  },
+  "nottinghamshire::misson::school": {
+    "authority": "Nottinghamshire",
+    "community": "Misson",
+    "stop": "School",
+    "postcode": "",
+    "geox": -0.96344,
+    "geoy": 53.44746,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (110.1 -> 0.0 km excess)"
+  },
+  "nottinghamshire::mattersey::church": {
+    "authority": "Nottinghamshire",
+    "community": "Mattersey",
+    "stop": "Church",
+    "postcode": "",
+    "geox": -0.96294,
+    "geoy": 53.39694,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (93.2 -> 0.1 km excess)"
+  },
+  "nottinghamshire::mattersey::school": {
+    "authority": "Nottinghamshire",
+    "community": "Mattersey",
+    "stop": "School",
+    "postcode": "",
+    "geox": -0.96702,
+    "geoy": 53.39621,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (98.6 -> 0.0 km excess)"
+  },
+  "nottinghamshire::shireoaks::villagehall": {
+    "authority": "Nottinghamshire",
+    "community": "Shireoaks",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -1.17018,
+    "geoy": 53.32207,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (106.7 -> 0.2 km excess)"
+  },
+  "nottinghamshire::ratcliffeonsoar::thegreen": {
+    "authority": "Nottinghamshire",
+    "community": "Ratcliffe-on-Soar",
+    "stop": "The Green",
+    "postcode": "",
+    "geox": -1.26461,
+    "geoy": 52.85531,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (55.8 -> 7.5 km excess)"
+  },
+  "nottinghamshire::brinsley::school": {
+    "authority": "Nottinghamshire",
+    "community": "Brinsley",
+    "stop": "School",
+    "postcode": "",
+    "geox": -1.31471,
+    "geoy": 53.04101,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (58.3 -> 0.0 km excess)"
+  },
+  "orkneyislands::sandwick::sandwickhall": {
+    "authority": "Orkney Islands",
+    "community": "Sandwick",
+    "stop": "Sandwick Hall",
+    "postcode": "",
+    "geox": -3.28701,
+    "geoy": 58.97887,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (67.3 -> 20.5 km excess)"
+  },
+  "pembrokeshire::bwlchygroes::busshelter": {
+    "authority": "Pembrokeshire",
+    "community": "Bwlch y Groes",
+    "stop": "bus shelter",
+    "postcode": "",
+    "geox": -4.56396,
+    "geoy": 51.9945,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (63.7 -> 0.0 km excess)"
+  },
+  "staffordshire::seighford::villagehall": {
+    "authority": "Staffordshire",
+    "community": "Seighford",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -2.18203,
+    "geoy": 52.8235,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (41.1 -> 1.7 km excess)"
+  },
+  "staffordshire::stowe::church": {
+    "authority": "Staffordshire",
+    "community": "Stowe",
+    "stop": "Church",
+    "postcode": "",
+    "geox": -1.81831,
+    "geoy": 52.68316,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (36.5 -> 14.1 km excess)"
+  },
+  "derbyshire::palterton::villagehall": {
+    "authority": "Derbyshire",
+    "community": "Palterton",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -1.28937,
+    "geoy": 53.21217,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (31.0 -> 0.2 km excess)"
+  },
+  "derbyshire::morton::villagehall": {
+    "authority": "Derbyshire",
+    "community": "Morton",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -1.39113,
+    "geoy": 53.13651,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (34.3 -> 1.2 km excess)"
+  },
+  "derbyshire::horsley::churchstreet": {
+    "authority": "Derbyshire",
+    "community": "Horsley",
+    "stop": "Church Street",
+    "postcode": "",
+    "geox": -1.43731,
+    "geoy": 52.9961,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (25.6 -> 1.5 km excess)"
+  },
+  "fife::woodside::woodside": {
+    "authority": "Fife",
+    "community": "Woodside",
+    "stop": "Woodside",
+    "postcode": "",
+    "geox": -2.93367,
+    "geoy": 56.26042,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (28.8 -> 1.4 km excess)"
+  },
+  "fife::gateside::bowerpark": {
+    "authority": "Fife",
+    "community": "Gateside",
+    "stop": "Bower Park",
+    "postcode": "",
+    "geox": -3.32377,
+    "geoy": 56.26639,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (18.8 -> 6.6 km excess)"
+  },
+  "librariesni::mainstcloughey::carpark": {
+    "authority": "LibrariesNI",
+    "community": "Main St, Cloughey",
+    "stop": "Car park",
+    "postcode": "",
+    "geox": -5.46371,
+    "geoy": 54.44113,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (21.9 -> 0.7 km excess)"
+  },
+  "nottinghamshire::eastbridgford::villagehall": {
+    "authority": "Nottinghamshire",
+    "community": "East Bridgford",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -0.96634,
+    "geoy": 52.97975,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (28.1 -> 0.5 km excess)"
+  },
+  "nottinghamshire::rempstone::villagehall": {
+    "authority": "Nottinghamshire",
+    "community": "Rempstone",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -1.14345,
+    "geoy": 52.81373,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (23.4 -> 3.6 km excess)"
+  },
+  "nottinghamshire::aslockton::meadowclose": {
+    "authority": "Nottinghamshire",
+    "community": "Aslockton",
+    "stop": "Meadow Close",
+    "postcode": "",
+    "geox": -0.89241,
+    "geoy": 52.95529,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (34.1 -> 0.0 km excess)"
+  },
+  "nottinghamshire::kingstononsoar::villagehall": {
+    "authority": "Nottinghamshire",
+    "community": "Kingston-on-Soar",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -1.2578,
+    "geoy": 52.84444,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (34.9 -> 2.2 km excess)"
+  },
+  "pembrokeshire::croesgoch::morawel": {
+    "authority": "Pembrokeshire",
+    "community": "Croesgoch",
+    "stop": "Mor-Awel",
+    "postcode": "",
+    "geox": -5.16225,
+    "geoy": 51.9295,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (28.8 -> 0.0 km excess)"
+  },
+  "shetlandislands::broughwhalsay::brough": {
+    "authority": "Shetland Islands",
+    "community": "Brough (Whalsay)",
+    "stop": "Brough",
+    "postcode": "",
+    "geox": -0.99544,
+    "geoy": 60.36494,
+    "source": "nominatim",
+    "notes": "Corridor-bounded repair (29.9 -> 1.6 km excess)"
+  },
+  "cheshireeast::eaton::beechwooddrive": {
+    "authority": "Cheshire East",
+    "community": "Eaton",
+    "stop": "Beechwood Drive",
+    "postcode": "",
+    "geox": -2.19771,
+    "geoy": 53.18812,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (88.8 -> 4.7 km)"
+  },
+  "flintshire::saltneyferry::belmontdrive": {
+    "authority": "Flintshire",
+    "community": "Saltney Ferry",
+    "stop": "Belmont Drive",
+    "postcode": "",
+    "geox": -2.9444,
+    "geoy": 53.17775,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (19.0 -> 0.1 km)"
+  },
+  "flintshire::saltneyferry::flintroadferrylodge": {
+    "authority": "Flintshire",
+    "community": "Saltney Ferry",
+    "stop": "Flint Road, Ferry Lodge",
+    "postcode": "",
+    "geox": -2.94599,
+    "geoy": 53.18045,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (19.0 -> 0.0 km)"
+  },
+  "highland::torrnafaire::torrnafaire": {
+    "authority": "Highland",
+    "community": "Torr-na-Faire",
+    "stop": "Torr-na-Faire",
+    "postcode": "",
+    "geox": -5.77993,
+    "geoy": 56.53456,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (33.4 -> 0.3 km)"
+  },
+  "librariesni::toomebridge::mainstreet": {
+    "authority": "LibrariesNI",
+    "community": "Toomebridge",
+    "stop": "Main Street",
+    "postcode": "",
+    "geox": -6.46006,
+    "geoy": 54.75162,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (37.9 -> 5.1 km)"
+  },
+  "librariesni::bellaghy::mainstreet": {
+    "authority": "LibrariesNI",
+    "community": "Bellaghy",
+    "stop": "Main Street",
+    "postcode": "",
+    "geox": -6.52086,
+    "geoy": 54.80758,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (41.5 -> 4.0 km)"
+  },
+  "librariesni::dervock::mainstreet": {
+    "authority": "LibrariesNI",
+    "community": "Dervock",
+    "stop": "Main Street",
+    "postcode": "",
+    "geox": -6.46847,
+    "geoy": 55.12334,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (80.2 -> 5.7 km)"
+  },
+  "lincolnshire::doningtononbain::postoffice": {
+    "authority": "Lincolnshire",
+    "community": "Donington on Bain",
+    "stop": "Post Office",
+    "postcode": "",
+    "geox": -0.13035,
+    "geoy": 53.32971,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (36.1 -> 4.1 km)"
+  },
+  "lincolnshire::snitterby::schoollane": {
+    "authority": "Lincolnshire",
+    "community": "Snitterby",
+    "stop": "School Lane",
+    "postcode": "",
+    "geox": -0.51756,
+    "geoy": 53.44093,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (95.8 -> 4.1 km)"
+  },
+  "lincolnshire::waddingham::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Waddingham",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -0.51632,
+    "geoy": 53.45279,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (51.6 -> 5.8 km)"
+  },
+  "lincolnshire::greatponton::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Great Ponton",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -0.62615,
+    "geoy": 52.86307,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (43.6 -> 13.6 km)"
+  },
+  "lincolnshire::lutton::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Lutton",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": 0.12333,
+    "geoy": 52.80745,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (52.0 -> 6.9 km)"
+  },
+  "lincolnshire::thurlby::thegreen": {
+    "authority": "Lincolnshire",
+    "community": "Thurlby",
+    "stop": "The Green",
+    "postcode": "",
+    "geox": -0.37982,
+    "geoy": 52.73887,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (42.3 -> 3.5 km)"
+  },
+  "lincolnshire::timberland::churchlane": {
+    "authority": "Lincolnshire",
+    "community": "Timberland",
+    "stop": "Church Lane",
+    "postcode": "",
+    "geox": -0.32717,
+    "geoy": 53.10936,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (52.1 -> 1.7 km)"
+  },
+  "lincolnshire::billingborough::villagehall": {
+    "authority": "Lincolnshire",
+    "community": "Billingborough",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -0.33975,
+    "geoy": 52.89312,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (33.1 -> 7.4 km)"
+  },
+  "northyorkshire::eastcowton::villagehall": {
+    "authority": "North Yorkshire",
+    "community": "East Cowton",
+    "stop": "village hall",
+    "postcode": "",
+    "geox": -1.52407,
+    "geoy": 54.42295,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (52.6 -> 3.1 km)"
+  },
+  "nottinghamshire::normanton::school": {
+    "authority": "Nottinghamshire",
+    "community": "Normanton",
+    "stop": "School",
+    "postcode": "",
+    "geox": -0.81813,
+    "geoy": 53.21485,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (61.4 -> 3.7 km)"
+  },
+  "nottinghamshire::wigsley::postbox": {
+    "authority": "Nottinghamshire",
+    "community": "Wigsley",
+    "stop": "Post box",
+    "postcode": "",
+    "geox": -0.71306,
+    "geoy": 53.22183,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (33.0 -> 0.0 km)"
+  },
+  "nottinghamshire::thorney::church": {
+    "authority": "Nottinghamshire",
+    "community": "Thorney",
+    "stop": "Church",
+    "postcode": "",
+    "geox": -0.71424,
+    "geoy": 53.24584,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (56.6 -> 2.6 km)"
+  },
+  "nottinghamshire::strelleyvillage::thechurch": {
+    "authority": "Nottinghamshire",
+    "community": "Strelley Village",
+    "stop": "The Church",
+    "postcode": "",
+    "geox": -1.23437,
+    "geoy": 52.97136,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (30.6 -> 5.4 km)"
+  },
+  "orkneyislands::birsay::birsaypalace": {
+    "authority": "Orkney Islands",
+    "community": "Birsay",
+    "stop": "Birsay Palace",
+    "postcode": "",
+    "geox": -3.31634,
+    "geoy": 59.12947,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (34.0 -> 5.5 km)"
+  },
+  "orkneyislands::birsay::birsayhall": {
+    "authority": "Orkney Islands",
+    "community": "Birsay",
+    "stop": "Birsay Hall",
+    "postcode": "",
+    "geox": -3.30671,
+    "geoy": 59.11989,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (34.0 -> 4.1 km)"
+  },
+  "pembrokeshire::glanrhydpenrallt::penralltviewpointlayby": {
+    "authority": "Pembrokeshire",
+    "community": "Glanrhyd (Penrallt)",
+    "stop": "Penrallt viewpoint layby",
+    "postcode": "",
+    "geox": -4.7108,
+    "geoy": 52.04775,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (44.0 -> 1.0 km)"
+  },
+  "pembrokeshire::moylegrove::carpark": {
+    "authority": "Pembrokeshire",
+    "community": "Moylegrove",
+    "stop": "car park",
+    "postcode": "",
+    "geox": -4.74773,
+    "geoy": 52.06839,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (44.0 -> 0.1 km)"
+  },
+  "shetlandislands::aith::aithhall": {
+    "authority": "Shetland Islands",
+    "community": "Aith",
+    "stop": "Aith Hall",
+    "postcode": "",
+    "geox": -1.37789,
+    "geoy": 60.2847,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (81.5 -> 11.1 km)"
+  },
+  "shetlandislands::aith::clousta": {
+    "authority": "Shetland Islands",
+    "community": "Aith",
+    "stop": "Clousta",
+    "postcode": "",
+    "geox": -1.37625,
+    "geoy": 60.28433,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (81.5 -> 10.9 km)"
+  },
+  "shetlandislands::burra::bridgeendburra": {
+    "authority": "Shetland Islands",
+    "community": "Burra",
+    "stop": "Bridge End (Burra)",
+    "postcode": "",
+    "geox": -1.32093,
+    "geoy": 60.06869,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (71.2 -> 3.7 km)"
+  },
+  "staffordshire::bradley::villagehall": {
+    "authority": "Staffordshire",
+    "community": "Bradley",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -2.18045,
+    "geoy": 52.76004,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (30.2 -> 0.0 km)"
+  },
+  "staffordshire::haughton::villagehall": {
+    "authority": "Staffordshire",
+    "community": "Haughton",
+    "stop": "Village Hall",
+    "postcode": "",
+    "geox": -2.20307,
+    "geoy": 52.78307,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (30.2 -> 2.1 km)"
+  },
+  "suffolk::marhampark::villagesquare": {
+    "authority": "Suffolk",
+    "community": "Marham Park",
+    "stop": "Village Square",
+    "postcode": "",
+    "geox": 0.69159,
+    "geoy": 52.26559,
+    "source": "nominatim",
+    "notes": "Automated corridor/endpoint repair (26.2 -> 4.4 km)"
   }
 }

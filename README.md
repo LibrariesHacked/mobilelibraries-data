@@ -9,8 +9,8 @@ Open data on UK mobile library stops, timetables, driving routes, location accur
 
 * **Council coverage (210 active authorities):** **59 active services** (**54** `Active Verified` with public timetables, **4** `Active (No Public Timetable)`, **1** `Active - On Demand`), **48** `Discontinued` (with closure years), **103** `No Mobile (Urban/Home Delivery)`.
 * **Stops & routes (54 `Active Verified` services):** **8,275 distinct stop locations** (**8,463 scheduled stops on routes**), **1,298 routes**, **109 vehicles**.
-* **Road network:** **57,637.8 km (35,814.5 miles)** across **7,165 road legs** (**1,125.7 driving hours**; avg **8.04 km / 9.4 min** per leg).
-* **Location accuracy:** **41.5%** high confidence (35.4% exact/council map, 6.2% named place), **42.1%** moderate (postcode centre), **16.4%** low (9.0% street estimate, 7.4% village/town centre).
+* **Road network:** **45,614.5 km (28,343.5 miles)** across **7,165 road legs** (**939.5 driving hours**; avg **6.37 km / 7.9 min** per leg).
+* **Location accuracy:** **42.3%** high confidence (35.4% exact/council map, 7.0% named place), **40.5%** moderate (postcode centre, median `60 m` radius), **17.2%** low (10.0% street estimate, 7.2% village/town centre).
 
 ## How the data is built
 
@@ -50,6 +50,7 @@ python scripts/<council>.py      # Refresh one council
 ## Documentation
 
 * **[UK mobile libraries data briefing](docs/briefing.md)** — Nation totals, closure timeline, accuracy summary, and data limits.
+* **[Data quality, assurance, and AI provenance](docs/assurance.md)** — AI audit trail, plausibility checks, margin of error, and annual FOI tracking.
 * **[Data fields and visit schedules](docs/schema.md)** — 19 columns, unique key, repeat rules, exceptions.
 * **[Location and map coordinates](docs/geocoding.md)** — 5 accuracy tiers, lookup order, manual fixes.
 * **[Driving routes between stops](docs/routing.md)** — Council map lines, OSRM/ORS routing, outputs.

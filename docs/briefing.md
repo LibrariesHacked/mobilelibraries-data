@@ -7,17 +7,17 @@ Summary of UK mobile library provision, routes, location accuracy, and known dat
 * **Active services:** **59** of **210** UK library authorities run a mobile library (**54** with published timetables, **4** active without public timetables, **1** on-demand).
 * **Closed & non-mobile authorities:** **48** have closed a mobile service since 2011; **103** run static branches and/or home delivery only.
 * **Stops & fleet (54 published services):** **8,275** distinct stop locations (**8,463** scheduled route stops), **1,298** routes, and **109** vehicles (~**118** active vans UK-wide including the 5 non-public services).
-* **Road travel:** **57,637.8 km (35,814.5 miles)** across **7,165** road legs (**1,125.7** driving hours; avg **8.04 km / 9.4 min** per leg).
+* **Road travel:** **45,614.5 km (28,343.5 miles)** across **7,165** road legs (**939.5** driving hours; avg **6.37 km / 7.9 min** per leg).
 
 ## Breakdown by nation
 
 | Nation | Authorities | Active (Published) | Active (Other) | Closed | No Mobile | Vans | Distinct stops | Route stops | Road km |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 155 | 35 | 2 | 36 | 82 | 68 | 6,313 | 6,432 | 36,011.0 |
-| Scotland | 32 | 13 | 1 | 8 | 10 | 23 | 1,432 | 1,494 | 18,133.4 |
-| Wales | 22 | 5 | 2 | 4 | 11 | 5 | 246 | 250 | 1,796.8 |
-| Northern Ireland | 1 | 1 | 0 | 0 | 0 | 13 | 284 | 287 | 1,696.7 |
-| **UK total** | **210** | **54** | **5** | **48** | **103** | **109** | **8,275** | **8,463** | **57,637.8** |
+| England | 155 | 35 | 2 | 36 | 82 | 68 | 6,313 | 6,432 | 29,584.9 |
+| Scotland | 32 | 13 | 1 | 8 | 10 | 23 | 1,432 | 1,494 | 13,228.6 |
+| Wales | 22 | 5 | 2 | 4 | 11 | 5 | 246 | 250 | 1,519.8 |
+| Northern Ireland | 1 | 1 | 0 | 0 | 0 | 13 | 284 | 287 | 1,281.4 |
+| **UK total** | **210** | **54** | **5** | **48** | **103** | **109** | **8,275** | **8,463** | **45,614.5** |
 
 ## Service provision over time (2010–2026)
 
@@ -60,21 +60,41 @@ xychart-beta
 | Authority | Distinct stops | Route stops | Vans | Road km |
 | :--- | :--- | :--- | :--- | :--- |
 | Norfolk | 950 | 952 | 3 | 2,143.6 |
-| Suffolk | 487 | 487 | 3 | 2,271.6 |
+| Suffolk | 487 | 487 | 3 | 2,007.4 |
 | Lancashire | 481 | 498 | 5 | 1,145.9 |
-| Highland | 453 | 469 | 5 | 11,704.7 |
-| Nottinghamshire | 398 | 398 | 3 | 3,229.5 |
+| Highland | 453 | 469 | 5 | 7,753.3 |
+| Nottinghamshire | 398 | 398 | 3 | 1,302.1 |
 | Cambridgeshire | 375 | 387 | 1 | 1,449.7 |
-| Wiltshire | 307 | 360 | 3 | 1,977.4 |
-| LibrariesNI | 284 | 287 | 13 | 1,696.7 |
+| Wiltshire | 307 | 360 | 3 | 1,881.1 |
+| LibrariesNI | 284 | 287 | 13 | 1,281.4 |
 
 ## Location accuracy
 
 Every stop is graded in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv) rather than assuming all coordinates are exact:
 
-* **High confidence (`41.5%`, `3,516` stops):** **2,993** exact council GIS or verified pins (`5–10 m`) + **523** matched landmarks (`35 m`).
-* **Moderate confidence (`42.1%`, `3,560` stops):** Postcode centres (`200 m`).
-* **Low confidence (`16.4%`, `1,387` stops):** **760** street estimates (`300–400 m`) + **627** village/town centres (`1,000 m`).
+* **High confidence (`42.3%`, `3,584` stops UK-wide):** **2,993** exact council GIS or verified pins (`5–10 m`) + **591** matched landmarks (`35 m`).
+* **Moderate confidence (`40.5%`, `3,426` stops):** Published postcode centres (Voronoi half-neighbour radius `25–1,500 m`, median `60 m`).
+* **Low confidence (`17.2%`, `1,453` stops):** **846** street estimates (`300–400 m`) + **607** village/town centres (`1,000 m`).
+
+### Location accuracy by nation
+
+| Nation | Stops | Exact | Landmark | High total | Moderate (Postcode) | Street | Community | Low total |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| England | 6,432 | 2,724 (42.4%) | 388 (6.0%) | **48.4%** (3,112) | 33.0% (2,122) | 623 | 575 | 18.6% (1,198) |
+| Scotland | 1,494 | 245 (16.4%) | 181 (12.1%) | **28.5%** (426) | 56.8% (849) | 188 | 31 | 14.7% (219) |
+| Wales | 250 | 1 (0.4%) | 21 (8.4%) | **8.8%** (22) | 78.8% (197) | 31 | 0 | 12.4% (31) |
+| Northern Ireland | 287 | 23 (8.0%) | 1 (0.3%) | **8.4%** (24) | 89.9% (258) | 4 | 1 | 1.7% (5) |
+| **UK total** | **8,463** | **2,993 (35.4%)** | **591 (7.0%)** | **42.3% (3,584)** | **40.5% (3,426)** | **846** | **607** | **17.2% (1,453)** |
+
+### Routing & timetable plausibility by nation
+
+| Nation | Total flags | Travel-time mismatches | Detour reversals | Non-exact flagged | Share of stops |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| England | 208 | 67 | 141 | 143 | 2.2% |
+| Scotland | 144 | 66 | 78 | 116 | 7.8% |
+| Wales | 12 | 5 | 7 | 12 | 4.8% |
+| Northern Ireland | 8 | 2 | 6 | 8 | 2.8% |
+| **UK total** | **372** | **140** | **232** | **279** | **3.3%** |
 
 ## Data gaps & limits
 
