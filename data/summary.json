@@ -1,18 +1,20 @@
 {
-  "generated_at": "2026-12-15T00:10:40.242224+00:00",
+  "generated_at": "2026-12-17T07:07:09.434278+00:00",
   "national_totals": {
     "authorities_with_mobile_service": 54,
-    "active_vehicles": 109,
-    "routes": 1298,
-    "stops": 8463,
-    "distinct_stop_locations": 8275,
-    "trips": 7165,
-    "distance_km": 45614.5,
-    "distance_miles": 28343.5,
-    "duration_hours": 939.5,
-    "average_trip_distance_km": 6.37,
-    "average_trip_distance_miles": 3.96,
-    "average_trip_duration_minutes": 7.9
+    "active_vehicles": 108,
+    "routes": 1301,
+    "stops": 8461,
+    "distinct_stop_locations": 8274,
+    "trips": 7153,
+    "distance_km": 43225.5,
+    "distance_miles": 26859.1,
+    "duration_hours": 905.2,
+    "legs_over_50km": 66,
+    "distance_km_in_legs_over_50km": 5444.5,
+    "average_trip_distance_km": 6.04,
+    "average_trip_distance_miles": 3.75,
+    "average_trip_duration_minutes": 7.6
   },
   "service_coverage": {
     "total_active_library_authorities": 210,
@@ -30,111 +32,123 @@
   },
   "coordinate_accuracy": {
     "exact": {
-      "count": 2993,
-      "percentage": 35.4
+      "count": 2874,
+      "percentage": 34.0
     },
     "landmark": {
-      "count": 591,
+      "count": 595,
       "percentage": 7.0
     },
     "postcode": {
-      "count": 3426,
-      "percentage": 40.5
+      "count": 3219,
+      "percentage": 38.0
     },
     "street": {
-      "count": 846,
-      "percentage": 10.0
+      "count": 911,
+      "percentage": 10.8
     },
     "community": {
-      "count": 607,
-      "percentage": 7.2
+      "count": 855,
+      "percentage": 10.1
+    },
+    "unlocated": {
+      "count": 7,
+      "percentage": 0.1
     },
     "high_confidence_total": {
-      "count": 3584,
-      "percentage": 42.3
+      "count": 3469,
+      "percentage": 41.0
     },
     "moderate_confidence_total": {
-      "count": 3426,
-      "percentage": 40.5
+      "count": 3219,
+      "percentage": 38.0
     },
     "low_confidence_total": {
-      "count": 1453,
-      "percentage": 17.2
+      "count": 1766,
+      "percentage": 20.9
     },
     "postcode_radius_stats_m": {
-      "median": 60,
+      "median": 62,
       "min": 25,
       "max": 1500
     },
     "by_nation": {
       "England": {
-        "stops": 6432,
+        "stops": 6431,
         "exact": {
-          "count": 2724,
-          "percentage": 42.4
+          "count": 2607,
+          "percentage": 40.5
         },
         "landmark": {
-          "count": 388,
-          "percentage": 6.0
+          "count": 406,
+          "percentage": 6.3
         },
         "postcode": {
-          "count": 2122,
-          "percentage": 33.0
+          "count": 2108,
+          "percentage": 32.8
         },
         "street": {
-          "count": 623,
-          "percentage": 9.7
+          "count": 689,
+          "percentage": 10.7
         },
         "community": {
-          "count": 575,
-          "percentage": 8.9
+          "count": 621,
+          "percentage": 9.7
+        },
+        "unlocated": {
+          "count": 0,
+          "percentage": 0.0
         },
         "high_confidence_total": {
-          "count": 3112,
-          "percentage": 48.4
+          "count": 3013,
+          "percentage": 46.9
         },
         "moderate_confidence_total": {
-          "count": 2122,
-          "percentage": 33.0
+          "count": 2108,
+          "percentage": 32.8
         },
         "low_confidence_total": {
-          "count": 1198,
-          "percentage": 18.6
+          "count": 1310,
+          "percentage": 20.4
         }
       },
       "Scotland": {
-        "stops": 1494,
+        "stops": 1493,
         "exact": {
-          "count": 245,
-          "percentage": 16.4
+          "count": 243,
+          "percentage": 16.3
         },
         "landmark": {
-          "count": 181,
-          "percentage": 12.1
+          "count": 167,
+          "percentage": 11.2
         },
         "postcode": {
-          "count": 849,
-          "percentage": 56.8
+          "count": 688,
+          "percentage": 46.1
         },
         "street": {
-          "count": 188,
-          "percentage": 12.6
+          "count": 187,
+          "percentage": 12.5
         },
         "community": {
-          "count": 31,
-          "percentage": 2.1
+          "count": 201,
+          "percentage": 13.5
+        },
+        "unlocated": {
+          "count": 7,
+          "percentage": 0.5
         },
         "high_confidence_total": {
-          "count": 426,
-          "percentage": 28.5
+          "count": 410,
+          "percentage": 27.5
         },
         "moderate_confidence_total": {
-          "count": 849,
-          "percentage": 56.8
+          "count": 688,
+          "percentage": 46.1
         },
         "low_confidence_total": {
-          "count": 219,
-          "percentage": 14.7
+          "count": 388,
+          "percentage": 26.0
         }
       },
       "Wales": {
@@ -148,14 +162,18 @@
           "percentage": 8.4
         },
         "postcode": {
-          "count": 197,
-          "percentage": 78.8
+          "count": 180,
+          "percentage": 72.0
         },
         "street": {
           "count": 31,
           "percentage": 12.4
         },
         "community": {
+          "count": 17,
+          "percentage": 6.8
+        },
+        "unlocated": {
           "count": 0,
           "percentage": 0.0
         },
@@ -164,12 +182,12 @@
           "percentage": 8.8
         },
         "moderate_confidence_total": {
-          "count": 197,
-          "percentage": 78.8
+          "count": 180,
+          "percentage": 72.0
         },
         "low_confidence_total": {
-          "count": 31,
-          "percentage": 12.4
+          "count": 48,
+          "percentage": 19.2
         }
       },
       "Northern Ireland": {
@@ -183,61 +201,75 @@
           "percentage": 0.3
         },
         "postcode": {
-          "count": 258,
-          "percentage": 89.9
+          "count": 243,
+          "percentage": 84.7
         },
         "street": {
           "count": 4,
           "percentage": 1.4
         },
         "community": {
-          "count": 1,
-          "percentage": 0.3
+          "count": 16,
+          "percentage": 5.6
+        },
+        "unlocated": {
+          "count": 0,
+          "percentage": 0.0
         },
         "high_confidence_total": {
           "count": 24,
           "percentage": 8.4
         },
         "moderate_confidence_total": {
-          "count": 258,
-          "percentage": 89.9
+          "count": 243,
+          "percentage": 84.7
         },
         "low_confidence_total": {
-          "count": 5,
-          "percentage": 1.7
+          "count": 20,
+          "percentage": 7.0
         }
       }
     }
   },
   "plausibility_audit": {
-    "total_flags": 372,
-    "travel_time_mismatch": 140,
-    "route_detour_reversal": 232,
-    "non_exact_flagged": 279,
+    "total_flags": 441,
+    "travel_time_mismatch": 128,
+    "route_detour_reversal": 222,
+    "postcode_coordinate_mismatch": 25,
+    "long_leg": 66,
+    "non_exact_flagged": 325,
     "by_nation": {
       "England": {
-        "total_flags": 208,
-        "travel_time_mismatch": 67,
-        "route_detour_reversal": 141,
-        "non_exact_flagged": 143
+        "total_flags": 230,
+        "travel_time_mismatch": 62,
+        "route_detour_reversal": 138,
+        "postcode_coordinate_mismatch": 4,
+        "long_leg": 26,
+        "non_exact_flagged": 162
       },
       "Scotland": {
-        "total_flags": 144,
-        "travel_time_mismatch": 66,
-        "route_detour_reversal": 78,
-        "non_exact_flagged": 116
+        "total_flags": 192,
+        "travel_time_mismatch": 61,
+        "route_detour_reversal": 75,
+        "postcode_coordinate_mismatch": 21,
+        "long_leg": 35,
+        "non_exact_flagged": 144
       },
       "Wales": {
-        "total_flags": 12,
-        "travel_time_mismatch": 5,
-        "route_detour_reversal": 7,
-        "non_exact_flagged": 12
+        "total_flags": 7,
+        "travel_time_mismatch": 3,
+        "route_detour_reversal": 3,
+        "postcode_coordinate_mismatch": 0,
+        "long_leg": 1,
+        "non_exact_flagged": 7
       },
       "Northern Ireland": {
-        "total_flags": 8,
+        "total_flags": 12,
         "travel_time_mismatch": 2,
         "route_detour_reversal": 6,
-        "non_exact_flagged": 8
+        "postcode_coordinate_mismatch": 0,
+        "long_leg": 4,
+        "non_exact_flagged": 12
       }
     }
   },
@@ -259,7 +291,8 @@
         "landmark": 17,
         "postcode": 35,
         "street": 29,
-        "community": 26
+        "community": 26,
+        "unlocated": 0
       }
     },
     {
@@ -279,7 +312,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -297,9 +331,10 @@
       "accuracy": {
         "exact": 1,
         "landmark": 15,
-        "postcode": 73,
+        "postcode": 56,
         "street": 25,
-        "community": 0
+        "community": 17,
+        "unlocated": 0
       }
     },
     {
@@ -319,7 +354,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 23
+        "community": 23,
+        "unlocated": 0
       }
     },
     {
@@ -339,7 +375,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -357,9 +394,10 @@
       "accuracy": {
         "exact": 0,
         "landmark": 6,
-        "postcode": 50,
+        "postcode": 43,
         "street": 1,
-        "community": 0
+        "community": 7,
+        "unlocated": 0
       }
     },
     {
@@ -377,9 +415,10 @@
       "accuracy": {
         "exact": 7,
         "landmark": 16,
-        "postcode": 49,
+        "postcode": 48,
         "street": 20,
-        "community": 0
+        "community": 1,
+        "unlocated": 0
       }
     },
     {
@@ -399,7 +438,8 @@
         "landmark": 0,
         "postcode": 72,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -408,18 +448,19 @@
       "dataset_slug": "edinburgh",
       "vehicles": 1,
       "routes": 5,
-      "stops": 40,
-      "distinct_stop_locations": 40,
-      "trips": 35,
-      "distance_km": 113.5,
-      "distance_miles": 70.5,
-      "duration_hours": 3.6,
+      "stops": 39,
+      "distinct_stop_locations": 39,
+      "trips": 34,
+      "distance_km": 111.8,
+      "distance_miles": 69.5,
+      "duration_hours": 3.5,
       "accuracy": {
-        "exact": 40,
+        "exact": 38,
         "landmark": 0,
-        "postcode": 0,
+        "postcode": 1,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -439,7 +480,8 @@
         "landmark": 0,
         "postcode": 24,
         "street": 2,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -459,7 +501,8 @@
         "landmark": 22,
         "postcode": 4,
         "street": 26,
-        "community": 73
+        "community": 73,
+        "unlocated": 0
       }
     },
     {
@@ -479,7 +522,8 @@
         "landmark": 9,
         "postcode": 66,
         "street": 10,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -499,7 +543,8 @@
         "landmark": 39,
         "postcode": 8,
         "street": 82,
-        "community": 44
+        "community": 44,
+        "unlocated": 0
       }
     },
     {
@@ -517,9 +562,10 @@
       "accuracy": {
         "exact": 0,
         "landmark": 4,
-        "postcode": 60,
+        "postcode": 41,
         "street": 29,
-        "community": 0
+        "community": 19,
+        "unlocated": 0
       }
     },
     {
@@ -539,7 +585,8 @@
         "landmark": 1,
         "postcode": 144,
         "street": 5,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -559,7 +606,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -579,7 +627,8 @@
         "landmark": 28,
         "postcode": 50,
         "street": 41,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -587,19 +636,20 @@
       "local_authority_code": "W06000005",
       "dataset_slug": "flintshire",
       "vehicles": 1,
-      "routes": 7,
+      "routes": 8,
       "stops": 45,
       "distinct_stop_locations": 45,
-      "trips": 38,
-      "distance_km": 312.2,
-      "distance_miles": 194.0,
-      "duration_hours": 6.4,
+      "trips": 37,
+      "distance_km": 255.6,
+      "distance_miles": 158.8,
+      "duration_hours": 5.4,
       "accuracy": {
         "exact": 0,
         "landmark": 4,
         "postcode": 33,
         "street": 8,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -610,16 +660,17 @@
       "routes": 52,
       "stops": 469,
       "distinct_stop_locations": 453,
-      "trips": 417,
-      "distance_km": 7753.3,
-      "distance_miles": 4817.7,
-      "duration_hours": 119.2,
+      "trips": 410,
+      "distance_km": 6059.3,
+      "distance_miles": 3765.1,
+      "duration_hours": 94.6,
       "accuracy": {
         "exact": 0,
-        "landmark": 96,
-        "postcode": 311,
-        "street": 59,
-        "community": 3
+        "landmark": 82,
+        "postcode": 244,
+        "street": 58,
+        "community": 78,
+        "unlocated": 7
       }
     },
     {
@@ -639,7 +690,8 @@
         "landmark": 0,
         "postcode": 39,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -659,7 +711,8 @@
         "landmark": 0,
         "postcode": 272,
         "street": 1,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -679,7 +732,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -699,7 +753,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 13,
-        "community": 22
+        "community": 22,
+        "unlocated": 0
       }
     },
     {
@@ -719,7 +774,8 @@
         "landmark": 45,
         "postcode": 96,
         "street": 101,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -737,9 +793,10 @@
       "accuracy": {
         "exact": 23,
         "landmark": 1,
-        "postcode": 258,
+        "postcode": 243,
         "street": 4,
-        "community": 1
+        "community": 16,
+        "unlocated": 0
       }
     },
     {
@@ -756,10 +813,11 @@
       "duration_hours": 36.8,
       "accuracy": {
         "exact": 11,
-        "landmark": 47,
-        "postcode": 30,
-        "street": 60,
-        "community": 55
+        "landmark": 46,
+        "postcode": 4,
+        "street": 59,
+        "community": 83,
+        "unlocated": 0
       }
     },
     {
@@ -779,7 +837,8 @@
         "landmark": 3,
         "postcode": 9,
         "street": 3,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -797,9 +856,10 @@
       "accuracy": {
         "exact": 0,
         "landmark": 2,
-        "postcode": 49,
+        "postcode": 39,
         "street": 12,
-        "community": 0
+        "community": 10,
+        "unlocated": 0
       }
     },
     {
@@ -815,11 +875,12 @@
       "distance_miles": 1332.0,
       "duration_hours": 47.4,
       "accuracy": {
-        "exact": 952,
+        "exact": 951,
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 0
+        "community": 1,
+        "unlocated": 0
       }
     },
     {
@@ -835,11 +896,12 @@
       "distance_miles": 252.9,
       "duration_hours": 10.7,
       "accuracy": {
-        "exact": 147,
-        "landmark": 0,
+        "exact": 62,
+        "landmark": 19,
         "postcode": 0,
-        "street": 0,
-        "community": 0
+        "street": 66,
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -847,19 +909,20 @@
       "local_authority_code": "E06000024",
       "dataset_slug": "north_somerset",
       "vehicles": 1,
-      "routes": 8,
+      "routes": 10,
       "stops": 35,
       "distinct_stop_locations": 28,
-      "trips": 27,
-      "distance_km": 161.7,
-      "distance_miles": 100.5,
-      "duration_hours": 4.2,
+      "trips": 25,
+      "distance_km": 149.4,
+      "distance_miles": 92.8,
+      "duration_hours": 3.8,
       "accuracy": {
         "exact": 0,
         "landmark": 20,
         "postcode": 5,
         "street": 6,
-        "community": 4
+        "community": 4,
+        "unlocated": 0
       }
     },
     {
@@ -868,18 +931,19 @@
       "dataset_slug": "north_yorkshire",
       "vehicles": 1,
       "routes": 16,
-      "stops": 42,
+      "stops": 41,
       "distinct_stop_locations": 41,
-      "trips": 26,
-      "distance_km": 1360.4,
-      "distance_miles": 845.3,
-      "duration_hours": 20.1,
+      "trips": 25,
+      "distance_km": 735.8,
+      "distance_miles": 457.2,
+      "duration_hours": 11.7,
       "accuracy": {
         "exact": 3,
         "landmark": 4,
-        "postcode": 7,
+        "postcode": 8,
         "street": 6,
-        "community": 22
+        "community": 20,
+        "unlocated": 0
       }
     },
     {
@@ -899,7 +963,8 @@
         "landmark": 0,
         "postcode": 215,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -917,9 +982,10 @@
       "accuracy": {
         "exact": 5,
         "landmark": 52,
-        "postcode": 8,
+        "postcode": 7,
         "street": 138,
-        "community": 195
+        "community": 196,
+        "unlocated": 0
       }
     },
     {
@@ -937,9 +1003,10 @@
       "accuracy": {
         "exact": 0,
         "landmark": 12,
-        "postcode": 44,
+        "postcode": 19,
         "street": 5,
-        "community": 2
+        "community": 27,
+        "unlocated": 0
       }
     },
     {
@@ -959,7 +1026,8 @@
         "landmark": 9,
         "postcode": 41,
         "street": 8,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -979,7 +1047,8 @@
         "landmark": 7,
         "postcode": 103,
         "street": 11,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -999,7 +1068,8 @@
         "landmark": 1,
         "postcode": 0,
         "street": 0,
-        "community": 88
+        "community": 88,
+        "unlocated": 0
       }
     },
     {
@@ -1015,18 +1085,19 @@
       "distance_miles": 8.0,
       "duration_hours": 0.3,
       "accuracy": {
-        "exact": 9,
+        "exact": 8,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 0
+        "street": 1,
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
       "local_authority": "Shetland Islands",
       "local_authority_code": "S12000027",
       "dataset_slug": "shetland_islands",
-      "vehicles": 2,
+      "vehicles": 1,
       "routes": 13,
       "stops": 61,
       "distinct_stop_locations": 61,
@@ -1037,9 +1108,10 @@
       "accuracy": {
         "exact": 0,
         "landmark": 14,
-        "postcode": 39,
+        "postcode": 34,
         "street": 8,
-        "community": 0
+        "community": 5,
+        "unlocated": 0
       }
     },
     {
@@ -1059,7 +1131,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -1079,7 +1152,8 @@
         "landmark": 0,
         "postcode": 107,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -1097,9 +1171,10 @@
       "accuracy": {
         "exact": 0,
         "landmark": 0,
-        "postcode": 86,
+        "postcode": 53,
         "street": 0,
-        "community": 0
+        "community": 33,
+        "unlocated": 0
       }
     },
     {
@@ -1119,7 +1194,8 @@
         "landmark": 23,
         "postcode": 5,
         "street": 9,
-        "community": 18
+        "community": 18,
+        "unlocated": 0
       }
     },
     {
@@ -1139,7 +1215,8 @@
         "landmark": 0,
         "postcode": 60,
         "street": 1,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -1159,7 +1236,8 @@
         "landmark": 2,
         "postcode": 39,
         "street": 11,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -1179,7 +1257,8 @@
         "landmark": 2,
         "postcode": 482,
         "street": 3,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -1199,7 +1278,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -1219,7 +1299,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 31
+        "community": 31,
+        "unlocated": 0
       }
     },
     {
@@ -1239,7 +1320,8 @@
         "landmark": 41,
         "postcode": 147,
         "street": 50,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -1257,9 +1339,10 @@
       "accuracy": {
         "exact": 0,
         "landmark": 0,
-        "postcode": 52,
+        "postcode": 39,
         "street": 2,
-        "community": 0
+        "community": 13,
+        "unlocated": 0
       }
     },
     {
@@ -1279,7 +1362,8 @@
         "landmark": 49,
         "postcode": 254,
         "street": 57,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -1299,7 +1383,8 @@
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     },
     {
@@ -1315,11 +1400,12 @@
       "distance_miles": 81.1,
       "duration_hours": 2.9,
       "accuracy": {
-        "exact": 33,
+        "exact": 3,
         "landmark": 0,
-        "postcode": 0,
+        "postcode": 30,
         "street": 0,
-        "community": 0
+        "community": 0,
+        "unlocated": 0
       }
     }
   ]

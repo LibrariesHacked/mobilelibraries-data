@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 from _common import create_mobile_library_file
 from geocoder import Geocoder
+from start_dates import first_visit_date
 
 HTML_DIR = Path(__file__).resolve().parent.parent / 'raw' / 'staffordshire' / '2026-11-18' / 'routes'
 LOCAL_AUTHORITY = 'Staffordshire'
@@ -100,7 +101,7 @@ def run():
                 'Arrival': arr,
                 'Departure': dep,
                 'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
-                'Start': '2026-01-05',
+                'Start': first_visit_date('2026-01-05', day_name, 'FREQ=WEEKLY;INTERVAL=2', route_name),
                 'End': '',
                 'Exceptions': '',
                 'Timetable': f"{BASE_URL}/{slug}"

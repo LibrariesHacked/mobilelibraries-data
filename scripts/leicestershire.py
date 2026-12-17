@@ -9,6 +9,7 @@ from pathlib import Path
 import pdfplumber
 
 from _common import create_mobile_library_file
+from start_dates import first_visit_date
 
 RAW_DIR = Path(__file__).resolve().parent.parent / 'raw' / 'leicestershire'
 DATA_DATE = '2026-11-18'
@@ -139,7 +140,7 @@ def run():
                                 'Arrival': arr_fmt,
                                 'Departure': dep_fmt,
                                 'Frequency': 'FREQ=WEEKLY;INTERVAL=3',
-                                'Start': start_date,
+                                'Start': first_visit_date(start_date, day_str, 'FREQ=WEEKLY;INTERVAL=3', route_str),
                                 'End': '',
                                 'Exceptions': '',
                                 'Timetable': timetable_url

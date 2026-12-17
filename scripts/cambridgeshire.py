@@ -15,6 +15,7 @@ from pathlib import Path
 
 from _common import create_mobile_library_file, normalise_postcode
 from geocoder import Geocoder
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = 'Cambridgeshire'
 AUTHORITY_CODE = 'E10000003'
@@ -221,7 +222,7 @@ def parse_cambridgeshire_items(items):
             'Arrival': arr,
             'Departure': dep,
             'Frequency': frequency,
-            'Start': '2026-01-01',
+            'Start': first_visit_date('2026-01-01', day, frequency, route_name),
             'End': '',
             'Exceptions': '',
             'Timetable': BASE_URL

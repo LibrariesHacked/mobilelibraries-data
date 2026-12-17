@@ -14,6 +14,7 @@ import time
 import urllib.request
 from datetime import datetime
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = "North Lincolnshire"
 AUTHORITY_CODE = "E06000013"
@@ -84,6 +85,8 @@ def run():
             # Rate-limit requests to postcodes.io
             time.sleep(0.05)
 
+        frequency = f"FREQ=WEEKLY;INTERVAL={freq}"
+
         # Stop Type
         stop_type = "Public"
         if "school" in stop_name.lower() or "nursery" in stop_name.lower():
@@ -104,8 +107,8 @@ def run():
             "Type": stop_type,
             "Arrival": arr,
             "Departure": dep,
-            "Frequency": (f"FREQ=WEEKLY;INTERVAL={freq}" if str(freq).isdigit() else freq),
-            "Start": "2026-01-05",
+            "Frequency": frequency,
+            "Start": first_visit_date('2026-01-05', day, frequency, route_name),
             "End": "",
             "Exceptions": '',
             "Timetable": BASE_TIMETABLE_URL

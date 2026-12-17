@@ -15,6 +15,7 @@ import csv
 import urllib.request
 from datetime import datetime
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = "Norfolk"
 AUTHORITY_CODE = "E10000020"
@@ -156,7 +157,7 @@ def run():
             "Arrival": arr,
             "Departure": dep,
             "Frequency": "FREQ=WEEKLY;INTERVAL=4",
-            "Start": "2026-01-05",
+            "Start": first_visit_date('2026-01-05', day, "FREQ=WEEKLY;INTERVAL=4", route_name),
             "End": "",
             "Exceptions": '',
             "Timetable": timetable_url

@@ -13,6 +13,7 @@ import json
 from datetime import datetime
 from frictionless import Resource
 
+from start_dates import first_visit_date
 from _common import (
     create_mobile_library_file,
     batch_lookup_postcodes,
@@ -171,7 +172,7 @@ def run():
             "Arrival": arr,
             "Departure": dep,
             "Frequency": "FREQ=WEEKLY;INTERVAL=3",
-            "Start": "2026-01-05",
+            "Start": first_visit_date('2026-01-05', day, "FREQ=WEEKLY;INTERVAL=3", route_name),
             "End": "",
             "Exceptions": "",
             "Timetable": SOURCE_URL

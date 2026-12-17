@@ -17,6 +17,8 @@ from pathlib import Path
 
 from frictionless import Package
 
+from start_dates import start_issue
+
 RRULE_RE = re.compile(
     r"^FREQ=(WEEKLY;INTERVAL=[1-9][0-9]*|MONTHLY;BYDAY=[1-5](MO|TU|WE|TH|FR|SA|SU)(,[1-5](MO|TU|WE|TH|FR|SA|SU))*)$"
 )
@@ -124,6 +126,7 @@ def main() -> int:
     time_issues = 0
     newline_issues = 0
     syntax_issues = 0
+    start_issues = 0
 
     for csv_file in csv_files:
         if (
@@ -169,6 +172,13 @@ def main() -> int:
                     time_issues += 1
                     if time_issues <= 3:
                         print(f"  [Time Warning] {csv_file.name}:{i} ({row.get('Stop')}) Arrival ({arr_str}) > Departure ({dep_str})")
+
+                if start_str:
+                    problem = start_issue({"start": start_str, "day": (row.get("day") or row.get("Day", "")).strip(), "frequency": freq_str})
+                    if problem:
+                        start_issues += 1
+                        if start_issues <= 3:
+                            print(f"  [Start Warning] {csv_file.name}:{i} ({row.get('Stop')}) {problem}")
 
                 if start_str and end_str and start_str > end_str:
                     time_issues += 1
@@ -251,6 +261,12 @@ def main() -> int:
         errors += 1
     else:
         print(f"✓ All stops have valid chronologically ordered times (Arrival <= Departure).")
+
+    if start_issues > 0:
+        print(f"❌ Found {start_issues} rows whose start date is not the first visit date for day/frequency (scrapers must assign it with start_dates.first_visit_date).")
+        errors += 1
+    else:
+        print("✓ All start dates fall on the stop's day (or nth weekday), so frequency expands to real visit dates.")
 
     if newline_issues > 0:
         print(f"❌ Found {newline_issues} embedded newline errors.")

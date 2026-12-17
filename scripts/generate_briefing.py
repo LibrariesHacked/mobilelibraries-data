@@ -209,9 +209,10 @@ def generate_briefing():
         '',
         'Every stop is graded in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv) rather than assuming all coordinates are exact:',
         '',
-        f"* **High confidence (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stops UK-wide):** **{acc['exact']['count']:,}** exact council GIS or verified pins (`5–10 m`) + **{acc['landmark']['count']:,}** matched landmarks (`35 m`).",
+        f"* **High confidence (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stops UK-wide):** **{acc['exact']['count']:,}** exact stops traced to council map data or verified pins (`5–10 m`) + **{acc['landmark']['count']:,}** matched landmarks (`35 m`).",
         f"* **Moderate confidence (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` stops):** Published postcode centres (Voronoi half-neighbour radius `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`).",
-        f"* **Low confidence (`{acc['low_confidence_total']['percentage']}%`, `{acc['low_confidence_total']['count']:,}` stops):** **{acc['street']['count']:,}** street estimates (`300–400 m`) + **{acc['community']['count']:,}** village/town centres (`1,000 m`).",
+        f"* **Low confidence (`{acc['low_confidence_total']['percentage']}%`, `{acc['low_confidence_total']['count']:,}` stops):** **{acc['street']['count']:,}** street estimates (`300–400 m`) + **{acc['community']['count']:,}** village/town centres or shared fallback points (`1,000–10,000 m`).",
+        f"* **Not located (`{acc['unlocated']['percentage']}%`, `{acc['unlocated']['count']:,}` stops):** home visits and stops with no published location are listed without coordinates.",
         '',
         '### Location accuracy by nation',
         '',
@@ -243,8 +244,8 @@ def generate_briefing():
         '',
         '### Routing & timetable plausibility by nation',
         '',
-        '| Nation | Total flags | Travel-time mismatches | Detour reversals | Non-exact flagged | Share of stops |',
-        '| :--- | :--- | :--- | :--- | :--- | :--- |',
+        '| Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flagged | Share of stops |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
     ])
 
     plaus = summary.get('plausibility_audit', {})
@@ -256,14 +257,16 @@ def generate_briefing():
         pct_ne = round(ne / st_tot * 100, 1) if st_tot else 0.0
         lines.append(
             f"| {nat} | {pn.get('total_flags', 0):,} | {pn.get('travel_time_mismatch', 0):,} | "
-            f"{pn.get('route_detour_reversal', 0):,} | {ne:,} | {pct_ne}% |"
+            f"{pn.get('route_detour_reversal', 0):,} | {pn.get('postcode_coordinate_mismatch', 0):,} | "
+            f"{pn.get('long_leg', 0):,} | {ne:,} | {pct_ne}% |"
         )
 
     uk_ne = plaus.get('non_exact_flagged', 0)
     uk_pct_ne = round(uk_ne / nt['stops'] * 100, 1) if nt['stops'] else 0.0
     lines.extend([
         f"| **UK total** | **{plaus.get('total_flags', 0):,}** | **{plaus.get('travel_time_mismatch', 0):,}** | "
-        f"**{plaus.get('route_detour_reversal', 0):,}** | **{uk_ne:,}** | **{uk_pct_ne}%** |",
+        f"**{plaus.get('route_detour_reversal', 0):,}** | **{plaus.get('postcode_coordinate_mismatch', 0):,}** | "
+        f"**{plaus.get('long_leg', 0):,}** | **{uk_ne:,}** | **{uk_pct_ne}%** |",
         '',
         '## Data gaps & limits',
         '',

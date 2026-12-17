@@ -10,6 +10,7 @@ from datetime import datetime
 import bs4
 
 import _common as c
+from start_dates import first_visit_date
 
 AUTHORITY, CODE, SLUG = 'Neath Port Talbot', 'W06000012', 'neath_port_talbot'
 INDEX_URL = 'https://www.npt.gov.uk/libraries/library-delivery-service/mobile-library-service/'
@@ -76,7 +77,7 @@ def main():
                 'GeoX': lng, 'GeoY': lat, 'Day': day, 'Type': stop_type(venue),
                 'Arrival': arrival, 'Departure': departure,
                 'Frequency': 'FREQ=WEEKLY;INTERVAL=3',
-                'Start': '2026-11-03', 'End': '2026-12-24',
+                'Start': first_visit_date('2026-11-03', day, 'FREQ=WEEKLY;INTERVAL=3', f'Week {week} {day}'), 'End': '2026-12-24',
                 'Exceptions': '', 'Timetable': url,
             })
 

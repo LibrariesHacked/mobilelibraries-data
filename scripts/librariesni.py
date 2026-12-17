@@ -19,6 +19,7 @@ from urllib.parse import urljoin
 
 from _common import create_mobile_library_file, normalise_postcode
 from geocoder import Geocoder
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = 'LibrariesNI'
 AUTHORITY_CODE = 'N92000002'
@@ -231,7 +232,7 @@ def run():
             'Arrival': s['arrival'],
             'Departure': s['departure'],
             'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
-            'Start': '2026-01-05',
+            'Start': first_visit_date('2026-01-05', s['day'], 'FREQ=WEEKLY;INTERVAL=2', s['route']),
             'End': '',
             'Exceptions': '',
             'Timetable': s['url']

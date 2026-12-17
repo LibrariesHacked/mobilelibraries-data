@@ -11,6 +11,7 @@ import csv
 import io
 import time
 import requests
+from datetime import date
 from pathlib import Path
 import pdfplumber
 
@@ -61,25 +62,41 @@ def extract_angus_location(loc_raw):
     return comm, stop
 
 
+MONTHS = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
+DAY_HEADING_RE = re.compile(r'(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY)\s+DATES', re.IGNORECASE)
+VISIT_DATE_RE = re.compile(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\b(?!\s*no run)', re.IGNORECASE)
+
+
+def first_listed_visit(table, year):
+    """Return the earliest ISO date in a table's 'DATES' block (the dates run from `year`, rolling into the next)."""
+    lines = []
+    for row in table:
+        if row[1] and re.search(r'\d{1,2}[:.]\d{2}\s*[-–]', row[1]):
+            break
+        lines.append(row[0] or '')
+    dates = []
+    for month, d in VISIT_DATE_RE.findall(' '.join(lines)):
+        month = MONTHS[month]
+        if dates and month < dates[-1].month:
+            year += 1
+        dates.append(date(year, month, int(d)))
+    return min(dates).isoformat()
+
+
 def parse_angus_pdf(filepath):
-    """Extract raw stop dicts from the two-page Angus PDF tables by van, week, and day."""
+    """Extract raw stop dicts from the two-page Angus PDF tables by van, week, day and first listed visit."""
     stops = []
     with pdfplumber.open(filepath) as pdf:
         for p_idx, page in enumerate(pdf.pages):
             # Page 0 holds Van 1 (Isla); page 1 holds Van 2 (Glen)
             van_name = 'Van 1 - Isla' if p_idx == 0 else 'Van 2 - Glen'
-            tables = page.extract_tables()
+            year = int(re.search(r'Beginning[^\n]*?(\d{4})', page.extract_text()).group(1))
 
-            # 8 tables per page: Mon-Thu pairs where even indices are Week 1 and odd are Week 2
-            for t_idx, table in enumerate(tables):
-                week = 'Week 1' if t_idx % 2 == 0 else 'Week 2'
-                day = 'Monday'
-                if t_idx in [2, 3]:
-                    day = 'Tuesday'
-                elif t_idx in [4, 5]:
-                    day = 'Wednesday'
-                elif t_idx in [6, 7]:
-                    day = 'Thursday'
+            for page_table, table in zip(page.find_tables(), page.extract_tables()):
+                # Week 1 is the left-hand column and Week 2 the right-hand column
+                week = 'Week 1' if page_table.bbox[0] < page.width / 2 else 'Week 2'
+                day = DAY_HEADING_RE.search(table[0][0]).group(1).capitalize()
+                start = first_listed_visit(table, year)
 
                 for row in table:
                     if len(row) < 2 or not row[1]:
@@ -106,7 +123,8 @@ def parse_angus_pdf(filepath):
                         'arrival': arr,
                         'departure': dep,
                         'day': day,
-                        'week': week
+                        'week': week,
+                        'start': start
                     })
 
     return stops
@@ -148,7 +166,7 @@ def run():
             'Arrival': s['arrival'],
             'Departure': s['departure'],
             'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
-            'Start': '2026-10-05',
+            'Start': s['start'],
             'End': '',
             'Exceptions': '',
             'Timetable': PDF_URL

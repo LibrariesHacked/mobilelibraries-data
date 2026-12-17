@@ -17,6 +17,7 @@ import urllib.parse
 import http.cookiejar
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 DATASET_SLUG = "county_durham"
 AUTHORITY_NAME = "County Durham"
@@ -185,12 +186,14 @@ def main():
 
         # If visited weekly (5 slots) -> freq 1, else 3
         freq = 1 if item["num_slots"] >= 4 else 3
+        frequency = f"FREQ=WEEKLY;INTERVAL={freq}"
+        route_name = f"{item['day']} Route"
 
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
             "Local authority code": GSS_CODE,
             "Mobile name": "Durham Mobile Library",
-            "Route": f"{item['day']} Route",
+            "Route": route_name,
             "Community": comm,
             "Stop": stop,
             "Address": address,
@@ -201,8 +204,8 @@ def main():
             "Type": "Public",
             "Arrival": item["arrival"],
             "Departure": item["departure"],
-            "Frequency": (f"FREQ=WEEKLY;INTERVAL={freq}" if str(freq).isdigit() else freq),
-            "Start": "2026-01-05",
+            "Frequency": frequency,
+            "Start": first_visit_date('2026-01-05', item["day"], frequency, route_name),
             "End": "",
             "Exceptions": '',
             "Timetable": item["url"]

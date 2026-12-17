@@ -18,6 +18,7 @@ import urllib.request
 import urllib.parse
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 DATASET_SLUG = "midlothian"
 AUTHORITY_NAME = "Midlothian"
@@ -151,6 +152,10 @@ def main():
         f.write(html)
 
     # Load geocache and legacy coordinates
+    # The page's own script anchors its Week 1/Week 2 rota on this Monday.
+    anchor = re.search(r"var startDate = new Date\('(\d{4}-\d{2}-\d{2})'\)", html)
+    cycle_start = anchor.group(1) if anchor else "2026-05-11"
+
     geocache_path = os.path.join("geocache", "stops_reference.json")
     if os.path.exists(geocache_path):
         with open(geocache_path, "r", encoding="utf-8") as f:
@@ -229,7 +234,7 @@ def main():
             "Arrival": arrival,
             "Departure": departure,
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-            "Start": "2026-05-11",
+            "Start": first_visit_date(cycle_start, day_name, "FREQ=WEEKLY;INTERVAL=2", route_name),
             "End": "",
             "Exceptions": "",
             "Timetable": SOURCE_URL

@@ -14,6 +14,7 @@ from datetime import datetime
 import urllib.request
 import xml.etree.ElementTree as ET
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 DATASET_SLUG = "essex"
 AUTHORITY_NAME = "Essex"
@@ -195,7 +196,7 @@ def main():
             "Arrival": arr,
             "Departure": dep,
             "Frequency": "FREQ=WEEKLY;INTERVAL=3",
-            "Start": "2026-01-05",
+            "Start": first_visit_date('2026-01-05', day, "FREQ=WEEKLY;INTERVAL=3", route_name),
             "End": "",
             "Exceptions": '',
             "Timetable": f"{BASE_URL}{p['district'].replace('_', '-')}"

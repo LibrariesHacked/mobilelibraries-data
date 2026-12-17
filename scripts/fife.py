@@ -13,7 +13,7 @@ import json
 import csv
 import time
 import urllib.request
-from datetime import datetime
+from datetime import date, datetime
 import pdfplumber
 from frictionless import Resource, Schema
 
@@ -40,6 +40,23 @@ HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) LibrariesHac
 ctx = ssl.create_default_context()
 ctx.check_hostname = False
 ctx.verify_mode = ssl.CERT_NONE
+
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+# Timetable validity line on the summary panel, e.g. "12th October – 22nd December 2026"
+YEAR_RE = re.compile(r"\d{1,2}(?:st|nd|rd|th)?\s+[A-Z][a-z]+\s*[–-]\s*\d{1,2}(?:st|nd|rd|th)?\s+[A-Z][a-z]+\s+(\d{4})")
+# Visit dates listed under each Route heading, e.g. "October 12 & 26, Nov 9 & 23, Dec 7 & 21."
+VISIT_LINE_RE = re.compile(r"^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\b[\d\s,&.A-Za-z]*$")
+
+
+def first_visit_in_line(line: str, year: int) -> str:
+    """Earliest date in a visit-date line, where the month name applies to the day numbers that follow it."""
+    visits = []
+    month = None
+    for m in re.finditer(r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})|\b(\d{1,2})\b", line):
+        if m.group(1):
+            month = MONTHS[m.group(1).lower()]
+        visits.append(date(year, month, int(m.group(2) or m.group(3))))
+    return min(visits).isoformat()
 
 
 def format_24h(t_str: str) -> str:
@@ -98,8 +115,10 @@ def parse_pdf_timetable(pdf_path: str, vehicle: str, source_url: str):
     days_order = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"]
     current_day = "Monday"
     current_route = "Route 1"
+    current_start = ""
 
     with pdfplumber.open(pdf_path) as pdf:
+        year = int(YEAR_RE.search(" ".join(pg.extract_text() or "" for pg in pdf.pages)).group(1))
         for p_idx, page in enumerate(pdf.pages):
             w = page.width
             h = page.height
@@ -127,6 +146,10 @@ def parse_pdf_timetable(pdf_path: str, vehicle: str, source_url: str):
                     m_route = re.search(r"\b(Route\s+[12])\b", line, re.I)
                     if m_route:
                         current_route = m_route.group(1).title()
+
+                    if VISIT_LINE_RE.match(line):
+                        current_start = first_visit_in_line(line, year)
+                        continue
 
                     # Check stop line with time span e.g. "Main Street, West Wemyss 1300 - 1320"
                     # Match location text followed by 3- or 4-digit start and end times
@@ -158,6 +181,7 @@ def parse_pdf_timetable(pdf_path: str, vehicle: str, source_url: str):
                             "stop": stop_name,
                             "arr": arr,
                             "dep": dep,
+                            "start": current_start,
                             "url": source_url
                         })
     return stops
@@ -228,7 +252,7 @@ def run():
             "Arrival": s["arr"],
             "Departure": s["dep"],
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-            "Start": "2026-10-12",
+            "Start": s["start"],
             "End": "2026-12-22",
             "Exceptions": '',
             "Timetable": s["url"]

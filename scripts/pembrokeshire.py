@@ -10,6 +10,7 @@ from datetime import datetime
 import bs4
 
 import _common as c
+from start_dates import first_visit_date
 
 AUTHORITY, CODE, SLUG = 'Pembrokeshire', 'W06000009', 'pembrokeshire'
 URL = ('https://www.pembrokeshire.gov.uk/pembrokeshire-libraries/'
@@ -67,7 +68,7 @@ def main():
             'GeoX': lng, 'GeoY': lat, 'Day': day, 'Type': 'Public',
             'Arrival': arrival, 'Departure': departure,
             'Frequency': 'FREQ=WEEKLY;INTERVAL=4',
-            'Start': '2026-10-01', 'End': '2026-12-24',
+            'Start': first_visit_date('2026-10-01', day, 'FREQ=WEEKLY;INTERVAL=4', route), 'End': '2026-12-24',
             'Exceptions': '', 'Timetable': URL,
         })
 

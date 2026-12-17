@@ -10,10 +10,11 @@ import os
 import re
 import csv
 import json
-from datetime import datetime
+from datetime import date, datetime
 import urllib.request
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import WEEKDAYS
 
 DATASET_SLUG = "stirling"
 AUTHORITY_NAME = "Stirling"
@@ -69,6 +70,21 @@ POSTCODE_MAP = {
 }
 
 
+def first_listed_visit(dates_list, year, day):
+    """Earliest visit date (ISO) on `day` from a list like <li>July 6 and 20</li><li>August 3, 17 and 31</li>."""
+    visits = []
+    for li in dates_list.find_all("li"):
+        m = re.match(r"\s*([A-Za-z]+)\s+(\d.*)", li.get_text())
+        if not m:
+            continue
+        month = datetime.strptime(m.group(1)[:3], "%b").month
+        visits.extend(date(year, month, int(n)) for n in re.findall(r"\d+", m.group(2)))
+    on_day = [d for d in visits if WEEKDAYS[d.weekday()] == day]
+    if not on_day:
+        raise ValueError(f"No {day} in visit dates: {dates_list.get_text(' ', strip=True)}")
+    return min(on_day).isoformat()
+
+
 def parse_time(t_str: str) -> str:
     """Parse time strings like '11am', '1:25pm', '12pm' into 24-hr HH:MM."""
     if not t_str:
@@ -113,6 +129,8 @@ def main():
     if not tables:
         raise ValueError("Could not find timetable tables on Stirling Council page")
 
+    year = int(re.search(r"Mobile timetable (\d{4})", soup.get_text()).group(1))
+
     raw_records = []
     for idx, t in enumerate(tables):
         # First 6 HTML tables cover Week 1; remaining tables cover Week 2
@@ -128,6 +146,8 @@ def main():
             if dm:
                 day = dm.group(1).title()
                 break
+
+        start = first_listed_visit(t.find_previous("ul"), year, day)
 
         last_loc = ""
         for r in t.find_all("tr"):
@@ -164,7 +184,8 @@ def main():
                 "stop": stop,
                 "arr": arr,
                 "dep": dep,
-                "type": stop_type
+                "type": stop_type,
+                "start": start
             })
 
     print(f"[{DATASET_SLUG}] Extracted {len(raw_records)} raw stop records.")
@@ -218,7 +239,7 @@ def main():
             "Arrival": r["arr"],
             "Departure": r["dep"],
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-            "Start": "2026-07-06",
+            "Start": r["start"],
             "End": "",
             "Exceptions": "",
             "Timetable": BASE_URL

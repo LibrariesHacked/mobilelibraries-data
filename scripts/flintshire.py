@@ -7,7 +7,7 @@ Output: data/flintshire.csv
 """
 
 import re
-from datetime import datetime
+from datetime import date, datetime
 
 import bs4
 
@@ -21,15 +21,17 @@ VEHICLE = 'Flintshire Mobile Library'
 
 BBOX = (53.08, 53.36, -3.40, -2.90)
 DEFAULT_CENTRE = (53.1674, -3.1419)
+WEEK_ONE = date(2023, 5, 8)
 RENAMES = {'Green Lane Estate': 'Shotton', 'Higher Shotton': 'Shotton',
            'Calcoed': 'Holywell', 'Flint Mountain': 'Flint'}
 
 
 def parse_timetable(html):
-    """Return (route, day, area, location, arrival, departure) from the timetable table.
+    """Return (route, day, area, location, arrival, departure, start) from the timetable table.
 
-    Columns are Area | "11.15 / 11.45" | Location | list of due dates. The first
-    due date gives the weekday and which fortnightly week the stop belongs to.
+    Columns are Area | "11.15 / 11.45" | Location | list of due dates. The due dates
+    give the weekday, the first visit (start) and, by the Monday-based week they fall
+    in, which fortnightly week the stop belongs to (Week 1 = week commencing 8 May 2023).
     """
     table = bs4.BeautifulSoup(html, 'html.parser').find('table')
     stops = []
@@ -40,11 +42,22 @@ def parse_timetable(html):
         times = re.search(r'(\d{1,2}[:.]\d{2})\s*/\s*(\d{1,2}[:.]\d{2})', cells[1])
         if not times:
             continue
-        due = re.search(r'\b(Monday|Tuesday|Wednesday|Thursday|Friday)\s+May\s+(\d{1,2})\b', cells[3], re.I)
-        day = due.group(1).title() if due else 'Tuesday'
-        week = 1 if (int(due.group(2)) if due else 9) <= 12 else 2
+        dues = []
+        for weekday, month, d, year in re.findall(
+                r'\b(Monday|Tuesday|Wednesday|Thursday|Friday)\s+([A-Za-z]+)\s+(\d{1,2})\s+(\d{4})\b', cells[3]):
+            try:
+                due = datetime.strptime(f'{d} {month} {year}', '%d %B %Y').date()
+            except ValueError:
+                continue
+            if due.strftime('%A') == weekday:  # the page has a stray mistyped date
+                dues.append(due)
+        if not dues:
+            continue
+        first = min(dues)
+        week = 1 if ((first - WEEK_ONE).days // 7) % 2 == 0 else 2
+        day = first.strftime('%A')
         stops.append((f'Week {week} {day}', day, cells[0], cells[2],
-                      c.to_24h(times.group(1)), c.to_24h(times.group(2))))
+                      c.to_24h(times.group(1)), c.to_24h(times.group(2)), first.isoformat()))
     return stops
 
 
@@ -56,7 +69,7 @@ def main():
         html, encoding='utf-8')
 
     cache, session, pc_cache, rows = c.load_geocache(), {}, {}, []
-    for route, day, area, location, arrival, departure in parse_timetable(html):
+    for route, day, area, location, arrival, departure, start in parse_timetable(html):
         community = re.sub(r'\s*\(CH\d+\)', '', area).strip()
         lat, lng = c.geocode_place(AUTHORITY, community, location, cache, session,
                                    BBOX, AUTHORITY, DEFAULT_CENTRE, RENAMES)
@@ -69,7 +82,7 @@ def main():
             'GeoX': lng, 'GeoY': lat, 'Day': day, 'Type': 'Public',
             'Arrival': arrival, 'Departure': departure,
             'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
-            'Start': '2023-05-05', 'End': '',
+            'Start': start, 'End': '',
             'Exceptions': '', 'Timetable': LIVE_URL,
         })
 

@@ -7,8 +7,10 @@ into a single nationwide dataset:
 
 import csv
 import json
+import math
 import re
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 # Add scripts directory to path to import _common
@@ -33,6 +35,15 @@ REF_SERVICES_CSV = DATA_DIR / 'library-services.csv'
 MANUAL_PINS_FILE = ROOT_DIR / 'geocache' / 'manual_pins.json'
 STOPS_REF_FILE = ROOT_DIR / 'geocache' / 'stops_reference.json'
 POSTCODE_RADII_FILE = ROOT_DIR / 'geocache' / 'postcode_radii.json'
+POSTCODE_CENTROIDS_FILE = ROOT_DIR / 'geocache' / 'postcode_centroids.json'
+GIS_VERIFIED_FILE = ROOT_DIR / 'geocache' / 'gis_verified_stops.json'
+
+# A coordinate shared by this many distinct stops in one council is a fallback point, not a stop location
+SHARED_POINT_MIN_STOPS = 5
+# A coordinate further than this from its own postcode centroid was not derived from that postcode
+POSTCODE_MISMATCH_M = 2000
+# Routed legs longer than this usually mean a mis-located stop; reported separately in the summary
+LONG_LEG_M = 50000
 
 
 def normalise_key(text):
@@ -52,7 +63,44 @@ def load_json_dict(path):
     return {}
 
 
-def determine_accuracy(row, manual_pins, ref_stops=None):
+def haversine_m(lon1, lat1, lon2, lat2):
+    """Great-circle distance in metres."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371000 * math.asin(math.sqrt(a))
+
+
+def evidence_key(row):
+    """Stop key plus coordinates, matching geocache/gis_verified_stops.json."""
+    auth = row.get("local_authority") or row.get("Local authority", "")
+    comm = row.get("community") or row.get("Community", "")
+    stop = row.get("stop") or row.get("Stop", "")
+    try:
+        x = float(row.get("geox") or row.get("GeoX") or "")
+        y = float(row.get("geoy") or row.get("GeoY") or "")
+    except ValueError:
+        return ""
+    return f"{normalise_key(auth)}::{normalise_key(comm)}::{normalise_key(stop)}@{x:.5f},{y:.5f}"
+
+
+def find_shared_points(rows):
+    """Map (authority, lon, lat) -> (distinct stops, distinct communities) where many stops share one point."""
+    groups = defaultdict(set)
+    for r in rows:
+        auth = r.get("local_authority") or r.get("Local authority", "")
+        x = (r.get("geox") or r.get("GeoX") or "").strip()
+        y = (r.get("geoy") or r.get("GeoY") or "").strip()
+        if x and y:
+            comm = (r.get("community") or r.get("Community", "")).strip().lower()
+            stop = (r.get("stop") or r.get("Stop", "")).strip().lower()
+            groups[(auth, x, y)].add((comm, stop))
+    return {
+        k: (len(v), len({c for c, _ in v}))
+        for k, v in groups.items() if len(v) >= SHARED_POINT_MIN_STOPS
+    }
+
+
+def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shared_points=None, pc_centroids=None):
     """Classify stop into honest accuracy tier, source, estimated error radius, and verified flag."""
     auth = row.get("local_authority") or row.get("Local authority", "")
     comm = row.get("community") or row.get("Community", "")
@@ -64,6 +112,9 @@ def determine_accuracy(row, manual_pins, ref_stops=None):
     stop_k = normalise_key(stop)
     full_k = f"{auth_k}::{comm_k}::{stop_k}"
 
+    if not (row.get("geox") or row.get("GeoX") or "").strip() or not (row.get("geoy") or row.get("GeoY") or "").strip():
+        return "unlocated", "none", 0, False
+
     if full_k in manual_pins and isinstance(manual_pins[full_k], dict):
         pin = manual_pins[full_k]
         pin_acc = pin.get("accuracy", "exact")
@@ -72,24 +123,29 @@ def determine_accuracy(row, manual_pins, ref_stops=None):
             return tier, pin.get("source", "street_approximate"), int(pin.get("estimated_radius_m", 400)), False
         return "exact", "manual_verified", 5, True
 
-    gis_authorities = {
-        "shropshire",
-        "lancashire",
-        "essex",
-        "norfolk",
-        "worcestershire",
-        "north_lincolnshire",
-        "york",
-        "city_of_edinburgh",
-        "edinburgh",
-        "cambridgeshire",
-        "bath_and_north_east_somerset",
-        "the_scottish_borders",
-        "portsmouth",
-    }
-    auth_slug = re.sub(r"[^a-z0-9]+", "_", auth.lower()).strip("_")
-    if auth_slug in gis_authorities:
+    # Exact only when this stop's coordinates appear in the council's archived map data
+    if gis_verified and evidence_key(row) in gis_verified:
         return "exact", "council_gis", 10, False
+
+    # Many different stops at one point means the point is a fallback (e.g. a town or office postcode)
+    if shared_points:
+        x = (row.get("geox") or row.get("GeoX") or "").strip()
+        y = (row.get("geoy") or row.get("GeoY") or "").strip()
+        shared = shared_points.get((auth, x, y))
+        if shared:
+            return "community", "shared_fallback_point", (10000 if shared[1] > 1 else 2000), False
+
+    # A "postcode centroid" must be near its postcode; otherwise the coordinate came from elsewhere
+    postcode_mismatch_m = None
+    if pc_centroids and pc in pc_centroids:
+        try:
+            x = float(row.get("geox") or row.get("GeoX") or "")
+            y = float(row.get("geoy") or row.get("GeoY") or "")
+            d = haversine_m(x, y, pc_centroids[pc][0], pc_centroids[pc][1])
+            if d > POSTCODE_MISMATCH_M:
+                postcode_mismatch_m = d
+        except ValueError:
+            pass
 
     poi_keywords = (
         "hall", "school", "church", "chapel", "pub", "inn", "arms", "tavern",
@@ -106,6 +162,11 @@ def determine_accuracy(row, manual_pins, ref_stops=None):
     stop_l = stop.lower().strip()
     is_poi = any(kw in stop_l for kw in poi_keywords) and not any(stop_l.startswith(vp) for vp in vague_prefixes)
 
+    def postcode_result():
+        if postcode_mismatch_m:
+            return "community", "settlement_centroid", max(1000, round(postcode_mismatch_m)), False
+        return "postcode", "postcode_centroid", 200, False
+
     ref_entry = ref_stops.get(full_k) if ref_stops else None
     ref_src = ref_entry.get("source", "") if isinstance(ref_entry, dict) else ""
 
@@ -118,17 +179,17 @@ def determine_accuracy(row, manual_pins, ref_stops=None):
         return "community", "settlement_centroid", 1000, False
 
     if ref_src == "postcode_api":
-        return "postcode", "postcode_centroid", 200, False
+        return postcode_result()
 
     if ref_src == "highland_gazetteer":
         if is_poi:
             return "landmark", "gazetteer_poi", 35, False
         if pc:
-            return "postcode", "postcode_centroid", 200, False
+            return postcode_result()
         return "community", "settlement_centroid", 1000, False
 
     if pc:
-        return "postcode", "postcode_centroid", 200, False
+        return postcode_result()
 
     return "community", "settlement_centroid", 1000, False
 
@@ -168,6 +229,15 @@ def combine_datasets():
     manual_pins = load_json_dict(MANUAL_PINS_FILE)
     ref_stops = load_json_dict(STOPS_REF_FILE)
     postcode_radii = load_json_dict(POSTCODE_RADII_FILE)
+    pc_centroids = load_json_dict(POSTCODE_CENTROIDS_FILE)
+    gis_verified = set()
+    if GIS_VERIFIED_FILE.exists():
+        gis_verified = set(json.loads(GIS_VERIFIED_FILE.read_text(encoding='utf-8')))
+    shared_rows = []
+    for file_path in csv_files:
+        with open(file_path, mode='r', encoding='utf-8') as f:
+            shared_rows.extend(sanitize_row(r) for r in csv.DictReader(f))
+    shared_points = find_shared_points(shared_rows)
     all_rows = []
     accuracy_rows = []
     fieldnames = None
@@ -187,7 +257,7 @@ def combine_datasets():
                 row = sanitize_row(row)
                 all_rows.append(row)
 
-                tier, source, radius_m, verified = determine_accuracy(row, manual_pins, ref_stops)
+                tier, source, radius_m, verified = determine_accuracy(row, manual_pins, ref_stops, gis_verified, shared_points, pc_centroids)
                 if source == 'postcode_centroid':
                     pc_clean = (row.get('postcode') or row.get('Postcode') or '').strip().upper()
                     if pc_clean in postcode_radii:
@@ -377,6 +447,8 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
     total_trips = 0
     total_dist_m = 0.0
     total_dur_s = 0.0
+    long_legs = 0
+    long_leg_dist_m = 0.0
 
     if ROUTES_CSV.exists():
         with open(ROUTES_CSV, mode='r', encoding='utf-8') as f:
@@ -387,6 +459,9 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
                 total_trips += 1
                 total_dist_m += d
                 total_dur_s += t
+                if d > LONG_LEG_M:
+                    long_legs += 1
+                    long_leg_dist_m += d
                 auth_routes[auth]['trips'] += 1
                 auth_routes[auth]['dist'] += d
                 auth_routes[auth]['dur'] += t
@@ -403,6 +478,7 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
     postcode_c = total_acc.get('postcode', 0)
     street_c = total_acc.get('street', 0)
     community_c = total_acc.get('community', 0)
+    unlocated_c = total_acc.get('unlocated', 0)
     high_conf_c = exact_c + landmark_c
     mod_conf_c = postcode_c
     low_conf_c = street_c + community_c
@@ -462,7 +538,8 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
                 'landmark': a_acc.get('landmark', 0),
                 'postcode': a_acc.get('postcode', 0),
                 'street': a_acc.get('street', 0),
-                'community': a_acc.get('community', 0)
+                'community': a_acc.get('community', 0),
+                'unlocated': a_acc.get('unlocated', 0)
             }
         })
 
@@ -495,6 +572,7 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
             'postcode': {'count': mod, 'percentage': round(mod / t * 100, 1) if t else 0},
             'street': {'count': d['street'], 'percentage': round(d['street'] / t * 100, 1) if t else 0},
             'community': {'count': d['community'], 'percentage': round(d['community'] / t * 100, 1) if t else 0},
+            'unlocated': {'count': d['unlocated'], 'percentage': round(d['unlocated'] / t * 100, 1) if t else 0},
             'high_confidence_total': {'count': hi, 'percentage': round(hi / t * 100, 1) if t else 0},
             'moderate_confidence_total': {'count': mod, 'percentage': round(mod / t * 100, 1) if t else 0},
             'low_confidence_total': {'count': lo, 'percentage': round(lo / t * 100, 1) if t else 0},
@@ -521,6 +599,8 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
             'total_flags': plaus_by_nat[nat]['total_flags'],
             'travel_time_mismatch': plaus_by_nat[nat]['travel_time_mismatch'],
             'route_detour_reversal': plaus_by_nat[nat]['route_detour_reversal'],
+            'postcode_coordinate_mismatch': plaus_by_nat[nat]['postcode_coordinate_mismatch'],
+            'long_leg': plaus_by_nat[nat]['long_leg'],
             'non_exact_flagged': plaus_by_nat[nat]['non_exact_flagged'],
         }
         for nat in ('England', 'Scotland', 'Wales', 'Northern Ireland')
@@ -538,6 +618,8 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
             'distance_km': total_dist_km,
             'distance_miles': total_dist_mi,
             'duration_hours': total_dur_hrs,
+            'legs_over_50km': long_legs,
+            'distance_km_in_legs_over_50km': round(long_leg_dist_m / 1000.0, 1),
             'average_trip_distance_km': avg_leg_dist_km,
             'average_trip_distance_miles': avg_leg_dist_mi,
             'average_trip_duration_minutes': avg_leg_dur_min
@@ -553,6 +635,7 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
             'postcode': {'count': postcode_c, 'percentage': round(postcode_c / total_stops * 100, 1) if total_stops else 0},
             'street': {'count': street_c, 'percentage': round(street_c / total_stops * 100, 1) if total_stops else 0},
             'community': {'count': community_c, 'percentage': round(community_c / total_stops * 100, 1) if total_stops else 0},
+            'unlocated': {'count': unlocated_c, 'percentage': round(unlocated_c / total_stops * 100, 1) if total_stops else 0},
             'high_confidence_total': {'count': high_conf_c, 'percentage': round(high_conf_c / total_stops * 100, 1) if total_stops else 0},
             'moderate_confidence_total': {'count': mod_conf_c, 'percentage': round(mod_conf_c / total_stops * 100, 1) if total_stops else 0},
             'low_confidence_total': {'count': low_conf_c, 'percentage': round(low_conf_c / total_stops * 100, 1) if total_stops else 0},
@@ -567,6 +650,8 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
             'total_flags': len(plausibility_flags or []),
             'travel_time_mismatch': sum(1 for x in (plausibility_flags or []) if x.get('check_type') == 'travel_time_mismatch'),
             'route_detour_reversal': sum(1 for x in (plausibility_flags or []) if x.get('check_type') == 'route_detour_reversal'),
+            'postcode_coordinate_mismatch': sum(1 for x in (plausibility_flags or []) if x.get('check_type') == 'postcode_coordinate_mismatch'),
+            'long_leg': sum(1 for x in (plausibility_flags or []) if x.get('check_type') == 'long_leg'),
             'non_exact_flagged': sum(1 for x in (plausibility_flags or []) if x.get('accuracy_tier') in ('postcode', 'street', 'community')),
             'by_nation': plaus_nation_summary,
         },

@@ -39,6 +39,16 @@ def parse_route(html, route_no):
     return stops
 
 
+def parse_dates(html):
+    """Return the route page's listed visit dates (ISO), e.g. '2026 - 14/4, 12/5 2027 - 19/1'."""
+    text = bs4.BeautifulSoup(html, 'html.parser').get_text(' ', strip=True)
+    dates = []
+    for year, days in re.findall(r'\b(20\d\d)\s*-\s*((?:\d{1,2}/\d{1,2}[,\s]*)+)', text):
+        dates += [datetime(int(year), int(m), int(d)).date().isoformat()
+                  for d, m in re.findall(r'(\d{1,2})/(\d{1,2})', days)]
+    return dates
+
+
 def main():
     raw_dir = c.ROOT / 'raw' / SLUG / datetime.now().strftime('%Y-%m-%d')
     c.save_raw(raw_dir, 'all_stops.html', INDEX_URL)
@@ -47,6 +57,7 @@ def main():
     for route_no, day in ROUTES.items():
         url = ROUTE_URL.format(n=route_no)
         html = c.save_raw(raw_dir, f'route_{route_no}.html', url)
+        start = min(parse_dates(html))
         for community, stop, arrival, departure in parse_route(html, route_no):
             lat, lng = c.geocode_place(AUTHORITY, community, stop, cache, session,
                                        BBOX, AUTHORITY, DEFAULT_CENTRE, RENAMES)
@@ -60,7 +71,7 @@ def main():
                 'GeoX': lng, 'GeoY': lat, 'Day': day, 'Type': 'Public',
                 'Arrival': arrival, 'Departure': departure,
                 'Frequency': 'FREQ=WEEKLY;INTERVAL=4',
-                'Start': '2026-04-09', 'End': '2027-03-30',
+                'Start': start, 'End': '2027-03-30',
                 'Exceptions': '', 'Timetable': url,
             })
 

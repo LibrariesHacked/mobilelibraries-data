@@ -8,9 +8,9 @@ Open data on UK mobile library stops, timetables, driving routes, location accur
 ## National summary
 
 * **Council coverage (210 active authorities):** **59 active services** (**54** `Active Verified` with public timetables, **4** `Active (No Public Timetable)`, **1** `Active - On Demand`), **48** `Discontinued` (with closure years), **103** `No Mobile (Urban/Home Delivery)`.
-* **Stops & routes (54 `Active Verified` services):** **8,275 distinct stop locations** (**8,463 scheduled stops on routes**), **1,298 routes**, **109 vehicles**.
-* **Road network:** **45,614.5 km (28,343.5 miles)** across **7,165 road legs** (**939.5 driving hours**; avg **6.37 km / 7.9 min** per leg).
-* **Location accuracy:** **42.3%** high confidence (35.4% exact/council map, 7.0% named place), **40.5%** moderate (postcode centre, median `60 m` radius), **17.2%** low (10.0% street estimate, 7.2% village/town centre).
+* **Stops & routes (54 `Active Verified` services):** **8,274 distinct stop locations** (**8,461 scheduled stops on routes**), **1,301 routes**, **108 vehicles**.
+* **Road network:** **43,225.5 km (26,859.1 miles)** across **7,153 road legs** (**905.2 driving hours**; avg **6.04 km / 7.6 min** per leg). **66 legs over 50 km (5,444.5 km)** usually mean a mis-located stop and are flagged in `data/uk_mobile_library_plausibility.csv`.
+* **Location accuracy:** **41.0%** high confidence (34.0% exact, traced to council map data or manually verified; 7.0% named place), **38.0%** moderate (postcode centre, median `62 m` radius), **20.9%** low (10.8% street estimate, 10.1% village/town centre or shared fallback point), **0.1%** not located (home visits).
 
 ## How the data is built
 
@@ -27,8 +27,8 @@ flowchart LR
 
 ## Published files
 
-* **`data/uk_mobile_library_stops.csv`** / **`.geojson`**: All 8,463 scheduled stops across 8,275 distinct locations (19 columns).
-* **`data/uk_mobile_library_routes.csv`** / **`.geojson`**: 7,165 road legs and 1,203 route lines.
+* **`data/uk_mobile_library_stops.csv`** / **`.geojson`**: All 8,461 scheduled stops across 8,274 distinct locations (19 columns).
+* **`data/uk_mobile_library_routes.csv`** / **`.geojson`**: 7,153 road legs and 1206 route lines.
 * **`data/uk_mobile_library_stops_accuracy.csv`**: Location accuracy tier, source, and error radius per stop.
 * **`data/summary.json`**: National and per-council totals, coverage, and accuracy stats.
 * **`data/<council>.csv`**: Individual council stop tables (54 active services).
@@ -63,3 +63,11 @@ python scripts/<council>.py      # Refresh one council
 
 * **Code:** [MIT License](LICENSE.md). **Data:** Adapted from council publications under [OGL v3.0](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where applicable.
 * **Tools:** Python 3.10+, Frictionless Data, Postcodes.io, OpenStreetMap/OSRM, OpenRouteService.
+
+### Data sources and attribution
+
+The data combines council publications with third-party geographic data. Reuse must keep these notices:
+
+* **Council timetables and maps:** adapted from each council's own publications (see the `timetable` column); council data is reused under [OGL v3.0](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) where the council publishes it under that licence.
+* **Postcodes and postcode centres:** looked up through [Postcodes.io](https://postcodes.io), which serves the ONS Postcode Directory, OS Open Names and the Scottish Postcode Directory. Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right. Contains Royal Mail data © Royal Mail copyright and database right. Contains National Statistics data © Crown copyright and database right.
+* **OpenStreetMap:** stops graded `osm_poi` or `osm_street_approx` in `data/uk_mobile_library_stops_accuracy.csv` have coordinates found through OpenStreetMap (Nominatim), and the road routes in `data/routes/` and `data/uk_mobile_library_routes.*` are calculated on OpenStreetMap roads (OSRM). © OpenStreetMap contributors, available under the [Open Database Licence (ODbL)](https://www.openstreetmap.org/copyright). The ODbL may require derived databases that contain this data to be shared under the same licence, so the licence of those columns and files should be confirmed with legal advice before reuse in a government product.

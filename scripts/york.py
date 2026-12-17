@@ -10,10 +10,11 @@ import os
 import re
 import csv
 import json
-from datetime import datetime
+from datetime import date, datetime, timedelta
 import urllib.request
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import WEEKDAYS, first_visit_date
 
 DATASET_SLUG = "york"
 AUTHORITY_NAME = "York"
@@ -26,6 +27,12 @@ MAPSERVER_URL = (
     "https://maps.york.gov.uk/arcgis/rest/services/Public/LV_LeisureCulture/MapServer/8/query?"
     "where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=json"
 )
+
+# England & Wales bank holidays (gov.uk); the page says the mobile library does not run on them
+BANK_HOLIDAYS = {
+    date(2026, 1, 1), date(2026, 4, 3), date(2026, 4, 6), date(2026, 5, 4), date(2026, 5, 25),
+    date(2026, 8, 31), date(2026, 12, 25), date(2026, 12, 28),
+}
 
 # Curated postcodes for York stops
 POSTCODE_MAP = {
@@ -126,6 +133,24 @@ def main():
     table = soup.find("table")
     if not table:
         raise ValueError("Could not find timetable table on Explore York page")
+
+    # "Week 1 = weeks commencing 12 January, ..." lists the Mondays each week of the cycle is visited
+    page_text = soup.get_text(" ")
+    year_match = re.search(r"©\s*Explore York\s+(\d{4})", page_text)
+    year = int(year_match.group(1)) if year_match else datetime.now().year
+    week_starts = {}
+    for m in re.finditer(r"Week\s+(\d)\s*=\s*weeks\s+commencing\s+(\d{1,2})\s+([A-Za-z]+)", page_text):
+        week_starts.setdefault(m.group(1), datetime.strptime(f"{m.group(2)} {m.group(3)} {year}", "%d %B %Y").date().isoformat())
+    week_commencing = {}
+    for m in re.finditer(r"Week\s+(\d)\s*=\s*weeks\s+commencing\s+(.*?)(?=Week\s+\d\s*=|Service disruption|About Us)", page_text, re.S):
+        week_commencing[m.group(1)] = [
+            datetime.strptime(f"{d} {mon} {year}", "%d %B %Y").date()
+            for d, mon in re.findall(r"(\d{1,2})\s+([A-Z][a-z]+)", m.group(2))
+        ]
+    no_bank_holidays = "does not operate on bank holidays" in page_text
+    for week in ("1", "2"):
+        if week not in week_starts:
+            raise ValueError(f"Could not find Week {week} commencing dates on Explore York page")
 
     raw_entries = []
 
@@ -242,6 +267,13 @@ def main():
 
         address = f"{stop}, {comm}" if stop != comm else comm
 
+        # Listed visit dates that fall on a bank holiday are not served
+        offset = WEEKDAYS.index(item["day"])
+        exceptions = ",".join(
+            d.isoformat() for d in (wc + timedelta(days=offset) for wc in week_commencing.get(item["week"], []))
+            if no_bank_holidays and d in BANK_HOLIDAYS
+        )
+
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
             "Local authority code": GSS_CODE,
@@ -258,9 +290,9 @@ def main():
             "Arrival": item["arr"],
             "Departure": item["dep"],
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-            "Start": "2026-01-12",
+            "Start": first_visit_date(week_starts[item["week"]], item["day"], "FREQ=WEEKLY;INTERVAL=2"),
             "End": "",
-            "Exceptions": '',
+            "Exceptions": exceptions,
             "Timetable": BASE_URL
         })
 

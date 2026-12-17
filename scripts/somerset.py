@@ -17,6 +17,7 @@ import pdfplumber
 
 from _common import create_mobile_library_file, normalise_postcode, clean_time_24h
 from geocoder import Geocoder
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = 'Somerset'
 AUTHORITY_CODE = 'E06000066'
@@ -147,7 +148,7 @@ def run():
             'Arrival': s['arrival'],
             'Departure': s['departure'],
             'Frequency': 'FREQ=WEEKLY;INTERVAL=4',
-            'Start': '2026-04-01',
+            'Start': first_visit_date('2026-04-01', s['day'], 'FREQ=WEEKLY;INTERVAL=4', s['route']),
             'End': '2027-03-31',
             'Exceptions': '',
             'Timetable': BASE_URL

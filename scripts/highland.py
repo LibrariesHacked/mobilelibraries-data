@@ -11,12 +11,14 @@ import csv
 import io
 import time
 import requests
+from datetime import date, timedelta
 from pathlib import Path
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
 from _common import create_mobile_library_file, parse_time_range
 from geocoder import Geocoder
+from start_dates import WEEKDAYS, first_visit_date
 
 AUTHORITY_NAME = 'Highland'
 AUTHORITY_CODE = 'S12000017'
@@ -26,6 +28,18 @@ RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.highlifehighland.com/libraries/mobile-libraries/'
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+
+# Home visits are private and a "Comm Box" has no published location: publish the slot, not a made-up place
+HOME_VISIT_RE = re.compile(r'house call|^hc\s*\d', re.IGNORECASE)
+NO_LOCATION_RE = re.compile(r'^comm box$', re.IGNORECASE)
+
+FREQUENCY = 'FREQ=WEEKLY;INTERVAL=3'
+MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+# Each timetable is preceded by its visit dates, e.g. "Mondays: 12th Jan; 2nd Feb; ..." or "Week Beginning: 05 Jan, 26 Jan, ..."
+DATE_RE = re.compile(r'\b(\d{1,2})(?:st|nd|rd|th)?[\s\u00a0\u00c2]*(' + '|'.join(MONTHS) + r')[a-z]*', re.IGNORECASE)
+DAY_RE = re.compile(r'(mon|tues|wednes|thur?s?|fri|satur|sun)day', re.IGNORECASE)
+YEAR_RE = re.compile(r'\b(20\d\d)\b')
+WEEK_BEGINNING_RE = re.compile(r'weeks?\s+(?:beginning|commencing)', re.IGNORECASE)
 
 TIMETABLE_PAGES = [
     ('Brora Mobile', 'https://www.highlifehighland.com/libraries/mobile-libraries/brora-mobile-library/brora-mobile-library-timetable'),
@@ -78,6 +92,43 @@ def extract_community_and_stop(stop_raw):
     return comm, stop
 
 
+def parse_visit_dates(text):
+    """Return the dates listed in a visit date paragraph, skipping garbled entries like '06th00 Aug'."""
+    year = YEAR_RE.findall(text)
+    dates = []
+    for m in DATE_RE.finditer(text):
+        try:
+            dates.append(date(int(year[-1]), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1))))
+        except (IndexError, ValueError):
+            continue
+    return dates
+
+
+def first_listed_visit(prev_elements, day):
+    """First visit date (ISO) from the nearest preceding visit date list, for a table visited on day."""
+    lists = []
+    for el in prev_elements:
+        txt = el.get_text(' ', strip=True)
+        dates = parse_visit_dates(txt)
+        if len(dates) >= 3:
+            lists.append((txt, dates))
+            if len(lists) == 2:
+                break
+    if not lists:
+        raise ValueError(f'No visit dates found for {day} table')
+    txt, dates = lists[0]
+    if WEEK_BEGINNING_RE.search(txt):
+        return first_visit_date(dates[0].isoformat(), day, FREQUENCY)
+    for d in dates:
+        if WEEKDAYS[d.weekday()] == day:
+            return d.isoformat()
+    # A list dated on the wrong weekday (a typo on the page): use the week of the list before it
+    if len(lists) == 2:
+        previous = lists[1][1][0]
+        return first_visit_date((previous - timedelta(days=previous.weekday())).isoformat(), day, FREQUENCY)
+    raise ValueError(f'No {day} in visit dates: {txt}')
+
+
 def parse_page(mobile_name, url, filepath):
     """Parse timetable HTML tables in filepath into a list of stop dictionaries for mobile_name."""
     html = filepath.read_text(encoding='utf-8')
@@ -113,12 +164,9 @@ def parse_page(mobile_name, url, filepath):
 
         day = 'Monday'
         for el in prev_elements[:6]:
-            txt = el.get_text(strip=True)
-            for d in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']:
-                if d.lower() in txt.lower():
-                    day = d
-                    break
-            if day != 'Monday':
+            m_day = DAY_RE.search(el.get_text(strip=True))
+            if m_day:
+                day = next(d for d in WEEKDAYS if d.lower().startswith(m_day.group(1).lower()[:3]))
                 break
 
         rows = tbl.find_all('tr')
@@ -149,6 +197,7 @@ def parse_page(mobile_name, url, filepath):
                 'arrival': arr,
                 'departure': dep,
                 'day': day,
+                'start': first_listed_visit(prev_elements, day),
                 'url': url
             })
 
@@ -177,7 +226,11 @@ def run():
         stop_name = s['stop']
         addr = s['address']
 
-        geo = geocoder.resolve(AUTHORITY_NAME, comm, stop_name, address=addr)
+        is_home_visit = bool(HOME_VISIT_RE.search(stop_name))
+        if is_home_visit or NO_LOCATION_RE.match(stop_name):
+            geo = {}
+        else:
+            geo = geocoder.resolve(AUTHORITY_NAME, comm, stop_name, address=addr)
         geox = geo.get('geox', '')
         geoy = geo.get('geoy', '')
         pc = geo.get('postcode', '')
@@ -194,11 +247,11 @@ def run():
             'GeoX': geox,
             'GeoY': geoy,
             'Day': s['day'],
-            'Type': 'Public',
+            'Type': 'Private' if is_home_visit else 'Public',
             'Arrival': s['arrival'],
             'Departure': s['departure'],
-            'Frequency': 'FREQ=WEEKLY;INTERVAL=3',
-            'Start': '2026-01-05',
+            'Frequency': FREQUENCY,
+            'Start': s['start'],
             'End': '',
             'Exceptions': '',
             'Timetable': s['url']

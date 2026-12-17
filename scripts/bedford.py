@@ -11,11 +11,12 @@ import re
 import csv
 import json
 import io
-from datetime import datetime
+from datetime import date, datetime
 import urllib.request
 import urllib.parse
 import pdfplumber
 from frictionless import Resource, Schema
+from start_dates import WEEKDAYS
 
 DATASET_SLUG = "bedford"
 AUTHORITY_NAME = "Bedford"
@@ -26,6 +27,61 @@ PDF_URL = "https://virtual-library.culturalservices.net/bedfordshire/vlib/0.beds
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) LibrariesHacked/MobileLibrariesMonitor"}
 
 
+
+
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def parse_calendar(page):
+    """Read the cover page calendar: return ({date: 'Week 1' | 'Week 2' | 'Bank Holiday'}, first date of the timetable).
+
+    Week 1 days are shaded pink, Week 2 days are white and bank holidays are white text on a dark cell.
+    """
+    words = page.extract_words(extra_attrs=["non_stroking_color"])
+    text = page.extract_text()
+    m_from = re.search(r"Timetable from (\d{1,2})\w* (" + "|".join(MONTH_NAMES) + ")", text)
+    week_1 = [r for r in page.rects if r["non_stroking_color"] == (0.961, 0.709, 0.825)]
+    week_2 = [r for r in page.rects if r["non_stroking_color"] == (1.0, 1.0, 1.0) and r["x1"] - r["x0"] < 30]
+    blocks = [c for c in page.curves if 100 < c["x1"] - c["x0"] < 140 and 120 < c["bottom"] - c["top"] < 170]
+
+    calendar = {}
+    for title, year in zip(words, words[1:]):
+        if title["text"] not in MONTH_NAMES or not re.fullmatch(r"\d{4}", year["text"]):
+            continue
+        month = MONTH_NAMES.index(title["text"]) + 1
+        block = next(b for b in blocks if b["x0"] <= title["x0"] <= b["x1"] and b["top"] <= title["top"] <= b["bottom"])
+        in_block = [w for w in words if block["x0"] <= w["x0"] <= block["x1"] and block["top"] <= w["top"] <= block["bottom"]]
+        header_top = next(w["top"] for w in in_block if w["text"] == "M")
+        columns = sorted((w for w in in_block if abs(w["top"] - header_top) < 2 and re.fullmatch(r"[MTWFS]", w["text"])), key=lambda w: w["x0"])
+        for w in in_block:
+            if w["top"] <= header_top + 2 or not re.fullmatch(r"\d{1,2}", w["text"]):
+                continue
+            column = min(range(len(columns)), key=lambda i: abs(columns[i]["x0"] - w["x0"]))
+            day = int(w["text"])
+            # The first row of a block can start with days from the previous month
+            if day > 20 and w["top"] < header_top + 30:
+                visit = date(int(year["text"]) - (month == 1), month - 1 or 12, day)
+            else:
+                visit = date(int(year["text"]), month, day)
+            assert visit.weekday() == column, f"{visit} is not in column {column}"
+            cx, cy = (w["x0"] + w["x1"]) / 2, (w["top"] + w["bottom"]) / 2
+            in_cell = lambda cells: any(r["x0"] <= cx <= r["x1"] and r["top"] <= cy <= r["bottom"] for r in cells)
+            if in_cell(week_1):
+                label = "Week 1"
+            elif w["non_stroking_color"] == (1.0, 1.0, 1.0) and not in_cell(week_2):
+                label = "Bank Holiday"
+            else:
+                label = "Week 2"
+            assert calendar.setdefault(visit, label) == label, f"Conflicting calendar entries for {visit}"
+
+    timetable_from = date(min(int(w["text"]) for w in words if re.fullmatch(r"20\d{2}", w["text"])), MONTH_NAMES.index(m_from.group(2)) + 1, int(m_from.group(1)))
+    return calendar, timetable_from
+
+
+def first_visit(calendar, timetable_from, day, route):
+    """First date on or after timetable_from that is `day` in the route's calendar week (never a bank holiday)."""
+    week = re.search(r"Week \d", route).group(0)
+    return min(d for d, label in calendar.items() if label == week and d >= timetable_from and WEEKDAYS[d.weekday()] == day).isoformat()
 
 
 def geocode_place_postcodes_io(place: str, cache: dict) -> tuple:
@@ -83,6 +139,7 @@ def main():
 
     raw_stops = []
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+        calendar, timetable_from = parse_calendar(pdf.pages[0])
         # Skip page 0 (cover/intro page without route tables)
         for page_idx in range(1, len(pdf.pages)):
             p = pdf.pages[page_idx]
@@ -171,7 +228,7 @@ def main():
             "Arrival": item["arrival"],
             "Departure": item["departure"],
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-            "Start": "2026-01-05",
+            "Start": first_visit(calendar, timetable_from, day_name, item["route"]),
             "End": "",
             "Exceptions": '',
             "Timetable": PDF_URL

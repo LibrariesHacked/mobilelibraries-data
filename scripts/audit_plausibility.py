@@ -5,10 +5,16 @@ Audits stop coordinate plausibility by cross-checking timetables against road ro
 2. Route doubling-back / detour check: flags intermediate stops B in (A -> B -> C)
    that jump >3 km out and double back (>6 km excess and >3.0x detour ratio).
 
+3. Postcode consistency: flags stops whose coordinate is >5 km from the centroid of their
+   own published postcode (one of the two is wrong).
+4. Long legs: flags routed legs >50 km, which usually mean a mis-located or non-geographic
+   stop (e.g. a home visit) rather than a real journey.
+
 Outputs per-stop flags to data/uk_mobile_library_plausibility.csv (and summary counts).
 """
 
 import csv
+import json
 import math
 from collections import defaultdict
 from pathlib import Path
@@ -18,6 +24,10 @@ STOPS_CSV = ROOT / 'data' / 'uk_mobile_library_stops.csv'
 ROUTES_CSV = ROOT / 'data' / 'uk_mobile_library_routes.csv'
 ACCURACY_CSV = ROOT / 'data' / 'uk_mobile_library_stops_accuracy.csv'
 OUT_CSV = ROOT / 'data' / 'uk_mobile_library_plausibility.csv'
+POSTCODE_CENTROIDS = ROOT / 'geocache' / 'postcode_centroids.json'
+
+POSTCODE_MISMATCH_KM = 5.0
+LONG_LEG_KM = 50.0
 
 
 def haversine_km(lon1, lat1, lon2, lat2):
@@ -60,13 +70,47 @@ def run():
                 leg_lookup[k] = (float(r.get('distance', 0) or 0) / 1000.0, float(r.get('duration', 0) or 0) / 60.0)
 
     flags = []
+    centroids = json.loads(POSTCODE_CENTROIDS.read_text(encoding='utf-8')) if POSTCODE_CENTROIDS.exists() else {}
+
     for (auth, mob, rt), stops in sorted(stops_by_route.items()):
+        for s in stops:
+            pc = (s.get('postcode') or '').strip().upper()
+            if pc in centroids:
+                d_km = haversine_km(float(s['geox']), float(s['geoy']), centroids[pc][0], centroids[pc][1])
+                if d_km > POSTCODE_MISMATCH_KM:
+                    tier, src, rad = acc_lookup.get((auth, mob, rt, s['stop']), ('', '', ''))
+                    flags.append({
+                        'check_type': 'postcode_coordinate_mismatch',
+                        'local_authority': auth,
+                        'mobile_name': mob,
+                        'route': rt,
+                        'stop': s['stop'],
+                        'accuracy_tier': tier,
+                        'geocoding_source': src,
+                        'estimated_radius_m': rad,
+                        'detail': f"Coordinate is {d_km:.1f} km from the centroid of its postcode {pc}",
+                    })
+
         stops.sort(key=lambda s: s.get('arrival', ''))
         for i in range(len(stops) - 1):
             a, b = stops[i], stops[i + 1]
             dep_a = to_min(a.get('departure', ''))
             arr_b = to_min(b.get('arrival', ''))
             dist_km, dur_min = leg_lookup.get((auth, mob, rt, a['stop'], b['stop']), (0.0, 0.0))
+
+            if dist_km > LONG_LEG_KM:
+                tier_b, src_b, rad_b = acc_lookup.get((auth, mob, rt, b['stop']), ('', '', ''))
+                flags.append({
+                    'check_type': 'long_leg',
+                    'local_authority': auth,
+                    'mobile_name': mob,
+                    'route': rt,
+                    'stop': f"{a['stop']} -> {b['stop']}",
+                    'accuracy_tier': tier_b,
+                    'geocoding_source': src_b,
+                    'estimated_radius_m': rad_b,
+                    'detail': f"Routed leg is {dist_km:.1f} km ({dur_min:.0f} min); check both stop locations",
+                })
 
             if dep_a is not None and arr_b is not None and arr_b >= dep_a:
                 sched_min = arr_b - dep_a
@@ -121,8 +165,10 @@ def run():
 
     tt_cnt = sum(1 for x in flags if x['check_type'] == 'travel_time_mismatch')
     det_cnt = sum(1 for x in flags if x['check_type'] == 'route_detour_reversal')
+    pc_cnt = sum(1 for x in flags if x['check_type'] == 'postcode_coordinate_mismatch')
+    long_cnt = sum(1 for x in flags if x['check_type'] == 'long_leg')
     low_mod = sum(1 for x in flags if x['accuracy_tier'] in ('postcode', 'street', 'community'))
-    print(f"Plausibility audit: {len(flags)} total flags ({tt_cnt} travel_time_mismatch, {det_cnt} route_detour_reversal; {low_mod} on non-exact/non-landmark stops)")
+    print(f"Plausibility audit: {len(flags)} total flags ({tt_cnt} travel_time_mismatch, {det_cnt} route_detour_reversal, {pc_cnt} postcode_coordinate_mismatch, {long_cnt} long_leg; {low_mod} on non-exact/non-landmark stops)")
     return flags
 
 

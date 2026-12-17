@@ -12,7 +12,7 @@ import csv
 import json
 import time
 import io
-from datetime import datetime
+from datetime import date, datetime
 import urllib.request
 import urllib.parse
 import pdfplumber
@@ -27,6 +27,10 @@ PDF_SOURCES = [
     ("Mobile West (LBMB1)", "https://www.liveborders.org.uk/wp-content/uploads/2026/11/LBMB1-Timetable-Oct-26.pdf", "LBMB1_West.pdf"),
     ("Mobile East (LBMB2)", "https://www.liveborders.org.uk/wp-content/uploads/2026/11/LBMB2-Timetable-Oct-26-1.pdf", "LBMB2_East.pdf")
 ]
+
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+PERIOD_RE = re.compile(r"\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s*-\s*\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s+(\d{4})")
+FIRST_DATE_RE = re.compile(r"^\s*(\d{1,2})\s*([A-Za-z]{3})[A-Za-z]*\b")
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) LibrariesHacked/MobileLibrariesMonitor"}
 
@@ -46,6 +50,14 @@ def download_file(url: str, dest_path: str) -> bytes:
 
 
 
+
+
+def parse_first_date(cell, year: int) -> str:
+    """Return the ISO date of the first visit listed in a route's date cell (e.g. '6 Jul · 20 Jul · ...'), or ''."""
+    m = FIRST_DATE_RE.match(str(cell or ""))
+    if not m or m.group(2).lower() not in MONTHS:
+        return ""
+    return date(year, MONTHS[m.group(2).lower()], int(m.group(1))).isoformat()
 
 
 def geocode_place_postcodes_io(place: str, cache: dict) -> tuple:
@@ -102,14 +114,20 @@ def main():
         pdf_bytes = download_file(pdf_url, dest_file)
 
         with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+            period = PERIOD_RE.search(" ".join(page.extract_text() or "" for page in pdf.pages))
+            year = int(period.group(1)) if period else datetime.now().year
             for page in pdf.pages:
                 tables = page.extract_tables()
                 for t in tables:
                     current_week_day = ""
+                    current_start = ""
                     for row in t:
                         first = str(row[0]) if row[0] else ""
                         if "week" in first.lower():
                             current_week_day = first.strip()
+                            current_start = ""
+                        elif not current_start:
+                            current_start = next((d for d in (parse_first_date(c, year) for c in row) if d), "")
 
                         if len(row) >= 3 and row[0] and row[1] and row[2]:
                             loc = str(row[0]).replace("\n", " ").strip()
@@ -119,6 +137,7 @@ def main():
                                 raw_stops.append({
                                     "van": van_name,
                                     "week_day": current_week_day,
+                                    "start": current_start,
                                     "location": loc,
                                     "stop": stop,
                                     "times": times,
@@ -180,7 +199,7 @@ def main():
             "Arrival": arr,
             "Departure": dep,
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-            "Start": "2026-06-29",
+            "Start": item["start"],
             "End": "2026-12-24",
             "Exceptions": "",
             "Timetable": item["source_pdf"]

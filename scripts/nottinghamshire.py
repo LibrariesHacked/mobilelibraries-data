@@ -19,6 +19,7 @@ import pdfplumber
 
 from _common import create_mobile_library_file, normalise_postcode
 from geocoder import Geocoder
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = 'Nottinghamshire'
 AUTHORITY_CODE = 'E10000024'
@@ -416,7 +417,7 @@ def run():
             'Arrival': s['arrival'],
             'Departure': s['departure'],
             'Frequency': s['frequency'],
-            'Start': '2026-01-05',
+            'Start': first_visit_date('2026-01-05', s['day'], s['frequency'], s['route']),
             'End': '',
             'Exceptions': '',
             'Timetable': s.get('timetable_url', BASE_URL)

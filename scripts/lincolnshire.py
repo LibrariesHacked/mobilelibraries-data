@@ -11,6 +11,7 @@ import pdfplumber
 
 from _common import create_mobile_library_file
 from geocoder import Geocoder
+from start_dates import first_visit_date
 
 PDF_DIR = Path(__file__).resolve().parent.parent / 'raw' / 'lincolnshire' / '2026-11-18' / 'pdfs'
 TIMETABLE_URL = 'https://www.better.org.uk/library/lincolnshire/accessibility/mobile-library'
@@ -127,7 +128,7 @@ def run():
                         'Arrival': arr_str,
                         'Departure': dep_str,
                         'Frequency': frequency,
-                        'Start': '2026-01-05',
+                        'Start': first_visit_date('2026-01-05', day, frequency, route_name),
                         'End': '',
                         'Exceptions': '',
                         'Timetable': TIMETABLE_URL

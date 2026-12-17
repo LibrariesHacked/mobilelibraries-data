@@ -6,18 +6,19 @@ Converts British National Grid (EPSG:27700) coordinates to WGS84 (EPSG:4326), va
 and updates services.csv and geocache.
 """
 
-from _common import clean_time, reverse_geocode_postcode
+from _common import clean_time, http_get, reverse_geocode_postcode
 import os
 import re
 import csv
 import json
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 import urllib.request
 import urllib.parse
 from bs4 import BeautifulSoup
 import pyproj
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 DATASET_SLUG = "worcestershire"
 AUTHORITY_NAME = "Worcestershire"
@@ -42,6 +43,20 @@ def add_minutes_to_time(time_str: str, minutes: int) -> str:
 
 
 
+def parse_closures(html):
+    """Closure notices ('Friday 25 December 2026 (4th Friday): no service') as {(n, weekday): [dates]}.
+
+    Each notice covers the whole run for that nth weekday (its 'Areas affected' list every community on it).
+    """
+    closures = {}
+    for h in BeautifulSoup(html, "html.parser").find_all("h3"):
+        m = re.match(r"(\w+day)\s+(\d{1,2})\s+(\w+)\s+(\d{4})\s*\((\d)\w{2}\s+\w+day\):\s*no service", h.get_text(" ", strip=True), re.I)
+        if m:
+            d = datetime.strptime(f"{m.group(2)} {m.group(3)} {m.group(4)}", "%d %B %Y").date()
+            closures.setdefault((int(m.group(5)), m.group(1).capitalize()), []).append(d.isoformat())
+    return closures
+
+
 def main():
     """Query Worcestershire GIS WebForm callback, convert BNG coordinates to WGS84, write data/worcestershire.csv, and update metadata."""
     date_stamp = datetime.now().strftime("%Y-%m-%d")
@@ -49,6 +64,13 @@ def main():
     os.makedirs(raw_dir, exist_ok=True)
     raw_html_file = os.path.join(raw_dir, "gis_portal.html")
     raw_points_file = os.path.join(raw_dir, "getPoints_response.txt")
+    raw_timetable_file = os.path.join(raw_dir, "mobile_library.html")
+
+    # The council page lists the bank holiday closures; its stop pages give each run's 'Date of operation'
+    timetable_html = http_get(TIMETABLE_URL).decode("utf-8", errors="replace")
+    with open(raw_timetable_file, "w", encoding="utf-8") as f:
+        f.write(timetable_html)
+    closures = parse_closures(timetable_html)
 
     print(f"[{DATASET_SLUG}] Connecting to Worcestershire GIS: {BASE_URL}")
     req = urllib.request.Request(BASE_URL, headers=HEADERS)
@@ -101,6 +123,7 @@ def main():
     postcode_cache = {}
 
     stops_records = []
+    seen = set()
 
     for p in points:
         attrs = p.split("ª")
@@ -118,9 +141,16 @@ def main():
         stop_name = stop.strip()
         address = f"{stop_name}, {community}" if stop_name and stop_name != community else community
 
-        arrival = clean_time(arr_raw)
+        # Council typos such as '13;10' and '10:30:'
+        arrival = clean_time(arr_raw.replace(";", ":").strip().rstrip(":"))
         duration = int(dur_raw) if dur_raw.isdigit() else 15
         departure = add_minutes_to_time(arrival, duration)
+
+        # The GIS repeats some stops (same place and time, different point or trailing space)
+        dedupe_key = (community, stop_name, day.strip(), week.strip(), arrival)
+        if dedupe_key in seen:
+            continue
+        seen.add(dedupe_key)
 
         # Coordinate conversion
         try:
@@ -149,6 +179,14 @@ def main():
         wk_num = week.strip() if week.strip() in ("1", "2", "3", "4", "5") else "1"
         freq_rrule = f"FREQ=MONTHLY;BYDAY={wk_num}{day_abbr}"
 
+        # Every visit is the nth weekday of the month. Start from the date this was harvested, skipping
+        # closure dates the council has published for that run.
+        closed = closures.get((int(wk_num), day.strip()), [])
+        start = first_visit_date(date_stamp, day.strip(), freq_rrule)
+        while start in closed:
+            start = first_visit_date((date.fromisoformat(start) + timedelta(days=1)).isoformat(), day.strip(), freq_rrule)
+        exceptions = ",".join(d for d in sorted(closed) if d > start)
+
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
             "Local authority code": GSS_CODE,
@@ -165,9 +203,9 @@ def main():
             "Arrival": arrival,
             "Departure": departure,
             "Frequency": freq_rrule,
-            "Start": "2026-01-01",
+            "Start": start,
             "End": "",
-            "Exceptions": "",
+            "Exceptions": exceptions,
             "Timetable": TIMETABLE_URL
         })
 

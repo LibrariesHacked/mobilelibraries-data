@@ -14,6 +14,7 @@ from datetime import datetime
 import urllib.request
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 DATASET_SLUG = "cheshire_west_and_chester"
 AUTHORITY_NAME = "Cheshire West and Chester"
@@ -170,7 +171,7 @@ def main():
             "Arrival": r["arrival"],
             "Departure": r["departure"],
             "Frequency": "FREQ=WEEKLY;INTERVAL=3",
-            "Start": "2026-01-05",
+            "Start": first_visit_date('2026-01-05', r["day"], "FREQ=WEEKLY;INTERVAL=3", f"{r['week']} {r['day']}"),
             "End": "",
             "Exceptions": '',
             "Timetable": BASE_URL

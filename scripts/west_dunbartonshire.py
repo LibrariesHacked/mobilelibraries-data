@@ -17,6 +17,7 @@ import urllib.request
 import urllib.parse
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 DATASET_SLUG = "west_dunbartonshire"
 AUTHORITY_NAME = "West Dunbartonshire"
@@ -43,13 +44,33 @@ def parse_time_range_12h(time_str: str) -> tuple:
         h, mn = int(m.group(1)), int(m.group(2))
         if force_pm and h < 12:
             h += 12
-        elif not force_pm and is_pm and h < 12:
-            h += 12
         return f"{h:02d}:{mn:02d}"
 
     arr = to_24h(parts[0], force_pm=is_pm)
     dep = to_24h(parts[1], force_pm=is_pm) if len(parts) > 1 else ""
+    if arr and dep and arr > dep and arr >= "12:00":
+        # a morning start running to 12.00pm, e.g. "11.35-12.00pm"
+        arr = to_24h(parts[0])
     return arr, dep
+
+
+def first_listed_date(table, day_name):
+    """First visit date from the list of dates above a day's table ('5 & 19 January' ...), or ''."""
+    heading = table.find_previous("h4")
+    dates_list = table.find_previous("ul")
+    if not heading or not dates_list or dates_list.find_previous("h4") is not heading:
+        return ""
+    banner = heading.find_next("h3")
+    year = re.search(r"\b(20\d{2})\b", banner.get_text()) if banner else None
+    first = dates_list.find("li")
+    m = re.match(r"(\d{1,2})\b.*?([A-Za-z]+)\s*$", first.get_text(" ", strip=True)) if first else None
+    if not (year and m):
+        return ""
+    try:
+        d = datetime.strptime(f"{m.group(1)} {m.group(2)} {year.group(1)}", "%d %B %Y").date()
+    except ValueError:
+        return ""
+    return d.isoformat() if d.strftime("%A") == day_name else ""
 
 
 
@@ -99,9 +120,10 @@ def main():
         raw_route = prev_h.get_text(strip=True) if prev_h else day_name
         # e.g. "Monday – Bonhill, Haldane, Gartocharn and Lomondgate" -> "Bonhill, Haldane, Gartocharn and Lomondgate"
         route_clean = re.sub(r"^[A-Za-z]+\s*[-–—]\s*", "", raw_route)
+        route_start = first_listed_date(tbl, day_name)
 
         for tr in tbl.find_all("tr")[1:]:
-            tds = [td.get_text(strip=True) for td in tr.find_all(["td", "th"])]
+            tds = [re.sub(r"\s+", " ", td.get_text().replace("\xa0", " ")).strip() for td in tr.find_all(["td", "th"])]
             if len(tds) < 2 or not tds[0] or not tds[1]:
                 continue
 
@@ -168,7 +190,7 @@ def main():
                 "Arrival": arrival,
                 "Departure": departure,
                 "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-                "Start": "2026-01-05",
+                "Start": route_start or first_visit_date('2026-01-05', day_name, "FREQ=WEEKLY;INTERVAL=2", f"{day_name} - {route_clean}"),
                 "End": "",
                 "Exceptions": "",
                 "Timetable": SOURCE_URL

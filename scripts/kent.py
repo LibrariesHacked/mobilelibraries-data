@@ -16,6 +16,7 @@ import urllib.request
 from datetime import datetime
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = "Kent"
 AUTHORITY_CODE = "E10000016"
@@ -299,6 +300,7 @@ def run():
         coords = geocache.get(pc) or geocache.get(norm_pc)
         lat = round(coords[0], 6) if coords and coords[0] else ""
         lng = round(coords[1], 6) if coords and coords[1] else ""
+        frequency = f"FREQ=WEEKLY;INTERVAL={rec['frequency']}" if str(rec["frequency"]).isdigit() else rec["frequency"]
 
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
@@ -315,8 +317,8 @@ def run():
             "Type": rec["type"],
             "Arrival": rec["start"],
             "Departure": rec["end"],
-            "Frequency": (f"FREQ=WEEKLY;INTERVAL={rec["frequency"]}" if str(rec["frequency"]).isdigit() else rec["frequency"]),
-            "Start": "2026-01-01",
+            "Frequency": frequency,
+            "Start": first_visit_date('2026-01-01', rec["day"], frequency, rec["route"]),
             "End": "",
             "Exceptions": '',
             "Timetable": rec["url"]

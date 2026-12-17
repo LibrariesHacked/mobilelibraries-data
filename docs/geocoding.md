@@ -6,26 +6,39 @@ Every stop in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_li
 
 | Tier | Confidence | Source | Radius (m) | Stops | Share |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `exact` | High | `manual_verified` (5m) or `council_gis` (10m) | 5–10 | 2,993 | 35.4% |
+| `exact` | High | `manual_verified` (5m) or `council_gis` (10m, only where the stop's coordinates are found in the council's archived map data) | 5–10 | 2,874 | 34.0% |
 | `landmark` | High | Matched named place (`osm_poi`, `gazetteer_poi`) | 35 | 591 | 7.0% |
-| `postcode` | Moderate | Published postcode centre (`postcode_centroid`; Voronoi half-neighbour radius) | 25–1,500 (median 60) | 3,426 | 40.5% |
-| `street` | Low | Street midpoint or approximate pin (`osm_street_approx`, `street_approximate`) | 300–400 | 846 | 10.0% |
-| `community` | Low | Village/town centre (`settlement_centroid`) | 1,000 | 607 | 7.2% |
+| `postcode` | Moderate | Published postcode centre (`postcode_centroid`; Voronoi half-neighbour radius) | 25–1,500 (median 62) | 3,219 | 38.0% |
+| `street` | Low | Street midpoint or approximate pin (`osm_street_approx`, `street_approximate`) | 300–400 | 911 | 10.8% |
+| `community` | Low | Village/town centre (`settlement_centroid`, 1,000+ m), a postcode centre that does not match the stop's coordinates, or a point shared by 5+ different stops (`shared_fallback_point`, 2,000–10,000 m) | 1,000–10,000+ | 855 | 10.1% |
+| `unlocated` | None | Home visits and stops with no published location (no coordinates) | n/a | 7 | 0.1% |
 
-* **High confidence (`exact` + `landmark`):** 42.3% (3,584 stops)
-* **Moderate confidence (`postcode`):** 40.5% (3,426 stops)
-* **Low confidence (`street` + `community`):** 17.2% (1,453 stops)
+* **High confidence (`exact` + `landmark`):** 41.0% (3,469 stops)
+* **Moderate confidence (`postcode`):** 38.0% (3,219 stops)
+* **Low confidence (`street` + `community`):** 20.9% (1,766 stops)
 
 ### By nation
 
 | Nation | Stops | High confidence | Moderate (Postcode) | Low confidence |
 | :--- | :--- | :--- | :--- | :--- |
-| England | 6,432 | **48.4%** (2,724 exact, 388 landmark) | 33.0% (2,122) | 18.6% (623 street, 575 community) |
-| Scotland | 1,494 | **28.5%** (245 exact, 181 landmark) | 56.8% (849) | 14.7% (188 street, 31 community) |
-| Wales | 250 | **8.8%** (1 exact, 21 landmark) | 78.8% (197) | 12.4% (31 street, 0 community) |
-| Northern Ireland | 287 | **8.4%** (23 exact, 1 landmark) | 89.9% (258) | 1.7% (4 street, 1 community) |
+| England | 6,431 | **46.9%** (2,607 exact, 406 landmark) | 32.8% (2,108) | 20.4% (689 street, 621 community) |
+| Scotland | 1,493 | **27.5%** (243 exact, 167 landmark) | 46.1% (688) | 26.0% (187 street, 201 community); 7 not located |
+| Wales | 250 | **8.8%** (1 exact, 21 landmark) | 72.0% (180) | 19.2% (31 street, 17 community) |
+| Northern Ireland | 287 | **8.4%** (23 exact, 1 landmark) | 84.7% (243) | 7.0% (4 street, 16 community) |
 
 Coordinates use 5 decimal places (~1.1 m precision) and are checked against council area boxes in [`geocache/authority_bboxes.json`](../geocache/authority_bboxes.json).
+
+### How tiers are evidenced
+
+Tiers are assigned per stop by [`scripts/combine.py`](../scripts/combine.py), not per council:
+
+* **`exact` / `council_gis`:** the stop's coordinates must appear in the council's archived map data under `raw/`. [`scripts/verify_gis_provenance.py`](../scripts/verify_gis_provenance.py) does this match and writes [`geocache/gis_verified_stops.json`](../geocache/gis_verified_stops.json). Stops from a "GIS council" that do not match fall through to the normal order below (for example York's coordinates come from postcodes, so they are graded `postcode`).
+* **`shared_fallback_point`:** five or more different stops in one council with identical coordinates cannot all be precise, so they are graded `community` (2,000 m if they are in one settlement, 10,000 m if they span several places). This catches Kirkwall's postcode being used for outer-island stops.
+* **Postcode centre check:** a stop is only `postcode` if its coordinate is within 2 km of the centroid of its published postcode ([`geocache/postcode_centroids.json`](../geocache/postcode_centroids.json), refreshed by [`scripts/cache_postcode_centroids.py`](../scripts/cache_postcode_centroids.py)). Otherwise it is graded `community` with a radius at least as large as the mismatch.
+* **`unlocated`:** home visits and stops with no published location have blank coordinates and postcode.
+* Stops more than 5 km from their postcode centroid are also listed in `data/uk_mobile_library_plausibility.csv` as `postcode_coordinate_mismatch` for manual review.
+
+LibrariesNI's `Cross Border Mobile` also serves 8 stops in Co. Donegal (Republic of Ireland), so a few stops fall outside the UK.
 
 ## Lookup order
 

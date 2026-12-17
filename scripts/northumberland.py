@@ -16,6 +16,7 @@ import urllib.request
 from datetime import datetime
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = "Northumberland"
 AUTHORITY_CODE = "E06000057"
@@ -202,7 +203,7 @@ def run():
             "Arrival": s["arr"],
             "Departure": s["dep"],
             "Frequency": "FREQ=WEEKLY;INTERVAL=3",
-            "Start": "2026-01-05",
+            "Start": first_visit_date('2026-01-05', s["day"], "FREQ=WEEKLY;INTERVAL=3", s["route"]),
             "End": "",
             "Exceptions": '',
             "Timetable": s["url"]

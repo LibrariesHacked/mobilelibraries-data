@@ -35,6 +35,19 @@ DAY_MAP = {
 }
 
 
+# Road and building names containing "school" are ordinary roadside stops, not school visits
+SCHOOL_PLACE_NAME = re.compile(
+    r"\bold school( house)?\b|\bschool (road|lane|hill|close|street|way|junction|green|drive|avenue)\b|\(near the [^)]*\)"
+)
+INSTITUTION = re.compile(r"school|nurser(y|ies)|preschool")
+
+
+def stop_type(stop: str, community: str) -> str:
+    """Private for school/nursery visits (not open to the public), otherwise Public."""
+    text = SCHOOL_PLACE_NAME.sub("", f"{stop} {community}".lower())
+    return "Private" if INSTITUTION.search(text) else "Public"
+
+
 def find_latest_livewire_json() -> str:
     """Return the path to the newest suffolk_livewire.json export under raw/suffolk/."""
     candidates = sorted(glob.glob(os.path.join("raw", SLUG, "*", "suffolk_livewire.json")))
@@ -173,8 +186,11 @@ def run():
         if not coords:
             coords = lookup_place_suffolk(clean_comm, session_place_cache)
 
-        # Check if unscheduled ('–')
-        if "Mobile" not in route_raw or "–" in date_raw or "–" in time_raw:
+        m_dt = re.match(r"^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(\d{1,2}\s+[A-Za-z]+\s+\d{4})$", date_raw)
+        m_tm = re.match(r"^(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})$", time_raw)
+
+        # Check if unscheduled ('–') or without a usable date and time
+        if "Mobile" not in route_raw or not (m_dt and m_tm):
             unscheduled_stops.append({
                 "community": comm_raw,
                 "stop": stop_raw,
@@ -193,24 +209,14 @@ def run():
             mobile_name = route_raw
         vehicles_seen.add(mobile_name)
 
-        # Parse Date & Day e.g. "Thu 10 Dec 2026"
-        day_name = "Monday"
-        start_date = "2026-12-01"
-        m_dt = re.match(r"^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(\d{1,2}\s+[A-Za-z]+\s+\d{4})$", date_raw)
-        if m_dt:
-            day_name = DAY_MAP.get(m_dt.group(1), "Monday")
-            try:
-                dt_obj = datetime.strptime(m_dt.group(2), "%d %b %Y")
-                start_date = dt_obj.strftime("%Y-%m-%d")
-            except Exception:
-                pass
+        # Parse Date & Day e.g. "Thu 10 Dec 2026": the listed next visit is the start date
+        day_name = DAY_MAP[m_dt.group(1)]
+        start_date = datetime.strptime(m_dt.group(2), "%d %b %Y").strftime("%Y-%m-%d")
 
         # Parse Arrival & Departure e.g. "14:15 - 14:35"
-        m_tm = re.match(r"^(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})$", time_raw)
-        arr = m_tm.group(1) if m_tm else "10:00"
-        dep = m_tm.group(2) if m_tm else "10:30"
+        arr, dep = m_tm.group(1), m_tm.group(2)
 
-        stype = "Private" if any(w in stop_raw.lower() or w in comm_raw.lower() for w in ["school", "nursery", "preschool"]) else "Public"
+        stype = stop_type(stop_raw, comm_raw)
 
         parsed_stops.append({
             "mobile": mobile_name,

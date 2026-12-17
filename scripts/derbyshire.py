@@ -8,6 +8,7 @@ via Geocoder reference cache, and writes schema-compliant data to data/derbyshir
 
 import csv
 import re
+from datetime import date
 from pathlib import Path
 import pdfplumber
 
@@ -21,6 +22,11 @@ LOCAL_AUTHORITY_CODE = 'E10000007'
 
 # Matches 12-hour times such as '10:45 AM' or '1:30pm'
 TIME_AMPM_RE = re.compile(r'(\d{1,2}):(\d{2})\s*(AM|PM)', re.IGNORECASE)
+
+# Visit-date cells such as '22nd' or '2nd;' sit under the SEPT/OCT/NOV/DEC column headings
+VISIT_DATE_RE = re.compile(r'^(\d{1,2})(?:st|nd|rd|th);?$')
+MONTH_HEADINGS = {'SEPT': 9, 'OCT': 10, 'NOV': 11, 'DEC': 12}
+TITLE_YEAR_RE = re.compile(r'Mobile Library Routes (\d{4})')
 
 
 def parse_ampm_to_24h(time_str):
@@ -43,17 +49,32 @@ def parse_ampm_to_24h(time_str):
     return f"{hours:02d}:{minutes:02d}"
 
 
+def earliest_visit_date(page, row_bbox, month_x, year):
+    """Earliest dated visit listed in a stop's row, with the month taken from the column heading it sits under."""
+    visits = []
+    for word in page.crop(row_bbox).extract_words():
+        m = VISIT_DATE_RE.match(word['text'])
+        if m and word['x0'] > min(month_x.values()) - 30:
+            x = (word['x0'] + word['x1']) / 2
+            heading = min(month_x, key=lambda h: abs(month_x[h] - x))
+            visits.append(date(year, MONTH_HEADINGS[heading], int(m.group(1))))
+    return min(visits).isoformat() if visits else ''
+
+
 def run():
     """Extract Derbyshire stops from the raw PDF, geocode them, and write data/derbyshire.csv."""
     geocoder = Geocoder()
     stops = []
 
     with pdfplumber.open(RAW_PDF) as pdf:
+        year = int(TITLE_YEAR_RE.search(pdf.pages[0].extract_text()).group(1))
         for page_idx, page in enumerate(pdf.pages):
-            tables = page.extract_tables()
-            for t in tables:
-                for row in t:
+            for table in page.find_tables():
+                month_x = {}
+                for row, table_row in zip(table.extract(), table.rows):
                     cells = [c.strip() for c in row if c and c.strip()]
+                    if 'SEPT' in cells:
+                        month_x = {w['text']: (w['x0'] + w['x1']) / 2 for w in page.crop(table_row.bbox).extract_words() if w['text'] in MONTH_HEADINGS}
                     # Stop row format: ['2', 'Ambergate (S)', 'Railway Station Car Park', 'Tuesday', '10:45 AM', '12:15 PM', ...]
                     if len(cells) >= 6 and ('AM' in cells[4] or 'PM' in cells[4]):
                         week_num = cells[0]
@@ -96,7 +117,7 @@ def run():
                             'Arrival': arr,
                             'Departure': dep,
                             'Frequency': 'FREQ=WEEKLY;INTERVAL=4',
-                            'Start': '2026-09-01',
+                            'Start': earliest_visit_date(page, table_row.bbox, month_x, year),
                             'End': '',
                             'Exceptions': '',
                             'Timetable': TIMETABLE_URL

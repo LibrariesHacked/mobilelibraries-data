@@ -22,13 +22,15 @@ HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 }
 
+# Monday and Saturday list their dates on the page (7 & 21 Dec, 4 & 18 Jan; 16 Jan, 13 Feb,
+# 13 Mar): start/end are the first/last listed. Tuesday-Friday run every week with no dates given.
 DAY_SCHEDULE = {
-    'Monday': ('FREQ=WEEKLY;INTERVAL=2', '2026-12-07', ''),
+    'Monday': ('FREQ=WEEKLY;INTERVAL=2', '2026-12-07', '2027-01-18'),
     'Tuesday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-08', ''),
     'Wednesday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-09', ''),
     'Thursday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-10', ''),
     'Friday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-11', ''),
-    'Saturday': ('FREQ=WEEKLY;INTERVAL=4', '2027-01-16', ''),
+    'Saturday': ('FREQ=WEEKLY;INTERVAL=4', '2027-01-16', '2027-03-13'),
 }
 
 

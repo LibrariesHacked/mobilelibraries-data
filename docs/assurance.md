@@ -5,6 +5,7 @@ This page sets out how stop records are verified, how coordinate uncertainty and
 ## 1. AI provenance and audit trail
 
 * **No AI-generated stops:** AI has **not** been used to invent, estimate, or hallucinate any stop names, times, or schedules.
+* **December 2026 audit:** AI assistants were used to audit the dataset and to re-derive and correct start dates, days, frequencies and route labels against archived council sources (section 5). Every change is a diff in version control and is limited to values the council's own source supports; changes still need human sign-off before government use.
 * **Scripted extraction since 2016:** Data collection started in 2016 using council-specific Python scripts (`scripts/<council>.py`). AI has only assisted in writing and maintaining those extraction scripts.
 * **Full source traceability:** Every stop in [`data/uk_mobile_library_stops.csv`](../data/uk_mobile_library_stops.csv) links via `timetable` to its official council page and is backed by an archived raw source file in `raw/<council>/<YYYY-MM-DD>/` (HTML, PDF, DOCX, ArcGIS JSON, or Google My Maps KML).
 * **Automated validation:** [`scripts/validate.py`](../scripts/validate.py) enforces Frictionless Table Schema types, 5-decimal coordinate precision, RFC 5545 repeat rules, chronological `arrival <= departure`, clean single-line text, and route-trip integrity on every push ([`monitor.yml`](../.github/workflows/monitor.yml)).
@@ -13,10 +14,12 @@ This page sets out how stop records are verified, how coordinate uncertainty and
 
 Rather than assuming every map pin is exact, [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv) assigns each stop a tier and an estimated error radius (`estimated_radius_m`):
 
-* **Exact (`5–10 m`):** Council GIS/KML coordinates or manually verified pins (`manual_verified`, `council_gis`).
+* **Exact (`5–10 m`):** Manually verified pins (`manual_verified`) or coordinates that can be found in the council's archived map data (`council_gis`, checked per stop by [`scripts/verify_gis_provenance.py`](../scripts/verify_gis_provenance.py)).
 * **Named landmark (`35 m`):** Matched physical building or named point of interest (`osm_poi`, `gazetteer_poi`).
 * **Published postcode (`25–1,500 m`, median `62 m`):** For stops with a *council-published* UK postcode (`postcode_centroid`), [`scripts/compute_postcode_radii.py`](../scripts/compute_postcode_radii.py) measures half the median distance to the nearest 3 neighbouring postcodes via Postcodes.io — giving tighter radii in towns (`~25–80 m`) and realistic wider radii in sparse rural parishes (`up to 1,500 m`).
 * **Street or village centre (`300–1,000 m`):** Road midpoints (`osm_street_approx`, `street_approximate`) or village/town centre fallbacks (`settlement_centroid`).
+* **Shared or conflicting points (`1,000–10,000+ m`):** A point shared by 5+ different stops (`shared_fallback_point`), or a coordinate more than 2 km from its own postcode centroid, is graded `community` rather than `postcode`.
+* **Not located (`unlocated`):** Home visits and stops with no published location have no coordinates or postcode.
 
 ## 3. Timetable and routing plausibility checks
 
@@ -25,7 +28,10 @@ Rather than assuming every map pin is exact, [`data/uk_mobile_library_stops_accu
 * **Travel-time mismatch (`travel_time_mismatch`):** Flags legs where OSRM road driving time exceeds the timetable gap (`next arrival - previous departure`) by more than `10 minutes` and more than `1.8x`.
 * **Route doubling-back (`route_detour_reversal`):** Flags intermediate stops `B` in `(A -> B -> C)` that jump out `>3 km` and double back (`>6 km` excess and `>3.0x` direct `A -> C` distance).
 
-Both flags include `accuracy_tier` so non-exact stops (`postcode`, `street`, `community`) with high detours or impossible driving times can be prioritised for manual Street View or council verification.
+* **Postcode conflict (`postcode_coordinate_mismatch`):** Flags stops whose coordinate is `>5 km` from the centroid of their own postcode (one of the two is wrong).
+* **Long leg (`long_leg`):** Flags routed legs `>50 km`, which usually mean a mis-located stop. The summary reports their total separately.
+
+All flags include `accuracy_tier` so non-exact stops (`postcode`, `street`, `community`) with high detours or impossible driving times can be prioritised for manual Street View or council verification.
 
 ## 4. Annual FOI & council verification
 
@@ -53,3 +59,12 @@ Please provide the data in a machine-readable format (CSV, Excel, GeoJSON, or KM
 Yours faithfully,
 [Your name]
 ```
+
+## 5. Verification status (December 2026)
+
+Not every council has had the same level of checking. This is the honest position:
+
+* **Checked field by field against the archived source (stops, days, times, frequency, route labels) and corrected where wrong:** Birmingham, Conwy, Edinburgh, Flintshire, Hillingdon, Leicester, Midlothian, North Somerset, North Yorkshire, Portsmouth, Shetland Islands, Suffolk, West Dunbartonshire, Worcestershire, York. Examples of errors found and fixed: North Yorkshire's frequency was fortnightly but the council runs every 4 weeks; North Somerset had four stops on the wrong day; Hillingdon's alternating-week stops had the wrong frequency; Suffolk had nine wrong stop types.
+* **Start dates re-derived from the council's own dated source, but other fields not yet independently reconciled:** Angus, Bedford, Derbyshire, Fife, Highland (also 82 corrected days), Shropshire, Stirling, The Scottish Borders. Other councils whose scripts already read real visit dates: Bath and North East Somerset, Carmarthenshire, East Ayrshire, East Riding of Yorkshire, Lancashire, Leicestershire, Orkney Islands, Perth and Kinross, Peterborough, Shetland Islands, South Ayrshire, Walsall, Warwickshire, Wiltshire.
+* **Start date is nominal (the archived source gives no dates):** Cambridgeshire, Cheshire East, Cheshire West and Chester, Cornwall, County Durham, Essex, Kent, LibrariesNI, Lincolnshire, Neath Port Talbot, Norfolk, North Lincolnshire, Northumberland, Nottinghamshire, Pembrokeshire, Portsmouth, Somerset, Staffordshire, Stockton-on-Tees. Weekday and week order are correct, but which calendar week is "Week 1" needs confirming with the council (the annual FOI request covers this). Several of these councils publish an online week calendar that has not yet been archived and parsed.
+* **Known gaps:** Angus route labels for Van 1 Monday and Van 2 Wednesday/Thursday are wrong in the CSV; Flintshire's source is a May 2023 snapshot whose current validity is unconfirmed; Shetland times are council-given for only about 15 stops; Libraries NI has 8 stops in the Republic of Ireland.
