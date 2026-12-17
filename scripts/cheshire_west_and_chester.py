@@ -10,15 +10,16 @@ import os
 import re
 import csv
 import json
-from datetime import datetime
+from datetime import datetime, date, timedelta
 import urllib.request
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
-from start_dates import first_visit_date
+from start_dates import WEEKDAYS, start_issue
 
 DATASET_SLUG = "cheshire_west_and_chester"
 AUTHORITY_NAME = "Cheshire West and Chester"
 GSS_CODE = "E06000050"
+FREQUENCY = "FREQ=WEEKLY;INTERVAL=3"
 BASE_URL = "https://www.cheshirewestandchester.gov.uk/residents/libraries/find-a-library/mobile-library-service"
 
 HEADERS = {
@@ -54,44 +55,87 @@ def parse_range(r_str: str) -> tuple:
     parts = re.split(r"\s*-\s*", r_str)
     arr = parse_time_single(parts[0]) if len(parts) > 0 else ""
     dep = parse_time_single(parts[1]) if len(parts) > 1 else ""
+    if arr and dep and arr > dep and re.search(r"pm\s*$", parts[0].strip().lower()) and arr[:2] != "12":
+        # Source typo: "11.40pm - 12.40pm" (Tilston) means 11.40am; the stop can't end before it starts
+        arr = f"{int(arr[:2]) - 12:02d}{arr[2:]}"
+    if arr and dep and arr > dep:
+        raise ValueError(f"Arrival {arr} is after departure {dep} in '{r_str}'")
     return arr, dep
 
 
+MONTHS = {m: i for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july", "august",
+     "september", "october", "november", "december"], 1)}
+DAY_MONTH_RE = re.compile(r"(\d{1,2})\s+(" + "|".join(MONTHS) + r")\b", re.IGNORECASE)
+NOTICE_RE = re.compile(
+    r"\b(" + "|".join(WEEKDAYS) + r")\s+(\d{1,2})\s+(" + "|".join(MONTHS) + r")\b", re.IGNORECASE)
 
 
-def main():
-    """Fetch Cheshire West and Chester timetables, geocode postcodes, write data/cheshire_west_and_chester.csv, and validate.
+def infer_year(day_months):
+    """The page gives no year: pick the one (last, this or next) where every week-beginning date is a Monday."""
+    this_year = datetime.now().year
+    for year in (this_year, this_year - 1, this_year + 1):
+        if all(date(year, m, d).weekday() == 0 for d, m in day_months):
+            return year
+    raise ValueError("No year makes every 'weeks beginning' date a Monday")
 
-    Also updates the shared geocache, services.csv, and historical_mobile_vehicles.csv.
-    """
-    date_stamp = datetime.now().strftime("%Y-%m-%d")
-    raw_dir = os.path.join("raw", DATASET_SLUG, date_stamp)
-    os.makedirs(raw_dir, exist_ok=True)
-    raw_html_path = os.path.join(raw_dir, "mobile_library_service.html")
 
-    print(f"[{DATASET_SLUG}] Fetching timetable from {BASE_URL}")
-    req = urllib.request.Request(BASE_URL, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        html_content = resp.read().decode("utf-8")
+def parse_weeks_beginning(text):
+    """Dates listed after 'in the weeks beginning:' as (day, month) pairs."""
+    tail = text.split("beginning", 1)[1]
+    return [(int(d), MONTHS[mn.lower()]) for d, mn in DAY_MONTH_RE.findall(tail)]
 
-    with open(raw_html_path, "w", encoding="utf-8") as f:
-        f.write(html_content)
-    print(f"[{DATASET_SLUG}] Saved raw HTML to {raw_html_path}")
 
+def parse_page(html_content):
+    """Parse the page into stop records plus per-week visit dates and one-off no-service dates."""
     soup = BeautifulSoup(html_content, "html.parser")
     tables = soup.find_all("table")
     if not tables:
         raise ValueError("Could not find route tables on Cheshire West and Chester page")
 
-    raw_records = []
-    pcs_to_lookup = []
+    weeks = {}
+    notices = {}
+    for h2 in soup.find_all("h2"):
+        title = h2.get_text(strip=True)
+        if not title.lower().startswith("week "):
+            continue
+        weeks[title] = None
+        for el in h2.find_all_next(["h2", "p"]):
+            if el.name == "h2":
+                break
+            text = el.get_text(" ", strip=True)
+            if "weeks beginning" in text and weeks[title] is None:
+                weeks[title] = parse_weeks_beginning(text)
+            elif re.search(r"no service|off-?road", text, re.IGNORECASE):
+                notices.setdefault(title, []).extend(NOTICE_RE.findall(text))
+    if not weeks or any(not v for v in weeks.values()):
+        raise ValueError(f"Could not read 'weeks beginning' dates for every week: {weeks}")
+    year = infer_year([dm for v in weeks.values() for dm in v])
+    week_dates = {w: sorted(date(year, m, d) for d, m in v) for w, v in weeks.items()}
+    firsts = [v[0] for v in week_dates.values()]
+    if any(b - a != timedelta(days=7) for a, b in zip(firsts, firsts[1:])):
+        raise ValueError(f"Weeks do not begin on consecutive Mondays: {firsts}")
 
+    exceptions = {}
+    for week, found in notices.items():
+        for wd, d, mn in found:
+            exc = date(year, MONTHS[mn.lower()], int(d))
+            if WEEKDAYS[exc.weekday()].lower() != wd.lower():
+                raise ValueError(f"{wd} {d} {mn} is not a {wd} in {year}")
+            exceptions.setdefault((week, WEEKDAYS[exc.weekday()]), []).append(exc.isoformat())
+
+    raw_records = []
     for t in tables:
         prev_day = t.find_previous(["h3", "h4"])
-        day_txt = prev_day.get_text(strip=True) if prev_day else "Monday"
+        day_txt = prev_day.get_text(strip=True) if prev_day else ""
+        if day_txt not in WEEKDAYS:
+            raise ValueError(f"Table is not under a weekday heading: {day_txt!r}")
 
         prev_week = t.find_previous(["h2"])
-        week_txt = prev_week.get_text(strip=True) if prev_week else "Week one"
+        week_txt = prev_week.get_text(strip=True) if prev_week else ""
+        if week_txt not in week_dates:
+            raise ValueError(f"Table is not under a week heading: {week_txt!r}")
+        start = week_dates[week_txt][0] + timedelta(days=WEEKDAYS.index(day_txt))
 
         for tr in t.find_all("tr"):
             tds = tr.find_all("td")
@@ -116,31 +160,25 @@ def main():
                     clean_stop = re.sub(r",?\s*[A-Z]{1,2}\d[A-Z0-9]?\s*\d[A-Z]{2}", "", st_text).strip(", ")
 
                     arr, dep = parse_range(tm_text)
-                    if arr and dep:
-                        raw_records.append({
-                            "week": week_txt,
-                            "day": day_txt,
-                            "community": comm,
-                            "stop": clean_stop,
-                            "postcode": pc,
-                            "arrival": arr,
-                            "departure": dep
-                        })
-                        if pc:
-                            pcs_to_lookup.append(pc)
+                    if not (arr and dep):
+                        raise ValueError(f"Could not read times for {comm} / {clean_stop}: '{tm_text}'")
+                    if start_issue({"start": start.isoformat(), "day": day_txt, "frequency": FREQUENCY}):
+                        raise ValueError(f"Start {start} does not fall on {day_txt}")
+                    raw_records.append({
+                        "week": week_txt,
+                        "day": day_txt,
+                        "community": comm,
+                        "stop": clean_stop,
+                        "postcode": pc,
+                        "arrival": arr,
+                        "departure": dep,
+                        "start": start.isoformat(),
+                        "exceptions": ",".join(sorted(exceptions.get((week_txt, day_txt), [])))
+                    })
+    return raw_records
 
-    print(f"[{DATASET_SLUG}] Extracted {len(raw_records)} raw stop records.")
 
-    coords_cache = bulk_lookup_postcodes(pcs_to_lookup)
-
-    # Load existing geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
+def build_stop_records(raw_records, coords_cache):
     stops_records = []
     for r in raw_records:
         comm = r["community"]
@@ -170,12 +208,50 @@ def main():
             "Type": "Public",
             "Arrival": r["arrival"],
             "Departure": r["departure"],
-            "Frequency": "FREQ=WEEKLY;INTERVAL=3",
-            "Start": first_visit_date('2026-01-05', r["day"], "FREQ=WEEKLY;INTERVAL=3", f"{r['week']} {r['day']}"),
+            "Frequency": FREQUENCY,
+            "Start": r["start"],
             "End": "",
-            "Exceptions": '',
+            "Exceptions": r["exceptions"],
             "Timetable": BASE_URL
         })
+    return stops_records
+
+
+def main():
+    """Fetch Cheshire West and Chester timetables, geocode postcodes, write data/cheshire_west_and_chester.csv, and validate.
+
+    Also updates the shared geocache, services.csv, and historical_mobile_vehicles.csv.
+    """
+    date_stamp = datetime.now().strftime("%Y-%m-%d")
+    raw_dir = os.path.join("raw", DATASET_SLUG, date_stamp)
+    os.makedirs(raw_dir, exist_ok=True)
+    raw_html_path = os.path.join(raw_dir, "mobile_library_service.html")
+
+    print(f"[{DATASET_SLUG}] Fetching timetable from {BASE_URL}")
+    req = urllib.request.Request(BASE_URL, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        html_content = resp.read().decode("utf-8")
+
+    with open(raw_html_path, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    print(f"[{DATASET_SLUG}] Saved raw HTML to {raw_html_path}")
+
+    raw_records = parse_page(html_content)
+    pcs_to_lookup = [r["postcode"] for r in raw_records if r["postcode"]]
+
+    print(f"[{DATASET_SLUG}] Extracted {len(raw_records)} raw stop records.")
+
+    coords_cache = bulk_lookup_postcodes(pcs_to_lookup)
+
+    # Load existing geocache
+    geocache_path = os.path.join("geocache", "stops_reference.json")
+    if os.path.exists(geocache_path):
+        with open(geocache_path, "r", encoding="utf-8") as f:
+            geocache = json.load(f)
+    else:
+        geocache = {}
+
+    stops_records = build_stop_records(raw_records, coords_cache)
 
     print(f"[{DATASET_SLUG}] Prepared {len(stops_records)} validated stop records.")
 

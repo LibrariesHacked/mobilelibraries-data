@@ -8,9 +8,9 @@ Open data on UK mobile library stops, timetables, driving routes, location accur
 ## National summary
 
 * **Council coverage (210 active authorities):** **59 active services** (**54** `Active Verified` with public timetables, **4** `Active (No Public Timetable)`, **1** `Active - On Demand`), **48** `Discontinued` (with closure years), **103** `No Mobile (Urban/Home Delivery)`.
-* **Stops & routes (54 `Active Verified` services):** **8,274 distinct stop locations** (**8,461 scheduled stops on routes**), **1,301 routes**, **108 vehicles**.
-* **Road network:** **43,225.5 km (26,859.1 miles)** across **7,153 road legs** (**905.2 driving hours**; avg **6.04 km / 7.6 min** per leg). **66 legs over 50 km (5,444.5 km)** usually mean a mis-located stop and are flagged in `data/uk_mobile_library_plausibility.csv`.
-* **Location accuracy:** **41.0%** high confidence (34.0% exact, traced to council map data or manually verified; 7.0% named place), **38.0%** moderate (postcode centre, median `62 m` radius), **20.9%** low (10.8% street estimate, 10.1% village/town centre or shared fallback point), **0.1%** not located (home visits).
+* **Stops & routes (54 `Active Verified` services):** **8,314 distinct stop locations** (**8,503 scheduled stops on routes**), **1,306 routes**, **108 vehicles**.
+* **Road network:** **43,389.0 km (26,960.7 miles)** across **7,156 road legs** (**908.2 driving hours**; avg **6.06 km / 7.6 min** per leg). **66 legs over 50 km (5,441.3 km)** usually mean a mis-located stop and are flagged in `data/uk_mobile_library_plausibility.csv`.
+* **Location accuracy:** **40.8%** high confidence (33.8% exact, traced to council map data or manually verified; 7.0% named place), **37.9%** moderate (postcode centre, median `62 m` radius), **20.8%** low (10.7% street estimate, 10.1% village/town centre or shared fallback point), **0.6%** not located (home visits and stops awaiting geocoding).
 
 ## How the data is built
 
@@ -27,8 +27,8 @@ flowchart LR
 
 ## Published files
 
-* **`data/uk_mobile_library_stops.csv`** / **`.geojson`**: All 8,461 scheduled stops across 8,274 distinct locations (19 columns).
-* **`data/uk_mobile_library_routes.csv`** / **`.geojson`**: 7,153 road legs and 1206 route lines.
+* **`data/uk_mobile_library_stops.csv`** / **`.geojson`**: All 8,503 scheduled stops across 8,314 distinct locations (19 columns).
+* **`data/uk_mobile_library_routes.csv`** / **`.geojson`**: 7,156 road legs and 1,206 route lines.
 * **`data/uk_mobile_library_stops_accuracy.csv`**: Location accuracy tier, source, and error radius per stop.
 * **`data/summary.json`**: National and per-council totals, coverage, and accuracy stats.
 * **`data/<council>.csv`**: Individual council stop tables (54 active services).

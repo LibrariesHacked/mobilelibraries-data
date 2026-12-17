@@ -6,21 +6,28 @@ and outputs schema-compliant data/peterborough.csv.
 """
 
 import re
-import time
-import urllib.request
-from datetime import datetime
+from datetime import date, timedelta
 from pathlib import Path
 from bs4 import BeautifulSoup
 
-from _common import create_mobile_library_file
+from _common import create_mobile_library_file, save_raw
 from geocoder import Geocoder
+from start_dates import WEEKDAYS, start_issue
 
 AUTHORITY_NAME = 'Peterborough'
 AUTHORITY_CODE = 'E06000031'
 SLUG = 'peterborough'
 TIMETABLE_URL = 'https://peterboroughlibraries.org.uk/mobile-service'
-RAW_DIR = Path('raw') / SLUG / '2026-12-09'
-HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) LibrariesHacked/1.0'}
+RAW_DIR = Path('raw') / SLUG / date.today().isoformat()
+FREQUENCY = 'FREQ=WEEKLY;INTERVAL=4'
+
+# The dates on the page carry no year; the timetable starts in May 2026 and runs on into 2027,
+# so the year rolls over whenever a stop's list goes back to an earlier month.
+TIMETABLE_YEAR = 2026
+# "Week N" route labels count the weeks of the 4-week cycle from this Monday (the week of the
+# first listed visits, 26-28 May). The council does not number the weeks.
+CYCLE_START = date(2026, 5, 25)
+DATE_TOKEN_RE = re.compile(r'(\d{1,2})\s+([A-Za-z]{3})')
 
 MONTH_MAP = {
     'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6,
@@ -64,22 +71,50 @@ def parse_time_range(raw_time):
     return to_24h(parts[0]), to_24h(parts[1])
 
 
-def parse_first_date(dates_str):
-    """Extract first date in 2026 (or 2027) and return (iso_date, weekday_name)."""
-    matches = re.findall(r'(\d{1,2})\s+([A-Za-z]{3})', dates_str)
-    for d_str, m_str in matches:
-        m_num = MONTH_MAP.get(m_str.lower())
-        if not m_num:
-            continue
-        d_num = int(d_str)
-        # Dates on the page are 2026 (except Jan-Apr on New England are 2027)
-        year = 2027 if (m_num <= 4 and '16 Dec' in dates_str) else 2026
-        try:
-            dt = datetime(year, m_num, d_num)
-            return dt.strftime('%Y-%m-%d'), dt.strftime('%A')
-        except ValueError:
-            continue
-    return '2026-06-01', 'Tuesday'
+def parse_dates(dates_str):
+    """Parse '27 May. 24 Jun. 22 Jul.' into dates, moving into the next year when the month goes back."""
+    cleaned = re.sub(r'\s+', ' ', dates_str).strip().rstrip('.')
+    tokens = [t.strip() for t in cleaned.split('.') if t.strip()]
+    dates, year, last_month = [], TIMETABLE_YEAR, 0
+    for token in tokens:
+        m = DATE_TOKEN_RE.fullmatch(token)
+        if not m or m.group(2).lower() not in MONTH_MAP:
+            raise ValueError(f"Unreadable visit date {token!r} in {dates_str!r}")
+        month = MONTH_MAP[m.group(2).lower()]
+        if month < last_month:
+            year += 1
+        last_month = month
+        dates.append(date(year, month, int(m.group(1))))
+    if not dates:
+        raise ValueError(f"No visit dates in {dates_str!r}")
+    return dates
+
+
+def visit_schedule(dates):
+    """Day, cycle week, start, end and exceptions for a stop's listed 4-weekly visit dates.
+
+    Dates missing from the 4-weekly rhythm between the first and last listed visit are exceptions.
+    """
+    first, last = dates[0], dates[-1]
+    weekdays = {d.weekday() for d in dates}
+    off_rhythm = [d.isoformat() for d in dates if (d - first).days % 28]
+    if len(weekdays) != 1 or off_rhythm or dates != sorted(dates) or first.weekday() > 4:
+        raise ValueError(f"Visit dates are not on one weekday and a 4-weekly rhythm: {[d.isoformat() for d in dates]}")
+    weeks = {((d - timedelta(days=d.weekday()) - CYCLE_START).days // 7) % 4 + 1 for d in dates}
+    listed = set(dates)
+    exceptions = []
+    visit = first
+    while visit < last:
+        if visit not in listed:
+            exceptions.append(visit.isoformat())
+        visit += timedelta(days=28)
+    return {
+        'day': WEEKDAYS[first.weekday()],
+        'cycle_week': weeks.pop(),
+        'start': first.isoformat(),
+        'end': last.isoformat(),
+        'exceptions': ','.join(exceptions),
+    }
 
 
 def split_location(loc_str):
@@ -101,62 +136,33 @@ def split_location(loc_str):
     return 'Peterborough', s
 
 
-def run():
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
-    raw_file = RAW_DIR / 'mobile_service.html'
-    if not raw_file.exists():
-        req = urllib.request.Request(TIMETABLE_URL, headers=HEADERS)
-        html = urllib.request.urlopen(req, timeout=20).read().decode('utf-8', errors='ignore')
-        raw_file.write_text(html, encoding='utf-8')
-    else:
-        html = raw_file.read_text(encoding='utf-8')
-
-    soup = BeautifulSoup(html, 'html.parser')
-    table = soup.find('table')
-    rows = table.find_all('tr')[1:]
-
-    geocoder = Geocoder()
+def parse_stops(html):
+    """Parse the timetable table into one record per stop."""
+    table = BeautifulSoup(html, 'html.parser').find('table')
     stops_raw = []
-    route_groups = {}
-
-    for tr in rows:
+    for tr in table.find_all('tr')[1:]:
         cols = [c.get_text(' ', strip=True) for c in tr.find_all(['th', 'td'])]
         if len(cols) < 3:
             continue
         loc_raw, time_raw, dates_raw = cols[0], cols[1], cols[2]
         arr, dep = parse_time_range(time_raw)
         if not arr or not dep:
-            continue
+            raise ValueError(f"Unreadable time {time_raw!r} for {loc_raw!r}")
 
         comm, stop = split_location(loc_raw)
-        start_iso, day_name = parse_first_date(dates_raw)
-        # Group stops that share the same date schedule into a route
-        norm_dates = re.sub(r'\s+', ' ', dates_raw.strip())
-        if norm_dates not in route_groups:
-            route_groups[norm_dates] = (day_name, len(route_groups) + 1)
+        schedule = visit_schedule(parse_dates(dates_raw))
+        stops_raw.append({'community': comm, 'stop': stop, 'arrival': arr, 'departure': dep, **schedule})
+    return stops_raw
 
-        stops_raw.append({
-            'community': comm,
-            'stop': stop,
-            'arrival': arr,
-            'departure': dep,
-            'start': start_iso,
-            'day': day_name,
-            'norm_dates': norm_dates,
-        })
 
-    # Name routes cleanly by cycle day (e.g. "Week 1 - Tuesday")
-    day_counters = {}
-    date_to_route_name = {}
-    for norm_dates, (day_name, _) in sorted(route_groups.items(), key=lambda x: x[1][1]):
-        day_counters[day_name] = day_counters.get(day_name, 0) + 1
-        date_to_route_name[norm_dates] = f"Week {day_counters[day_name]} - {day_name}"
-
+def build_rows(stops_raw, geocoder):
+    """Build output rows. A route is one day of the 4-week cycle: all stops visited on that
+    weekday in the same week of the cycle."""
     processed = []
     for item in stops_raw:
+        route_name = f"Week {item['cycle_week']} - {item['day']}"
         comm = item['community']
         stop = item['stop']
-        route_name = date_to_route_name[item['norm_dates']]
         addr = f"{stop}, {comm}, Peterborough" if comm.lower() not in stop.lower() else f"{stop}, Peterborough"
 
         geo = geocoder.resolve(AUTHORITY_NAME, comm, stop, address=addr)
@@ -187,17 +193,28 @@ def run():
             'Type': stop_type,
             'Arrival': item['arrival'],
             'Departure': item['departure'],
-            'Frequency': 'FREQ=WEEKLY;INTERVAL=4',
+            'Frequency': FREQUENCY,
             'Start': item['start'],
-            'End': '',
-            'Exceptions': '',
+            'End': item['end'],
+            'Exceptions': item['exceptions'],
             'Timetable': TIMETABLE_URL,
         })
 
     processed.sort(key=lambda x: (x['Route'], x['Arrival']))
+    for row in processed:
+        issue = start_issue({'start': row['Start'], 'day': row['Day'], 'frequency': row['Frequency']})
+        if issue:
+            raise ValueError(f"{row['Stop']}: {issue}")
+    return processed
+
+
+def run():
+    html = save_raw(RAW_DIR, 'mobile_service.html', TIMETABLE_URL)
+    geocoder = Geocoder()
+    processed = build_rows(parse_stops(html), geocoder)
     geocoder.save_caches()
     create_mobile_library_file('peterborough.csv', processed)
-    print(f"Saved {len(processed)} stops to data/peterborough.csv across {len(route_groups)} routes.")
+    print(f"Saved {len(processed)} stops to data/peterborough.csv across {len({r['Route'] for r in processed})} routes.")
 
 
 if __name__ == '__main__':

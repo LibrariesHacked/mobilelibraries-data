@@ -6,22 +6,22 @@ Every stop in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_li
 
 | Tier | Confidence | Source | Radius (m) | Stops | Share |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `exact` | High | `manual_verified` (5m) or `council_gis` (10m, only where the stop's coordinates are found in the council's archived map data) | 5–10 | 2,874 | 34.0% |
+| `exact` | High | `manual_verified` (5m) or `council_gis` (10m, only where the stop's coordinates are found in the council's archived map data) | 5–10 | 2,874 | 33.8% |
 | `landmark` | High | Matched named place (`osm_poi`, `gazetteer_poi`) | 35 | 591 | 7.0% |
-| `postcode` | Moderate | Published postcode centre (`postcode_centroid`; Voronoi half-neighbour radius) | 25–1,500 (median 62) | 3,219 | 38.0% |
-| `street` | Low | Street midpoint or approximate pin (`osm_street_approx`, `street_approximate`) | 300–400 | 911 | 10.8% |
+| `postcode` | Moderate | Published postcode centre (`postcode_centroid`; Voronoi half-neighbour radius) | 25–1,500 (median 62) | 3,219 | 37.9% |
+| `street` | Low | Street midpoint or approximate pin (`osm_street_approx`, `street_approximate`) | 300–400 | 911 | 10.7% |
 | `community` | Low | Village/town centre (`settlement_centroid`, 1,000+ m), a postcode centre that does not match the stop's coordinates, or a point shared by 5+ different stops (`shared_fallback_point`, 2,000–10,000 m) | 1,000–10,000+ | 855 | 10.1% |
-| `unlocated` | None | Home visits and stops with no published location (no coordinates) | n/a | 7 | 0.1% |
+| `unlocated` | None | Home visits and stops with no published location (no coordinates) | n/a | 49 | 0.6% |
 
-* **High confidence (`exact` + `landmark`):** 41.0% (3,469 stops)
-* **Moderate confidence (`postcode`):** 38.0% (3,219 stops)
-* **Low confidence (`street` + `community`):** 20.9% (1,766 stops)
+* **High confidence (`exact` + `landmark`):** 40.8% (3,469 stops)
+* **Moderate confidence (`postcode`):** 37.9% (3,219 stops)
+* **Low confidence (`street` + `community`):** 20.8% (1,766 stops)
 
 ### By nation
 
 | Nation | Stops | High confidence | Moderate (Postcode) | Low confidence |
 | :--- | :--- | :--- | :--- | :--- |
-| England | 6,431 | **46.9%** (2,607 exact, 406 landmark) | 32.8% (2,108) | 20.4% (689 street, 621 community) |
+| England | 6,473 | **46.5%** (2,607 exact, 406 landmark) | 32.6% (2,108) | 20.2% (689 street, 621 community); 42 not located |
 | Scotland | 1,493 | **27.5%** (243 exact, 167 landmark) | 46.1% (688) | 26.0% (187 street, 201 community); 7 not located |
 | Wales | 250 | **8.8%** (1 exact, 21 landmark) | 72.0% (180) | 19.2% (31 street, 17 community) |
 | Northern Ireland | 287 | **8.4%** (23 exact, 1 landmark) | 84.7% (243) | 7.0% (4 street, 16 community) |

@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-17T07:07:09.434278+00:00",
+  "generated_at": "2026-12-17T09:09:01.822375+00:00",
   "national_totals": {
     "authorities_with_mobile_service": 54,
     "active_vehicles": 108,
-    "routes": 1301,
-    "stops": 8461,
-    "distinct_stop_locations": 8274,
-    "trips": 7153,
-    "distance_km": 43225.5,
-    "distance_miles": 26859.1,
-    "duration_hours": 905.2,
+    "routes": 1306,
+    "stops": 8503,
+    "distinct_stop_locations": 8314,
+    "trips": 7156,
+    "distance_km": 43389.0,
+    "distance_miles": 26960.7,
+    "duration_hours": 908.2,
     "legs_over_50km": 66,
-    "distance_km_in_legs_over_50km": 5444.5,
-    "average_trip_distance_km": 6.04,
-    "average_trip_distance_miles": 3.75,
+    "distance_km_in_legs_over_50km": 5441.3,
+    "average_trip_distance_km": 6.06,
+    "average_trip_distance_miles": 3.77,
     "average_trip_duration_minutes": 7.6
   },
   "service_coverage": {
@@ -33,7 +33,7 @@
   "coordinate_accuracy": {
     "exact": {
       "count": 2874,
-      "percentage": 34.0
+      "percentage": 33.8
     },
     "landmark": {
       "count": 595,
@@ -41,31 +41,31 @@
     },
     "postcode": {
       "count": 3219,
-      "percentage": 38.0
+      "percentage": 37.9
     },
     "street": {
       "count": 911,
-      "percentage": 10.8
+      "percentage": 10.7
     },
     "community": {
       "count": 855,
       "percentage": 10.1
     },
     "unlocated": {
-      "count": 7,
-      "percentage": 0.1
+      "count": 49,
+      "percentage": 0.6
     },
     "high_confidence_total": {
       "count": 3469,
-      "percentage": 41.0
+      "percentage": 40.8
     },
     "moderate_confidence_total": {
       "count": 3219,
-      "percentage": 38.0
+      "percentage": 37.9
     },
     "low_confidence_total": {
       "count": 1766,
-      "percentage": 20.9
+      "percentage": 20.8
     },
     "postcode_radius_stats_m": {
       "median": 62,
@@ -74,10 +74,10 @@
     },
     "by_nation": {
       "England": {
-        "stops": 6431,
+        "stops": 6473,
         "exact": {
           "count": 2607,
-          "percentage": 40.5
+          "percentage": 40.3
         },
         "landmark": {
           "count": 406,
@@ -85,31 +85,31 @@
         },
         "postcode": {
           "count": 2108,
-          "percentage": 32.8
+          "percentage": 32.6
         },
         "street": {
           "count": 689,
-          "percentage": 10.7
+          "percentage": 10.6
         },
         "community": {
           "count": 621,
-          "percentage": 9.7
+          "percentage": 9.6
         },
         "unlocated": {
-          "count": 0,
-          "percentage": 0.0
+          "count": 42,
+          "percentage": 0.6
         },
         "high_confidence_total": {
           "count": 3013,
-          "percentage": 46.9
+          "percentage": 46.5
         },
         "moderate_confidence_total": {
           "count": 2108,
-          "percentage": 32.8
+          "percentage": 32.6
         },
         "low_confidence_total": {
           "count": 1310,
-          "percentage": 20.4
+          "percentage": 20.2
         }
       },
       "Scotland": {
@@ -232,20 +232,20 @@
     }
   },
   "plausibility_audit": {
-    "total_flags": 441,
+    "total_flags": 445,
     "travel_time_mismatch": 128,
-    "route_detour_reversal": 222,
+    "route_detour_reversal": 226,
     "postcode_coordinate_mismatch": 25,
     "long_leg": 66,
-    "non_exact_flagged": 325,
+    "non_exact_flagged": 329,
     "by_nation": {
       "England": {
-        "total_flags": 230,
+        "total_flags": 234,
         "travel_time_mismatch": 62,
-        "route_detour_reversal": 138,
+        "route_detour_reversal": 142,
         "postcode_coordinate_mismatch": 4,
         "long_leg": 26,
-        "non_exact_flagged": 162
+        "non_exact_flagged": 166
       },
       "Scotland": {
         "total_flags": 192,
@@ -577,9 +577,9 @@
       "stops": 150,
       "distinct_stop_locations": 150,
       "trips": 131,
-      "distance_km": 2090.6,
-      "distance_miles": 1299.0,
-      "duration_hours": 40.1,
+      "distance_km": 2234.9,
+      "distance_miles": 1388.7,
+      "duration_hours": 42.7,
       "accuracy": {
         "exact": 0,
         "landmark": 1,
@@ -1056,13 +1056,13 @@
       "local_authority_code": "E06000031",
       "dataset_slug": "peterborough",
       "vehicles": 1,
-      "routes": 14,
+      "routes": 11,
       "stops": 89,
       "distinct_stop_locations": 89,
-      "trips": 75,
-      "distance_km": 380.5,
-      "distance_miles": 236.4,
-      "duration_hours": 7.6,
+      "trips": 78,
+      "distance_km": 399.7,
+      "distance_miles": 248.4,
+      "duration_hours": 7.9,
       "accuracy": {
         "exact": 0,
         "landmark": 1,
@@ -1182,9 +1182,9 @@
       "local_authority_code": "E10000028",
       "dataset_slug": "staffordshire",
       "vehicles": 2,
-      "routes": 10,
-      "stops": 56,
-      "distinct_stop_locations": 53,
+      "routes": 18,
+      "stops": 98,
+      "distinct_stop_locations": 93,
       "trips": 46,
       "distance_km": 402.4,
       "distance_miles": 250.0,
@@ -1195,7 +1195,7 @@
         "postcode": 5,
         "street": 9,
         "community": 18,
-        "unlocated": 0
+        "unlocated": 42
       }
     },
     {
