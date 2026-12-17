@@ -5,12 +5,11 @@ Output: data/pembrokeshire.csv
 """
 
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 import bs4
 
 import _common as c
-from start_dates import first_visit_date
 
 AUTHORITY, CODE, SLUG = 'Pembrokeshire', 'W06000009', 'pembrokeshire'
 URL = ('https://www.pembrokeshire.gov.uk/pembrokeshire-libraries/'
@@ -25,29 +24,65 @@ RENAMES = {'Glanrhyd (Penrallt)': 'Moylegrove', 'St. Dogmaels': 'St Dogmaels',
            'Bwlch y Groes': 'Clydey', 'Blaenffos': 'Boncath'}
 
 ROUTE_HEADER = re.compile(r'^([A-H]):\s*(.+)$')                    # "A: Brynberian - Glandwr"
-DAY_HEADER = re.compile(r'^(Monday|Tuesday|Wednesday|Thursday|Friday)\s+\d+', re.I)
+DAY_HEADER = re.compile(r'^(Monday|Tuesday|Wednesday|Thursday|Friday)\s+\d+', re.I)  # "Thursday 15 October, 12 November"
+DATE_TOKEN = re.compile(r'(?:(Monday|Tuesday|Wednesday|Thursday|Friday)\s+)?(\d{1,2})\s+([A-Za-z]+)', re.I)
+YEAR_LINE = re.compile(r'^Timetable\s+\w+\s+to\s+\w+\s+(\d{4})$', re.I)  # "Timetable October to December 2026"
+FREQUENCY = 'FREQ=WEEKLY;INTERVAL=4'
 STOP_LINE = re.compile(r'^(.+?)\s+(\d{1,2}[:.]\d{2}\s*(?:am|pm)?)\s*[-\u2013]\s*'
                        r'(\d{1,2}[:.]\d{2}\s*(?:am|pm)?)$', re.I)  # "Spittal, The Green  9:15am - 9:45am"
 
 
-def parse_page(html):
-    """Walk the page text line by line, tracking the current route and weekday.
+def parse_dates(line, year):
+    """Visit dates in a header such as "Friday 2 October, 30 October, MONDAY 21 December".
 
-    Returns (route, day, community, stop, arrival, departure) tuples.
+    Returns (header weekday, [(date, weekday named in the source or '')]).
+    """
+    dates = []
+    for m in DATE_TOKEN.finditer(line):
+        month = datetime.strptime(m.group(3)[:3], '%b').month
+        dates.append((date(year, month, int(m.group(2))), (m.group(1) or '').title()))
+    if not dates:
+        raise ValueError(f'No visit dates in {line!r}')
+    return DAY_HEADER.match(line).group(1).title(), dates
+
+
+def visit_cycle(day, dates):
+    """First visit and last listed date of a route, from its 4-weekly dates.
+
+    A date given with its own weekday (a visit moved to another day, e.g. over Christmas)
+    replaces the regular slot; it is not a regular date so can't start the cycle.
+    """
+    regular = [d for d, named in dates if not named or named == day]
+    if any(d.strftime('%A') != day for d in regular):
+        raise ValueError(f'{day} route has dates on another weekday: {regular}')
+    if any((d - regular[0]).days % 28 for d in regular):
+        raise ValueError(f'Dates are not on a 4-weekly cycle: {regular}')
+    return min(regular), regular, max(d for d, _ in dates)
+
+
+def parse_page(html):
+    """Walk the page text line by line, tracking the current route, weekday and visit dates.
+
+    Returns (route, day, community, stop, arrival, departure, start, regular_dates, last_date) tuples.
     """
     lines = [c.sanitize_text(l)
              for l in bs4.BeautifulSoup(html, 'html.parser').get_text('\n').splitlines()]
+    year = next((int(m.group(1)) for l in lines if (m := YEAR_LINE.match(l))), None)
+    if year is None:
+        raise ValueError('Timetable year not found on page')
     route = day = ''
+    start = regular = last = None
     stops = []
     for line in filter(None, lines):
         if m := ROUTE_HEADER.match(line):
             route, day = f'Route {m.group(1)}: {m.group(2).strip()}', ''
-        elif route and (m := DAY_HEADER.match(line)):
-            day = m.group(1).title()
+        elif route and DAY_HEADER.match(line):
+            day, dates = parse_dates(line, year)
+            start, regular, last = visit_cycle(day, dates)
         elif route and day and (m := STOP_LINE.match(line)):
             place = m.group(1).strip()
             community, stop = [p.strip() for p in place.split(',', 1)] if ',' in place else (place, place)
-            stops.append((route, day, community, stop, c.to_24h(m.group(2)), c.to_24h(m.group(3))))
+            stops.append((route, day, community, stop, c.to_24h(m.group(2)), c.to_24h(m.group(3)), start, regular, last))
     return stops
 
 
@@ -56,7 +91,12 @@ def main():
     html = c.save_raw(raw_dir, 'mobile_library.html', URL)
     cache, session, pc_cache, rows = c.load_geocache(), {}, {}, []
 
-    for route, day, community, stop, arrival, departure in parse_page(html):
+    parsed = parse_page(html)
+    end = max(p[8] for p in parsed)
+    for route, day, community, stop, arrival, departure, start, regular, _ in parsed:
+        # a 4-weekly slot before the end that the page doesn't list is not visited
+        slots = [start + timedelta(weeks=4 * k) for k in range((end - start).days // 28 + 1)]
+        exceptions = ','.join(d.isoformat() for d in slots if d not in regular)
         lat, lng = c.geocode_place(AUTHORITY, community, stop, cache, session,
                                    BBOX, AUTHORITY, DEFAULT_CENTRE, RENAMES)
         cache[f'{AUTHORITY}:{community}:{stop}'.lower()] = (lat, lng)
@@ -67,9 +107,8 @@ def main():
             'Postcode': c.reverse_geocode_postcode(lat, lng, pc_cache),
             'GeoX': lng, 'GeoY': lat, 'Day': day, 'Type': 'Public',
             'Arrival': arrival, 'Departure': departure,
-            'Frequency': 'FREQ=WEEKLY;INTERVAL=4',
-            'Start': first_visit_date('2026-10-01', day, 'FREQ=WEEKLY;INTERVAL=4', route), 'End': '2026-12-24',
-            'Exceptions': '', 'Timetable': URL,
+            'Frequency': FREQUENCY, 'Start': start.isoformat(), 'End': end.isoformat(),
+            'Exceptions': exceptions, 'Timetable': URL,
         })
 
     c.save_geocache(cache)

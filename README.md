@@ -5,6 +5,8 @@
 
 Open data on UK mobile library stops, timetables, driving routes, location accuracy, and council service status across all 210 active UK library authorities (plus 6 abolished historic councils). Part of [Libraries Hacked](https://www.librarieshacked.org); background at [Mobile Library Data Project](https://blog.librarydata.uk/mobile-library-data-project).
 
+> **Audit checkpoint:** The December 2026 reconciliation is incomplete. Some council files and routes disagree, and national outputs have not been rebuilt from the latest council files. See the [audit handoff](docs/accuracy-audit-checkpoint.md) before relying on or publishing this version.
+
 ## National summary
 
 * **Council coverage (210 active authorities):** **59 active services** (**54** `Active Verified` with public timetables, **4** `Active (No Public Timetable)`, **1** `Active - On Demand`), **48** `Discontinued` (with closure years), **103** `No Mobile (Urban/Home Delivery)`.

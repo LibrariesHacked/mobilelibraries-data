@@ -2,6 +2,8 @@
 
 This page sets out how stop records are verified, how coordinate uncertainty and routing plausibility are measured, and how councils are asked to audit the dataset each year.
 
+> **Audit in progress:** The statements and status lists below have not all been independently verified and may be outdated. Location tiers and radii are heuristics, not measured error bounds; matching a coordinate in an archived source does not prove it belongs to a particular stop. See the [audit handoff](accuracy-audit-checkpoint.md) for current known gaps.
+
 ## 1. AI provenance and audit trail
 
 * **No AI-generated stops:** AI has **not** been used to invent, estimate, or hallucinate any stop names, times, or schedules.

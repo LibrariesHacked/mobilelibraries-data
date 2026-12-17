@@ -14,10 +14,12 @@ import time
 import requests
 from pathlib import Path
 import pdfplumber
+from datetime import date, timedelta
+from itertools import takewhile
 
 from _common import create_mobile_library_file, normalise_postcode, clean_time_24h
 from geocoder import Geocoder
-from start_dates import first_visit_date
+from start_dates import WEEKDAYS
 
 AUTHORITY_NAME = 'Somerset'
 AUTHORITY_CODE = 'E06000066'
@@ -27,6 +29,7 @@ RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.somerset.gov.uk/libraries/mobile-library/'
 PDF_URL = 'https://somersetcc.sharepoint.com/:b:/s/SCCPublic/IQCQQznyk9LhS6pip2rMbDLgAYEo6UFVjVJKtZidzpPCTF4?download=1'
+MONTHS = {m: n for n, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
 
@@ -50,45 +53,79 @@ def parse_time_str(t_str):
 
 
 
+def parse_visit_dates(page, day):
+    """Visit dates from the 'Visits on <day>s - every 4 weeks' table at the foot of a route page.
+
+    The table's columns interleave in the page text, so each date is read from word positions
+    and takes its year from the column header above it.
+    """
+    words = page.extract_words()
+    top = next((w['top'] for w in words if w['text'] == 'Visits'), None)
+    if top is None:
+        raise ValueError('No visit dates table on route page')
+    words = [w for w in words if w['top'] > top + 3]
+    headers = [w for w in words if re.fullmatch(r'20\d\d', w['text'])]
+    dates = []
+    for w in words:
+        if not re.fullmatch(r'\d{1,2}', w['text']):
+            continue
+        month = [m for m in words if m['text'] in MONTHS and abs(m['top'] - w['top']) < 4 and 0 < m['x0'] - w['x1'] < 12]
+        if len(month) != 1 or not headers:
+            raise ValueError(f"Cannot read visit date near {w['text']!r}")
+        year = min(headers, key=lambda h: abs(h['x0'] - w['x0']))['text']
+        dates.append(date(int(year), MONTHS[month[0]['text']], int(w['text'])))
+    dates.sort()
+    if not dates or any(d.strftime('%A') != day for d in dates):
+        raise ValueError(f'Visit dates {dates} are not all on {day}')
+    return dates
+
+
+def visit_cycle(dates):
+    """Start, end and exceptions of the 4-weekly cycle that begins at the first listed date.
+
+    Unlisted slots on that rhythm (Easter, October) become exceptions. The council moves the
+    rhythm two weeks over Christmas, which one start date and frequency can't express, so the
+    cycle ends at the last date before that shift and the later dates are returned separately.
+    """
+    cycle = list(takewhile(lambda d: (d - dates[0]).days % 28 == 0, dates))
+    slots = [dates[0] + timedelta(weeks=4 * k) for k in range((cycle[-1] - dates[0]).days // 28 + 1)]
+    return cycle[0], cycle[-1], [d for d in slots if d not in cycle], dates[len(cycle):]
+
+
 def parse_somerset_pdf(filepath):
     """Parse timetable route pages from the Somerset PDF and return a list of raw stop dicts."""
-    # Match UK postcodes and time ranges using '.' or ':' with hyphen/en-dash/em-dash
-    postcode_re = re.compile(r'([A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})', re.IGNORECASE)
+    # Postcodes may have a stray space in the outward code ('TA 24 7QY'); time ranges use '.' or ':'
+    postcode_re = re.compile(r'([A-Z]{1,2}\s?\d[A-Z\d]?\s*\d[A-Z]{2})\b')
     time_re = re.compile(r'(\d{1,2}[.:]\d{2})\s*[-–—]\s*(\d{1,2}[.:]\d{2})')
 
     stops = []
     with pdfplumber.open(filepath) as pdf:
         # Pages 0-1 are cover/intro; Route A starts on page index 2
-        for p_idx in range(2, len(pdf.pages)):
-            text = pdf.pages[p_idx].extract_text()
-            if not text:
-                continue
-
-            lines = [l.strip() for l in text.split('\n') if l.strip()]
-            header_block = ' '.join(lines[:3])
-
-            m_route = re.search(r'Route\s+([A-Z])', header_block, re.I)
-            route_letter = m_route.group(1).upper() if m_route else chr(ord('A') + (p_idx - 2))
-
-            day = 'Monday'
-            for d in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']:
-                if d.lower() in header_block.lower():
-                    day = d
-                    break
+        for page in pdf.pages[2:]:
+            lines = [l.strip() for l in (page.extract_text() or '').split('\n') if l.strip()]
+            intro_end = next((n for n, l in enumerate(lines) if 'Somerset Direct' in l), None)
+            if intro_end is None:
+                raise ValueError('Route page without the standard intro text')
+            header = ' '.join(lines[:intro_end - 1])
+            m_route = re.search(r'Route\s+([A-Z])\b', header)
+            day = next((d for d in WEEKDAYS if d.lower() in header.lower()), None)
+            if not m_route or not day:
+                raise ValueError(f'Cannot read route letter and day from {header!r}')
+            route_name = f'Route {m_route.group(1)} - {day}'
+            start, end, exceptions, _later = visit_cycle(parse_visit_dates(page, day))
 
             current_comm = ''
-            # Skip the route/day header lines at the top of the page
-            for line in lines[2:]:
+            for line in lines[intro_end + 1:]:
+                if line.startswith('Visits on'):
+                    break
                 m_time = time_re.search(line)
-                m_pc = postcode_re.search(line)
-
-                if m_time and m_pc:
-                    arr = parse_time_str(m_time.group(1))
-                    dep = parse_time_str(m_time.group(2))
-                    pc = normalise_postcode(m_pc.group(1))
-                    stop_name = line[:m_pc.start()].strip()
-
-                    route_name = f"Route {route_letter} - {day}"
+                if not m_time:
+                    current_comm = line  # a community heading
+                elif 'lunch' not in line.lower():
+                    m_pc = postcode_re.search(line)
+                    # stops without a postcode (nurseries, a village hall) are listed under their community
+                    stop_name = line[:(m_pc or m_time).start()].strip()
+                    pc = normalise_postcode(m_pc.group(1)) if m_pc else ''
                     comm = current_comm or stop_name
                     address = f"{stop_name}, {comm}, Somerset"
                     if pc:
@@ -100,13 +137,13 @@ def parse_somerset_pdf(filepath):
                         'stop': stop_name,
                         'address': address,
                         'postcode': pc,
-                        'arrival': arr,
-                        'departure': dep,
-                        'day': day
+                        'arrival': parse_time_str(m_time.group(1)),
+                        'departure': parse_time_str(m_time.group(2)),
+                        'day': day,
+                        'start': start.isoformat(),
+                        'end': end.isoformat(),
+                        'exceptions': ','.join(d.isoformat() for d in exceptions),
                     })
-                # Non-boiler-plate lines without a time range act as community section headings
-                elif not m_time and line and not any(k in line.lower() for k in ['service', 'contact', 'schedule', '2026', 'dates', 'somerset direct']):
-                    current_comm = line
 
     return stops
 
@@ -148,9 +185,9 @@ def run():
             'Arrival': s['arrival'],
             'Departure': s['departure'],
             'Frequency': 'FREQ=WEEKLY;INTERVAL=4',
-            'Start': first_visit_date('2026-04-01', s['day'], 'FREQ=WEEKLY;INTERVAL=4', s['route']),
-            'End': '2027-03-31',
-            'Exceptions': '',
+            'Start': s['start'],
+            'End': s['end'],
+            'Exceptions': s['exceptions'],
             'Timetable': BASE_URL
         })
 

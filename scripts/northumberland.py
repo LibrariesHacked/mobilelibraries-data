@@ -6,17 +6,17 @@ Harvests live timetables from Northumberland Libraries Spydus portal:
 Resolves postcodes, validates schema compliance, and updates services.csv, geocache, and historical vehicle registries.
 """
 
-from _common import batch_lookup_postcodes, clean_time_24h, normalise_postcode
+from _common import SCHEMA_COLUMNS, TITLE_CASE_MAP, batch_lookup_postcodes, clean_time_24h, normalise_postcode
 import os
 import re
 import json
 import csv
 import time
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
-from start_dates import first_visit_date
+from start_dates import WEEKDAYS
 
 AUTHORITY_NAME = "Northumberland"
 AUTHORITY_CODE = "E06000057"
@@ -40,8 +40,92 @@ HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) LibrariesHac
 POSTCODE_RE = re.compile(r"([A-Z]{1,2}[0-9][0-9A-Z]?\s*[0-9][A-Z]{2})", re.I)
 
 
+FREQUENCY = "FREQ=WEEKLY;INTERVAL=3"
+CYCLE_DAYS = 21
+VISIT_RE = re.compile(r"(\d{1,2})(?:st|nd|rd|th)\s+([A-Za-z]+)\s*(\([^)]*\))?")
+DATES_RE = re.compile(r"^\s*\d{4}:")
+TITLE_RE = re.compile(r"Week\s+(\d)\s*-\s*(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)", re.I)
+# "Near School" / "Opposite School" are places along the road, not a visit to the school
+ROADSIDE_SCHOOL_RE = re.compile(r"\b(near|opposite|by|beside|outside)\s+(the\s+)?(school|nursery)", re.I)
 
 
+def stop_type_for(stop_name):
+    """Private for stops at a school or nursery; public for anywhere else."""
+    lower = stop_name.lower()
+    if ROADSIDE_SCHOOL_RE.search(lower):
+        return "Public"
+    return "Private" if any(w in lower for w in ("school", "nursery")) else "Public"
+
+
+def parse_visit_dates(dates_str):
+    """Split '2026: 16th June, ..., 25th December (No run)' into (visit dates, no-run dates)."""
+    year = int(dates_str[:4])
+    visits, no_run = [], []
+    for day, month, note in VISIT_RE.findall(dates_str):
+        d = datetime.strptime(f"{day} {month} {year}", "%d %B %Y").date()
+        (no_run if "no run" in note.lower() else visits).append(d)
+    return visits, no_run
+
+
+def check_visit_dates(title, visits, no_run):
+    """Fail loudly unless the listed dates fall on the route's day, three weeks apart (a no-run date still counts)."""
+    all_dates = sorted(visits + no_run)
+    if not visits or any(WEEKDAYS[d.weekday()] != title["day"] for d in all_dates):
+        raise ValueError(f"Visit dates are not all {title['day']}s: {all_dates}")
+    if any((b - a).days != CYCLE_DAYS for a, b in zip(all_dates, all_dates[1:])):
+        raise ValueError(f"Visit dates are not 3-weekly for {title['text']}: {all_dates}")
+
+
+def route_week_one_monday(title, visit):
+    """Monday of the Week 1 week of the 3-weekly cycle that `visit` (a date on this route) belongs to."""
+    return visit - timedelta(days=visit.weekday() + 7 * (title["week"] - 1))
+
+
+def parse_routes(html, vehicle):
+    """Parse a Spydus route page into [{route, day, week, rows, visits, no_run}] for each timetable."""
+    soup = BeautifulSoup(html, "html.parser")
+    routes = []
+    for t in soup.find_all("table"):
+        heading = t.find_previous(["h2", "h3"], string=TITLE_RE)
+        m = TITLE_RE.search(heading.get_text(" ", strip=True)) if heading else None
+        if not m:
+            raise ValueError(f"No 'Week N - Day' heading found above a {vehicle} route table")
+        text = heading.get_text(" ", strip=True)
+        title = {"text": text, "week": int(m.group(1)), "day": m.group(2).title()}
+
+        # The dates ('2026: 16th June, ...') sit between the heading and the table, sometimes in a <p>, sometimes a <div>
+        dates_node = t.find_previous(string=DATES_RE)
+        if dates_node is None or dates_node.find_previous(["h2", "h3"], string=TITLE_RE) is not heading:
+            raise ValueError(f"No visit dates listed for {vehicle} {text}")
+        visits, no_run = parse_visit_dates(" ".join(dates_node.split()))
+        check_visit_dates(title, visits, no_run)
+
+        rows = []
+        for tr in t.find_all("tr")[1:]:
+            tds = tr.find_all(["td", "th"])
+            if len(tds) < 4:
+                raise ValueError(f"Unexpected row in {text}: {tr.get_text(' ', strip=True)}")
+            rows.append([td.get_text(" ", strip=True) for td in tds[:4]])
+        routes.append({"route": f"{vehicle} {text}", "day": title["day"], "week": title["week"], "title": title,
+                       "rows": rows, "visits": visits, "no_run": no_run})
+    if not routes:
+        raise ValueError(f"No route tables found for {vehicle}")
+    return routes
+
+
+def assign_starts(routes):
+    """Set `start` (earliest listed visit) and `exceptions` (listed 'no run' dates) on each route.
+
+    All routes must follow one 3-weekly cycle in which 'Week N' is N-1 weeks after Week 1.
+    """
+    anchors = {route_week_one_monday(r["title"], min(r["visits"])) for r in routes}
+    anchor = min(anchors)
+    if any((a - anchor).days % CYCLE_DAYS for a in anchors):
+        raise ValueError(f"Routes do not share one 3-weekly cycle: {sorted(anchors)}")
+    for r in routes:
+        r["start"] = min(r["visits"]).isoformat()
+        r["exceptions"] = ",".join(d.isoformat() for d in sorted(r["no_run"]))
+    return routes
 
 
 def run():
@@ -60,6 +144,7 @@ def run():
         geocache = {}
 
     raw_stops = []
+    all_routes = []
     vehicles_seen = set()
 
     for cfg in ROUTES_CONFIG:
@@ -75,89 +160,57 @@ def run():
         with open(raw_file, "w", encoding="utf-8") as f:
             f.write(html)
 
-        soup = BeautifulSoup(html, "html.parser")
-        tables = soup.find_all("table")
-        print(f"[{SLUG}] Found {len(tables)} route tables for {v_name}")
+        v_routes = parse_routes(html, v_name)
+        print(f"[{SLUG}] Found {len(v_routes)} route tables for {v_name}")
+        for rt in v_routes:
+            rt.update(vehicle=v_name, url=v_url)
+        all_routes.extend(v_routes)
 
-        for t in tables:
-            # Look backwards up to 10 preceding elements for route title and dates
-            curr = t
-            route_title = ""
-            dates_str = ""
-            for _ in range(10):
-                curr = curr.find_previous(["h1", "h2", "h3", "h4", "h5", "p", "b", "strong", "div"])
-                if not curr:
-                    break
-                txt = curr.get_text(" ", strip=True)
-                # Match route week header (e.g. "Week 1") or 2026/ordinal date range
-                if re.search(r"Week\s+\d", txt, re.I) and not route_title:
-                    route_title = txt
-                elif re.search(r"2026:|\d{1,2}(?:st|nd|rd|th)\s+[A-Za-z]+", txt) and not dates_str:
-                    dates_str = txt
+    for rt in assign_starts(all_routes):
+        for stop_raw, pc_raw, arr_raw, dep_raw in rt["rows"]:
+            pc_raw = pc_raw.upper()
+            if not stop_raw or "route" in stop_raw.lower():
+                continue
 
-            # Fallback day extraction
-            day = "Monday"
-            for d in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]:
-                if d.lower() in route_title.lower() or d.lower() in dates_str.lower():
-                    day = d
-                    break
+            arr = clean_time_24h(arr_raw)
+            dep = clean_time_24h(dep_raw)
+            if not arr or not dep:
+                raise ValueError(f"Unreadable times for {stop_raw} in {rt['route']}: {arr_raw!r} {dep_raw!r}")
 
-            route_name = f"{v_name} {route_title}" if route_title else f"{v_name} {day}"
+            # Clean postcode
+            m_pc = POSTCODE_RE.search(pc_raw)
+            postcode = normalise_postcode(m_pc.group(1)) if m_pc else ""
 
-            rows = t.find_all("tr")
-            for tr in rows[1:]:
-                tds = tr.find_all(["td", "th"])
-                if len(tds) < 4:
-                    continue
+            # Split stop and community
+            if " - " in stop_raw:
+                parts = [p.strip() for p in stop_raw.split(" - ", 1)]
+                comm = parts[0]
+                stop_name = parts[1]
+            elif "," in stop_raw:
+                parts = [p.strip() for p in stop_raw.split(",", 1)]
+                comm = parts[0]
+                stop_name = parts[1]
+            else:
+                comm = stop_raw
+                stop_name = stop_raw
 
-                stop_raw = tds[0].get_text(" ", strip=True)
-                pc_raw = tds[1].get_text(" ", strip=True).upper()
-                arr_raw = tds[2].get_text(" ", strip=True)
-                dep_raw = tds[3].get_text(" ", strip=True)
+            address = f"{stop_name}, {comm}, Northumberland" if stop_name != comm else f"{comm}, Northumberland"
 
-                if not stop_raw or "route" in stop_raw.lower():
-                    continue
-
-                arr = clean_time_24h(arr_raw)
-                dep = clean_time_24h(dep_raw)
-
-                # Clean postcode
-                m_pc = POSTCODE_RE.search(pc_raw)
-                postcode = normalise_postcode(m_pc.group(1)) if m_pc else ""
-
-                # Split stop and community
-                if " - " in stop_raw:
-                    parts = [p.strip() for p in stop_raw.split(" - ", 1)]
-                    comm = parts[0]
-                    stop_name = parts[1]
-                elif "," in stop_raw:
-                    parts = [p.strip() for p in stop_raw.split(",", 1)]
-                    comm = parts[0]
-                    stop_name = parts[1]
-                else:
-                    comm = stop_raw
-                    stop_name = stop_raw
-
-                address = f"{stop_name}, {comm}, Northumberland" if stop_name != comm else f"{comm}, Northumberland"
-
-                stop_type = "Public"
-                if any(w in stop_name.lower() for w in ["school", "nursery"]):
-                    stop_type = "Private"
-
-                raw_stops.append({
-                    "vehicle": v_name,
-                    "route": route_name,
-                    "community": comm,
-                    "stop": stop_name,
-                    "address": address,
-                    "postcode": postcode,
-                    "day": day,
-                    "arr": arr,
-                    "dep": dep,
-                    "type": stop_type,
-                    "dates": dates_str,
-                    "url": v_url
-                })
+            raw_stops.append({
+                "vehicle": rt["vehicle"],
+                "route": rt["route"],
+                "community": comm,
+                "stop": stop_name,
+                "address": address,
+                "postcode": postcode,
+                "day": rt["day"],
+                "arr": arr,
+                "dep": dep,
+                "type": stop_type_for(stop_name),
+                "start": rt["start"],
+                "exceptions": rt["exceptions"],
+                "url": rt["url"]
+            })
 
     print(f"[{SLUG}] Extracted {len(raw_stops)} stops across North & West mobile fleets.")
 
@@ -175,11 +228,6 @@ def run():
 
     # Format schema-compliant dataset
     stops_records = []
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
 
     for s in raw_stops:
         pc = s["postcode"]
@@ -202,10 +250,10 @@ def run():
             "Type": s["type"],
             "Arrival": s["arr"],
             "Departure": s["dep"],
-            "Frequency": "FREQ=WEEKLY;INTERVAL=3",
-            "Start": first_visit_date('2026-01-05', s["day"], "FREQ=WEEKLY;INTERVAL=3", s["route"]),
+            "Frequency": FREQUENCY,
+            "Start": s["start"],
             "End": "",
-            "Exceptions": '',
+            "Exceptions": s["exceptions"],
             "Timetable": s["url"]
         })
 
@@ -213,9 +261,10 @@ def run():
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
     with open(out_csv, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stops_records)
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(SCHEMA_COLUMNS)
+        for rec in stops_records:
+            writer.writerow([rec[TITLE_CASE_MAP[col]] for col in SCHEMA_COLUMNS])
 
     print(f"[{SLUG}] Saved {len(stops_records)} stops to {out_csv}")
 
