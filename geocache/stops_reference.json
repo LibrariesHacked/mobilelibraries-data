@@ -1,4 +1,13 @@
 {
+  "cornwall::otterham::stjuliothall": {
+    "authority": "Cornwall",
+    "community": "Otterham",
+    "stop": "St Juliot Hall",
+    "postcode": "PL32 9YW",
+    "geox": -4.61057,
+    "geoy": 50.69455,
+    "source": "nominatim"
+  },
   "aberdeenshire::fetterangus::northplace": {
     "authority": "Aberdeenshire",
     "community": "Fetterangus",

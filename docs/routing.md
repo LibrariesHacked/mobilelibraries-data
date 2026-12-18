@@ -19,6 +19,8 @@ flowchart TD
 * **Official lines:** Stored in [`data/routes/official/`](../data/routes/official/) (`*_official_routes.geojson`) when councils publish real road geometry.
 * **Estimated road routing:** Uses **OSRM** (`http://router.project-osrm.org/route/v1/driving`, or `--osrm-url` / `OSRM_URL`) or **OpenRouteService** HGV (`ORS_API_KEY`) to avoid low bridges and weight limits.
 
+Cached routes reuse their geometry when stop coordinates and order are unchanged, while updating stop names in the trip rows. Routing failures leave the authority's existing files unchanged and cause the command to fail. A December 2026 audit found that older OSRM trip geometries may have incorrect leg boundaries; unchanged cached routes retain those old geometries until regenerated.
+
 ## Commands
 
 ```bash

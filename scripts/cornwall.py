@@ -22,9 +22,9 @@ from geocoder import Geocoder
 AUTHORITY_NAME = 'Cornwall'
 AUTHORITY_CODE = 'E06000052'
 SLUG = 'cornwall'
-DATE_DIR = '2026-11-18'
+DATE_DIR = date.today().isoformat()
 RAW_DIR = Path('raw') / SLUG / DATE_DIR
-PAGE_DIR = Path('raw') / SLUG / '2026-12-17'
+PAGE_DIR = RAW_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.cornwall.gov.uk/libraries-museums-and-archives/libraries/mobile-library/'
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
@@ -65,6 +65,24 @@ def download_page():
         r.raise_for_status()
         path.write_bytes(r.content)
     return path.read_text(encoding='utf-8')
+
+
+def validate_timetable_links(page_html):
+    """Stop rather than silently scrape an obsolete set of timetables."""
+    soup = BeautifulSoup(page_html, 'html.parser')
+    links = {
+        urljoin(BASE_URL, link['href']): link.get_text(' ', strip=True)
+        for link in soup.select('a[href]')
+        if link['href'].lower().split('?', 1)[0].endswith('.docx')
+    }
+    expected = {url for _, url in TIMETABLE_URLS}
+    if links.keys() != expected:
+        raise ValueError(f'Cornwall timetable links changed: missing {sorted(expected - links.keys())}; '
+                         f'new {sorted(links.keys() - expected)}')
+    for url, text in links.items():
+        years = {2000 + int(year) for year in re.findall(r'(?<!\d)(?:20)?(\d{2})(?!\d)', text)}
+        if years != set(TIMETABLE_YEARS):
+            raise ValueError(f'Cornwall timetable date range changed or is unclear: {url}: {text!r}')
 
 
 TIME_RANGE_RE = re.compile(r'^\s*(\d{1,2})[:.]?(\d{2})\s*[-–—]\s*(\d{1,2})[:.]?(\d{2})\s*$')
@@ -246,6 +264,8 @@ def apply_stop_changes(stops, changes):
 def run():
     """Download and parse Cornwall DOCX timetables, geocode stops, write data/cornwall.csv, and update services.csv."""
     print('=== Starting Cornwall Mobile Library Ingestion ===')
+    page_html = download_page()
+    validate_timetable_links(page_html)
     files = download_raw_files()
     print(f'Downloaded/verified {len(files)} Cornwall timetable files.')
 
@@ -255,7 +275,7 @@ def run():
         print(f'{label}: extracted {len(f_stops)} stops.')
         raw_stops.extend(f_stops)
 
-    raw_stops = apply_stop_changes(raw_stops, parse_stop_changes(download_page()))
+    raw_stops = apply_stop_changes(raw_stops, parse_stop_changes(page_html))
 
     print(f'Extracted {len(raw_stops)} total stops from Cornwall timetables.')
 

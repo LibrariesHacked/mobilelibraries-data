@@ -93,18 +93,24 @@ def route_osrm(coords: list[list[float]], osrm_base: str = OSRM_URL_BASE) -> dic
     # Normalise OSRM response to ORS-compatible feature structure
     route = data["routes"][0]
     legs = route.get("legs", [])
-    geometry_coords = route.get("geometry", {}).get("coordinates", [])
+    if len(legs) != len(coords) - 1:
+        raise ValueError(f"OSRM returned {len(legs)} legs for {len(coords)} stops")
+    geometry_coords = []
 
     # Map legs into segments with cumulative step waypoints
     segments = []
     way_points = [0]
-    curr_idx = 0
 
     for leg in legs:
         leg_steps = leg.get("steps", [])
-        step_pts = sum(len(st.get("geometry", {}).get("coordinates", [])) for st in leg_steps)
-        curr_idx = min(len(geometry_coords) - 1, curr_idx + max(1, step_pts))
-        way_points.append(curr_idx)
+        if not leg_steps:
+            raise ValueError("OSRM returned a leg without step geometry")
+        for step in leg_steps:
+            points = step.get("geometry", {}).get("coordinates", [])
+            if not points:
+                raise ValueError("OSRM returned a step without geometry")
+            geometry_coords.extend(points[1:] if geometry_coords and geometry_coords[-1] == points[0] else points)
+        way_points.append(len(geometry_coords) - 1)
         segments.append({
             "distance": round(leg.get("distance", 0), 1),
             "duration": round(leg.get("duration", 0), 1),
@@ -112,7 +118,7 @@ def route_osrm(coords: list[list[float]], osrm_base: str = OSRM_URL_BASE) -> dic
 
     feature = {
         "type": "Feature",
-        "geometry": route.get("geometry"),
+        "geometry": {"type": "LineString", "coordinates": geometry_coords},
         "properties": {
             "segments": segments,
             "way_points": way_points,
@@ -214,6 +220,7 @@ def generate_routes_for_authority(
     trip_rows = []
     updated_routes = 0
     reused_routes = 0
+    updated_names = False
 
     for (mobile, route) in sorted(routes.keys()):
         stops = routes[(mobile, route)]
@@ -330,7 +337,16 @@ def generate_routes_for_authority(
 
         if is_unchanged:
             features.append(existing_features[(mobile, route)])
-            trip_rows.extend(existing_trips[(mobile, route)])
+            for i, trip in enumerate(existing_trips[(mobile, route)]):
+                if (trip.get("origin_stop"), trip.get("destination_stop")) != (
+                    valid_stops[i]["stop"], valid_stops[i + 1]["stop"]
+                ):
+                    updated_names = True
+                trip_rows.append({
+                    **trip,
+                    "origin_stop": valid_stops[i]["stop"],
+                    "destination_stop": valid_stops[i + 1]["stop"],
+                })
             reused_routes += 1
             continue
 
@@ -344,12 +360,8 @@ def generate_routes_for_authority(
                 res_data = route_osrm(coords, osrm_base=osrm_url)
 
             if not res_data or "features" not in res_data or not res_data["features"]:
-                # If network fails but we had an existing feature, preserve it as fallback
-                if (mobile, route) in existing_features:
-                    features.append(existing_features[(mobile, route)])
-                    trip_rows.extend(existing_trips[(mobile, route)])
-                time.sleep(1.0)
-                continue
+                print(f"[{slug}] Routing returned no geometry for {mobile} {route}; existing files were not changed.")
+                return False
 
             feature = res_data["features"][0]
             feature["properties"]["mobile"] = mobile
@@ -398,13 +410,14 @@ def generate_routes_for_authority(
 
             updated_routes += 1
             time.sleep(0.35 if not use_ors else 1.5)
-        except Exception as e:
-            print(f"[{slug}] Routing failed for {mobile} {route}: {e}")
-            if (mobile, route) in existing_features:
-                features.append(existing_features[(mobile, route)])
-                trip_rows.extend(existing_trips[(mobile, route)])
+        except (requests.RequestException, ValueError, KeyError, TypeError, IndexError) as e:
+            print(f"[{slug}] Routing failed for {mobile} {route}: {e}; existing files were not changed.")
+            return False
 
-    if updated_routes == 0 and output_geojson.exists() and output_csv.exists() and not force:
+    retained_keys = {(f["properties"]["mobile"], f["properties"]["route"]) for f in features}
+    cached_keys = set(existing_features) | set(existing_trips)
+    if (updated_routes == 0 and not updated_names and retained_keys == cached_keys
+            and output_geojson.exists() and output_csv.exists() and not force):
         print(f"[{slug}] Up to date: all {reused_routes} routes unchanged.")
         return True
 
@@ -511,16 +524,19 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.authority:
-        generate_routes_for_authority(
+        success = generate_routes_for_authority(
             args.authority,
             force=args.force,
             engine=args.engine,
             osrm_url=args.osrm_url,
             force_engine=args.force_engine,
         )
+        if not success:
+            sys.exit(1)
     elif args.combine:
         combine_routes()
     elif args.all:
+        failed = []
         for p in sorted(DATA_DIR.glob("*.csv")):
             if (
                 p.name.startswith("uk_")
@@ -529,13 +545,18 @@ if __name__ == "__main__":
                 or "review_queue" in p.name
             ):
                 continue
-            generate_routes_for_authority(
+            success = generate_routes_for_authority(
                 p.stem,
                 force=args.force,
                 engine=args.engine,
                 osrm_url=args.osrm_url,
                 force_engine=args.force_engine,
             )
+            if not success:
+                failed.append(p.stem)
+        if failed:
+            print(f"Routing failed for: {', '.join(failed)}; national routes were not combined.")
+            sys.exit(1)
         combine_routes()
     else:
         parser.print_help()
