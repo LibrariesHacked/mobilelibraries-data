@@ -4,10 +4,12 @@ An open dataset bringing together mobile library stops, schedules, estimated
 road routes and service information from across the UK. It gives researchers
 and public bodies a consistent starting point for understanding provision.
 
-> **Built from council information and checked regularly.** Automated checks
-> look for problems in the data, and we are continuing to compare it with
-> council sources. See [what still needs checking](accuracy-audit-checkpoint.md)
-> for the current gaps.
+> **Work in progress, not yet verified by services.** Automated checks look
+> for inconsistencies, but the figures and locations have not all been checked
+> against council sources or confirmed by services. Some timetables have
+> expired, some are for future periods and some locations are broad estimates.
+> The stop-record count is not a count of stops operating today. See
+> [what still needs checking](accuracy-audit-checkpoint.md) before using the data.
 
 ## What's in this data
 

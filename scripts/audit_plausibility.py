@@ -7,8 +7,7 @@ Audits stop coordinate plausibility by cross-checking timetables against road ro
 
 3. Postcode consistency: flags stops whose coordinate is >5 km from the centroid of their
    own published postcode (one of the two is wrong).
-4. Long legs: flags routed legs >50 km, which usually mean a mis-located or non-geographic
-   stop (e.g. a home visit) rather than a real journey.
+4. Long legs: flags routed legs >50 km for review; they can be genuine journeys.
 
 Outputs per-stop flags to data/uk_mobile_library_plausibility.csv (and summary counts).
 """
@@ -50,6 +49,15 @@ def to_min(t):
         return h * 60 + m
     except Exception:
         return None
+
+
+def gap_description(origin, destination):
+    departure = to_min(origin.get('departure', ''))
+    arrival = to_min(destination.get('arrival', ''))
+    if departure is None or arrival is None:
+        return 'unknown'
+    gap = arrival - departure
+    return f'{gap} min' if gap >= 0 else f'overlap {-gap} min'
 
 
 def run():
@@ -117,7 +125,9 @@ def run():
                     'accuracy_tier': tier_b,
                     'geocoding_source': src_b,
                     'estimated_radius_m': rad_b,
-                    'detail': f"Routed leg is {dist_km:.1f} km ({dur_min:.0f} min); check both stop locations",
+                    'detail': (f"Routed leg is {dist_km:.1f} km ({dur_min:.0f} min); "
+                               f"timetable gap: {gap_description(a, b)}. "
+                               "Check locations and any unlisted activity; long journeys can be genuine."),
                 })
 
             if dep_a is not None and arr_b is not None and arr_b >= dep_a:
@@ -160,7 +170,10 @@ def run():
                     'accuracy_tier': tier_b,
                     'geocoding_source': src_b,
                     'estimated_radius_m': rad_b,
-                    'detail': f"Detour via {b['stop']} adds {excess:.1f} km ({ratio:.1f}x direct {a['stop']} -> {c['stop']})",
+                    'detail': (f"Detour via {b['stop']} adds {excess:.1f} km ({ratio:.1f}x direct "
+                               f"{a['stop']} -> {c['stop']}); timetable gaps before/after: "
+                               f"{gap_description(a, b)} / {gap_description(b, c)}. "
+                               "Breaks, refuelling or other unlisted activity may affect the itinerary."),
                 })
 
     fieldnames = [

@@ -5,6 +5,7 @@ parses stop tables, resolves coordinates via Geocoder,
 validates against Frictionless Schema, and updates services.csv.
 """
 
+import argparse
 import os
 import re
 import csv
@@ -64,23 +65,34 @@ def extract_angus_location(loc_raw):
 
 MONTHS = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
 DAY_HEADING_RE = re.compile(r'(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY)\s+DATES', re.IGNORECASE)
-VISIT_DATE_RE = re.compile(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\b(?!\s*no run)', re.IGNORECASE)
+VISIT_DATE_RE = re.compile(
+    r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\b(\s+no run\b)?',
+    re.IGNORECASE,
+)
 
 
-def first_listed_visit(table, year):
-    """Return the earliest ISO date in a table's 'DATES' block (the dates run from `year`, rolling into the next)."""
+def listed_schedule(table, year, day):
+    """Read published fortnightly dates and explicit cancellations from a table."""
     lines = []
     for row in table:
         if row[1] and re.search(r'\d{1,2}[:.]\d{2}\s*[-–]', row[1]):
             break
         lines.append(row[0] or '')
     dates = []
-    for month, d in VISIT_DATE_RE.findall(' '.join(lines)):
-        month = MONTHS[month]
-        if dates and month < dates[-1].month:
+    for month, d, cancelled in VISIT_DATE_RE.findall(' '.join(lines)):
+        month = MONTHS[month.title()]
+        if dates and month < dates[-1][0].month:
             year += 1
-        dates.append(date(year, month, int(d)))
-    return min(dates).isoformat()
+        dates.append((date(year, month, int(d)), bool(cancelled)))
+    if not dates or any(d.strftime('%A') != day for d, _ in dates):
+        raise ValueError(f'Invalid or missing Angus dates for {day}')
+    if any((b[0] - a[0]).days != 14 for a, b in zip(dates, dates[1:])):
+        raise ValueError(f'Angus {day} dates do not form a fortnightly sequence')
+    visits = [d for d, cancelled in dates if not cancelled]
+    if not visits:
+        raise ValueError(f'No Angus visits listed for {day}')
+    exceptions = [d.isoformat() for d, cancelled in dates if cancelled and visits[0] <= d <= visits[-1]]
+    return visits[0].isoformat(), visits[-1].isoformat(), ','.join(exceptions)
 
 
 def parse_angus_pdf(filepath):
@@ -96,7 +108,7 @@ def parse_angus_pdf(filepath):
                 # Week 1 is the left-hand column and Week 2 the right-hand column
                 week = 'Week 1' if page_table.bbox[0] < page.width / 2 else 'Week 2'
                 day = DAY_HEADING_RE.search(table[0][0]).group(1).capitalize()
-                start = first_listed_visit(table, year)
+                start, end, exceptions = listed_schedule(table, year, day)
 
                 for row in table:
                     if len(row) < 2 or not row[1]:
@@ -124,10 +136,41 @@ def parse_angus_pdf(filepath):
                         'departure': dep,
                         'day': day,
                         'week': week,
-                        'start': start
+                        'start': start,
+                        'end': end,
+                        'exceptions': exceptions,
                     })
 
     return stops
+
+
+def refresh_archived_schedule():
+    """Reconcile route labels and dates without changing existing location data."""
+    source = parse_angus_pdf(RAW_DIR / 'Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf')
+    fields = ('mobile', 'day', 'arrival', 'departure', 'start')
+    lookup = {tuple(stop[field] for field in fields): stop for stop in source}
+    if len(lookup) != len(source):
+        raise ValueError('Duplicate Angus timetable identities in the archived PDF')
+    with DATA_FILE.open(encoding='utf-8', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    if len(rows) != len(source):
+        raise ValueError('Angus stop count differs from the archived PDF; review before refreshing')
+    def clean(text):
+        return re.sub(r'[^a-z0-9]', '', text.lower())
+
+    for row in rows:
+        key = (row['mobile_name'], row['day'], row['arrival'], row['departure'], row['start'])
+        stop = lookup.pop(key, None)
+        if stop is None:
+            raise ValueError(f'Angus stop differs from the archived PDF: {key}')
+        for field in ('community', 'stop'):
+            if clean(row[field]) != clean(stop[field]):
+                raise ValueError(f'Angus {field} differs from the archived PDF: {key}')
+        for field in ('route', 'start', 'end', 'exceptions'):
+            row[field] = stop[field]
+    if lookup:
+        raise ValueError('Some Angus source stops were not matched')
+    create_mobile_library_file('angus.csv', rows)
 
 
 def run():
@@ -167,8 +210,8 @@ def run():
             'Departure': s['departure'],
             'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
             'Start': s['start'],
-            'End': '',
-            'Exceptions': '',
+            'End': s['end'],
+            'Exceptions': s['exceptions'],
             'Timetable': PDF_URL
         })
 
@@ -202,4 +245,11 @@ def run():
 
 
 if __name__ == '__main__':
-    run()
+    parser = argparse.ArgumentParser(description='Build Angus mobile library data.')
+    parser.add_argument('--refresh-archived-schedule', action='store_true',
+                        help='Update route labels and dates while retaining current locations.')
+    args = parser.parse_args()
+    if args.refresh_archived_schedule:
+        refresh_archived_schedule()
+    else:
+        run()

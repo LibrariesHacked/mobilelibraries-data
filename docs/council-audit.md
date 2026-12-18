@@ -37,6 +37,12 @@ A **Working report** is an unverified review that needs checking against its
 sources. **To review** means no complete review is recorded here; it does not
 mean that no previous work was done.
 
+On 18 December 2026, an Angus timetable check corrected route labels and
+published cancellations. Its holiday alternatives and locations still need
+review, so it remains **To review**. A targeted Perth and Kinross check found
+that some 2026 stops move to different 2027 routes; it is not a full review.
+See the [checkpoint](accuracy-audit-checkpoint.md) for details.
+
 ## Progress
 
 | Council | Progress |

@@ -43,7 +43,7 @@ jobs:
 
       - name: Test routing engine and verify committed routes
         run: |
-          python -m unittest tests.test_routing
+          python -m unittest tests.test_routing tests.test_published_timetables
           python scripts/routing.py --verify
 
       - name: Build and verify unified UK dataset and summary

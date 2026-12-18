@@ -7,8 +7,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.86258,
-          56.52041
+          -2.89818,
+          56.58588
         ]
       },
       "properties": {
@@ -16,51 +16,18 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 1 - Isla",
         "route": "Van 1 - Isla - Week 1 - Monday",
-        "community": "Wellbank",
-        "stop": "Gagiebank",
-        "address": "Gagiebank, Wellbank, Angus",
-        "postcode": "DD5 3PT",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "10:30",
-        "departure": "11:00",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 56,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.85849,
-          56.52101
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 1 - Monday",
-        "community": "Wellbank",
+        "community": "Inverarity",
         "stop": "by school",
-        "address": "by school, Wellbank, Angus",
-        "postcode": "DD5 3PJ",
+        "address": "by school, Inverarity, Angus",
+        "postcode": "DD8 2JN",
         "day": "Monday",
         "type": "Public",
-        "arrival": "11:05",
-        "departure": "11:35",
+        "arrival": "10:00",
+        "departure": "10:35",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-12",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
         "geocoding_source": "osm_poi",
@@ -73,8 +40,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.81833,
-          56.51467
+          -2.96305,
+          56.53356
         ]
       },
       "properties": {
@@ -82,22 +49,55 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 1 - Isla",
         "route": "Van 1 - Isla - Week 1 - Monday",
-        "community": "Newbigging",
+        "community": "Tealing",
         "stop": "by school",
-        "address": "by school, Newbigging, Angus",
-        "postcode": "DD5 3RH",
+        "address": "by school, Tealing, Angus",
+        "postcode": "",
         "day": "Monday",
         "type": "Public",
-        "arrival": "11:50",
+        "arrival": "10:50",
+        "departure": "11:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-12",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "community",
+        "geocoding_source": "settlement_centroid",
+        "estimated_radius_m": 1000,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.00114,
+          56.50321
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 1 - Monday",
+        "community": "Strathmartine",
+        "stop": "by school",
+        "address": "by school, Strathmartine, Angus",
+        "postcode": "",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "11:45",
         "departure": "12:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-12",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "landmark",
-        "geocoding_source": "osm_poi",
-        "estimated_radius_m": 35,
+        "accuracy_tier": "community",
+        "geocoding_source": "settlement_centroid",
+        "estimated_radius_m": 1000,
         "verified": false
       }
     },
@@ -106,8 +106,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.81817,
-          56.51613
+          -2.99774,
+          56.50186
         ]
       },
       "properties": {
@@ -115,18 +115,51 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 1 - Isla",
         "route": "Van 1 - Isla - Week 1 - Monday",
-        "community": "Newbigging",
-        "stop": "Templehall Place",
-        "address": "Templehall Place, Newbigging, Angus",
-        "postcode": "DD5 3UW",
+        "community": "Strathmartine",
+        "stop": "Ashton Terrace",
+        "address": "Ashton Terrace, Strathmartine, Angus",
+        "postcode": "DD3 0RJ",
         "day": "Monday",
         "type": "Public",
-        "arrival": "12:35",
+        "arrival": "12:40",
         "departure": "13:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-12",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.79579,
+          56.53427
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 1 - Monday",
+        "community": "Craigton of Monikie",
+        "stop": "by school",
+        "address": "by school, Craigton of Monikie, Angus",
+        "postcode": "DD5 3QN",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "14:10",
+        "departure": "15:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-12",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
         "geocoding_source": "osm_poi",
@@ -139,8 +172,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.80571,
-          56.53333
+          -2.81819,
+          56.53845
         ]
       },
       "properties": {
@@ -148,84 +181,18 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 1 - Isla",
         "route": "Van 1 - Isla - Week 1 - Monday",
-        "community": "Monikie Country Park",
-        "stop": "Monikie Country Park",
-        "address": "Monikie Country Park, Monikie Country Park, Angus",
-        "postcode": "DD5 3FY",
+        "community": "Monikie",
+        "stop": "Broomwell Gardens",
+        "address": "Broomwell Gardens, Monikie, Angus",
+        "postcode": "DD5 3QP",
         "day": "Monday",
         "type": "Public",
-        "arrival": "13:50",
-        "departure": "15:00",
+        "arrival": "15:45",
+        "departure": "16:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 288,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.84635,
-          56.51531
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 1 - Monday",
-        "community": "Forbes of Kingennie",
-        "stop": "near Heron Place",
-        "address": "near Heron Place, Forbes of Kingennie, Angus",
-        "postcode": "DD5 3PS",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "15:15",
-        "departure": "15:45",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 211,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.90454,
-          56.50082
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 1 - Monday",
-        "community": "Ballumbie",
-        "stop": "Oak Loan",
-        "address": "Oak Loan, Ballumbie, Angus",
-        "postcode": "DD5 3UQ",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "16:00",
-        "departure": "16:25",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-12",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -238,8 +205,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.89925,
-          56.49928
+          -2.94519,
+          56.52157
         ]
       },
       "properties": {
@@ -247,55 +214,22 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 1 - Isla",
         "route": "Van 1 - Isla - Week 1 - Monday",
-        "community": "Ballumbie",
-        "stop": "Elm Rise",
-        "address": "Elm Rise, Ballumbie, Angus",
-        "postcode": "DD5 3UY",
+        "community": "Inveraldie Hall",
+        "stop": "Inveraldie Hall",
+        "address": "Inveraldie Hall, Inveraldie Hall, Angus",
+        "postcode": "DD4 0QW",
         "day": "Monday",
         "type": "Public",
-        "arrival": "16:30",
-        "departure": "16:50",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.89154,
-          56.49477
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 1 - Monday",
-        "community": "Ballumbie",
-        "stop": "Poplar Drive",
-        "address": "Poplar Drive, Ballumbie, Angus",
-        "postcode": "DD5 3NA",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "16:55",
+        "arrival": "16:45",
         "departure": "17:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-12",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 44,
         "verified": false
       }
     },
@@ -323,8 +257,8 @@
         "departure": "10:20",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -356,8 +290,8 @@
         "departure": "10:50",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -389,8 +323,8 @@
         "departure": "11:20",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -422,8 +356,8 @@
         "departure": "12:20",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
         "geocoding_source": "osm_poi",
@@ -455,8 +389,8 @@
         "departure": "13:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -488,8 +422,8 @@
         "departure": "14:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -521,8 +455,8 @@
         "departure": "15:25",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -554,7 +488,7 @@
         "departure": "10:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
@@ -587,7 +521,7 @@
         "departure": "11:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
@@ -620,7 +554,7 @@
         "departure": "13:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
@@ -653,7 +587,7 @@
         "departure": "14:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
@@ -686,7 +620,7 @@
         "departure": "16:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
@@ -719,7 +653,7 @@
         "departure": "16:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
@@ -752,7 +686,7 @@
         "departure": "17:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
@@ -785,7 +719,7 @@
         "departure": "17:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
@@ -818,7 +752,7 @@
         "departure": "12:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-14",
-        "end": "",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
@@ -851,7 +785,7 @@
         "departure": "13:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-14",
-        "end": "",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
@@ -884,7 +818,7 @@
         "departure": "15:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-14",
-        "end": "",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
@@ -917,7 +851,7 @@
         "departure": "16:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-14",
-        "end": "",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
@@ -950,7 +884,7 @@
         "departure": "16:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-14",
-        "end": "",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
@@ -983,7 +917,7 @@
         "departure": "17:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-14",
-        "end": "",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
@@ -997,8 +931,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.89818,
-          56.58588
+          -2.86258,
+          56.52041
         ]
       },
       "properties": {
@@ -1006,220 +940,286 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 1 - Isla",
         "route": "Van 1 - Isla - Week 2 - Monday",
-        "community": "Inverarity",
-        "stop": "by school",
-        "address": "by school, Inverarity, Angus",
-        "postcode": "DD8 2JN",
+        "community": "Wellbank",
+        "stop": "Gagiebank",
+        "address": "Gagiebank, Wellbank, Angus",
+        "postcode": "DD5 3PT",
         "day": "Monday",
         "type": "Public",
-        "arrival": "10:00",
-        "departure": "10:35",
+        "arrival": "10:30",
+        "departure": "11:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "landmark",
-        "geocoding_source": "osm_poi",
-        "estimated_radius_m": 35,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.96305,
-          56.53356
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 2 - Monday",
-        "community": "Tealing",
-        "stop": "by school",
-        "address": "by school, Tealing, Angus",
-        "postcode": "",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "10:50",
-        "departure": "11:30",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "community",
-        "geocoding_source": "settlement_centroid",
-        "estimated_radius_m": 1000,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -3.00114,
-          56.50321
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 2 - Monday",
-        "community": "Strathmartine",
-        "stop": "by school",
-        "address": "by school, Strathmartine, Angus",
-        "postcode": "",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "11:45",
-        "departure": "12:30",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "community",
-        "geocoding_source": "settlement_centroid",
-        "estimated_radius_m": 1000,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.99774,
-          56.50186
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 2 - Monday",
-        "community": "Strathmartine",
-        "stop": "Ashton Terrace",
-        "address": "Ashton Terrace, Strathmartine, Angus",
-        "postcode": "DD3 0RJ",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "12:40",
-        "departure": "13:00",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.79579,
-          56.53427
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 2 - Monday",
-        "community": "Craigton of Monikie",
-        "stop": "by school",
-        "address": "by school, Craigton of Monikie, Angus",
-        "postcode": "DD5 3QN",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "14:10",
-        "departure": "15:00",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "landmark",
-        "geocoding_source": "osm_poi",
-        "estimated_radius_m": 35,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.81819,
-          56.53845
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 2 - Monday",
-        "community": "Monikie",
-        "stop": "Broomwell Gardens",
-        "address": "Broomwell Gardens, Monikie, Angus",
-        "postcode": "DD5 3QP",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "15:45",
-        "departure": "16:15",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.94519,
-          56.52157
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 1 - Isla",
-        "route": "Van 1 - Isla - Week 2 - Monday",
-        "community": "Inveraldie Hall",
-        "stop": "Inveraldie Hall",
-        "address": "Inveraldie Hall, Inveraldie Hall, Angus",
-        "postcode": "DD4 0QW",
-        "day": "Monday",
-        "type": "Public",
-        "arrival": "16:45",
-        "departure": "17:15",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-05",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 44,
+        "estimated_radius_m": 56,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.85849,
+          56.52101
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 2 - Monday",
+        "community": "Wellbank",
+        "stop": "by school",
+        "address": "by school, Wellbank, Angus",
+        "postcode": "DD5 3PJ",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "11:05",
+        "departure": "11:35",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-05",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "landmark",
+        "geocoding_source": "osm_poi",
+        "estimated_radius_m": 35,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.81833,
+          56.51467
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 2 - Monday",
+        "community": "Newbigging",
+        "stop": "by school",
+        "address": "by school, Newbigging, Angus",
+        "postcode": "DD5 3RH",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "11:50",
+        "departure": "12:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-05",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "landmark",
+        "geocoding_source": "osm_poi",
+        "estimated_radius_m": 35,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.81817,
+          56.51613
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 2 - Monday",
+        "community": "Newbigging",
+        "stop": "Templehall Place",
+        "address": "Templehall Place, Newbigging, Angus",
+        "postcode": "DD5 3UW",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "12:35",
+        "departure": "13:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-05",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "landmark",
+        "geocoding_source": "osm_poi",
+        "estimated_radius_m": 35,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.80571,
+          56.53333
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 2 - Monday",
+        "community": "Monikie Country Park",
+        "stop": "Monikie Country Park",
+        "address": "Monikie Country Park, Monikie Country Park, Angus",
+        "postcode": "DD5 3FY",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "13:50",
+        "departure": "15:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-05",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 288,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.84635,
+          56.51531
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 2 - Monday",
+        "community": "Forbes of Kingennie",
+        "stop": "near Heron Place",
+        "address": "near Heron Place, Forbes of Kingennie, Angus",
+        "postcode": "DD5 3PS",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "15:15",
+        "departure": "15:45",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-05",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 211,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.90454,
+          56.50082
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 2 - Monday",
+        "community": "Ballumbie",
+        "stop": "Oak Loan",
+        "address": "Oak Loan, Ballumbie, Angus",
+        "postcode": "DD5 3UQ",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "16:00",
+        "departure": "16:25",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-05",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.89925,
+          56.49928
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 2 - Monday",
+        "community": "Ballumbie",
+        "stop": "Elm Rise",
+        "address": "Elm Rise, Ballumbie, Angus",
+        "postcode": "DD5 3UY",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "16:30",
+        "departure": "16:50",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-05",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.89154,
+          56.49477
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 2 - Monday",
+        "community": "Ballumbie",
+        "stop": "Poplar Drive",
+        "address": "Poplar Drive, Ballumbie, Angus",
+        "postcode": "DD5 3NA",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "16:55",
+        "departure": "17:15",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-05",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
         "verified": false
       }
     },
@@ -1247,8 +1247,8 @@
         "departure": "11:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -1280,8 +1280,8 @@
         "departure": "12:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -1313,8 +1313,8 @@
         "departure": "13:20",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -1346,8 +1346,8 @@
         "departure": "14:05",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -1379,8 +1379,8 @@
         "departure": "14:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -1412,8 +1412,8 @@
         "departure": "16:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -1445,8 +1445,8 @@
         "departure": "16:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -1478,8 +1478,8 @@
         "departure": "11:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "osm_area",
@@ -1511,8 +1511,8 @@
         "departure": "12:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -1544,8 +1544,8 @@
         "departure": "14:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -1577,8 +1577,8 @@
         "departure": "15:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -1610,8 +1610,8 @@
         "departure": "15:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -1643,8 +1643,8 @@
         "departure": "16:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -1676,8 +1676,8 @@
         "departure": "17:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -1709,8 +1709,8 @@
         "departure": "11:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
         "geocoding_source": "osm_poi",
@@ -1742,8 +1742,8 @@
         "departure": "12:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
         "geocoding_source": "osm_poi",
@@ -1775,8 +1775,8 @@
         "departure": "12:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -1808,8 +1808,8 @@
         "departure": "13:50",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -1841,8 +1841,8 @@
         "departure": "15:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -1874,8 +1874,8 @@
         "departure": "16:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -1907,8 +1907,8 @@
         "departure": "17:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -1940,8 +1940,8 @@
         "departure": "11:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -1973,8 +1973,8 @@
         "departure": "12:20",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -2006,8 +2006,8 @@
         "departure": "14:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -2039,8 +2039,8 @@
         "departure": "15:40",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -2072,8 +2072,8 @@
         "departure": "16:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -2105,8 +2105,8 @@
         "departure": "17:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-12",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-29",
+        "exceptions": "2027-01-04",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -2119,8 +2119,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.85913,
-          56.71245
+          -2.89671,
+          56.65081
         ]
       },
       "properties": {
@@ -2128,88 +2128,22 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 1 - Thursday",
-        "community": "Tannadice Nursery",
-        "stop": "Tannadice Nursery",
-        "address": "Tannadice Nursery, Tannadice Nursery, Angus",
-        "postcode": "",
+        "community": "Forfar ELCC",
+        "stop": "Taylor Street",
+        "address": "Taylor Street, Forfar ELCC, Angus",
+        "postcode": "DD8 3HP",
         "day": "Thursday",
         "type": "Public",
         "arrival": "10:00",
         "departure": "10:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "community",
-        "geocoding_source": "osm_settlement",
-        "estimated_radius_m": 1000,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.85913,
-          56.71245
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 1 - Thursday",
-        "community": "Tannadice",
-        "stop": "main street",
-        "address": "main street, Tannadice, Angus",
-        "postcode": "",
-        "day": "Thursday",
-        "type": "Public",
-        "arrival": "10:35",
-        "departure": "11:00",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.68882,
-          56.72907
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 1 - Thursday",
-        "community": "Brechin Castle Centre",
-        "stop": "Brechin Castle Centre",
-        "address": "Brechin Castle Centre, Brechin Castle Centre, Angus",
-        "postcode": "DD9 6RL",
-        "day": "Thursday",
-        "type": "Public",
-        "arrival": "11:30",
-        "departure": "12:30",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-01",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 386,
+        "estimated_radius_m": 56,
         "verified": false
       }
     },
@@ -2218,8 +2152,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.63319,
-          56.77842
+          -2.47521,
+          56.69891
         ]
       },
       "properties": {
@@ -2227,18 +2161,18 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 1 - Thursday",
-        "community": "Stracathro",
-        "stop": "by School",
-        "address": "by School, Stracathro, Angus",
+        "community": "Ferryden",
+        "stop": "by school",
+        "address": "by school, Ferryden, Angus",
         "postcode": "",
         "day": "Thursday",
         "type": "Public",
-        "arrival": "13:30",
-        "departure": "14:15",
+        "arrival": "11:10",
+        "departure": "12:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-01",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -2251,8 +2185,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.46221,
-          56.7409
+          -2.46479,
+          56.70131
         ]
       },
       "properties": {
@@ -2260,22 +2194,22 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 1 - Thursday",
-        "community": "Charleton Fruit Farm",
-        "stop": "Charleton Fruit Farm",
-        "address": "Charleton Fruit Farm, Charleton Fruit Farm, Angus",
-        "postcode": "",
+        "community": "Ferryden Pier",
+        "stop": "Ferryden Pier",
+        "address": "Ferryden Pier, Ferryden Pier, Angus",
+        "postcode": "DD10 9RN",
         "day": "Thursday",
         "type": "Public",
-        "arrival": "14:45",
-        "departure": "15:30",
+        "arrival": "12:05",
+        "departure": "12:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-01",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "community",
-        "geocoding_source": "osm_area",
-        "estimated_radius_m": 1000,
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 36,
         "verified": false
       }
     },
@@ -2284,8 +2218,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.47322,
-          56.69777
+          -2.47763,
+          56.73984
         ]
       },
       "properties": {
@@ -2293,22 +2227,154 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 1 - Thursday",
-        "community": "Ferryden",
-        "stop": "Grampian View",
-        "address": "Grampian View, Ferryden, Angus",
-        "postcode": "DD10 9SX",
+        "community": "Hillside Hall",
+        "stop": "Hillside Hall",
+        "address": "Hillside Hall, Hillside Hall, Angus",
+        "postcode": "DD10 9JG",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "13:30",
+        "departure": "13:55",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-01",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 51,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.4829,
+          56.74316
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 1 - Thursday",
+        "community": "Hillside",
+        "stop": "Rosemount Road",
+        "address": "Rosemount Road, Hillside, Angus",
+        "postcode": "DD10 9HN",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "14:00",
+        "departure": "14:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-01",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.47574,
+          56.74271
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 1 - Thursday",
+        "community": "Hillside",
+        "stop": "Dickson Avenue",
+        "address": "Dickson Avenue, Hillside, Angus",
+        "postcode": "DD10 9EJ",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "14:35",
+        "departure": "15:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-01",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.48212,
+          56.74731
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 1 - Thursday",
+        "community": "Hillside",
+        "stop": "Dalgarno Park",
+        "address": "Dalgarno Park, Hillside, Angus",
+        "postcode": "DD10 9JF",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "15:10",
+        "departure": "15:40",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-01",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.46179,
+          56.74386
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 1 - Thursday",
+        "community": "Kinnaber",
+        "stop": "Kinnaber",
+        "address": "Kinnaber, Kinnaber, Angus",
+        "postcode": "DD10 9EP",
         "day": "Thursday",
         "type": "Public",
         "arrival": "15:50",
-        "departure": "16:20",
+        "departure": "16:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-01",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 319,
         "verified": false
       }
     },
@@ -2317,8 +2383,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.47114,
-          56.70055
+          -2.49638,
+          56.75944
         ]
       },
       "properties": {
@@ -2326,22 +2392,22 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 1 - Thursday",
-        "community": "Ferryden",
-        "stop": "Ogilvie Terrace",
-        "address": "Ogilvie Terrace, Ferryden, Angus",
-        "postcode": "DD10 9RG",
+        "community": "Logie",
+        "stop": "Logie",
+        "address": "Logie, Logie, Angus",
+        "postcode": "DD10 9LD",
         "day": "Thursday",
         "type": "Public",
         "arrival": "16:30",
-        "departure": "17:10",
+        "departure": "17:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-08",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-01",
+        "end": "2027-03-18",
+        "exceptions": "2026-12-24",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 727,
         "verified": false
       }
     },
@@ -2369,7 +2435,7 @@
         "departure": "10:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
@@ -2402,7 +2468,7 @@
         "departure": "10:50",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
@@ -2435,7 +2501,7 @@
         "departure": "11:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
@@ -2468,7 +2534,7 @@
         "departure": "12:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
@@ -2501,7 +2567,7 @@
         "departure": "13:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
@@ -2534,7 +2600,7 @@
         "departure": "15:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
@@ -2567,7 +2633,7 @@
         "departure": "16:55",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
@@ -2600,7 +2666,7 @@
         "departure": "17:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-13",
-        "end": "",
+        "end": "2027-03-30",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
@@ -2614,8 +2680,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -3.00381,
-          56.72888
+          -2.54814,
+          56.63389
         ]
       },
       "properties": {
@@ -2623,149 +2689,17 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 1 - Wednesday",
-        "community": "Dykehead",
-        "stop": "Tulloch Wynd",
-        "address": "Tulloch Wynd, Dykehead, Angus",
-        "postcode": "DD8 4EE",
+        "community": "Inverkeilor",
+        "stop": "by nursery",
+        "address": "by nursery, Inverkeilor, Angus",
+        "postcode": "DD11 5RN",
         "day": "Wednesday",
         "type": "Public",
         "arrival": "10:00",
         "departure": "10:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -3.0754,
-          56.83226
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 1 - Wednesday",
-        "community": "Glen Clova",
-        "stop": "Upper Gella Bridge",
-        "address": "Upper Gella Bridge, Glen Clova, Angus",
-        "postcode": "",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "10:45",
-        "departure": "11:15",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "community",
-        "geocoding_source": "osm_area",
-        "estimated_radius_m": 13200,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -3.09589,
-          56.77346
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 1 - Wednesday",
-        "community": "Glen Prosen",
-        "stop": "Church Car Park",
-        "address": "Church Car Park, Glen Prosen, Angus",
-        "postcode": "",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "11:45",
-        "departure": "12:15",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "community",
-        "geocoding_source": "osm_area",
-        "estimated_radius_m": 8800,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -3.09589,
-          56.77346
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 1 - Wednesday",
-        "community": "Glen Prosen",
-        "stop": "Home Farm",
-        "address": "Home Farm, Glen Prosen, Angus",
-        "postcode": "",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "12:20",
-        "departure": "12:50",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "community",
-        "geocoding_source": "osm_area",
-        "estimated_radius_m": 8800,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.99214,
-          56.72494
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 1 - Wednesday",
-        "community": "Cortachy",
-        "stop": "by school",
-        "address": "by school, Cortachy, Angus",
-        "postcode": "",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "13:40",
-        "departure": "14:45",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-07",
-        "end": "",
+        "start": "2026-10-14",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
@@ -2779,8 +2713,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.88961,
-          56.64811
+          -2.54812,
+          56.63579
         ]
       },
       "properties": {
@@ -2788,17 +2722,182 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 1 - Wednesday",
-        "community": "Lemon Tree Nursery",
-        "stop": "by Reid Hall",
-        "address": "by Reid Hall, Lemon Tree Nursery, Angus",
-        "postcode": "",
+        "community": "Inverkeilor",
+        "stop": "Main St",
+        "address": "Main St, Inverkeilor, Angus",
+        "postcode": "DD11 5RP",
         "day": "Wednesday",
         "type": "Public",
-        "arrival": "15:10",
-        "departure": "15:40",
+        "arrival": "10:35",
+        "departure": "10:50",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-07",
-        "end": "",
+        "start": "2026-10-14",
+        "end": "2027-03-31",
+        "exceptions": "",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.5083,
+          56.66453
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 1 - Wednesday",
+        "community": "Lunan",
+        "stop": "Imrie Crescent",
+        "address": "Imrie Crescent, Lunan, Angus",
+        "postcode": "DD10 9TF",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "11:00",
+        "departure": "11:20",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-14",
+        "end": "2027-03-31",
+        "exceptions": "",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.71123,
+          56.59009
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 1 - Wednesday",
+        "community": "Borroweld",
+        "stop": "by school",
+        "address": "by school, Borroweld, Angus",
+        "postcode": "DD11 2RD",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "11:40",
+        "departure": "12:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-14",
+        "end": "2027-03-31",
+        "exceptions": "",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 237,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.45336,
+          56.71705
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 1 - Wednesday",
+        "community": "Rompers",
+        "stop": "Montrose nursery",
+        "address": "Montrose nursery, Rompers, Angus",
+        "postcode": "DD10 8SW",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "13:30",
+        "departure": "14:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-14",
+        "end": "2027-03-31",
+        "exceptions": "",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 137,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.47962,
+          56.72209
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 1 - Wednesday",
+        "community": "Basin View",
+        "stop": "Basin View",
+        "address": "Basin View, Basin View, Angus",
+        "postcode": "DD10 9LX",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "14:40",
+        "departure": "15:10",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-14",
+        "end": "2027-03-31",
+        "exceptions": "",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 76,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.60995,
+          56.68907
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 1 - Wednesday",
+        "community": "Farnell",
+        "stop": "by Church",
+        "address": "by Church, Farnell, Angus",
+        "postcode": "DD9 6UQ",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "15:30",
+        "departure": "16:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-14",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
@@ -2812,8 +2911,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.93444,
-          56.65126
+          -2.86902,
+          56.64963
         ]
       },
       "properties": {
@@ -2821,50 +2920,17 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 1 - Wednesday",
-        "community": "Padanaram",
-        "stop": "St Ninian’s Road",
-        "address": "St Ninian’s Road, Padanaram, Angus",
-        "postcode": "DD8 1PT",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "15:50",
-        "departure": "16:20",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-07",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "community",
-        "geocoding_source": "settlement_centroid",
-        "estimated_radius_m": 1000,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.9093,
-          56.65325
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 1 - Wednesday",
-        "community": "Merlin Gardens",
-        "stop": "Kirriemuir Road",
-        "address": "Kirriemuir Road, Merlin Gardens, Angus",
-        "postcode": "DD8 3FU",
+        "community": "Gowanbank",
+        "stop": "Osprey Drive",
+        "address": "Osprey Drive, Gowanbank, Angus",
+        "postcode": "DD8 2UT",
         "day": "Wednesday",
         "type": "Public",
         "arrival": "16:30",
         "departure": "17:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-07",
-        "end": "",
+        "start": "2026-10-14",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
@@ -2878,8 +2944,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.85317,
-          56.63285
+          -2.86736,
+          56.65122
         ]
       },
       "properties": {
@@ -2887,17 +2953,17 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 1 - Wednesday",
-        "community": "Kingsmuir",
-        "stop": "Summerhill",
-        "address": "Summerhill, Kingsmuir, Angus",
-        "postcode": "DD8 2EY",
+        "community": "Gowanbank (Dunnichen Avenue)",
+        "stop": "Gowanbank (Dunnichen Avenue)",
+        "address": "Gowanbank (Dunnichen Avenue, Gowanbank (Dunnichen Avenue, Angus",
+        "postcode": "",
         "day": "Wednesday",
         "type": "Public",
-        "arrival": "17:15",
-        "departure": "17:40",
+        "arrival": "17:05",
+        "departure": "17:35",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-07",
-        "end": "",
+        "start": "2026-10-14",
+        "end": "2027-03-31",
         "exceptions": "",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
@@ -2930,8 +2996,8 @@
         "departure": "10:20",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -2963,8 +3029,8 @@
         "departure": "12:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -2996,8 +3062,8 @@
         "departure": "13:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
         "geocoding_source": "osm_poi",
@@ -3029,8 +3095,8 @@
         "departure": "14:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -3062,8 +3128,8 @@
         "departure": "15:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -3095,8 +3161,8 @@
         "departure": "16:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
         "geocoding_source": "osm_poi",
@@ -3128,8 +3194,8 @@
         "departure": "16:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -3161,8 +3227,8 @@
         "departure": "17:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-05",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-22",
+        "exceptions": "2026-12-28",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -3175,8 +3241,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.89671,
-          56.65081
+          -2.85913,
+          56.71245
         ]
       },
       "properties": {
@@ -3184,22 +3250,22 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 2 - Thursday",
-        "community": "Forfar ELCC",
-        "stop": "Taylor Street",
-        "address": "Taylor Street, Forfar ELCC, Angus",
-        "postcode": "DD8 3HP",
+        "community": "Tannadice Nursery",
+        "stop": "Tannadice Nursery",
+        "address": "Tannadice Nursery, Tannadice Nursery, Angus",
+        "postcode": "",
         "day": "Thursday",
         "type": "Public",
         "arrival": "10:00",
         "departure": "10:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-08",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 56,
+        "accuracy_tier": "community",
+        "geocoding_source": "osm_settlement",
+        "estimated_radius_m": 1000,
         "verified": false
       }
     },
@@ -3208,8 +3274,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.47521,
-          56.69891
+          -2.85913,
+          56.71245
         ]
       },
       "properties": {
@@ -3217,18 +3283,84 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 2 - Thursday",
-        "community": "Ferryden",
-        "stop": "by school",
-        "address": "by school, Ferryden, Angus",
+        "community": "Tannadice",
+        "stop": "main street",
+        "address": "main street, Tannadice, Angus",
         "postcode": "",
         "day": "Thursday",
         "type": "Public",
-        "arrival": "11:10",
-        "departure": "12:00",
+        "arrival": "10:35",
+        "departure": "11:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-08",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.68882,
+          56.72907
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 2 - Thursday",
+        "community": "Brechin Castle Centre",
+        "stop": "Brechin Castle Centre",
+        "address": "Brechin Castle Centre, Brechin Castle Centre, Angus",
+        "postcode": "DD9 6RL",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "11:30",
+        "departure": "12:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-08",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 386,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.63319,
+          56.77842
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 2 - Thursday",
+        "community": "Stracathro",
+        "stop": "by School",
+        "address": "by School, Stracathro, Angus",
+        "postcode": "",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "13:30",
+        "departure": "14:15",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-08",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -3241,8 +3373,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.46479,
-          56.70131
+          -2.46221,
+          56.7409
         ]
       },
       "properties": {
@@ -3250,22 +3382,22 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 2 - Thursday",
-        "community": "Ferryden Pier",
-        "stop": "Ferryden Pier",
-        "address": "Ferryden Pier, Ferryden Pier, Angus",
-        "postcode": "DD10 9RN",
+        "community": "Charleton Fruit Farm",
+        "stop": "Charleton Fruit Farm",
+        "address": "Charleton Fruit Farm, Charleton Fruit Farm, Angus",
+        "postcode": "",
         "day": "Thursday",
         "type": "Public",
-        "arrival": "12:05",
-        "departure": "12:30",
+        "arrival": "14:45",
+        "departure": "15:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-08",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 36,
+        "accuracy_tier": "community",
+        "geocoding_source": "osm_area",
+        "estimated_radius_m": 1000,
         "verified": false
       }
     },
@@ -3274,8 +3406,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.47763,
-          56.73984
+          -2.47322,
+          56.69777
         ]
       },
       "properties": {
@@ -3283,154 +3415,22 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 2 - Thursday",
-        "community": "Hillside Hall",
-        "stop": "Hillside Hall",
-        "address": "Hillside Hall, Hillside Hall, Angus",
-        "postcode": "DD10 9JG",
-        "day": "Thursday",
-        "type": "Public",
-        "arrival": "13:30",
-        "departure": "13:55",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 51,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.4829,
-          56.74316
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 2 - Thursday",
-        "community": "Hillside",
-        "stop": "Rosemount Road",
-        "address": "Rosemount Road, Hillside, Angus",
-        "postcode": "DD10 9HN",
-        "day": "Thursday",
-        "type": "Public",
-        "arrival": "14:00",
-        "departure": "14:30",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.47574,
-          56.74271
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 2 - Thursday",
-        "community": "Hillside",
-        "stop": "Dickson Avenue",
-        "address": "Dickson Avenue, Hillside, Angus",
-        "postcode": "DD10 9EJ",
-        "day": "Thursday",
-        "type": "Public",
-        "arrival": "14:35",
-        "departure": "15:00",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.48212,
-          56.74731
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 2 - Thursday",
-        "community": "Hillside",
-        "stop": "Dalgarno Park",
-        "address": "Dalgarno Park, Hillside, Angus",
-        "postcode": "DD10 9JF",
-        "day": "Thursday",
-        "type": "Public",
-        "arrival": "15:10",
-        "departure": "15:40",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.46179,
-          56.74386
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 2 - Thursday",
-        "community": "Kinnaber",
-        "stop": "Kinnaber",
-        "address": "Kinnaber, Kinnaber, Angus",
-        "postcode": "DD10 9EP",
+        "community": "Ferryden",
+        "stop": "Grampian View",
+        "address": "Grampian View, Ferryden, Angus",
+        "postcode": "DD10 9SX",
         "day": "Thursday",
         "type": "Public",
         "arrival": "15:50",
-        "departure": "16:15",
+        "departure": "16:20",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-08",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 319,
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
         "verified": false
       }
     },
@@ -3439,8 +3439,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.49638,
-          56.75944
+          -2.47114,
+          56.70055
         ]
       },
       "properties": {
@@ -3448,22 +3448,22 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 2 - Thursday",
-        "community": "Logie",
-        "stop": "Logie",
-        "address": "Logie, Logie, Angus",
-        "postcode": "DD10 9LD",
+        "community": "Ferryden",
+        "stop": "Ogilvie Terrace",
+        "address": "Ogilvie Terrace, Ferryden, Angus",
+        "postcode": "DD10 9RG",
         "day": "Thursday",
         "type": "Public",
         "arrival": "16:30",
-        "departure": "17:00",
+        "departure": "17:10",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-01",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-08",
+        "end": "2027-03-25",
+        "exceptions": "2026-12-31",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 727,
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
         "verified": false
       }
     },
@@ -3491,8 +3491,8 @@
         "departure": "11:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "osm_area",
@@ -3524,8 +3524,8 @@
         "departure": "12:15",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -3557,8 +3557,8 @@
         "departure": "13:20",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -3590,8 +3590,8 @@
         "departure": "14:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -3623,8 +3623,8 @@
         "departure": "14:50",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -3656,8 +3656,8 @@
         "departure": "16:10",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
         "geocoding_source": "osm_poi",
@@ -3689,8 +3689,8 @@
         "departure": "16:45",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -3722,8 +3722,8 @@
         "departure": "17:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
         "start": "2026-10-06",
-        "end": "",
-        "exceptions": "",
+        "end": "2027-03-23",
+        "exceptions": "2026-12-29",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
@@ -3736,8 +3736,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.54814,
-          56.63389
+          -3.00381,
+          56.72888
         ]
       },
       "properties": {
@@ -3745,18 +3745,150 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 2 - Wednesday",
-        "community": "Inverkeilor",
-        "stop": "by nursery",
-        "address": "by nursery, Inverkeilor, Angus",
-        "postcode": "DD11 5RN",
+        "community": "Dykehead",
+        "stop": "Tulloch Wynd",
+        "address": "Tulloch Wynd, Dykehead, Angus",
+        "postcode": "DD8 4EE",
         "day": "Wednesday",
         "type": "Public",
         "arrival": "10:00",
         "departure": "10:30",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-14",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-07",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.0754,
+          56.83226
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 2 - Wednesday",
+        "community": "Glen Clova",
+        "stop": "Upper Gella Bridge",
+        "address": "Upper Gella Bridge, Glen Clova, Angus",
+        "postcode": "",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "10:45",
+        "departure": "11:15",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-07",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "community",
+        "geocoding_source": "osm_area",
+        "estimated_radius_m": 13200,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.09589,
+          56.77346
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 2 - Wednesday",
+        "community": "Glen Prosen",
+        "stop": "Church Car Park",
+        "address": "Church Car Park, Glen Prosen, Angus",
+        "postcode": "",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "11:45",
+        "departure": "12:15",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-07",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "community",
+        "geocoding_source": "osm_area",
+        "estimated_radius_m": 8800,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.09589,
+          56.77346
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 2 - Wednesday",
+        "community": "Glen Prosen",
+        "stop": "Home Farm",
+        "address": "Home Farm, Glen Prosen, Angus",
+        "postcode": "",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "12:20",
+        "departure": "12:50",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-07",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "community",
+        "geocoding_source": "osm_area",
+        "estimated_radius_m": 8800,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.99214,
+          56.72494
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 2 - Wednesday",
+        "community": "Cortachy",
+        "stop": "by school",
+        "address": "by school, Cortachy, Angus",
+        "postcode": "",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "13:40",
+        "departure": "14:45",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-07",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
@@ -3769,8 +3901,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.54812,
-          56.63579
+          -2.88961,
+          56.64811
         ]
       },
       "properties": {
@@ -3778,183 +3910,18 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 2 - Wednesday",
-        "community": "Inverkeilor",
-        "stop": "Main St",
-        "address": "Main St, Inverkeilor, Angus",
-        "postcode": "DD11 5RP",
+        "community": "Lemon Tree Nursery",
+        "stop": "by Reid Hall",
+        "address": "by Reid Hall, Lemon Tree Nursery, Angus",
+        "postcode": "",
         "day": "Wednesday",
         "type": "Public",
-        "arrival": "10:35",
-        "departure": "10:50",
+        "arrival": "15:10",
+        "departure": "15:40",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-14",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.5083,
-          56.66453
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 2 - Wednesday",
-        "community": "Lunan",
-        "stop": "Imrie Crescent",
-        "address": "Imrie Crescent, Lunan, Angus",
-        "postcode": "DD10 9TF",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "11:00",
-        "departure": "11:20",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-14",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "street",
-        "geocoding_source": "osm_street_approx",
-        "estimated_radius_m": 300,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.71123,
-          56.59009
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 2 - Wednesday",
-        "community": "Borroweld",
-        "stop": "by school",
-        "address": "by school, Borroweld, Angus",
-        "postcode": "DD11 2RD",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "11:40",
-        "departure": "12:30",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-14",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 237,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.45336,
-          56.71705
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 2 - Wednesday",
-        "community": "Rompers",
-        "stop": "Montrose nursery",
-        "address": "Montrose nursery, Rompers, Angus",
-        "postcode": "DD10 8SW",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "13:30",
-        "departure": "14:30",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-14",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 137,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.47962,
-          56.72209
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 2 - Wednesday",
-        "community": "Basin View",
-        "stop": "Basin View",
-        "address": "Basin View, Basin View, Angus",
-        "postcode": "DD10 9LX",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "14:40",
-        "departure": "15:10",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-14",
-        "end": "",
-        "exceptions": "",
-        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
-        "accuracy_tier": "postcode",
-        "geocoding_source": "postcode_centroid",
-        "estimated_radius_m": 76,
-        "verified": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -2.60995,
-          56.68907
-        ]
-      },
-      "properties": {
-        "local_authority": "Angus",
-        "local_authority_code": "S12000041",
-        "mobile_name": "Van 2 - Glen",
-        "route": "Van 2 - Glen - Week 2 - Wednesday",
-        "community": "Farnell",
-        "stop": "by Church",
-        "address": "by Church, Farnell, Angus",
-        "postcode": "DD9 6UQ",
-        "day": "Wednesday",
-        "type": "Public",
-        "arrival": "15:30",
-        "departure": "16:00",
-        "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-14",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-07",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "landmark",
         "geocoding_source": "osm_poi",
@@ -3967,8 +3934,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.86902,
-          56.64963
+          -2.93444,
+          56.65126
         ]
       },
       "properties": {
@@ -3976,18 +3943,51 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 2 - Wednesday",
-        "community": "Gowanbank",
-        "stop": "Osprey Drive",
-        "address": "Osprey Drive, Gowanbank, Angus",
-        "postcode": "DD8 2UT",
+        "community": "Padanaram",
+        "stop": "St Ninian’s Road",
+        "address": "St Ninian’s Road, Padanaram, Angus",
+        "postcode": "DD8 1PT",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "15:50",
+        "departure": "16:20",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-07",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "community",
+        "geocoding_source": "settlement_centroid",
+        "estimated_radius_m": 1000,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.9093,
+          56.65325
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 2 - Glen",
+        "route": "Van 2 - Glen - Week 2 - Wednesday",
+        "community": "Merlin Gardens",
+        "stop": "Kirriemuir Road",
+        "address": "Kirriemuir Road, Merlin Gardens, Angus",
+        "postcode": "DD8 3FU",
         "day": "Wednesday",
         "type": "Public",
         "arrival": "16:30",
         "departure": "17:00",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-14",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-07",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",
@@ -4000,8 +4000,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -2.86736,
-          56.65122
+          -2.85317,
+          56.63285
         ]
       },
       "properties": {
@@ -4009,18 +4009,18 @@
         "local_authority_code": "S12000041",
         "mobile_name": "Van 2 - Glen",
         "route": "Van 2 - Glen - Week 2 - Wednesday",
-        "community": "Gowanbank (Dunnichen Avenue)",
-        "stop": "Gowanbank (Dunnichen Avenue)",
-        "address": "Gowanbank (Dunnichen Avenue, Gowanbank (Dunnichen Avenue, Angus",
-        "postcode": "",
+        "community": "Kingsmuir",
+        "stop": "Summerhill",
+        "address": "Summerhill, Kingsmuir, Angus",
+        "postcode": "DD8 2EY",
         "day": "Wednesday",
         "type": "Public",
-        "arrival": "17:05",
-        "departure": "17:35",
+        "arrival": "17:15",
+        "departure": "17:40",
         "frequency": "FREQ=WEEKLY;INTERVAL=2",
-        "start": "2026-10-14",
-        "end": "",
-        "exceptions": "",
+        "start": "2026-10-07",
+        "end": "2027-03-24",
+        "exceptions": "2026-12-30",
         "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
         "accuracy_tier": "street",
         "geocoding_source": "osm_street_approx",

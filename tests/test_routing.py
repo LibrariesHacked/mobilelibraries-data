@@ -561,6 +561,34 @@ class RouteTripValidationTests(unittest.TestCase):
 
 
 class PlausibilityGapTests(unittest.TestCase):
+    def test_detour_flag_shows_gaps_without_claiming_breaks_occurred(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            stops = root / "stops.csv"
+            stops.write_text(
+                "local_authority,mobile_name,route,stop,geox,geoy,arrival,departure\n"
+                "Test,Bus,A,First,-2,56,09:00,09:10\n"
+                "Test,Bus,A,Second,-2.2,56,10:10,10:20\n"
+                "Test,Bus,A,Third,-2.01,56,11:50,12:00\n",
+                encoding="utf-8",
+            )
+            routes = root / "routes.csv"
+            routes.write_text(
+                "local_authority,mobile,route,origin_stop,destination_stop,distance,duration\n"
+                "Test,Bus,A,First,Second,60000,3600\n", encoding="utf-8",
+            )
+            with (patch.object(audit_plausibility, "STOPS_CSV", stops),
+                  patch.object(audit_plausibility, "ROUTES_CSV", routes),
+                  patch.object(audit_plausibility, "ACCURACY_CSV", root / "none.csv"),
+                  patch.object(audit_plausibility, "POSTCODE_CENTROIDS", root / "none.json"),
+                  patch.object(audit_plausibility, "OUT_CSV", root / "out.csv")):
+                flags = audit_plausibility.run()
+            self.assertEqual(["long_leg", "route_detour_reversal"], [f["check_type"] for f in flags])
+            self.assertIn("timetable gap: 60 min", flags[0]["detail"])
+            self.assertIn("long journeys can be genuine", flags[0]["detail"])
+            self.assertIn("60 min / 90 min", flags[1]["detail"])
+            self.assertIn("Breaks, refuelling or other unlisted activity may", flags[1]["detail"])
+
     def test_does_not_check_legs_or_detours_across_unlocated_stops(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)

@@ -31,6 +31,11 @@ Routes are only generated when their stops have a common day and recurrence phas
 
 Groups that cannot safely be routed, routes the engine cannot connect, and routes whose stop coordinates snap more than 1 km from the road network are listed in `data/routes/<council>_route_omissions.csv` and `data/uk_mobile_library_route_omissions.csv`. Routes are also omitted when estimated driving time exceeds the timetable gap by both 10 minutes and 1.8 times (and is over 12 minutes), using the existing plausibility-audit threshold. These are review flags, not proof that a stop or timetable is wrong; road routing times are estimates. Stop and timetable records are retained. The national route combiner requires the per-council omission reports so it cannot silently drop them.
 
+Gaps between visits may include breaks, refuelling or other unlisted activity;
+they are not assumed to be uninterrupted driving. No break duration is
+invented. Where estimated driving alone exceeds the available gap, the
+omission remains a review flag, not proof of an error.
+
 If any routable section fails a routing or plausibility check, the entire group is omitted rather than publishing an incomplete subset without explaining the additional gap. The briefing counts partial groups separately from omitted groups.
 
 ## Commands

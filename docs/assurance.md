@@ -34,7 +34,15 @@ Rather than assuming every map pin is exact, [`data/uk_mobile_library_stops_accu
 * **Route doubling-back (`route_detour_reversal`):** Flags intermediate stops `B` in `(A -> B -> C)` that jump out `>3 km` and double back (`>6 km` excess and `>3.0x` direct `A -> C` distance).
 
 * **Postcode conflict (`postcode_coordinate_mismatch`):** Flags stops whose coordinate is `>5 km` from the centroid of their own postcode (one of the two is wrong).
-* **Long leg (`long_leg`):** Flags routed legs `>50 km`, which usually mean a mis-located stop. The summary reports their total separately.
+* **Long leg (`long_leg`):** Flags routed legs `>50 km` for review. These can be genuine journeys and are not, on their own, evidence of a mis-located stop. The flag includes the timetable gap.
+
+Timetable gaps are not assumed to be continuous driving: a break, refuelling
+or another unlisted activity may explain a long gap or an itinerary that
+doubles back. Detour flags show the gaps around the stop for context. We do not
+infer that a break or fuel stop occurred, or assign it an invented duration.
+A travel-time mismatch means the estimated driving time alone exceeds the
+available gap by the threshold; a break would use some of that same time, not
+extend it. Routing estimates and timetable details may still be wrong.
 
 All flags include `accuracy_tier` so non-exact stops (`postcode`, `street`, `community`) with high detours or impossible driving times can be prioritised for manual Street View or council verification.
 Routes omitted because estimated travel time exceeds the timetable are listed
@@ -47,28 +55,47 @@ Annual Freedom of Information requests and council sign-offs are tracked across 
 
 ### FOI request template
 
-This template requests structured coordinates and fleet records as well as a
-check of the public data. Councils may not hold all the requested information,
-and their responses may be subject to exemptions:
+The requester can adapt this template for each service on
+[WhatDoTheyKnow](https://www.whatdotheyknow.com/). Check its website and existing
+requests first, address the authority or public body that holds the information,
+and remove items already available in a suitable form. WhatDoTheyKnow publishes
+requests and responses: do not request addresses, coordinates, names or other
+details of individual home-delivery or private house-call recipients.
+The tracker records a request only after it has actually been sent.
 
 ```text
-Subject: Freedom of Information Request – Mobile library stop coordinates and current timetable verification
+Subject: Mobile library public stops, timetables and vehicles
 
 Dear Information Governance Team,
 
-Under the Freedom of Information Act 2000 [or Freedom of Information (Scotland) Act 2002], please provide the following information held by the council regarding your mobile library service:
+Please provide the following information you hold about your current mobile
+library service:
 
-1. Structured stop coordinates: The geographic coordinates (Eastings/Northings or Latitude/Longitude) held internally by the council or its routing/fleet software for each current mobile library stop. Public web timetables typically list place names or postcodes rather than exact stopping-point coordinates, so these coordinates are not published on the council website.
-2. Current schedule & fleet count: The current stop-by-stop timetable (stop name, day, arrival and departure times, visit frequency, vehicle/route name) and the number of active mobile library vehicles currently operated.
-3. Verification of existing open record: We currently publish an open dataset of your mobile library stops compiled from public council documents at:
-   https://github.com/librarieshacked/mobilelibraries-data/blob/main/data/<council_slug>.csv
-   If easier than generating a new extract, please confirm whether those listed stops, times, and locations are complete and accurate as of today, or highlight any corrections.
+1. A list of scheduled public stops, including any stop names, localities,
+   postcodes and geographic coordinates held.
+2. The current timetable for those stops, including any held route or vehicle
+   identifiers, days, arrival and departure times, frequency, dates and
+   published exceptions.
+3. The number of mobile library vehicles currently in service, or a copy of
+   any record held that identifies them.
 
-Please provide the data in a machine-readable format (CSV, Excel, GeoJSON, or KML) if held in that form.
+Please exclude personal addresses and identifying details of home-delivery or
+private house-call recipients. If information is already publicly available,
+please provide a link to it. Where held electronically, please provide the
+information in a machine-readable format such as CSV or Excel.
+
+If any part would exceed the applicable cost limit, please advise how I can
+refine the request.
 
 Yours faithfully,
 [Your name]
 ```
+
+For Scottish public authorities the applicable legislation is the Freedom of
+Information (Scotland) Act 2002; for authorities elsewhere in the UK it is
+normally the Freedom of Information Act 2000. A separate, voluntary request
+to the library service can ask it to review our published data: FOI requests
+seek recorded information, not a new verification exercise.
 
 ## 5. Verification status (December 2026)
 
@@ -82,4 +109,4 @@ had varying levels of checks, not a complete audit.
 * **Start dates re-derived from the council's own dated source, but other fields not yet independently reconciled:** Angus, Bedford, Derbyshire, Fife, Highland (also 82 corrected days), Shropshire, Stirling, The Scottish Borders. Other councils whose scripts already read real visit dates: Bath and North East Somerset, Carmarthenshire, East Ayrshire, Lancashire, Leicestershire, Orkney Islands, Perth and Kinross, South Ayrshire, Walsall, Warwickshire.
 * **Repeat dates still need checking:** Several services originally had an assumed starting week. Some have since been updated using dated council sources, but Norfolk's and Lincolnshire's repeat weeks still need confirmation. See the [audit checkpoint](accuracy-audit-checkpoint.md) and individual working reports rather than assuming that a weekday match proves a real visit date.
 * **Somerset:** Start and end dates come from the timetable's listed visits. The current council PDF was checked against the archive on 18 December and was identical. The dataset uses the current four-week cycle, or the next one after it ends.
-* **Known gaps:** Some Staffordshire stops still need coordinates; Angus route labels for Van 1 Monday and Van 2 Wednesday/Thursday are wrong in the CSV; Flintshire's source is a May 2023 snapshot whose current validity is unconfirmed; Shetland times are council-given for only about 15 stops; Libraries NI has 8 stops in the Republic of Ireland.
+* **Known gaps:** Some location estimates still need confirmation; Angus term-time and holiday alternatives are not fully represented; Flintshire's source is a May 2023 snapshot whose current validity is unconfirmed; Shetland times are council-given for only about 15 stops; Libraries NI has 8 stops in the Republic of Ireland. See the [audit checkpoint](accuracy-audit-checkpoint.md) for the latest unresolved location and route issues.
