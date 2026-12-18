@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:33:50.920070+00:00",
+  "generated_at": "2026-12-18T22:44:27.881309+00:00",
   "national_totals": {
     "authorities_with_mobile_service": 54,
     "active_vehicles": 106,
@@ -279,6 +279,7 @@
     "travel_time": 50,
     "other": 89
   },
+  "partial_route_groups": 0,
   "authorities": [
     {
       "local_authority": "Angus",

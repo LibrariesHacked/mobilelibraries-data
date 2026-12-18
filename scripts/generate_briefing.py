@@ -275,6 +275,8 @@ def generate_briefing():
         '',
         f"**Routes left out:** {omissions['total']:,} route groups, including {omissions['missing_coordinates']:,} with missing locations and {omissions['travel_time']:,} where estimated travel time is much longer than the timetable allows. Another {omissions['other']:,} have other issues. See the [route omission report](../data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.",
         '',
+        f"**Partial routes:** {summary['partial_route_groups']:,} route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.",
+        '',
         '## Data gaps & limits',
         '',
         f"* **{active_no_tt + active_ondemand} active services without public stop lists:** Ceredigion (`3` vans), Isle of Anglesey (`1` van), Sandwell (`1` van), Wakefield (`1` van), and Eilean Siar (`2` vans, on-demand) are confirmed running but do not publish stop-by-stop timetables.",

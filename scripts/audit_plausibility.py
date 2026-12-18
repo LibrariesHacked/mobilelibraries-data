@@ -57,8 +57,7 @@ def run():
     stops_by_route = defaultdict(list)
     with open(STOPS_CSV, encoding='utf-8') as f:
         for r in csv.DictReader(f):
-            if r.get('geox') and r.get('geoy'):
-                stops_by_route[(r['local_authority'], r['mobile_name'], r['route'])].append(r)
+            stops_by_route[(r['local_authority'], r['mobile_name'], r['route'])].append(r)
 
     acc_lookup = {}
     if ACCURACY_CSV.exists():
@@ -79,6 +78,8 @@ def run():
 
     for (auth, mob, rt), stops in sorted(stops_by_route.items()):
         for s in stops:
+            if not (s.get('geox') and s.get('geoy')):
+                continue
             pc = (s.get('postcode') or '').strip().upper()
             if pc in centroids:
                 d_km = haversine_km(float(s['geox']), float(s['geoy']), centroids[pc][0], centroids[pc][1])
@@ -99,6 +100,8 @@ def run():
         stops.sort(key=lambda s: s.get('arrival', ''))
         for i in range(len(stops) - 1):
             a, b = stops[i], stops[i + 1]
+            if not all(s.get('geox') and s.get('geoy') for s in (a, b)):
+                continue
             dep_a = to_min(a.get('departure', ''))
             arr_b = to_min(b.get('arrival', ''))
             dist_km, dur_min = leg_lookup.get((auth, mob, rt, a['stop'], b['stop']), (0.0, 0.0))
@@ -136,6 +139,8 @@ def run():
         # Triple check (A -> B -> C) for sharp doubling-back
         for i in range(1, len(stops) - 1):
             a, b, c = stops[i - 1], stops[i], stops[i + 1]
+            if not all(s.get('geox') and s.get('geoy') for s in (a, b, c)):
+                continue
             ax, ay = float(a['geox']), float(a['geoy'])
             bx, by = float(b['geox']), float(b['geoy'])
             cx, cy = float(c['geox']), float(c['geoy'])

@@ -8,6 +8,8 @@ from types import SimpleNamespace
 
 from scripts import routing
 from scripts import validate
+from scripts import audit_plausibility
+from scripts.combine import count_partial_route_groups
 
 
 class OsrmRouteTests(unittest.TestCase):
@@ -71,6 +73,100 @@ class OsrmRouteTests(unittest.TestCase):
 
 
 class GenerateRoutesTests(unittest.TestCase):
+    def test_private_gaps_split_route_without_reusing_whole_route_geometry(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            data_dir = Path(temp_dir) / "data"
+            routes_dir = data_dir / "routes"
+            official_dir = routes_dir / "official"
+            official_dir.mkdir(parents=True)
+            header = "mobile_name,route,stop,type,geox,geoy,arrival,departure,day,frequency,start\n"
+            rows = [
+                "Bus,A,First,Public,-2,56,09:00,09:10,Monday,FREQ=WEEKLY;INTERVAL=1,2026-01-05",
+                "Bus,A,School,Private,-2.01,56,09:20,09:30,Monday,FREQ=WEEKLY;INTERVAL=1,2026-01-05",
+                "Bus,A,Visit,Private,,,09:40,09:50,Monday,FREQ=WEEKLY;INTERVAL=1,2026-01-05",
+                "Bus,A,Third,Public,-2.02,56,10:00,10:10,Monday,FREQ=WEEKLY;INTERVAL=1,2026-01-05",
+                "Bus,A,Fourth,Public,-2.03,56,10:20,10:30,Monday,FREQ=WEEKLY;INTERVAL=1,2026-01-05",
+            ]
+            stop_file = data_dir / "sample.csv"
+            stop_file.write_text(header + "\n".join(rows) + "\n", encoding="utf-8")
+            official = {"type": "FeatureCollection", "features": [{
+                "type": "Feature", "properties": {"mobile": "Bus", "route": "A"},
+                "geometry": {"type": "LineString", "coordinates": [[-2, 56], [-2.03, 56]]},
+            }]}
+            (official_dir / "sample_official_routes.geojson").write_text(json.dumps(official), encoding="utf-8")
+            (routes_dir / "sample_routes.geojson").write_text(json.dumps(official), encoding="utf-8")
+            (routes_dir / "sample_routes.csv").write_text("mobile,route\nBus,A\n", encoding="utf-8")
+
+            def response(coords, **kwargs):
+                return {"features": [{
+                    "type": "Feature", "geometry": {"type": "LineString", "coordinates": coords},
+                    "properties": {"source": "osrm", "way_points": [0, 1],
+                                   "segments": [{"distance": 100, "duration": 30}]},
+                }]}
+
+            with (patch.object(routing, "DATA_DIR", data_dir),
+                  patch.object(routing, "ROUTES_DIR", routes_dir),
+                  patch.object(routing, "OFFICIAL_ROUTES_DIR", official_dir),
+                  patch.object(routing, "route_osrm", side_effect=response) as engine,
+                  patch.object(routing.time, "sleep")):
+                self.assertTrue(routing.generate_routes_for_authority("sample", engine="osrm"))
+                self.assertEqual([[[-2, 56], [-2.01, 56]], [[-2.02, 56], [-2.03, 56]]],
+                                 [call.args[0] for call in engine.call_args_list])
+                with (routes_dir / "sample_routes.csv").open(encoding="utf-8", newline="") as file:
+                    trips = list(csv.DictReader(file))
+                features = json.loads((routes_dir / "sample_routes.geojson").read_text(encoding="utf-8"))["features"]
+                self.assertEqual([("First", "School"), ("Third", "Fourth")],
+                                 [(t["origin_stop"], t["destination_stop"]) for t in trips])
+                self.assertEqual([("partial", 1), ("partial", 2)],
+                                 [(f["properties"]["route_status"], f["properties"]["section"]) for f in features])
+
+                # The entire timetable must be sound, including the private visit.
+                stop_file.write_text(header + "\n".join(rows).replace("09:40,09:50", "09:25,09:50") + "\n",
+                                     encoding="utf-8")
+                self.assertTrue(routing.generate_routes_for_authority("sample", engine="osrm"))
+                self.assertEqual(2, engine.call_count)
+                self.assertIn("overlap", (routes_dir / "sample_route_omissions.csv").read_text(encoding="utf-8"))
+
+                # Public gaps do not gain the private-visit exception.
+                stop_file.write_text(header + "\n".join(rows).replace("Visit,Private", "Visit,Public") + "\n",
+                                     encoding="utf-8")
+                self.assertTrue(routing.generate_routes_for_authority("sample", engine="osrm"))
+                self.assertEqual(2, engine.call_count)
+
+                # A failure in one section omits the entire group, including earlier results.
+                stop_file.write_text(header + "\n".join(rows) + "\n", encoding="utf-8")
+                engine.side_effect = [response([[-2, 56], [-2.01, 56]]), None]
+                self.assertTrue(routing.generate_routes_for_authority("sample", engine="osrm"))
+                self.assertEqual([], json.loads((routes_dir / "sample_routes.geojson").read_text(encoding="utf-8"))["features"])
+                with (routes_dir / "sample_routes.csv").open(encoding="utf-8", newline="") as file:
+                    self.assertEqual([], list(csv.DictReader(file)))
+
+    def test_group_with_only_isolated_public_stops_is_omitted(self):
+        stops = [
+            {"mobile_name": "Bus", "route": "A", "stop": name, "type": kind, "geox": x, "geoy": y,
+             "arrival": arrival, "departure": departure, "day": "Monday",
+             "frequency": "FREQ=WEEKLY;INTERVAL=1", "start": "2026-01-05"}
+            for name, kind, x, y, arrival, departure in [
+                ("Visit", "Private", "", "", "09:00", "09:10"),
+                ("Only", "Public", "-2", "56", "09:20", "09:30"),
+                ("Visit 2", "Private", "", "", "09:40", "09:50"),
+            ]
+        ]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            data_dir = Path(temp_dir) / "data"
+            data_dir.mkdir()
+            with (data_dir / "sample.csv").open("w", encoding="utf-8", newline="") as file:
+                writer = csv.DictWriter(file, fieldnames=stops[0].keys())
+                writer.writeheader()
+                writer.writerows(stops)
+            with (patch.object(routing, "DATA_DIR", data_dir),
+                  patch.object(routing, "ROUTES_DIR", data_dir / "routes"),
+                  patch.object(routing, "OFFICIAL_ROUTES_DIR", data_dir / "routes" / "official"),
+                  patch.object(routing, "route_osrm") as engine):
+                self.assertTrue(routing.generate_routes_for_authority("sample", engine="osrm"))
+            engine.assert_not_called()
+            self.assertIn("no coordinates", (data_dir / "routes" / "sample_route_omissions.csv").read_text(encoding="utf-8"))
+
     def test_ambiguous_routes_are_omitted_and_reported(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             data_dir = Path(temp_dir) / "data"
@@ -448,6 +544,32 @@ class RouteTripValidationTests(unittest.TestCase):
         self.assertIn("destination geometry", validate._geometry_issue(trip))
 
 
+class PlausibilityGapTests(unittest.TestCase):
+    def test_does_not_check_legs_or_detours_across_unlocated_stops(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            stops = root / "stops.csv"
+            stops.write_text(
+                "local_authority,mobile_name,route,stop,geox,geoy,arrival,departure\n"
+                "Test,Bus,A,First,-2,56,09:00,09:10\n"
+                "Test,Bus,A,Second,-2.2,56,09:20,09:30\n"
+                "Test,Bus,A,Visit,,,09:40,09:50\n"
+                "Test,Bus,A,Third,-2.01,56,10:00,10:10\n",
+                encoding="utf-8",
+            )
+            routes = root / "routes.csv"
+            routes.write_text(
+                "local_authority,mobile,route,origin_stop,destination_stop,distance,duration\n"
+                "Test,Bus,A,Second,Third,60000,7200\n", encoding="utf-8",
+            )
+            with (patch.object(audit_plausibility, "STOPS_CSV", stops),
+                  patch.object(audit_plausibility, "ROUTES_CSV", routes),
+                  patch.object(audit_plausibility, "ACCURACY_CSV", root / "none.csv"),
+                  patch.object(audit_plausibility, "POSTCODE_CENTROIDS", root / "none.json"),
+                  patch.object(audit_plausibility, "OUT_CSV", root / "out.csv")):
+                self.assertEqual([], audit_plausibility.run())
+
+
 class CombineRoutesTests(unittest.TestCase):
     def test_requires_and_combines_omission_reports(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -470,6 +592,19 @@ class CombineRoutesTests(unittest.TestCase):
             with (data_dir / "uk_mobile_library_route_omissions.csv").open(encoding="utf-8", newline="") as file:
                 omissions = list(csv.DictReader(file))
             self.assertEqual([{"dataset_slug": "sample", "mobile": "Bus", "route": "Route A", "reason": "overlap"}], omissions)
+
+    def test_partial_sections_are_counted_once_per_route_group(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "routes.geojson"
+            base = {"local_authority": "Sample", "local_authority_code": "X",
+                    "mobile": "Bus", "route": "A", "route_status": "partial"}
+            path.write_text(json.dumps({"features": [
+                {"properties": {**base, "section": 1}},
+                {"properties": {**base, "section": 2}},
+                {"properties": {**base, "local_authority": "Other", "section": 1}},
+                {"properties": {**base, "route": "B", "route_status": "complete"}},
+            ]}), encoding="utf-8")
+            self.assertEqual(2, count_partial_route_groups(path))
 
 
 if __name__ == "__main__":

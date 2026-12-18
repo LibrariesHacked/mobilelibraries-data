@@ -450,6 +450,15 @@ def count_route_omissions(path):
     return counts
 
 
+def count_partial_route_groups(path):
+    features = json.loads(path.read_text(encoding='utf-8'))['features']
+    return len({
+        (f['properties']['local_authority'], f['properties']['local_authority_code'],
+         f['properties']['mobile'], f['properties']['route'])
+        for f in features if f['properties'].get('route_status') == 'partial'
+    })
+
+
 def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
     """Calculates nationwide service metrics and saves data/summary.json."""
     from collections import Counter, defaultdict
@@ -711,6 +720,7 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
             'by_nation': plaus_nation_summary,
         },
         'route_omissions': count_route_omissions(ROUTE_OMISSIONS_CSV),
+        'partial_route_groups': count_partial_route_groups(ROUTES_GEOJSON),
         'authorities': authorities_list
     }
 

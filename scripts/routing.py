@@ -40,7 +40,7 @@ DEFAULT_OSRM_URL = "http://router.project-osrm.org/route/v1/driving"
 OSRM_URL_BASE = os.environ.get("OSRM_URL", DEFAULT_OSRM_URL)
 
 
-def route_omission_reason(slug: str, stops: list[dict[str, str]]) -> str:
+def route_omission_reason(slug: str, stops: list[dict[str, str]], allow_private_gaps: bool = False) -> str:
     """Identify stop groups that cannot safely be treated as one recurring journey."""
     if any(not (s.get("mobile_name") or s.get("Mobile name") or s.get("mobile") or s.get("Mobile"))
            or not (s.get("route") or s.get("Route")) for s in stops):
@@ -49,11 +49,17 @@ def route_omission_reason(slug: str, stops: list[dict[str, str]]) -> str:
         (s.get("mobile_name") or s.get("Mobile name")) == "East Riding Mobile Library" for s in stops
     ):
         return "Source does not identify vehicles; week/day labels are synthetic."
-    if any(not (s.get("geox") or s.get("GeoX")) or not (s.get("geoy") or s.get("GeoY")) for s in stops):
+    def private_gap(stop: dict[str, str]) -> bool:
+        return (allow_private_gaps and (stop.get("type") or stop.get("Type") or "").strip().lower() == "private"
+                and not (stop.get("geox") or stop.get("GeoX"))
+                and not (stop.get("geoy") or stop.get("GeoY")))
+
+    if any((not (s.get("geox") or s.get("GeoX")) or not (s.get("geoy") or s.get("GeoY")))
+           and not private_gap(s) for s in stops):
         return "At least one stop has no coordinates."
     try:
         if any(not math.isfinite(value) or abs(value) > limit
-               for s in stops
+               for s in stops if not private_gap(s)
                for lower, legacy, limit in (("geox", "GeoX", 180), ("geoy", "GeoY", 90))
                for value in [float(s.get(lower) or s.get(legacy) or "")]):
             return "At least one stop has invalid coordinates."
@@ -77,8 +83,8 @@ def route_omission_reason(slug: str, stops: list[dict[str, str]]) -> str:
         ends = [date.fromisoformat(field(s, "end")) for s in stops if field(s, "end")]
         times = [(clock_time.fromisoformat(field(s, "arrival")),
                   clock_time.fromisoformat(field(s, "departure")),
-                  float(s.get("geox") or s.get("GeoX") or ""),
-                  float(s.get("geoy") or s.get("GeoY") or "")) for s in stops]
+                  None if private_gap(s) else float(s.get("geox") or s.get("GeoX") or ""),
+                  None if private_gap(s) else float(s.get("geoy") or s.get("GeoY") or "")) for s in stops]
     except ValueError:
         return "A stop has an invalid or missing start date or time."
     if any(WEEKDAYS[start.weekday()] != field(stop, "day") for start, stop in zip(starts, stops)):
@@ -97,9 +103,10 @@ def route_omission_reason(slug: str, stops: list[dict[str, str]]) -> str:
     elif not re.fullmatch(r"FREQ=MONTHLY;BYDAY=[1-5](?:MO|TU|WE|TH|FR|SA|SU)(?:,[1-5](?:MO|TU|WE|TH|FR|SA|SU))*", frequency):
         return "The recurrence cannot be compared safely."
 
-    times.sort()
+    times.sort(key=lambda item: item[0])
     if any(arrival < previous_departure or
-           (arrival == previous_departure and (x, y) != (previous_x, previous_y))
+           (arrival == previous_departure and
+            (x is None or previous_x is None or (x, y) != (previous_x, previous_y)))
            for (_, previous_departure, previous_x, previous_y), (arrival, _, x, y)
            in zip(times, times[1:])):
         return "Stop times overlap; a single vehicle cannot be established."
@@ -318,11 +325,12 @@ def generate_routes_for_authority(
     reused_routes = 0
     updated_names = False
 
+    work = []
     for (mobile, route) in sorted(routes.keys()):
         stops = routes[(mobile, route)]
         if len(stops) < 2:
             continue
-        reason = route_omission_reason(slug, stops)
+        reason = route_omission_reason(slug, stops, allow_private_gaps=True)
         if reason:
             omissions.append({"mobile": mobile, "route": route, "reason": reason})
             print(f"[{slug}] Omitting {mobile} / {route}: {reason}")
@@ -330,27 +338,37 @@ def generate_routes_for_authority(
         # Chronological sorting by arrival time ensures sequential driving order
         stops.sort(key=lambda s: s.get("arrival") or s.get("Arrival", ""))
 
-        valid_stops = []
+        sections = [[]]
         for s in stops:
             x = s.get("GeoX") or s.get("geox") or ""
             y = s.get("GeoY") or s.get("geoy") or ""
             if x and y:
-                try:
-                    valid_stops.append({
-                        "stop": s.get("Stop") or s.get("stop") or "",
-                        "x": round(float(x), 5),
-                        "y": round(float(y), 5),
-                        "raw": s,
-                    })
-                except ValueError:
-                    continue
+                sections[-1].append({
+                    "stop": s.get("Stop") or s.get("stop") or "",
+                    "x": round(float(x), 5),
+                    "y": round(float(y), 5),
+                    "raw": s,
+                })
+            else:
+                sections.append([])
 
-        if len(valid_stops) < 2:
+        partial = len(sections) > 1
+        routable = [(index, section) for index, section in enumerate(sections, 1) if len(section) >= 2]
+        if not routable:
+            if partial:
+                reason = "At least one stop has no coordinates."
+                omissions.append({"mobile": mobile, "route": route, "reason": reason})
+                print(f"[{slug}] Omitting {mobile} / {route}: {reason}")
+            continue
+        work.extend((mobile, route, section, partial, index) for index, section in routable)
+
+    for mobile, route, valid_stops, partial, section_index in work:
+        if any(o["mobile"] == mobile and o["route"] == route for o in omissions):
             continue
 
         # Priority 1: Use official council route polyline if it contains real road geometry (not straight stop-to-stop lines)
         use_official = False
-        if (mobile, route) in official_map:
+        if not partial and (mobile, route) in official_map:
             off_feat = official_map[(mobile, route)]
             off_geom = off_feat.get("geometry", {})
             raw_coords = off_geom.get("coordinates", [])
@@ -439,8 +457,9 @@ def generate_routes_for_authority(
 
         # Check if route coordinates are identical to existing routed segments
         is_unchanged = False
-        if (not force and (mobile, route) in existing_features and (mobile, route) in existing_trips
-                and existing_features[(mobile, route)].get("properties", {}).get("source") in ("osrm", "ors")):
+        if (not partial and not force and (mobile, route) in existing_features and (mobile, route) in existing_trips
+                and existing_features[(mobile, route)].get("properties", {}).get("source") in ("osrm", "ors")
+                and existing_features[(mobile, route)].get("properties", {}).get("route_status") != "partial"):
             trips = existing_trips[(mobile, route)]
             if len(trips) == len(valid_stops) - 1:
                 coords_match = True
@@ -508,6 +527,9 @@ def generate_routes_for_authority(
             feature = res_data["features"][0]
             feature["properties"]["mobile"] = mobile
             feature["properties"]["route"] = route
+            if partial:
+                feature["properties"]["route_status"] = "partial"
+                feature["properties"]["section"] = section_index
             if use_ors:
                 feature["properties"]["source"] = "ors"
 
@@ -579,6 +601,10 @@ def generate_routes_for_authority(
             print(f"[{slug}] Routing failed for {mobile} {route}: {e}; existing files were not changed.")
             return False
 
+    omitted_keys = {(o["mobile"], o["route"]) for o in omissions}
+    features = [f for f in features if (f["properties"]["mobile"], f["properties"]["route"]) not in omitted_keys]
+    trip_rows = [t for t in trip_rows if (t["mobile"], t["route"]) not in omitted_keys]
+    omissions.sort(key=lambda o: (o["mobile"], o["route"]))
     retained_keys = {(f["properties"]["mobile"], f["properties"]["route"]) for f in features}
     cached_keys = set(existing_features) | set(existing_trips)
     if output_omissions.exists():
