@@ -1,4 +1,63 @@
 {
+  "thescottishborders::buccleuch::cacraside": {
+    "authority": "The Scottish Borders",
+    "community": "Buccleuch",
+    "stop": "Cacraside",
+    "postcode": "",
+    "geox": -3.067,
+    "geoy": 55.417,
+    "source": "community_reference",
+    "source_url": "https://en.wikipedia.org/wiki/Buccleuch,_Scottish_Borders",
+    "estimated_radius_m": 5000,
+    "notes": "Approximate published Buccleuch locality coordinates, not an identified Cacraside stop. The timetable associates Cacraside with Buccleuch; its exact location needs confirmation."
+  },
+  "cornwall::truscotthouse::truscotthouse": {
+    "authority": "Cornwall",
+    "community": "Truscott House",
+    "stop": "Truscott House",
+    "postcode": "",
+    "geox": -4.4041855,
+    "geoy": 50.6472714,
+    "source": "osm_settlement",
+    "source_url": "https://www.openstreetmap.org/node/528379133",
+    "estimated_radius_m": 2000,
+    "notes": "Truscott hamlet estimate based on the stop name and surrounding route; the house and library stopping point are not confirmed."
+  },
+  "perthandkinross::connachercourt::connachercourt": {
+    "authority": "Perth and Kinross",
+    "community": "Connacher Court",
+    "stop": "Connacher Court",
+    "postcode": "PH2 7GZ",
+    "geox": -3.424619,
+    "geoy": 56.4026,
+    "source": "postcode_api",
+    "source_url": "https://api.postcodes.io/postcodes/PH27GZ",
+    "notes": "The timetable calls this Connacher Court. HousingCare lists Conachar Court on Isla Road, Perth, PH2 7GZ (https://housingcare.org/housing-care/facility-info-160621-conachar-court-perth-scotland). The nearby Gannochy stop supports the match. Postcode centroid; exact vehicle position unconfirmed."
+  },
+  "lincolnshire::hawthornhillrosewoodpark::hawthornhillrosewoodpark": {
+    "authority": "Lincolnshire",
+    "community": "Hawthorn Hill Rosewood Park",
+    "stop": "Hawthorn Hill Rosewood Park",
+    "postcode": "",
+    "geox": -0.1817627,
+    "geoy": 53.0822694,
+    "source": "osm_settlement",
+    "source_url": "https://www.openstreetmap.org/node/244452655",
+    "estimated_radius_m": 2000,
+    "notes": "Hawthorn Hill settlement estimate, not the verified position of Rosewood Park or the vehicle stop."
+  },
+  "lincolnshire::morton::longmeadows": {
+    "authority": "Lincolnshire",
+    "community": "Morton",
+    "stop": "Long Meadows",
+    "postcode": "",
+    "geox": -0.386854,
+    "geoy": 52.8027122,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/228393798",
+    "accuracy": "street",
+    "notes": "OpenStreetMap Longmeadows road in Morton and Hanthorpe; library stopping point is not confirmed."
+  },
   "somerset::withypool::hawthornbungalows": {
     "authority": "Somerset",
     "community": "Withypool",
@@ -152120,6 +152179,18 @@
     "source_url": "https://www.openstreetmap.org/node/31508812",
     "estimated_radius_m": 2000,
     "notes": "Keal Cotes village; the timetable spells it Keal Coates. The layby is not identified."
+  },
+  "angus::muirfieldnursery::muirfieldnursery": {
+    "authority": "Angus",
+    "community": "Muirfield Nursery",
+    "stop": "Muirfield Nursery",
+    "geox": -2.61575,
+    "geoy": 56.55824,
+    "source": "council_map_estimate",
+    "accuracy": "community",
+    "source_url": "https://www.angus.gov.uk/directories/primary_schools/muirfield_primary_school",
+    "estimated_radius_m": 1000,
+    "notes": "Angus Council lists a nursery at Muirfield Primary School and maps the school in Arbroath. The library stopping position is not confirmed."
   },
   "nottinghamshire::welbeck::thewinnings": {
     "authority": "Nottinghamshire",

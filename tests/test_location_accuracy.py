@@ -121,6 +121,17 @@ class LocationAccuracyTests(unittest.TestCase):
         self.assertEqual(determine_accuracy(self.row, {}, {self.key: ref}, shared_points=shared),
                          ('community', 'shared_fallback_point', 8000, False))
 
+    def test_documented_community_reference_is_retained_and_graded(self):
+        ref = {'geox': -2.12345, 'geoy': 55.12345, 'source': 'community_reference',
+               'source_url': 'https://example.org/community', 'estimated_radius_m': 5000}
+        self.assertEqual(cached_reviewed_location(
+            {self.key: ref}, 'Test Council', 'Example', 'Village Hall'), ref)
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.manual_pins, geocoder.reference_stops = {}, {}, {self.key: ref}
+        self.assertEqual(geocoder.resolve('Test Council', 'Example', 'Village Hall')['accuracy'], 'community')
+        self.assertEqual(determine_accuracy(self.row, {}, {self.key: ref}),
+                         ('community', 'community_reference', 5000, False))
+
     def test_midlothian_refresh_retains_matching_and_uncertain_council_points(self):
         schedule = [
             ('Week 2', 'Thursday', 'Roslin', 'St Clair Mews', '16:45 - 17:30'),

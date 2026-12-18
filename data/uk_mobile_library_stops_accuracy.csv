@@ -15,7 +15,7 @@ Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Thursday,Birkhill,by school
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Thursday,Muirhead,Edward Place,"Edward Place, Muirhead, Angus",DD2 5QH,-3.06640,56.49779,street,osm_street_approx,300,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Thursday,Liff Logan,Liff Logan,"Liff Logan, Liff Logan, Angus",DD2 5PL,-3.08592,56.48662,postcode,postcode_centroid,70,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Thursday,Fowlis,Fowlis,"Fowlis, Fowlis, Angus",DD2 5SF,-3.10336,56.48854,postcode,postcode_centroid,35,False
-Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Muirfield Nursery,Muirfield Nursery,"Muirfield Nursery, Muirfield Nursery, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Muirfield Nursery,Muirfield Nursery,"Muirfield Nursery, Muirfield Nursery, Angus",,-2.61575,56.55824,community,council_map_estimate,1000,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Arbirlot,by school,"by school, Arbirlot, Angus",DD11 2PZ,-2.67009,56.54975,landmark,osm_poi,35,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Easthaven,Car Park Area,"Car Park Area, Easthaven, Angus",DD7 6LS,-2.66615,56.51652,postcode,postcode_centroid,62,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Muirdrum,Muirdrum,"Muirdrum, Muirdrum, Angus",DD7 6LE,-2.71165,56.52564,postcode,postcode_centroid,378,False
@@ -939,7 +939,7 @@ Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,Menheniot,
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,East Taphouse,Community Hall,"Community Hall, East Taphouse, Cornwall",PL14 4TA,-4.56226,50.44187,landmark,osm_poi,35,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Polyphant,Village Green,"Village Green, Polyphant, Cornwall",,-4.45753,50.61181,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Egloskerry,Village Hall,"Village Hall, Egloskerry, Cornwall",,-4.44553,50.65367,community,settlement_centroid,1000,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Truscott House,Truscott House,"Truscott House, Truscott House, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Truscott House,Truscott House,"Truscott House, Truscott House, Cornwall",,-4.40419,50.64727,community,osm_settlement,2000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,North Petherwin,Methodist car park,"Methodist car park, North Petherwin, Cornwall",PL15 8NS,-4.47955,50.70751,street,osm_street_approx,300,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Boyton,Chapel,"Chapel, Boyton, Cornwall",,-4.38546,50.70282,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Treburley,Monks Hill Close,"Monks Hill Close, Treburley, Cornwall",,-4.33210,50.57586,community,settlement_centroid,1000,False
@@ -3943,7 +3943,7 @@ Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 4,S
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 1,Benington,The Beonna,"The Beonna, Benington, Lincolnshire",PE22 0BT,0.08031,52.99776,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 1,Haltoft End,Forge Close,"Forge Close, Haltoft End, Lincolnshire",PE22 0PL,0.03768,52.98625,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 1,Antons Gowt,Meer Booth Road,"Meer Booth Road, Antons Gowt, Lincolnshire",,-0.07053,53.01064,community,settlement_centroid,1000,False
-Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 1,Hawthorn Hill Rosewood Park,Hawthorn Hill Rosewood Park,"Hawthorn Hill Rosewood Park, Hawthorn Hill Rosewood Park, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 1,Hawthorn Hill Rosewood Park,Hawthorn Hill Rosewood Park,"Hawthorn Hill Rosewood Park, Hawthorn Hill Rosewood Park, Lincolnshire",,-0.18176,53.08227,community,osm_settlement,2000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 2,South Witham,High Street,"High Street, South Witham, Lincolnshire",NG33 5QA,-0.62761,52.76248,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 2,Corby Glen,Church Street,"Church Street, Corby Glen, Lincolnshire",NG33 4NJ,-0.51804,52.81313,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 2,Pickworth,Village Street,"Village Street, Pickworth, Lincolnshire",NG34 0TD,-0.45417,52.88978,street,osm_street_approx,300,False
@@ -3954,7 +3954,7 @@ Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 4 Rout
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 4 Route 1,Swayfield,Village Hall,"Village Hall, Swayfield, Lincolnshire",,-0.53239,52.79373,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 4 Route 1,Witham on the Hill,East Green,"East Green, Witham on the Hill, Lincolnshire",PE10 0JF,-0.44070,52.73470,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 4 Route 1,Bicker,Village Hall,"Village Hall, Bicker, Lincolnshire",LN4 3QY,-0.32295,53.12472,community,shared_fallback_point,10000,False
-Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 4 Route 1,Morton,Long Meadows,"Long Meadows, Morton, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 4 Route 1,Morton,Long Meadows,"Long Meadows, Morton, Lincolnshire",,-0.38685,52.80271,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 4 Route 2,Wyberton,Village Hall,"Village Hall, Wyberton, Lincolnshire",LN4 3QY,-0.32295,53.12472,community,shared_fallback_point,10000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Monday 1,Greatford,"Phone Box, Main Street","Phone Box, Main Street, Greatford, Lincolnshire",,-0.39273,52.69363,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Monday 1,Uffington,Casewick Road,"Casewick Road, Uffington, Lincolnshire",,-0.43243,52.65822,community,settlement_centroid,1000,False
@@ -6106,7 +6106,7 @@ Perth and Kinross,S12000048,Mobile One,Week One Wednesday,Bankfoot,Main Street,"
 Perth and Kinross,S12000048,Mobile One,Week Three Thursday,Scone,Hanover Gdns,"Hanover Gdns, Scone",PH2 6PR,-3.41127,56.42295,postcode,postcode_centroid,40,False
 Perth and Kinross,S12000048,Mobile One,Week Three Thursday,Gannochy,Housing Office,"Housing Office, Gannochy",PH2 7JR,-3.41842,56.40587,postcode,postcode_centroid,42,False
 Perth and Kinross,S12000048,Mobile One,Week Three Thursday,Bridgend,"Sheltered Housing,","Sheltered Housing,, Bridgend",PH2 7GD,-3.42214,56.40084,postcode,postcode_centroid,46,False
-Perth and Kinross,S12000048,Mobile One,Week Three Thursday,Connacher Court,Connacher Court,Connacher Court,,,,unlocated,none,0,False
+Perth and Kinross,S12000048,Mobile One,Week Three Thursday,Connacher Court,Connacher Court,Connacher Court,PH2 7GZ,-3.42462,56.40260,postcode,postcode_centroid,200,False
 Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Dull,Dull,Dull,PH15 2NB,-3.96181,56.62242,postcode,postcode_centroid,443,False
 Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Keltneyburn,Smiddy,"Smiddy, Keltneyburn",PH15 2LF,-3.99979,56.61773,postcode,postcode_centroid,308,False
 Perth and Kinross,S12000048,Mobile One,Week Three Tuesday,Fortingall,Hotel,"Hotel, Fortingall",PH15 2NQ,-4.05170,56.59818,postcode,postcode_centroid,80,False
@@ -6153,7 +6153,7 @@ Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Collace,Collace,Collace
 Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Burrelton,Burrelton,Burrelton,PH13 9NX,-3.30190,56.51846,postcode,postcode_centroid,57,False
 Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Scone,Hanover Gardens,"Hanover Gardens, Scone",PH2 6PR,-3.41127,56.42295,postcode,postcode_centroid,40,False
 Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Gannochy,Housing Office,"Housing Office, Gannochy",PH2 7JR,-3.41842,56.40587,postcode,postcode_centroid,42,False
-Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Connacher Court,Connacher Court,Connacher Court,,,,unlocated,none,0,False
+Perth and Kinross,S12000048,Mobile Two,Week One Thursday,Connacher Court,Connacher Court,Connacher Court,PH2 7GZ,-3.42462,56.40260,postcode,postcode_centroid,200,False
 Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Rait,centre of village,"centre of village, Rait",PH2 7RT,-3.25654,56.42723,postcode,postcode_centroid,265,False
 Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,Leetown,Yard Entrance,"Yard Entrance, Leetown",PH2 7NP,-3.27530,56.38310,postcode,postcode_centroid,268,False
 Perth and Kinross,S12000048,Mobile Two,Week One Tuesday,St Madoes,Madoch Centre,"Madoch Centre, St Madoes",PH2 8PY,-3.43412,56.35733,community,unverified_coordinates,8567,False
@@ -7576,7 +7576,7 @@ The Scottish Borders,S12000026,Mobile West (LBMB1),Week 1 Thursday,Teviothead,Ca
 The Scottish Borders,S12000026,Mobile West (LBMB1),Week 1 Thursday,Teviothead,Village Hall,"Village Hall, Teviothead",TD9 0LG,-2.93913,55.33829,exact,council_gis,10,False
 The Scottish Borders,S12000026,Mobile West (LBMB1),Week 1 Thursday,Roberton,Village Hall,"Village Hall, Roberton",TD9 7LX,-2.89896,55.41949,exact,council_gis,10,False
 The Scottish Borders,S12000026,Mobile West (LBMB1),Week 1 Thursday,Craik,Central,"Central, Craik",TD9 7PS,-3.02876,55.36302,exact,council_gis,10,False
-The Scottish Borders,S12000026,Mobile West (LBMB1),Week 1 Thursday,Buccleuch,Cacraside,"Cacraside, Buccleuch",,,,unlocated,none,0,False
+The Scottish Borders,S12000026,Mobile West (LBMB1),Week 1 Thursday,Buccleuch,Cacraside,"Cacraside, Buccleuch",,-3.06700,55.41700,community,community_reference,5000,False
 The Scottish Borders,S12000026,Mobile West (LBMB1),Week 1 Thursday,Ettrick,Roweburn,"Roweburn, Ettrick",TD7 5JA,-3.26734,55.37648,exact,council_gis,10,False
 The Scottish Borders,S12000026,Mobile West (LBMB1),Week 1 Thursday,Ettrick,Newhope,"Newhope, Ettrick",TD7 5JA,-3.24193,55.38896,exact,council_gis,10,False
 The Scottish Borders,S12000026,Mobile West (LBMB1),Week 1 Thursday,Ettrick,Boston Memorial Hall,"Boston Memorial Hall, Ettrick",TD7 5JA,-3.16080,55.41875,exact,council_gis,10,False

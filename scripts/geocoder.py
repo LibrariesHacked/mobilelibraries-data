@@ -145,7 +145,7 @@ class Geocoder:
                     and self.is_in_bbox(entry['geoy'], entry['geox'], bbox)):
                 src = entry.get('source', 'known')
                 accuracy = entry.get('accuracy') or (
-                    'community' if src in ('osm_settlement', 'osm_area', 'council_map_estimate', 'place_api')
+                    'community' if src in ('osm_settlement', 'osm_area', 'community_reference', 'council_map_estimate', 'place_api')
                     else 'postcode' if src == 'postcode_api' else 'landmark'
                 )
                 return {

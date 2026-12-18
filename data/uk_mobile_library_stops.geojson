@@ -535,6 +535,39 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -2.61575,
+          56.55824
+        ]
+      },
+      "properties": {
+        "local_authority": "Angus",
+        "local_authority_code": "S12000041",
+        "mobile_name": "Van 1 - Isla",
+        "route": "Van 1 - Isla - Week 1 - Tuesday",
+        "community": "Muirfield Nursery",
+        "stop": "Muirfield Nursery",
+        "address": "Muirfield Nursery, Muirfield Nursery, Angus",
+        "postcode": "",
+        "day": "Tuesday",
+        "type": "Public",
+        "arrival": "10:00",
+        "departure": "10:45",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2026-10-13",
+        "end": "",
+        "exceptions": "",
+        "timetable": "https://angusalive.scot/wp-content/uploads/2026/10/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf",
+        "accuracy_tier": "community",
+        "geocoding_source": "council_map_estimate",
+        "estimated_radius_m": 1000,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -2.67009,
           56.54975
         ]
@@ -30986,6 +31019,39 @@
         "accuracy_tier": "community",
         "geocoding_source": "settlement_centroid",
         "estimated_radius_m": 1000,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.40419,
+          50.64727
+        ]
+      },
+      "properties": {
+        "local_authority": "Cornwall",
+        "local_authority_code": "E06000052",
+        "mobile_name": "East Cornwall Mobile",
+        "route": "East Mobile - Week 3 - Thursday",
+        "community": "Truscott House",
+        "stop": "Truscott House",
+        "address": "Truscott House, Truscott House, Cornwall",
+        "postcode": "",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "10:40",
+        "departure": "11:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=4",
+        "start": "2026-11-12",
+        "end": "",
+        "exceptions": "",
+        "timetable": "https://www.cornwall.gov.uk/media/1mbhfygc/east_week_3_schedule-nov2026-march-27-003.docx",
+        "accuracy_tier": "community",
+        "geocoding_source": "osm_settlement",
+        "estimated_radius_m": 2000,
         "verified": false
       }
     },
@@ -129829,6 +129895,39 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -0.18176,
+          53.08227
+        ]
+      },
+      "properties": {
+        "local_authority": "Lincolnshire",
+        "local_authority_code": "E10000019",
+        "mobile_name": "Mobile Library South",
+        "route": "Mobile Library South - Friday 1",
+        "community": "Hawthorn Hill Rosewood Park",
+        "stop": "Hawthorn Hill Rosewood Park",
+        "address": "Hawthorn Hill Rosewood Park, Hawthorn Hill Rosewood Park, Lincolnshire",
+        "postcode": "",
+        "day": "Friday",
+        "type": "Public",
+        "arrival": "14:00",
+        "departure": "14:45",
+        "frequency": "FREQ=WEEKLY;INTERVAL=4",
+        "start": "2026-01-23",
+        "end": "",
+        "exceptions": "",
+        "timetable": "https://www.better.org.uk/library/lincolnshire/accessibility/mobile-library",
+        "accuracy_tier": "community",
+        "geocoding_source": "osm_settlement",
+        "estimated_radius_m": 2000,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -0.62761,
           52.76248
         ]
@@ -130151,6 +130250,39 @@
         "accuracy_tier": "community",
         "geocoding_source": "shared_fallback_point",
         "estimated_radius_m": 10000,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.38685,
+          52.80271
+        ]
+      },
+      "properties": {
+        "local_authority": "Lincolnshire",
+        "local_authority_code": "E10000019",
+        "mobile_name": "Mobile Library South",
+        "route": "Mobile Library South - Friday 4 Route 1",
+        "community": "Morton",
+        "stop": "Long Meadows",
+        "address": "Long Meadows, Morton, Lincolnshire",
+        "postcode": "",
+        "day": "Friday",
+        "type": "Public",
+        "arrival": "14:00",
+        "departure": "14:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=4",
+        "start": "2026-01-16",
+        "end": "",
+        "exceptions": "",
+        "timetable": "https://www.better.org.uk/library/lincolnshire/accessibility/mobile-library",
+        "accuracy_tier": "street",
+        "geocoding_source": "osm_street_approx",
+        "estimated_radius_m": 300,
         "verified": false
       }
     },
@@ -201109,6 +201241,39 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -3.42462,
+          56.4026
+        ]
+      },
+      "properties": {
+        "local_authority": "Perth and Kinross",
+        "local_authority_code": "S12000048",
+        "mobile_name": "Mobile One",
+        "route": "Week Three Thursday",
+        "community": "Connacher Court",
+        "stop": "Connacher Court",
+        "address": "Connacher Court",
+        "postcode": "PH2 7GZ",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "11:00",
+        "departure": "11:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-12-03",
+        "end": "2026-12-24",
+        "exceptions": "",
+        "timetable": "https://www.culturepk.org.uk/library/mobile-library/",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 200,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -3.96181,
           56.62242
         ]
@@ -202619,6 +202784,39 @@
         "accuracy_tier": "postcode",
         "geocoding_source": "postcode_centroid",
         "estimated_radius_m": 42,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.42462,
+          56.4026
+        ]
+      },
+      "properties": {
+        "local_authority": "Perth and Kinross",
+        "local_authority_code": "S12000048",
+        "mobile_name": "Mobile Two",
+        "route": "Week One Thursday",
+        "community": "Connacher Court",
+        "stop": "Connacher Court",
+        "address": "Connacher Court",
+        "postcode": "PH2 7GZ",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "14:45",
+        "departure": "15:15",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2027-01-07",
+        "end": "2027-06-24",
+        "exceptions": "",
+        "timetable": "https://www.culturepk.org.uk/library/mobile-library/",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "postcode_centroid",
+        "estimated_radius_m": 200,
         "verified": false
       }
     },
@@ -249545,6 +249743,39 @@
         "accuracy_tier": "exact",
         "geocoding_source": "council_gis",
         "estimated_radius_m": 10,
+        "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.067,
+          55.417
+        ]
+      },
+      "properties": {
+        "local_authority": "The Scottish Borders",
+        "local_authority_code": "S12000026",
+        "mobile_name": "Mobile West (LBMB1)",
+        "route": "Week 1 Thursday",
+        "community": "Buccleuch",
+        "stop": "Cacraside",
+        "address": "Cacraside, Buccleuch",
+        "postcode": "",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "11:55",
+        "departure": "12:10",
+        "frequency": "FREQ=WEEKLY;INTERVAL=2",
+        "start": "2027-01-07",
+        "end": "2027-06-24",
+        "exceptions": "",
+        "timetable": "https://www.liveborders.org.uk/wp-content/uploads/2026/12/LBMB1-Timetable-Jan-27-1.pdf",
+        "accuracy_tier": "community",
+        "geocoding_source": "community_reference",
+        "estimated_radius_m": 5000,
         "verified": false
       }
     },

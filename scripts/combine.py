@@ -142,7 +142,7 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
 
     ref_src = ref_entry.get("source", "") if matches_coordinates(ref_entry) else ""
     community_radius = None
-    if ref_src in ("osm_settlement", "osm_area", "council_map_estimate"):
+    if ref_src in ("osm_settlement", "osm_area", "community_reference", "council_map_estimate"):
         community_radius = ref_entry.get("estimated_radius_m", 1000)
         if not isinstance(community_radius, int) or isinstance(community_radius, bool) or community_radius < 1000:
             raise ValueError(f"Invalid community location radius for {full_k}: {community_radius!r}")

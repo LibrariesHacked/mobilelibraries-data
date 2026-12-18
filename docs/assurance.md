@@ -22,7 +22,7 @@ Rather than assuming every map pin is exact, [`data/uk_mobile_library_stops_accu
 * **Named landmark (`35 m`):** Matched physical building or named point of interest (`osm_poi`, `gazetteer_poi`).
 * **Postcode centre (`25–1,500 m`, median `62 m`):** For stops located using a UK postcode (`postcode_centroid`), [`scripts/compute_postcode_radii.py`](../scripts/compute_postcode_radii.py) measures half the median distance to the nearest 3 neighbouring postcodes via Postcodes.io. Postcodes may come from the council or a geographic lookup; the source has not been checked for every stop.
 * **Street or village centre (`300–1,000 m`):** Road midpoints (`osm_street_approx`, `street_approximate`) or village/town centre fallbacks (`settlement_centroid`).
-* **Area estimates (`1,000 m or more`):** A settlement, mapped area or nearby feature can give an approximate location (`osm_settlement`, `osm_area`). A council map point with an uncertain match is recorded separately (`council_map_estimate`). Some cover several kilometres; see the source notes for the reason.
+* **Area estimates (`1,000 m or more`):** A settlement, mapped area or nearby feature can give an approximate location (`osm_settlement`, `osm_area`, `community_reference`). A council map point with an uncertain match is recorded separately (`council_map_estimate`). Some cover several kilometres; see the source notes for the reason.
 * **Shared or conflicting points (`1,000–10,000+ m`):** A point shared by 5+ different stops (`shared_fallback_point`), or a coordinate more than 2 km from its own postcode centroid, is graded `community` rather than `postcode`.
 * **Not located (`unlocated`):** Stops without coordinates, including locations still to be checked.
 

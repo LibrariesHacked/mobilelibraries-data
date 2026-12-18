@@ -1,6 +1,5 @@
 dataset_slug,mobile,route,reason
 angus,Van 1 - Isla,Van 1 - Isla - Week 1 - Thursday,Stop times overlap; a single vehicle cannot be established.
-angus,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,At least one stop has no coordinates.
 angus,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Stop times overlap; a single vehicle cannot be established.
 bath_and_north_east_somerset,Mobile Library,Fortnightly - Thursday,Stops have different recurrence phases.
 bath_and_north_east_somerset,Mobile Library,Fortnightly - Tuesday,Stops have different recurrence phases.
@@ -15,7 +14,6 @@ carmarthenshire,Carmarthenshire Mobile Library,Route 1: Pendine - Llansadurnen -
 carmarthenshire,Carmarthenshire Mobile Library,Route 3: Llangain Hall - Llangain Ger-Y-Capel - Llansteffan Square - Llansteffan Y Wesle - Llanybri Hen Gapel - Llanybri Ger Y Marbell,Stop times overlap; a single vehicle cannot be established.
 cheshire_east,Cheshire East Mobile Library,Week 1 Tuesday,Estimated travel from Badger Inn to Home Farm Park takes 46.7 minutes; timetable allows 25.0 minutes.
 cheshire_east,Cheshire East Mobile Library,Week 1 Wednesday,Estimated travel from Barbridge Inn to Roundabouts Nursery car park takes 36.2 minutes; timetable allows 20.0 minutes.
-cornwall,East Cornwall Mobile,East Mobile - Week 3 - Thursday,At least one stop has no coordinates.
 cornwall,West Cornwall Mobile,West Mobile - Week 2 - Wednesday,Estimated travel from Beach to Tregarne takes 37.7 minutes; timetable allows 15.0 minutes.
 county_durham,Durham Mobile Library,Week 1 Tuesday,At least one stop has no coordinates.
 county_durham,Durham Mobile Library,Week 2 Thursday,A stop is more than 1 km from its snapped road position; location needs review.
@@ -93,8 +91,7 @@ lincolnshire,Mobile Library East,Mobile Library East - Thursday 4,Estimated trav
 lincolnshire,Mobile Library North,Mobile Library North - Friday 3,Estimated travel from Village Hall to Village Hall takes 27.2 minutes; timetable allows 15.0 minutes.
 lincolnshire,Mobile Library North,Mobile Library North - Thursday 4,Estimated travel from Village Hall to Academy School takes 34.6 minutes; timetable allows 15.0 minutes.
 lincolnshire,Mobile Library North,Mobile Library North - Tuesday 4,Estimated travel from Village Hall to Council Houses takes 48.2 minutes; timetable allows 15.0 minutes.
-lincolnshire,Mobile Library South,Mobile Library South - Friday 1,At least one stop has no coordinates.
-lincolnshire,Mobile Library South,Mobile Library South - Friday 4 Route 1,At least one stop has no coordinates.
+lincolnshire,Mobile Library South,Mobile Library South - Friday 4 Route 1,Stop times overlap; a single vehicle cannot be established.
 lincolnshire,Mobile Library South,Mobile Library South - Monday 3,Estimated travel from Village Hall to Field Close takes 39.3 minutes; timetable allows 15.0 minutes.
 lincolnshire,Mobile Library South,Mobile Library South - Thursday 1,Estimated travel from Village Hall to Village Shop takes 57.0 minutes; timetable allows 15.0 minutes.
 lincolnshire,Mobile Library South,Mobile Library South - Tuesday 2 Route 1,"Estimated travel from The Green to Post Office, Hillgate takes 64.6 minutes; timetable allows 15.0 minutes."
@@ -124,9 +121,7 @@ nottinghamshire,West Mobile,West Mobile Route 11,Estimated travel from Village t
 orkney_islands,Booky McBookface,Hoy & Flotta,Estimated travel from French Road to Burnside (Flotta) takes 133.3 minutes; timetable allows 60.0 minutes.
 orkney_islands,Booky McBookface,Shapinsay,Estimated travel from Shapinsay School to North School takes 83.3 minutes; timetable allows 15.0 minutes.
 orkney_islands,Booky McBookface,Westray,Estimated travel from Kalisgarth to Old Kirk takes 387.9 minutes; timetable allows 45.0 minutes.
-perth_and_kinross,Mobile One,Week Three Thursday,At least one stop has no coordinates.
 perth_and_kinross,Mobile One,Week Two Wednesday,Estimated travel from Farm House to Loch View takes 46.8 minutes; timetable allows 10.0 minutes.
-perth_and_kinross,Mobile Two,Week One Thursday,At least one stop has no coordinates.
 perth_and_kinross,Mobile Two,Week One Tuesday,Estimated travel from Yard Entrance to Madoch Centre takes 20.3 minutes; timetable allows 10.0 minutes.
 peterborough,Peterborough Mobile Library,Week 2 - Wednesday,Stop times overlap; a single vehicle cannot be established.
 peterborough,Peterborough Mobile Library,Week 3 - Thursday,Stop times overlap; a single vehicle cannot be established.
@@ -138,7 +133,6 @@ south_ayrshire,South Ayrshire Mobile Library,Week 2 Tuesday,Stop times overlap; 
 suffolk,Bury St Edmunds Mobile Library,Bury St Edmunds Mobile Library Route 1,Estimated travel from School Road to Village Hall takes 32.0 minutes; timetable allows 10.0 minutes.
 suffolk,Ipswich Mobile Library,Ipswich Mobile Library Route 15,Estimated travel from Copdock to Pearson’s Way takes 22.0 minutes; timetable allows 5.0 minutes.
 the_scottish_borders,Mobile East (LBMB2),Week 2 Monday,Estimated travel from School to Village Hall takes 35.6 minutes; timetable allows 10.0 minutes.
-the_scottish_borders,Mobile West (LBMB1),Week 1 Thursday,At least one stop has no coordinates.
 the_scottish_borders,Mobile West (LBMB1),Week 2 Tuesday,Estimated travel from Cattery to Phone Box takes 19.0 minutes; timetable allows 5.0 minutes.
 west_dunbartonshire,West Dunbartonshire Mobile Library,"Friday - Dalmuir, Faifley, Drumry Duntocher and Dumbarton East","Estimated travel from Clarence Street - Corner of Riddle St. to Villa Kindergarden, Duntocher takes 17.8 minutes; timetable allows 5.0 minutes."
 west_dunbartonshire,West Dunbartonshire Mobile Library,Thursday - Alexandria/Dumbarton Sheltered Housing and Renton,Stop times overlap; a single vehicle cannot be established.
