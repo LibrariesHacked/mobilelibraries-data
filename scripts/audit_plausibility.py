@@ -30,6 +30,11 @@ POSTCODE_MISMATCH_KM = 5.0
 LONG_LEG_KM = 50.0
 
 
+def travel_time_mismatch(scheduled_min, routed_min):
+    """Flag estimated driving times substantially longer than the timetable permits."""
+    return routed_min > scheduled_min + 10.0 and routed_min > max(scheduled_min * 1.8, 12.0)
+
+
 def haversine_km(lon1, lat1, lon2, lat2):
     r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -114,8 +119,7 @@ def run():
 
             if dep_a is not None and arr_b is not None and arr_b >= dep_a:
                 sched_min = arr_b - dep_a
-                # Flag when routed driving time exceeds scheduled gap by >10 min AND >1.8x
-                if dur_min > sched_min + 10.0 and dur_min > max(sched_min * 1.8, 12.0):
+                if travel_time_mismatch(sched_min, dur_min):
                     tier_b, src_b, rad_b = acc_lookup.get((auth, mob, rt, b['stop']), ('', '', ''))
                     flags.append({
                         'check_type': 'travel_time_mismatch',

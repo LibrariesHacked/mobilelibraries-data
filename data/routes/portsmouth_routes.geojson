@@ -4,6 +4,7 @@
     {
       "type": "Feature",
       "geometry": {
+        "type": "LineString",
         "coordinates": [
           [
             -1.073154,
@@ -12,11 +13,16 @@
           [
             -1.073154,
             50.781437
+          ],
+          [
+            -1.073154,
+            50.781437
           ]
-        ],
-        "type": "LineString"
+        ]
       },
       "properties": {
+        "source": "osrm",
+        "data_version": "2026-12-17T21:20:51Z",
         "segments": [
           {
             "distance": 0,
@@ -25,7 +31,7 @@
         ],
         "way_points": [
           0,
-          1
+          2
         ],
         "summary": {
           "distance": 0,
@@ -38,6 +44,7 @@
     {
       "type": "Feature",
       "geometry": {
+        "type": "LineString",
         "coordinates": [
           [
             -1.04812,
@@ -1570,24 +1577,29 @@
           [
             -1.04381,
             50.788017
+          ],
+          [
+            -1.04381,
+            50.788017
           ]
-        ],
-        "type": "LineString"
+        ]
       },
       "properties": {
+        "source": "osrm",
+        "data_version": "2026-12-17T21:20:51Z",
         "segments": [
           {
             "distance": 8913.8,
-            "duration": 731.5
+            "duration": 719.9
           }
         ],
         "way_points": [
           0,
-          382
+          383
         ],
         "summary": {
           "distance": 8913.8,
-          "duration": 731.5
+          "duration": 719.9
         },
         "mobile": "Portsmouth Mobile Library",
         "route": "Portsmouth Mobile Library Monday"
@@ -1596,6 +1608,7 @@
     {
       "type": "Feature",
       "geometry": {
+        "type": "LineString",
         "coordinates": [
           [
             -1.04,
@@ -2408,24 +2421,29 @@
           [
             -1.046765,
             50.826093
+          ],
+          [
+            -1.046765,
+            50.826093
           ]
-        ],
-        "type": "LineString"
+        ]
       },
       "properties": {
+        "source": "osrm",
+        "data_version": "2026-12-17T21:20:51Z",
         "segments": [
           {
             "distance": 2880.2,
-            "duration": 386.1
+            "duration": 385.1
           }
         ],
         "way_points": [
           0,
-          202
+          203
         ],
         "summary": {
           "distance": 2880.2,
-          "duration": 386.1
+          "duration": 385.1
         },
         "mobile": "Portsmouth Mobile Library",
         "route": "Portsmouth Mobile Library Thursday"
@@ -2434,6 +2452,7 @@
     {
       "type": "Feature",
       "geometry": {
+        "type": "LineString",
         "coordinates": [
           [
             -1.072417,
@@ -2542,24 +2561,29 @@
           [
             -1.065019,
             50.820514
+          ],
+          [
+            -1.065019,
+            50.820514
           ]
-        ],
-        "type": "LineString"
+        ]
       },
       "properties": {
+        "source": "osrm",
+        "data_version": "2026-12-17T21:20:51Z",
         "segments": [
           {
             "distance": 1046.9,
-            "duration": 124.7
+            "duration": 139.6
           }
         ],
         "way_points": [
           0,
-          26
+          27
         ],
         "summary": {
           "distance": 1046.9,
-          "duration": 124.7
+          "duration": 139.6
         },
         "mobile": "Portsmouth Mobile Library",
         "route": "Portsmouth Mobile Library Wednesday"

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 from datetime import datetime, timedelta
+import math
 import re
 import sys
 from pathlib import Path
@@ -45,6 +46,32 @@ def _stop_coordinate(row: dict[str, str]) -> tuple[float, float] | None:
         return None
 
 
+def _geometry_issue(trip: dict[str, str]) -> str:
+    wkt = trip.get("WKT", "").strip()
+    if not wkt.startswith("LINESTRING (") or not wkt.endswith(")"):
+        return "missing or invalid LINESTRING"
+    try:
+        points = [tuple(float(value) for value in point.strip().split()) for point in wkt[12:-1].split(",")]
+        if len(points) < 2 or any(len(point) != 2 or not all(math.isfinite(value) for value in point)
+                                  or abs(point[0]) > 180 or abs(point[1]) > 90
+                                  for point in points):
+            return "LINESTRING requires at least two finite coordinate pairs"
+        for endpoint, point in (("origin", points[0]), ("destination", points[-1])):
+            lon = float(trip[f"{endpoint}_stop_longitude"])
+            lat = float(trip[f"{endpoint}_stop_latitude"])
+            if not (math.isfinite(lon) and math.isfinite(lat) and abs(lon) <= 180 and abs(lat) <= 90):
+                return f"invalid {endpoint} stop coordinates"
+            dlat, dlon = math.radians(point[1] - lat), math.radians(point[0] - lon)
+            a = (math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat)) *
+                 math.cos(math.radians(point[1])) * math.sin(dlon / 2) ** 2)
+            distance = 2 * 6371000 * math.asin(math.sqrt(min(1, max(0, a))))
+            if distance > 1000:
+                return f"{endpoint} geometry is {distance:.0f} m from the stop; check road snapping or geometry"
+    except (ValueError, KeyError, OverflowError):
+        return "invalid LINESTRING or stop coordinates"
+    return ""
+
+
 def validate_route_trip_files(data_dir: Path) -> list[str]:
     """Check each authority's route trips against its stop rows."""
     issues = []
@@ -71,7 +98,7 @@ def validate_route_trip_files(data_dir: Path) -> list[str]:
                 if mobile and route:
                     stop_routes.add((mobile, route))
                 if name and coordinate:
-                    stop_locations.add((name, *coordinate))
+                    stop_locations.add((mobile, route, name, *coordinate))
 
         with route_file.open(mode="r", encoding="utf-8", newline="") as file:
             for row_number, trip in enumerate(csv.DictReader(file), start=2):
@@ -87,13 +114,16 @@ def validate_route_trip_files(data_dir: Path) -> list[str]:
                     latitude = _first_value(trip, f"{endpoint}_stop_latitude")
                     longitude = _first_value(trip, f"{endpoint}_stop_longitude")
                     try:
-                        location = (name, round(float(latitude), 5), round(float(longitude), 5))
+                        location = (mobile, route, name, round(float(latitude), 5), round(float(longitude), 5))
                     except ValueError:
                         location = None
                     if location not in stop_locations:
                         issues.append(
                             f"{route_file.name}:{row_number}: {endpoint} stop ({name}, {latitude}, {longitude}) does not match stop data"
                         )
+                geometry_issue = _geometry_issue(trip)
+                if geometry_issue:
+                    issues.append(f"{route_file.name}:{row_number}: {geometry_issue}")
 
     return issues
 
@@ -266,7 +296,7 @@ def main() -> int:
         print(f"❌ Found {start_issues} rows whose start date is not the first visit date for day/frequency (scrapers must assign it with start_dates.first_visit_date).")
         errors += 1
     else:
-        print("✓ All start dates fall on the stop's day (or nth weekday), so frequency expands to real visit dates.")
+        print("✓ All start dates match the stated weekday or monthly rule; actual visit dates require source evidence.")
 
     if newline_issues > 0:
         print(f"❌ Found {newline_issues} embedded newline errors.")

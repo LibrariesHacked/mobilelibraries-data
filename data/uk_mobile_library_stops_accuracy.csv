@@ -954,7 +954,7 @@ Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Tuesday,Crafthole
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Tuesday,Downderry,Inn,"Inn, Downderry, Cornwall",PL11 3LJ,-4.37078,50.36164,landmark,osm_poi,35,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Tuesday,Seaton,Car Park,"Car Park, Seaton, Cornwall",,-4.38761,50.36577,landmark,osm_poi,35,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Tuesday,Looe,Barbican Rd,"Barbican Rd, Looe, Cornwall",PL13 1EX,-4.44910,50.35819,street,osm_street_approx,300,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,MarshgateVillage Hall,MarshgateVillage Hall,"MarshgateVillage Hall, MarshgateVillage Hall, Cornwall",PL32 9YN,-4.61888,50.69724,exact,manual_verified,5,True
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,Otterham,St Juliot Hall,"St Juliot Hall, Otterham, Cornwall",PL32 9YW,-4.61057,50.69455,landmark,osm_poi,35,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,Crackington Haven,Hall,"Hall, Crackington Haven, Cornwall",,-4.63299,50.74039,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,Canworthy Water,Chapel,"Chapel, Canworthy Water, Cornwall",,-4.51753,50.69689,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,Week St Mary,Square,"Square, Week St Mary, Cornwall",,-4.50068,50.74990,community,settlement_centroid,1000,False
@@ -986,13 +986,13 @@ Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Tuesday,Lanteglos
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Tuesday,Polruan,Fire Station,"Fire Station, Polruan, Cornwall",PL23 1QJ,-4.62934,50.32598,landmark,osm_poi,35,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Tuesday,Luxulyan,Memorial Hall,"Memorial Hall, Luxulyan, Cornwall",,-4.74609,50.39006,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Tuesday,Trethurgy,Knightor Close,"Knightor Close, Trethurgy, Cornwall",PL26 8YG,-4.76185,50.36740,street,osm_street_approx,300,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Mevagissey,Main cark,"Main cark, Mevagissey, Cornwall",,-4.79048,50.27135,community,settlement_centroid,1000,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Mevagissey,Main car park,"Main car park, Mevagissey, Cornwall",,-4.79048,50.27135,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Heligan House,Heligan House,"Heligan House, Heligan House, Cornwall",PL26 6EN,-4.80959,50.28409,exact,manual_verified,5,True
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Gorran Haven,Porth East Way,"Porth East Way, Gorran Haven, Cornwall",,-4.78816,50.24052,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Sticker,Cotswold Ave,"Cotswold Ave, Sticker, Cornwall",PL26 7ER,-4.84237,50.31866,street,osm_street_approx,300,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Grampound,School,"School, Grampound, Cornwall",TR2 4SB,-4.90323,50.29908,landmark,osm_poi,35,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Coombe,Recreation Ground,"Recreation Ground, Coombe, Cornwall",,-4.88008,50.32824,landmark,osm_poi,35,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,St Stephen,in-Brannel- Brannel Rooms,"in-Brannel- Brannel Rooms, St Stephen, Cornwall",,-4.89120,50.34313,community,settlement_centroid,1000,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,St Stephen-in-Brannel,Brannel Rooms,"Brannel Rooms, St Stephen-in-Brannel, Cornwall",,-4.89120,50.34313,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Foxhole,Gainsborough Park,"Gainsborough Park, Foxhole, Cornwall",,-4.86130,50.35764,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Whitemoor,Car park,"Car park, Whitemoor, Cornwall",,-4.86163,50.38171,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Roche,Harmony Cl.,"Harmony Cl., Roche, Cornwall",PL26 8ES,-4.83494,50.40618,street,osm_street_approx,300,False
@@ -1074,98 +1074,112 @@ Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Wednesday,Manacca
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Wednesday,St Martin,Village Hall,"Village Hall, St Martin, Cornwall",,-5.16772,50.07243,community,settlement_centroid,1000,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Friday,High Etherley,Red Houses Estate,"Red Houses Estate, High Etherley",DL14 0HT,-1.74541,54.64867,postcode,postcode_centroid,33,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Friday,Evenwood Gate,Brown Jug,"Brown Jug, Evenwood Gate",DL14 9ND,-1.74938,54.61326,postcode,postcode_centroid,133,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Friday,Bishopton,Bishopton Crossing,"Bishopton Crossing, Bishopton",TS21 1HF,-1.44033,54.58577,postcode,postcode_centroid,40,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Friday,Gainford,The Green,"The Green, Gainford",DL2 3DJ,-1.73857,54.54642,postcode,postcode_centroid,42,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Friday,Gainford,Eden Crest,"Eden Crest, Gainford",DL2 3DJ,-1.73857,54.54642,postcode,postcode_centroid,42,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Friday,Bishop Middleham,Roast Calf Lane,"Roast Calf Lane, Bishop Middleham",DL17 9AW,-1.48755,54.67829,street,osm_street_approx,300,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Monday,TOW LAW,Baring Court,"Baring Court, TOW LAW",DL13 4AW,-1.81541,54.74804,postcode,postcode_centroid,35,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Thornley,Thornley Village,"Thornley Village, Thornley",DL13 4NX,-1.82239,54.73019,postcode,postcode_centroid,64,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Friday,Wackerfield,No. 9 Wackerfield,"No. 9 Wackerfield, Wackerfield",DL2 3AP,-1.76376,54.59749,postcode,postcode_centroid,287,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Friday,Hilton,Village Green,"Village Green, Hilton",DL2 3JA,-1.74545,54.59264,postcode,postcode_centroid,382,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Friday,Bolam,Dunwell Lane,"Dunwell Lane, Bolam",DL2 2UP,-1.69315,54.59661,street,osm_street_approx,300,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Monday,TOW LAW,Dans Castle,"Dans Castle, TOW LAW",DL13 4AW,-1.81541,54.74804,postcode,postcode_centroid,35,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Stanhope,Dales Centre,"Dales Centre, Stanhope",DL13 2NJ,-2.00759,54.74830,landmark,osm_poi,35,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Westgate,St Andrews Place,"St Andrews Place, Westgate",DL13 1JS,-2.14563,54.73806,postcode,postcode_centroid,26,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Westgate,East Haswicks,"East Haswicks, Westgate",DL13 1JS,-2.14563,54.73806,postcode,postcode_centroid,26,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Westgate,Opp Caravan Site,"Opp Caravan Site, Westgate",DL13 1JS,-2.14563,54.73806,postcode,postcode_centroid,26,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Monday,St John's Chapel,The Cenotaph,"The Cenotaph, St John's Chapel",DL13 1QQ,-2.18003,54.73679,postcode,postcode_centroid,37,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Ireshopeburn,Newhouses,"Newhouses, Ireshopeburn",DL13 1HJ,-2.21289,54.74182,postcode,postcode_centroid,108,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Burnhope,Stripe Head Cottage,"Stripe Head Cottage, Burnhope",,-2.33632,54.73261,street,osm_street_approx,300,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Daddry Shield,Village,"Village, Daddry Shield",DL13 1NP,-2.16451,54.73564,postcode,postcode_centroid,38,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Edmundbyers,Westgarth,"Westgarth, Edmundbyers",DH8 9NQ,-1.97809,54.84359,postcode,postcode_centroid,100,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Ruffside,Cottages,"Cottages, Ruffside",DH8 9TY,-2.01310,54.86070,postcode,postcode_centroid,373,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Ireshopeburn,Lane Hill,"Lane Hill, Ireshopeburn",DL13 1HJ,-2.21289,54.74182,postcode,postcode_centroid,108,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Monday,West Blackdene,West Blackdene,West Blackdene,DL13 1EF,-2.20886,54.74704,postcode,postcode_centroid,92,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Monday,Lanehead,Lanehead,Lanehead,DL13 1AJ,-2.24699,54.77004,postcode,postcode_centroid,102,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Raby,Coronation cottages,"Coronation cottages, Raby",DL2 3AQ,-1.80104,54.59258,postcode,postcode_centroid,147,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Staindrop,North Green,"North Green, Staindrop",DL2 3NG,-1.80166,54.58054,postcode,postcode_centroid,30,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Ovington,Four Alls,"Four Alls, Ovington",DL11 7BN,-1.79836,54.52741,postcode,postcode_centroid,45,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Barningham,The Post Office,"The Post Office, Barningham",DL11 7DW,-1.87069,54.48804,postcode,postcode_centroid,57,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Hutton Magna,Hutton Magna,Hutton Magna,DL11 7HL,-1.80473,54.51078,postcode,postcode_centroid,170,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Cotherstone,Village Hall,"Village Hall, Cotherstone",DL12 9QB,-1.98171,54.56953,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Romaldkirk,Rose & Crown,"Rose & Crown, Romaldkirk",DL12 9EB,-2.01021,54.59359,postcode,postcode_centroid,49,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Middleton in Teesdale,Car Park,"Car Park, Middleton in Teesdale",DL12 0QA,-2.08300,54.62403,postcode,postcode_centroid,28,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Holwick,Allans Hill,"Allans Hill, Holwick",DL12 0NP,-2.15075,54.63841,postcode,postcode_centroid,150,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Lunedale,Chapel Cottage,"Chapel Cottage, Lunedale",DL12 0NL,-2.14550,54.63683,exact,manual_verified,5,True
-County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Lonton,East Farm,"East Farm, Lonton",DL12 0NG,-2.07916,54.61635,postcode,postcode_centroid,197,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Mickleton,Crown Pub,"Crown Pub, Mickleton",DL12 0JH,-2.04935,54.60863,postcode,postcode_centroid,30,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Mickleton,Lowside,"Lowside, Mickleton",DL12 0JH,-2.04935,54.60863,postcode,postcode_centroid,30,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Forest in Teesdale,The Banks,"The Banks, Forest in Teesdale",DL12 0ED,-2.19622,54.65721,street,osm_street_approx,300,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Langdon Beck,Wrentnall Cottage,"Wrentnall Cottage, Langdon Beck",DL12 0XP,-2.22883,54.67579,postcode,postcode_centroid,191,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Hamsterley Forest,Information Centre,"Information Centre, Hamsterley Forest",DL13 3NL,-1.88514,54.67311,exact,manual_verified,5,True
+County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Woodland,Middleton Road,"Middleton Road, Woodland",DL13 5RQ,-1.90041,54.63072,street,osm_street_approx,300,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Wham,Hawthorne House,"Hawthorne House, Wham",DL13 5HY,-1.82580,54.62698,exact,manual_verified,5,True
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Southside,Crowe Howle,"Crowe Howle, Southside",DL13 5JW,-1.83791,54.63523,exact,manual_verified,5,True
-County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Cockfield Station,Cockfield Station,Cockfield Station,DL13 5EN,-1.81071,54.61289,exact,manual_verified,5,True
-County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Butterknowle,Village Hall,"Village Hall, Butterknowle",DL13 5PA,-1.83845,54.62682,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Cockfield,Lipscomb Hall,"Lipscomb Hall, Cockfield",DL13 5DJ,-1.80718,54.61283,landmark,osm_poi,35,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Esperley,Oakwood Hall,"Oakwood Hall, Esperley",DL13 5HJ,-1.79901,54.60821,exact,manual_verified,5,True
-County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Copley,Village Hall,"Village Hall, Copley",DL13 5ND,-1.86999,54.62418,landmark,osm_poi,35,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Hamsterley,The Cross Keys,"The Cross Keys, Hamsterley",DL13 3QE,-1.82300,54.67475,postcode,postcode_centroid,64,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Evenwood,Community Centre,"Community Centre, Evenwood",DL14 9RA,-1.76137,54.62110,postcode,postcode_centroid,53,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Ramshaw,Ramshaw Heugh,"Ramshaw Heugh, Ramshaw",DH8 9UU,-2.07848,54.82104,postcode,postcode_centroid,285,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Witton le Wear,The Green,"The Green, Witton le Wear",DL14 0BG,-1.77226,54.67856,postcode,postcode_centroid,56,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Hett,Village Hall,"Village Hall, Hett",DH6 5LU,-1.56493,54.72215,landmark,osm_poi,35,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Cornsay,Post Office Row,"Post Office Row, Cornsay",DH7 9EL,-1.77590,54.78665,postcode,postcode_centroid,451,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Satley,Glebeside,"Glebeside, Satley",DL13 4HT,-1.81776,54.78517,postcode,postcode_centroid,42,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,East Butsfield,Redhouses,"Redhouses, East Butsfield",DL13 4JB,-1.82344,54.80156,postcode,postcode_centroid,648,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Hamsterley Colliery,Dene Court,"Dene Court, Hamsterley Colliery",NE17 7SY,-1.81523,54.90350,exact,manual_verified,5,True
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Hamsterley Mill,Tollgate Road,"Tollgate Road, Hamsterley Mill",NE39 1NG,-1.78454,54.90054,street,osm_street_approx,300,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Leamside,Carr Row,"Carr Row, Leamside",DH4 6QS,-1.51705,54.81385,postcode,postcode_centroid,62,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Sherburn Hill,Aged Miners Home,"Aged Miners Home, Sherburn Hill",DH6 1HN,-1.48489,54.77321,postcode,postcode_centroid,30,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Broompark,Beech Grove,"Beech Grove, Broompark",DH7 7QS,-1.62365,54.77101,postcode,postcode_centroid,49,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Ushaw Moor,Cochrane Terrace,"Cochrane Terrace, Ushaw Moor",DH7 7PX,-1.64565,54.77797,postcode,postcode_centroid,48,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Burnopfield,St James' Church Hall,"St James' Church Hall, Burnopfield",NE16 6LX,-1.72469,54.90605,postcode,postcode_centroid,36,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Bournmoor,Arlington Close,"Arlington Close, Bournmoor",DH3 4EA,-1.51805,54.85330,street,osm_street_approx,300,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,South Hetton,Pitwheel Pasteur Road,"Pitwheel Pasteur Road, South Hetton",DH6 2SL,-1.39970,54.79711,postcode,postcode_centroid,25,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,South Hetton,Donald Avenue,"Donald Avenue, South Hetton",DH6 2SL,-1.41818,54.80316,street,osm_street_approx,300,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,South Hetton,Greencroft,"Greencroft, South Hetton",DH6 2SL,-1.39970,54.79711,postcode,postcode_centroid,25,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Shadforth,Council Houses,"Council Houses, Shadforth",DH6 1LD,-1.47118,54.76653,postcode,postcode_centroid,47,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Ingleton,Black Horse,"Black Horse, Ingleton",DL2 3JH,-1.73405,54.57983,postcode,postcode_centroid,33,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Morton Tinmouth,West farm,"West farm, Morton Tinmouth",DL2 2UT,-1.70918,54.58604,postcode,postcode_centroid,692,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,South Hetton,Hawthorn Cottages,"Hawthorn Cottages, South Hetton",DH6 2SL,-1.39970,54.79711,postcode,postcode_centroid,25,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Sherburn Village,Community Centre,"Community Centre, Sherburn Village",DH6 1HB,-1.50266,54.77416,exact,manual_verified,5,True
+County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Cleatlam,Hallbank,"Hallbank, Cleatlam",DL2 3QS,-1.81775,54.56340,postcode,postcode_centroid,376,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Friday,South Cleatlam,No. 9,"No. 9, South Cleatlam",DL2 3QP,-1.80629,54.55933,postcode,postcode_centroid,279,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Little Newsham,Brambell Cottage,"Brambell Cottage, Little Newsham",DL2 3QN,-1.81144,54.55476,postcode,postcode_centroid,308,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Winston,Richardson Close,"Richardson Close, Winston",DL2 3RJ,-1.78419,54.54572,postcode,postcode_centroid,66,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Wackerfield,No. 9 Wackerfield,"No. 9 Wackerfield, Wackerfield",DL2 3AP,-1.76376,54.59749,postcode,postcode_centroid,287,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Mordon,Low Green,"Low Green, Mordon",TS21 2EZ,-1.48974,54.63269,postcode,postcode_centroid,37,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Hilton,Village Green,"Village Green, Hilton",DL2 3JA,-1.74545,54.59264,postcode,postcode_centroid,382,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Bolam,Dunwell Lane,"Dunwell Lane, Bolam",DL2 2UP,-1.69315,54.59661,street,osm_street_approx,300,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Monday,TOW LAW,Dans Castle,"Dans Castle, TOW LAW",DL13 4AW,-1.81541,54.74804,postcode,postcode_centroid,35,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Gainford,The Green,"The Green, Gainford",DL2 3DJ,-1.73857,54.54642,postcode,postcode_centroid,42,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Gainford,Eden Crest,"Eden Crest, Gainford",DL2 3DJ,-1.73857,54.54642,postcode,postcode_centroid,42,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Monday,TOW LAW,Station Street,"Station Street, TOW LAW",DL13 4AW,-1.81294,54.74464,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Thornley,Thornley Village,"Thornley Village, Thornley",DL13 4NX,-1.82239,54.73019,postcode,postcode_centroid,64,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Frosterley,Westfield,"Westfield, Frosterley",DL13 2QH,-1.96353,54.72746,postcode,postcode_centroid,37,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Cowshill,The Church,"The Church, Cowshill",DL13 1DA,-2.22757,54.76094,postcode,postcode_centroid,75,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Wearhead,Centre,"Centre, Wearhead",DL13 1BE,-2.24558,54.76985,landmark,osm_poi,35,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Ireshopeburn,Lane Hill,"Lane Hill, Ireshopeburn",DL13 1HJ,-2.21289,54.74182,postcode,postcode_centroid,108,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Monday,West Blackdene,West Blackdene,West Blackdene,DL13 1EF,-2.20886,54.74704,postcode,postcode_centroid,92,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Lanehead,Lanehead,Lanehead,DL13 1AJ,-2.24699,54.77004,postcode,postcode_centroid,102,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Raby,Coronation cottages,"Coronation cottages, Raby",DL2 3AQ,-1.80104,54.59258,postcode,postcode_centroid,147,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Eggleston,Three Tuns,"Three Tuns, Eggleston",DL12 0AL,-2.00223,54.61051,postcode,postcode_centroid,71,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Hutton Magna,Hutton Magna,Hutton Magna,DL11 7HL,-1.80473,54.51078,postcode,postcode_centroid,170,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Stanhope,Dales Centre,"Dales Centre, Stanhope",DL13 2NJ,-2.00759,54.74830,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Crawleyside,Crawleyside,Crawleyside,DL13 2EQ,-2.01227,54.75700,postcode,postcode_centroid,25,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Rookhope,Hogarth Terrace,"Hogarth Terrace, Rookhope",DL13 2AX,-2.09497,54.77880,street,osm_street_approx,300,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Edmundbyers,Westgarth,"Westgarth, Edmundbyers",DH8 9NQ,-1.97809,54.84359,postcode,postcode_centroid,100,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Monday,Ruffside,Cottages,"Cottages, Ruffside",DH8 9TY,-2.01310,54.86070,postcode,postcode_centroid,373,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Staindrop,North Green,"North Green, Staindrop",DL2 3NG,-1.80166,54.58054,postcode,postcode_centroid,30,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Ovington,Four Alls,"Four Alls, Ovington",DL11 7BN,-1.79836,54.52741,postcode,postcode_centroid,45,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Barningham,The Post Office,"The Post Office, Barningham",DL11 7DW,-1.87069,54.48804,postcode,postcode_centroid,57,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Bowes,Front Street Post Office,"Front Street Post Office, Bowes",DL12 9LE,-2.01305,54.51723,postcode,postcode_centroid,25,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Romaldkirk,Rose & Crown,"Rose & Crown, Romaldkirk",DL12 9EB,-2.01021,54.59359,postcode,postcode_centroid,49,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Forest in Teesdale,The Banks,"The Banks, Forest in Teesdale",DL12 0ED,-2.19622,54.65721,street,osm_street_approx,300,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Lunedale,Chapel Cottage,"Chapel Cottage, Lunedale",DL12 0NL,-2.14550,54.63683,exact,manual_verified,5,True
+County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Middleton in Teesdale,Car Park,"Car Park, Middleton in Teesdale",DL12 0QA,-2.08300,54.62403,postcode,postcode_centroid,28,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Ettersgill,Ettersgill House,"Ettersgill House, Ettersgill",DL12 0EF,-2.17971,54.65913,street,osm_street_approx,300,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Woodland,Middleton Road,"Middleton Road, Woodland",DL13 5RQ,-1.90041,54.63072,street,osm_street_approx,300,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Hamsterley Forest,Information Centre,"Information Centre, Hamsterley Forest",DL13 3NL,-1.88514,54.67311,exact,manual_verified,5,True
 County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Copley Lane,Glen Crest,"Glen Crest, Copley Lane",DL13 5LW,-1.85523,54.62292,exact,manual_verified,5,True
+County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Cockfield Station,Cockfield Station,Cockfield Station,DL13 5EN,-1.81071,54.61289,exact,manual_verified,5,True
 County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Cockfield,Lipscomb Hall,"Lipscomb Hall, Cockfield",DL13 5DJ,-1.80718,54.61283,landmark,osm_poi,35,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Evenwood,Community Centre,"Community Centre, Evenwood",DL14 9RA,-1.76137,54.62110,postcode,postcode_centroid,53,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Toft Hill,Willow Court,"Willow Court, Toft Hill",DL14 0GZ,-1.76449,54.64903,postcode,postcode_centroid,82,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Toft Hill HWF,High Wether Farm,"High Wether Farm, Toft Hill HWF",DL14 0JH,-1.74887,54.65171,exact,manual_verified,5,True
-County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Broompark,Beech Grove,"Beech Grove, Broompark",DH7 7QS,-1.62365,54.77101,postcode,postcode_centroid,49,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Ushaw Moor,Cochrane Terrace,"Cochrane Terrace, Ushaw Moor",DH7 7PX,-1.64565,54.77797,postcode,postcode_centroid,48,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Cornsay,Post Office Row,"Post Office Row, Cornsay",DH7 9EL,-1.77590,54.78665,postcode,postcode_centroid,451,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Satley,Glebeside,"Glebeside, Satley",DL13 4HT,-1.81776,54.78517,postcode,postcode_centroid,42,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,East Butsfield,Redhouses,"Redhouses, East Butsfield",DL13 4JB,-1.82344,54.80156,postcode,postcode_centroid,648,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Hamsterley Colliery,Dene Court,"Dene Court, Hamsterley Colliery",NE17 7SY,-1.81523,54.90350,exact,manual_verified,5,True
+County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Hamsterley Mill,Tollgate Road,"Tollgate Road, Hamsterley Mill",NE39 1NG,-1.78454,54.90054,street,osm_street_approx,300,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Burnopfield,St James' Church Hall,"St James' Church Hall, Burnopfield",NE16 6LX,-1.72469,54.90605,postcode,postcode_centroid,36,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Bournmoor,Arlington Close,"Arlington Close, Bournmoor",DH3 4EA,-1.51805,54.85330,street,osm_street_approx,300,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,West Rainton,Church,"Church, West Rainton",DH4 6PD,-1.49851,54.81574,landmark,osm_poi,35,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,South Hetton,Hawthorn Cottages,"Hawthorn Cottages, South Hetton",DH6 2SL,-1.39970,54.79711,postcode,postcode_centroid,25,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Sherburn Village,Community Centre,"Community Centre, Sherburn Village",DH6 1HB,-1.50266,54.77416,exact,manual_verified,5,True
-County Durham,E06000047,Durham Mobile Library,Week 3 Friday,Cleatlam,Hallbank,"Hallbank, Cleatlam",DL2 3QS,-1.81775,54.56340,postcode,postcode_centroid,376,False
-County Durham,E06000047,Durham Mobile Library,Week 3 Friday,South Cleatlam,No. 9,"No. 9, South Cleatlam",DL2 3QP,-1.80629,54.55933,postcode,postcode_centroid,279,False
-County Durham,E06000047,Durham Mobile Library,Week 3 Friday,Little Newsham,Brambell Cottage,"Brambell Cottage, Little Newsham",DL2 3QN,-1.81144,54.55476,postcode,postcode_centroid,308,False
-County Durham,E06000047,Durham Mobile Library,Week 3 Monday,TOW LAW,Station Street,"Station Street, TOW LAW",DL13 4AW,-1.81294,54.74464,landmark,osm_poi,35,False
-County Durham,E06000047,Durham Mobile Library,Week 3 Monday,Crawleyside,Crawleyside,Crawleyside,DL13 2EQ,-2.01227,54.75700,postcode,postcode_centroid,25,False
-County Durham,E06000047,Durham Mobile Library,Week 3 Monday,Rookhope,Hogarth Terrace,"Hogarth Terrace, Rookhope",DL13 2AX,-2.09497,54.77880,street,osm_street_approx,300,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,South Hetton,Donald Avenue,"Donald Avenue, South Hetton",DH6 2SL,-1.41818,54.80316,street,osm_street_approx,300,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,South Hetton,Greencroft,"Greencroft, South Hetton",DH6 2SL,-1.39970,54.79711,postcode,postcode_centroid,25,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Shadforth,Council Houses,"Council Houses, Shadforth",DH6 1LD,-1.47118,54.76653,postcode,postcode_centroid,47,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Friday,Ingleton,Black Horse,"Black Horse, Ingleton",DL2 3JH,-1.73405,54.57983,postcode,postcode_centroid,33,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Friday,Morton Tinmouth,West farm,"West farm, Morton Tinmouth",DL2 2UT,-1.70918,54.58604,postcode,postcode_centroid,692,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Friday,Bishopton,Bishopton Crossing,"Bishopton Crossing, Bishopton",TS21 1HF,-1.44033,54.58577,postcode,postcode_centroid,40,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Friday,Mordon,Low Green,"Low Green, Mordon",TS21 2EZ,-1.48974,54.63269,postcode,postcode_centroid,37,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Friday,Bishop Middleham,Roast Calf Lane,"Roast Calf Lane, Bishop Middleham",DL17 9AW,-1.48755,54.67829,street,osm_street_approx,300,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Monday,TOW LAW,Baring Court,"Baring Court, TOW LAW",DL13 4AW,-1.81541,54.74804,postcode,postcode_centroid,35,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Monday,Stanhope,Dales Centre,"Dales Centre, Stanhope",DL13 2NJ,-2.00759,54.74830,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Monday,Cowshill,The Church,"The Church, Cowshill",DL13 1DA,-2.22757,54.76094,postcode,postcode_centroid,75,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Monday,Wearhead,Centre,"Centre, Wearhead",DL13 1BE,-2.24558,54.76985,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Monday,Burnhope,Stripe Head Cottage,"Stripe Head Cottage, Burnhope",,-2.33632,54.73261,street,osm_street_approx,300,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Monday,Daddry Shield,Village,"Village, Daddry Shield",DL13 1NP,-2.16451,54.73564,postcode,postcode_centroid,38,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Thursday,Staindrop,North Green,"North Green, Staindrop",DL2 3NG,-1.80166,54.58054,postcode,postcode_centroid,30,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Thursday,Eggleston,Three Tuns,"Three Tuns, Eggleston",DL12 0AL,-2.00223,54.61051,postcode,postcode_centroid,71,False
 County Durham,E06000047,Durham Mobile Library,Week 3 Thursday,Newbiggin,Village Hall,"Village Hall, Newbiggin",DL8 3TD,-2.00256,54.26720,postcode,postcode_centroid,262,False
-County Durham,E06000047,Durham Mobile Library,Week 3 Thursday,Cotherstone,Village Hall,"Village Hall, Cotherstone",DL12 9QB,-1.98171,54.56953,landmark,osm_poi,35,False
-County Durham,E06000047,Durham Mobile Library,Week 3 Tuesday,Ramshaw,Ramshaw Heugh,"Ramshaw Heugh, Ramshaw",DH8 9UU,-2.07848,54.82104,postcode,postcode_centroid,285,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Thursday,Middleton in Teesdale,Car Park,"Car Park, Middleton in Teesdale",DL12 0QA,-2.08300,54.62403,postcode,postcode_centroid,28,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Thursday,Holwick,Allans Hill,"Allans Hill, Holwick",DL12 0NP,-2.15075,54.63841,postcode,postcode_centroid,150,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Thursday,Lonton,East Farm,"East Farm, Lonton",DL12 0NG,-2.07916,54.61635,postcode,postcode_centroid,197,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Thursday,Mickleton,Crown Pub,"Crown Pub, Mickleton",DL12 0JH,-2.04935,54.60863,postcode,postcode_centroid,30,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Thursday,Mickleton,Lowside,"Lowside, Mickleton",DL12 0JH,-2.04935,54.60863,postcode,postcode_centroid,30,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Tuesday,Evenwood,Community Centre,"Community Centre, Evenwood",DL14 9RA,-1.76137,54.62110,postcode,postcode_centroid,53,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Tuesday,Cockfield,Lipscomb Hall,"Lipscomb Hall, Cockfield",DL13 5DJ,-1.80718,54.61283,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Tuesday,Butterknowle,Village Hall,"Village Hall, Butterknowle",DL13 5PA,-1.83845,54.62682,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Tuesday,Copley,Village Hall,"Village Hall, Copley",DL13 5ND,-1.86999,54.62418,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Tuesday,Hamsterley,The Cross Keys,"The Cross Keys, Hamsterley",DL13 3QE,-1.82300,54.67475,postcode,postcode_centroid,64,False
 County Durham,E06000047,Durham Mobile Library,Week 3 Wednesday,Ebchester,Methodist Church,"Methodist Church, Ebchester",DH8 0PH,-1.84025,54.89402,postcode,postcode_centroid,47,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Wednesday,Burnopfield,St James' Church Hall,"St James' Church Hall, Burnopfield",NE16 6LX,-1.72469,54.90605,postcode,postcode_centroid,36,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Wednesday,Leamside,Carr Row,"Carr Row, Leamside",DH4 6QS,-1.51705,54.81385,postcode,postcode_centroid,62,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Wednesday,Sherburn Hill,Aged Miners Home,"Aged Miners Home, Sherburn Hill",DH6 1HN,-1.48489,54.77321,postcode,postcode_centroid,30,False
 County Durham,E06000047,Durham Mobile Library,Week 3 Wednesday,Littletown,Telephone Kiosk,"Telephone Kiosk, Littletown",DH6 1PZ,-1.47403,54.78405,postcode,postcode_centroid,85,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Wednesday,South Hetton,Donald Avenue,"Donald Avenue, South Hetton",DH6 2SL,-1.41818,54.80316,street,osm_street_approx,300,False
+County Durham,E06000047,Durham Mobile Library,Week 3 Wednesday,South Hetton,Greencroft,"Greencroft, South Hetton",DH6 2SL,-1.39970,54.79711,postcode,postcode_centroid,25,False
 County Durham,E06000047,Durham Mobile Library,Week 3 Wednesday,Kelloe,Workmen's Club,"Workmen's Club, Kelloe",DH6 4PD,-1.47502,54.71917,postcode,postcode_centroid,57,False
 Derbyshire,E10000007,Mobile Library,Week 3 - Tuesday,New Mills,High Hill Road,"High Hill Road, New Mills, Derbyshire",SK22 4HQ,-1.98962,53.37177,street,osm_street_approx,300,False
 Derbyshire,E10000007,Mobile Library,Week 4 - Friday,Horsley Woodhouse,Hollies Farm Drive/Main Street,"Hollies Farm Drive/Main Street, Horsley Woodhouse, Derbyshire",DE7 6AU,-1.41507,53.00031,community,settlement_centroid,1000,False
@@ -1656,14 +1670,13 @@ Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Monday,Shalford,Barr
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Monday,Jaspers Green,Telephone Kiosk,"Telephone Kiosk, Jaspers Green",CM7 5AU,0.50038,51.91171,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Monday,Panfield,Meadow Close,"Meadow Close, Panfield",CM7 5AA,0.51627,51.89943,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Monday,Polly's Field Village,Bocking,"Bocking, Polly's Field Village",CM7 5XE,0.55381,51.89374,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday,Middleton,Box Iron Green,"Box Iron Green, Middleton",CO10 7LW,0.72410,52.02240,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday,Bulmer,The Street,"The Street, Bulmer",CO10 7TD,0.68280,52.02945,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday,Gestingthorpe,The Village Green,"The Village Green, Gestingthorpe",CO9 3BB,0.63906,52.01685,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday,Wickham St Paul,The Village Green,"The Village Green, Wickham St Paul",CO9 2PL,0.66423,51.99933,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday,Belchamp Walter,Crossroads,"Crossroads, Belchamp Walter",CO10 7AR,0.64966,52.03352,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday,Pebmarsh,Kings Head,"Kings Head, Pebmarsh",CO9 2NJ,0.69403,51.96917,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday,Greenstead Green,Greenstead Farm (Crocklands),"Greenstead Farm (Crocklands), Greenstead Green",CO9 1QY,0.64882,51.92067,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday,Mount Bures,Craig's Lane and Hall Road,"Craig's Lane and Hall Road, Mount Bures",CO8 5AJ,0.77359,51.95991,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday (week of 30 Nov 2026),Middleton,Box Iron Green,"Box Iron Green, Middleton",CO10 7LW,0.72410,52.02240,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday (week of 30 Nov 2026),Bulmer,The Street,"The Street, Bulmer",CO10 7TD,0.68280,52.02945,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday (week of 30 Nov 2026),Gestingthorpe,The Village Green,"The Village Green, Gestingthorpe",CO9 3BB,0.63906,52.01685,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday (week of 30 Nov 2026),Wickham St Paul,The Village Green,"The Village Green, Wickham St Paul",CO9 2PL,0.66423,51.99933,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday (week of 30 Nov 2026),Belchamp Walter,Crossroads,"Crossroads, Belchamp Walter",CO10 7AR,0.64966,52.03352,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday (week of 30 Nov 2026),Greenstead Green,Greenstead Farm (Crocklands),"Greenstead Farm (Crocklands), Greenstead Green",CO9 1QY,0.64882,51.92067,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Braintree Wednesday (week of 14 Dec 2026),Mount Bures,Craig's Lane and Hall Road,"Craig's Lane and Hall Road, Mount Bures",CO8 5AJ,0.77359,51.95991,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Brentwood Saturday,West Horndon,Fyfield Close,"Fyfield Close, West Horndon",CM13 3NQ,0.34434,51.56847,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Brentwood Saturday,Brentwood,Bishops Hall Shops,"Bishops Hall Shops, Brentwood",CM15 9PB,0.29071,51.63541,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Brentwood Saturday,Kelvedon Hatch,Glovers Field,"Glovers Field, Kelvedon Hatch",CM15 0BA,0.27781,51.66435,exact,council_gis,10,False
@@ -1671,21 +1684,19 @@ Essex,E10000012,Mobile Library 1,Mobile Library 1 Brentwood Saturday,Doddinghurs
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Brentwood Saturday,Wyatts Green,Wyatts Green Lane,"Wyatts Green Lane, Wyatts Green",CM15 0PX,0.31207,51.66978,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Brentwood Saturday,Hook End,Second Avenue,"Second Avenue, Hook End",CM15 0HJ,0.30163,51.67941,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Brentwood Saturday,Blackmore,Fingrith Hall Lane,"Fingrith Hall Lane, Blackmore",CM4 0RU,0.31956,51.69357,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Castle Point Friday,Canvey Island,Kings Caravan Park,"Kings Caravan Park, Canvey Island",SS8 8HT,0.60343,51.52544,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Castle Point Thursday,Canvey Island,Kings Caravan Park,"Kings Caravan Park, Canvey Island",SS8 8HT,0.60343,51.52544,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Monday,Great Leighs,Chatley Road,"Chatley Road, Great Leighs",CM3 1NU,0.50742,51.82690,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Monday,Terling,School Green,"School Green, Terling",CM3 2PN,0.57036,51.80665,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Tuesday,Ramsden Heath,Preschool/Village Hall,"Preschool/Village Hall, Ramsden Heath",CM11 1RT,0.48143,51.62146,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Tuesday,South Hanningfield,Village Hall,"Village Hall, South Hanningfield",CM3 8HT,0.51767,51.65032,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Tuesday,Rettendon,Salforal Close,"Salforal Close, Rettendon",CM3 8EL,0.55348,51.65534,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Tuesday,East Hanningfield,The Folly Bistro,"The Folly Bistro, East Hanningfield",CM3 8AE,0.55774,51.68178,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Tuesday,Howe Green,Alexander Mews,"Alexander Mews, Howe Green",CM2 7TT,0.53083,51.69841,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Tuesday,Bicknacre,Priory School,"Priory School, Bicknacre",CM3 4NB,0.58425,51.69710,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Chelmsford Thursday,Great Waltham,Hatchfields by Woolmers Hey,"Hatchfields by Woolmers Hey, Great Waltham",CM3 1DB,0.45768,51.79205,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Friday,Great Waltham,Hatchfields by Woolmers Hey,"Hatchfields by Woolmers Hey, Great Waltham",CM3 1DB,0.45768,51.79205,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Chelmsford Thursday,Battlesbridge,Hayes Country Park,"Hayes Country Park, Battlesbridge",SS11 7GJ,0.58225,51.63296,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Tuesday,Little Baddow,Spring Close,"Spring Close, Little Baddow",CM3 4TL,0.57125,51.74516,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Friday,Little Waltham,Belstead School,"Belstead School, Little Waltham",CM3 3PP,0.48393,51.77825,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Chelmsford Friday,Great Waltham,"Scouts Hut, Blossom Way","Scouts Hut, Blossom Way, Great Waltham",CM3 1DJ,0.45431,51.79294,exact,council_gis,10,False
-Essex,E10000012,Essex Mobile Library,Essex Mobile Library Colchester Tuesday,Valley Car Park,University of Essex,"University of Essex, Valley Car Park",CO7 9HU,0.94843,51.87409,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Tuesday,Valley Car Park,University of Essex,"University of Essex, Valley Car Park",CO7 9HU,0.94843,51.87409,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Thursday,Langham,Moor Road,"Moor Road, Langham",CO4 5NP,0.93170,51.94433,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Thursday,Boxted,Village Hall,"Village Hall, Boxted",CO4 5RE,0.91806,51.95375,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Thursday,Mylands Primary School,Mill Road,"Mill Road, Mylands Primary School",CO4 6AB,0.89380,51.91280,exact,council_gis,10,False
@@ -1695,20 +1706,19 @@ Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Thursday,Wormingfor
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Thursday,West Bergholt,Lexden Road (Scout Hut),"Lexden Road (Scout Hut), West Bergholt",CO6 3BW,0.84534,51.91224,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Thursday,Fordham,Lucas Avenue,"Lucas Avenue, Fordham",CO6 3NJ,0.80155,51.91940,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Thursday,Aldham,Hardings Close,"Hardings Close, Aldham",CO6 3RD,0.78682,51.89903,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Colchester,Bright Lives Ladbrook Drive,"Bright Lives Ladbrook Drive, Colchester",CO2 8SZ,0.91811,51.87523,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Colchester,Cheveling Road,"Cheveling Road, Colchester",CO2 8DL,0.92671,51.86752,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Colchester,"Broadlands, Ripple Way","Broadlands, Ripple Way, Colchester",CO4 0AW,0.91798,51.89749,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Colchester,St John's Church,"St John's Church, Colchester",CO4 9RF,0.92797,51.91119,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Highwoods,Community Centre,"Community Centre, Highwoods",CO4 9SR,0.91851,51.91101,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Colchester,Severalls Lane Caravan Park,"Severalls Lane Caravan Park, Colchester",CO4 5YZ,0.91481,51.92718,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Dedham,Mill Road Car Park,"Mill Road Car Park, Dedham",CO7 6DH,0.99402,51.96146,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Colchester,St Michaels School,"St Michaels School, Colchester",CO2 9RA,0.87624,51.86373,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Blackheath,Cherrytree School,"Cherrytree School, Blackheath",CO2 0BG,0.91007,51.85620,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Rowhedge,Village Hall,"Village Hall, Rowhedge",CO5 7HZ,0.94185,51.85626,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Bracken Way,Langenhoe,"Langenhoe, Bracken Way",CO5 7PG,0.90993,51.83249,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Peldon,Little Doves Day Nursery,"Little Doves Day Nursery, Peldon",CO5 7PR,0.88123,51.80991,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday,Langenhoe School,Abberton,"Abberton, Langenhoe School",CO5 7PH,0.90960,51.83168,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Colchester Tuesday,Village Stores,Messing,"Messing, Village Stores",CO5 9TR,0.75207,51.83716,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 14 Dec 2026),Colchester,Bright Lives Ladbrook Drive,"Bright Lives Ladbrook Drive, Colchester",CO2 8SZ,0.91811,51.87523,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 14 Dec 2026),Colchester,Cheveling Road,"Cheveling Road, Colchester",CO2 8DL,0.92671,51.86752,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 14 Dec 2026),Colchester,"Broadlands, Ripple Way","Broadlands, Ripple Way, Colchester",CO4 0AW,0.91798,51.89749,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 14 Dec 2026),Colchester,St John's Church,"St John's Church, Colchester",CO4 9RF,0.92797,51.91119,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 14 Dec 2026),Highwoods,Community Centre,"Community Centre, Highwoods",CO4 9SR,0.91851,51.91101,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 14 Dec 2026),Colchester,Severalls Lane Caravan Park,"Severalls Lane Caravan Park, Colchester",CO4 5YZ,0.91481,51.92718,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 14 Dec 2026),Dedham,Mill Road Car Park,"Mill Road Car Park, Dedham",CO7 6DH,0.99402,51.96146,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 7 Dec 2026),Colchester,St Michaels School,"St Michaels School, Colchester",CO2 9RA,0.87624,51.86373,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 7 Dec 2026),Blackheath,Cherrytree School,"Cherrytree School, Blackheath",CO2 0BG,0.91007,51.85620,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 7 Dec 2026),Rowhedge,Village Hall,"Village Hall, Rowhedge",CO5 7HZ,0.94185,51.85626,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 7 Dec 2026),Bracken Way,Langenhoe,"Langenhoe, Bracken Way",CO5 7PG,0.90993,51.83249,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 7 Dec 2026),Peldon,Little Doves Day Nursery,"Little Doves Day Nursery, Peldon",CO5 7PR,0.88123,51.80991,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Colchester Friday (week of 7 Dec 2026),Langenhoe School,Abberton,"Abberton, Langenhoe School",CO5 7PH,0.90960,51.83168,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Colchester Wednesday,Copford,Orchard Close,"Orchard Close, Copford",CO6 1DB,0.80129,51.86895,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Colchester Wednesday,Marks Tey,Leyfield,"Leyfield, Marks Tey",CO6 1LZ,0.76145,51.87668,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Colchester Wednesday,Great Tey,Village Hall,"Village Hall, Great Tey",CO6 1YA,0.74870,51.89999,exact,council_gis,10,False
@@ -1726,7 +1736,7 @@ Essex,E10000012,Mobile Library 2,Mobile Library 2 Epping Forest Monday,Roydon,Vi
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Epping Forest Monday,Dobbs Weir Road,Village Hall Carpark,"Village Hall Carpark, Dobbs Weir Road",EN11 0BD,0.00890,51.75409,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Epping Forest Monday,Fyfield,Queen Street,"Queen Street, Fyfield",CM5 0RZ,0.27138,51.73804,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Epping Forest Monday,Matching Tye,Village Hall,"Village Hall, Matching Tye",CM17 0QS,0.19590,51.77878,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Epping Forest Tuesday,Abbess Roding,"St Edmund's Church, Greenhill Road","St Edmund's Church, Greenhill Road, Abbess Roding",CM5 0PA,0.27721,51.77901,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Epping Forest Monday,Abbess Roding,"St Edmund's Church, Greenhill Road","St Edmund's Church, Greenhill Road, Abbess Roding",CM5 0PA,0.27721,51.77901,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 2,Mobile Library 2 Harlow Monday,Harlow,Busy Bees Preschool,"Busy Bees Preschool, Harlow",CM19 5QE,0.05912,51.76702,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Maldon Wednesday,Little Totham,The Swan,"The Swan, Little Totham",CM9 8LB,0.73729,51.77102,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Maldon Wednesday,Tolleshunt Major,The Bell,"The Bell, Tolleshunt Major",CM9 8NB,0.75213,51.76806,exact,council_gis,10,False
@@ -1744,8 +1754,8 @@ Essex,E10000012,Mobile Library 1,Mobile Library 1 Maldon Thursday,Bradwell on Se
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Maldon Thursday,St Lawrence Bay,Village Hall Diddycots Preschool,"Village Hall Diddycots Preschool, St Lawrence Bay",CM0 7LY,0.82723,51.71467,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Maldon Thursday,Maylandsea,School Bus Layby,"School Bus Layby, Maylandsea",CM3 6AB,0.76033,51.68499,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Maldon Thursday,Latchingdon,Meadow Way,"Meadow Way, Latchingdon",CM3 6LH,0.72386,51.67188,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Rochford Friday,Battlesbridge,Goose Cottages,"Goose Cottages, Battlesbridge",SS11 8TB,0.57376,51.61894,exact,council_gis,10,False
-Essex,E10000012,Mobile Library 2,Mobile Library 2 Rochford Friday,Paglesham East End,The Plough & Snail,"The Plough & Snail, Paglesham East End",SS4 2EJ,0.80486,51.59592,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Rochford Thursday,Battlesbridge,Goose Cottages,"Goose Cottages, Battlesbridge",SS11 8TB,0.57376,51.61894,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 2,Mobile Library 2 Rochford Thursday,Paglesham East End,The Plough & Snail,"The Plough & Snail, Paglesham East End",SS4 2EJ,0.80486,51.59592,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Tendring Tuesday,St Osyth,Village Hall,"Village Hall, St Osyth",CO16 8PE,1.08225,51.80040,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Tendring Tuesday,Clacton,St Clements Court,"St Clements Court, Clacton",CO16 8XX,1.13056,51.80294,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Tendring Tuesday,Great Clacton,Lymington Avenue,"Lymington Avenue, Great Clacton",CO15 4PL,1.16101,51.81538,exact,council_gis,10,False
@@ -1771,7 +1781,7 @@ Essex,E10000012,Mobile Library 1,Mobile Library 1 Uttlesford Wednesday,Leaden Ro
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Uttlesford Wednesday,White Roding,St Martin's Close,"St Martin's Close, White Roding",CM6 1RR,0.26498,51.79754,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Uttlesford Wednesday,Hatfield Heath,Broomfields,"Broomfields, Hatfield Heath",CM22 7EJ,0.20487,51.81551,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Uttlesford Wednesday,Hatfield Broad Oak,Broad Street Green,"Broad Street Green, Hatfield Broad Oak",CM22 7JA,0.24787,51.82578,exact,council_gis,10,False
-Essex,E10000012,Essex Mobile Library,Essex Mobile Library Uttlesford Wednesday,Takeley,Mobile Home Park,"Mobile Home Park, Takeley",CM22 6TD,0.26802,51.86463,exact,council_gis,10,False
+Essex,E10000012,Mobile Library 1,Mobile Library 1 Uttlesford Wednesday,Takeley,Mobile Home Park,"Mobile Home Park, Takeley",CM22 6TD,0.26802,51.86463,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Uttlesford Wednesday,Great Canfield,Church End,"Church End, Great Canfield",CM6 1JT,0.31197,51.83907,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Uttlesford Friday,Felsted,Whipper-snappers Nursery,"Whipper-snappers Nursery, Felsted",CM6 3YJ,0.45107,51.86720,exact,council_gis,10,False
 Essex,E10000012,Mobile Library 1,Mobile Library 1 Uttlesford Friday,Stebbing,Primary School,"Primary School, Stebbing",CM6 3SH,0.41151,51.89379,exact,council_gis,10,False
@@ -2462,8 +2472,8 @@ Hillingdon,E09000017,Hillingdon Mobile Library,Hillingdon Mobile Library Wednesd
 Hillingdon,E09000017,Hillingdon Mobile Library,Hillingdon Mobile Library Wednesday,West Drayton,Rowan Road (near Longmead School),"Rowan Road (near Longmead School), West Drayton, UB7 7UG",UB7 7UG,-0.47141,51.49714,postcode,postcode_centroid,56,False
 Hillingdon,E09000017,Hillingdon Mobile Library,Hillingdon Mobile Library Wednesday,Hayes,Eton Road,"Eton Road, Hayes, UB3 5HS",UB3 5HS,-0.42038,51.48245,postcode,postcode_centroid,46,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Friday,Pluckley,Pluckley School,"The Street, Pluckley, Kent",TN27 0QS,0.75362,51.17527,postcode,postcode_centroid,63,False
-Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Tuesday,Brenzett,B2080,"B2080, Brenzett, Romney Marsh, Kent",TN29 9UA,0.85675,51.00763,postcode,postcode_centroid,72,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Thursday,Sellindge,near Swan Lane,"Swan Lane (near), Sellinge, Kent",TN25 6EP,1.00624,51.10370,postcode,postcode_centroid,45,False
+Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Tuesday,Brenzett,B2080,"B2080, Brenzett, Romney Marsh, Kent",TN29 9UA,0.85675,51.00763,postcode,postcode_centroid,72,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Wednesday,Dymchurch,Orgarswick Avenue Car Park,"Orgarswick Avenue Car Park, Dymchurch, Kent",TN29 0NX,0.99340,51.02518,postcode,postcode_centroid,48,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Thursday,Stanford,Church Field,"Church Field, Stanford, Kent",TN25 6UA,1.04079,51.10309,postcode,postcode_centroid,55,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Tuesday,St Mary's Bay/Dymchurch,The Fairway,"The Fairway, St Mary's Bay/Dymchurch, Kent",TN29 0QJ,0.98287,51.01736,postcode,postcode_centroid,63,False
@@ -2481,8 +2491,10 @@ Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Wednes
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Thursday,Brockhill Road,Saltwood,"Brockhill Road, Saltwood, Hythe, Kent",CT21 4AJ,1.07692,51.08026,postcode,postcode_centroid,27,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Tuesday,Lydd-on-Sea,Fort Close,"Fort Close, Lydd-on-Sea, Kent",TN29 9PA,0.96379,50.94829,postcode,postcode_centroid,51,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Friday,Sellindge,St Katherine's Crescent,"St Katherine's Crescent, Sellindge, Kent",TN25 6FU,1.00107,51.10313,postcode,postcode_centroid,34,False
+Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Wednesday,Finberry,Robin Road,"Layby on, Robin Road, Finberry, Ashford, Kent",TN25 7GP,0.89041,51.11763,postcode,postcode_centroid,48,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Blue Route - Tuesday,Ivychurch,Village Hall,"Village Hall, Brenzett Road, Ivychurch, Romney Marsh, Kent",TN29 0AN,0.88786,51.01257,postcode,postcode_centroid,81,False
-Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Friday,Singleton,Askes Court,"Askes Court, Singleton, Kent",TN23 4YY,0.84396,51.14047,postcode,postcode_centroid,41,False
+Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Saturday,Kennington,Warwick Road,"Warwick Road, Kennington, Kent",TN24 9EH,0.89154,51.16331,postcode,postcode_centroid,42,False
+Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Friday,Smeeth,The Ridgeway,"The Ridgeway, Smeeth",TN25 6SE,0.96048,51.12210,postcode,postcode_centroid,58,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Thursday,Bromley Green,Bromley Green Road*,"Bromley Green Road, Ruckinge, Kent",TN26 2EG,0.85360,51.09392,postcode,postcode_centroid,229,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Wednesday,Wittersham,Forge Meads,"Forge Meads, Wittersham, Kent",TN30 7PE,0.70761,51.01500,postcode,postcode_centroid,43,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Tuesday,High Halden,Church Hill,"Church Hill, High Halden, Kent",TN26 3JB,0.71418,51.10249,postcode,postcode_centroid,69,False
@@ -2491,7 +2503,9 @@ Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Saturda
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Thursday,Hamstreet,Bourne Wood,"Bourne Wood, Ham Street, Kent",TN26 2HL,0.85803,51.06715,postcode,postcode_centroid,65,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Tuesday,St Michael's,Village Hall,"Grange Road, Tenterden",TN30 6DU,0.69014,51.08497,postcode,postcode_centroid,25,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Wednesday,Stone-in-Oxney,Village Hall,"Village Hall, Stone-in-Oxney, Kent",TN30 7JN,0.76422,51.01719,postcode,postcode_centroid,70,False
+Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Saturday,Great Chart,Singleton Road,"Coronation Drive, Great Chart, Kent",TN23 3BD,0.83410,51.14339,postcode,postcode_centroid,43,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Friday,Brabourne,Manor Leaze,"Manor Leaze, Brabourne, Kent",TN25 6PX,0.97977,51.12171,postcode,postcode_centroid,88,False
+Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Wednesday,Woodchurch,Plum Tree Gardens,"Plum Tree Gardens, Woodchurch, Kent",TN26 3SJ,0.77763,51.07272,postcode,postcode_centroid,72,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Tuesday,Rolvenden,High Street,"Rolvenden High Street, Rolvenden, Ashford",TN17 4LP,0.63031,51.05264,postcode,postcode_centroid,30,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Thursday,Bilsington,Village Hall,"Village Hall, Bilsington, Kent",TN25 7JT,0.90910,51.07514,postcode,postcode_centroid,130,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Saturday,Godinton Park Community Hall,Loudon Way,"Godinton Park Community Hall, Loudon Way, Ashford, Kent",TN23 3JJ,0.84747,51.15359,postcode,postcode_centroid,37,False
@@ -2509,7 +2523,7 @@ Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Wednesd
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Saturday,Willesborough,Evans Road,"Evans Road, Willesborough",TN24 0UA,0.90609,51.13645,postcode,postcode_centroid,40,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Thursday,Aldington,New Hill Road*,"New Hill Road, Aldington, Kent",TN25 7ES,0.93904,51.08511,postcode,postcode_centroid,49,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Tuesday,Biddenden Glebelands,Biddenden Glebelands,"Glebelands, Biddenden, Kent",TN27 8EA,0.63992,51.11585,postcode,postcode_centroid,54,False
-Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Saturday,Great Chart,Singleton Road,"Coronation Drive, Great Chart, Kent",TN23 3BD,0.83410,51.14339,postcode,postcode_centroid,43,False
+Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Friday,Singleton,Askes Court,"Askes Court, Singleton, Kent",TN23 4YY,0.84396,51.14047,postcode,postcode_centroid,41,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Saturday,Willesborough,Highfield Road*,"Highfield Road, Willesborough",TN24 0JJ,0.90380,51.14011,postcode,postcode_centroid,50,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Wednesday,Shadoxhurst,Lonefield*,"Lonefield, Shadoxhurst, Kent",TN26 1HP,0.82248,51.10902,postcode,postcode_centroid,78,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Thursday,Aldington,nr Ragstone Hollow,"Ragstone Hollow, Aldington, Kent",TN25 7DL,0.94317,51.09329,postcode,postcode_centroid,44,False
@@ -2517,12 +2531,9 @@ Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Tuesday
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Friday,Singleton,"Knoll Lane, Meridian Court","Meridian Court, Singleton, Kent",TN23 5UZ,0.84623,51.13819,postcode,postcode_centroid,56,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Saturday,Willesborough,Cradlebridge Drive,"Cradlebridge Drive, Willesborough",TN24 0RH,0.89504,51.14710,postcode,postcode_centroid,41,False
 Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Tuesday,Smarden Village Hall,Smarden Village Hall,"Smarden Village Hall, Chessenden Lane, Smarden, Kent",TN27 8NF,0.69339,51.14956,postcode,postcode_centroid,45,False
-Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Friday,Smeeth,The Ridgeway,"The Ridgeway, Smeeth",TN25 6SE,0.96048,51.12210,postcode,postcode_centroid,58,False
-Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Red Route - Saturday,Kennington,Warwick Road,"Warwick Road, Kennington, Kent",TN24 9EH,0.89154,51.16331,postcode,postcode_centroid,42,False
-Kent,E10000016,Ashford Mobile Library,Ashford Mobile Library Wednesday,Woodchurch,Plum Tree Gardens,"Plum Tree Gardens, Woodchurch, Kent",TN26 3SJ,0.77763,51.07272,postcode,postcode_centroid,72,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Blue Route - Tuesday,Buckland Valley,Green Park School,"Green Park School, The Linces, Dover, Kent",CT16 2BN,1.29741,51.14501,postcode,postcode_centroid,47,False
-Kent,E10000016,Dover Mobile Library,Dover Mobile Library Blue Route - Thursday,St Nicholas-at-Wade,The Bell Inn,"The Street, St Nicholas-at-Wade, Birchington, Kent",CT7 0NT,1.25436,51.35366,postcode,postcode_centroid,35,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Blue Route - Friday,Eastry,Village Hall,"Eastry Village Hall, Woodnesborough Lane, Eastry, Sandwich, Kent",CT13 0HD,1.30747,51.24700,postcode,postcode_centroid,31,False
+Kent,E10000016,Dover Mobile Library,Dover Mobile Library Blue Route - Thursday,St Nicholas-at-Wade,The Bell Inn,"The Street, St Nicholas-at-Wade, Birchington, Kent",CT7 0NT,1.25436,51.35366,postcode,postcode_centroid,35,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Blue Route - Friday,Staple,St James Church,"St James the Great Church, The Street, Staple, Canterbury, Kent",CT3 1LN,1.25052,51.26388,postcode,postcode_centroid,68,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Blue Route - Thursday,Ramsgate,Rydal Avenue*,"Rydal Avenue, Nethercourt, Ramsgate, Kent",CT11 0PY,1.39506,51.33666,postcode,postcode_centroid,55,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Blue Route - Tuesday,Margate,Drapers Close,"Drapers Close, Margate, Kent",CT9 4AH,1.39270,51.37641,postcode,postcode_centroid,44,False
@@ -2563,17 +2574,16 @@ Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Saturday,Ki
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Thursday,Shepherdswell,Eythorne Road,"Eythorne Road, Shepherdswell, Kent",CT15 7PB,1.23127,51.18819,postcode,postcode_centroid,41,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Saturday,Kingsdown,Kings Close,"Kings Close, Kingsdown, Deal",CT14 8BA,1.39751,51.18666,postcode,postcode_centroid,46,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Thursday,Coldred,The Green,"The Green, Coldred, Kent",CT15 5AP,1.24518,51.17657,postcode,postcode_centroid,55,False
+Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Tuesday,Capel,Victoria Road,"Victoria Road, Capel, Kent",CT18 7JS,1.21000,51.10082,postcode,postcode_centroid,29,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Wednesday,Hawkinge,Haven Drive (Kid Ease),"Kid Ease, Haven Drive, Hawkinge, Kent",CT18 7RH,1.16010,51.11241,postcode,postcode_centroid,59,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Friday,Barham,Village Hall,"Village Hall, Valley Road, Barham, Kent",CT4 6QH,1.15598,51.20428,postcode,postcode_centroid,77,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Thursday,River,Lewisham Road,"Lewisham Road, River, Kent",CT17 0QF,1.28439,51.13928,postcode,postcode_centroid,25,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Saturday,Dover Gateway,Douro Place,"Dover Gateway, Douro Place, Dover, Kent",CT16 1LL,1.31954,51.12500,postcode,postcode_centroid,50,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Tuesday,Maxton,Manor Road,"Manor Road, Maxton, Kent",CT17 9LQ,1.28913,51.11895,postcode,postcode_centroid,38,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Wednesday,Terlingham Village,Terlingham Village,"Hurricane Way, Hawkinge, Kent",CT18 7SU,1.16140,51.11113,postcode,postcode_centroid,56,False
-Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Thursday,River,Minnis Lane,"Minnis Lane, River, Kent",CT17 0RQ,1.27442,51.14583,postcode,postcode_centroid,43,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Friday,Lydden,Stonehall Road,"Stonehall, Lydden, Kent",CT15 7LA,1.24385,51.16353,postcode,postcode_centroid,47,False
+Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Thursday,River,Minnis Lane,"Minnis Lane, River, Kent",CT17 0RQ,1.27442,51.14583,postcode,postcode_centroid,43,False
 Kent,E10000016,Dover Mobile Library,Dover Mobile Library Red Route - Friday,Temple Ewell,Templeside,"Templeside, Temple Ewell, Dover, Kent",CT16 3AY,1.27348,51.15584,postcode,postcode_centroid,68,False
-Kent,E10000016,Kent Mobile Library,Kent Mobile Library Blue Route - Wednesday,"Finberry, Robin Road - mobile library stop* (Ashford Mobile Library)","Finberry, Robin Road - mobile library stop* (Ashford Mobile Library)","Layby on, Robin Road, Finberry, Ashford, Kent",TN25 7GP,0.89041,51.11763,postcode,postcode_centroid,48,False
-Kent,E10000016,Kent Mobile Library,Kent Mobile Library Red Route - Tuesday,"Capel, Victoria Road - mobile library stop - (Dover Mobile Library)","Capel, Victoria Road - mobile library stop - (Dover Mobile Library)","Victoria Road, Capel, Kent",CT18 7JS,1.21000,51.10082,postcode,postcode_centroid,29,False
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Blue Route - Thursday,Parkwood,Bicknor Road,"Bicknor Street, Maidstone, Kent",ME15 9NT,0.56039,51.23965,postcode,postcode_centroid,38,False
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Blue Route - Friday,Boughton Aluph,Flying Horse Pub,"Wye Road, Boughton Aluph, Kent",TN25 4HH,0.89286,51.18928,postcode,postcode_centroid,90,False
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Blue Route - Thursday,Parkwood,Holy Family Community Church,"Bicknor Road, Maidstone, Kent",ME15 9PS,0.55649,51.23882,postcode,postcode_centroid,42,False
@@ -2603,7 +2613,7 @@ Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Thu
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Tuesday,Teston,Church Street,"Church Street, Teston",ME18 5AH,0.44047,51.25516,postcode,postcode_centroid,33,False
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Friday,Warden Bay,Cliff View Gardens,"Cliff End Gardens, Warden Bay, Sheerness, Kent",ME12 4NH,0.90742,51.40745,postcode,postcode_centroid,40,False
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Saturday,Langley,Shepherds Way,"Shepherds Way, Langley, Maidstone, Kent",ME17 3LJ,0.59368,51.23468,postcode,postcode_centroid,41,False
-Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Thursday,Bredhurst,Hurstwood Road,"Hurstwood Road, Bredhurst, Kent",ME7 3JZ,0.57852,51.33080,postcode,postcode_centroid,68,False
+Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Wednesday,Bredhurst,Hurstwood Road,"Hurstwood Road, Bredhurst, Kent",ME7 3JZ,0.57852,51.33080,postcode,postcode_centroid,68,False
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Thursday,Hartlip,"The Street, near the school","The Street, Hartlip, Kent",ME9 7TL,0.64041,51.34793,postcode,postcode_centroid,139,False
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Tuesday,Barming,Matterdale Gardens,"Matterdale Gardens, North Street, Maidstone, Kent",ME16 9HW,0.46991,51.26410,postcode,postcode_centroid,49,False
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Saturday,Langley,Village Hall,"Langley Village Hall, Horseshoes Lane, Langley, Kent",ME17 3JY,0.59325,51.23687,postcode,postcode_centroid,39,False
@@ -2679,7 +2689,6 @@ Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Red Route - W
 Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Red Route - Tuesday,Sandling,Woodcut,"Woodcut, Sandling, Kent",ME14 2EQ,0.52767,51.29229,postcode,postcode_centroid,61,False
 Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Red Route - Friday,Offham Village Hall,Offham Village Hall,"Offham Village Hall, Church Road, Offham, Kent",ME19 5NY,0.37847,51.29182,postcode,postcode_centroid,77,False
 Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Red Route - Friday,Birling,Village Hall,"Birling Village Hall, 6 Snodland Road, Birling, Kent",ME19 5JG,0.41009,51.31950,postcode,postcode_centroid,72,False
-Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Wednesday,Tankerton Northwood Road,Tankerton Northwood Road,"Northwood Road, Tankerton, Kent",CT5 2HG,1.04895,51.36139,postcode,postcode_centroid,28,False
 Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Saturday,Broad Oak,"Shalloak Road, Bluebell Park","Shalloak Road, Broad Oak, Kent",CT2 0PR,1.10537,51.29836,postcode,postcode_centroid,109,False
 Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Friday,Canterbury,Pilgrims Way,"Pilgrims Way, Canterbury, Kent",CT1 1XU,1.09956,51.27216,postcode,postcode_centroid,64,False
 Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Wednesday,Whitstable,Columbia Avenue,"Columbia Avenue, Whitstable, Kent",CT5 4EH,1.01049,51.34645,postcode,postcode_centroid,47,False
@@ -2692,6 +2701,7 @@ Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Tuesday,
 Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Friday,Lower Hardres,Butts Court,"Butts Court, Hardres Court Road, Lower Hardres, Kent",CT4 5NT,1.07913,51.23471,postcode,postcode_centroid,104,False
 Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Thursday,Wickhambreaux,The Green,"The Green, Wickhambreaux, Kent",CT3 1RQ,1.18290,51.28419,postcode,postcode_centroid,47,False
 Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Saturday,Beltinge,Highfields Avenue,"Highfields Avenue, Beltinge, Kent",CT6 6LR,1.15406,51.36639,postcode,postcode_centroid,47,False
+Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Wednesday,Tankerton Northwood Road,Tankerton Northwood Road,"Northwood Road, Tankerton, Kent",CT5 2HG,1.04895,51.36139,postcode,postcode_centroid,28,False
 Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Thursday,Ickham,St John the Evangelist Church,"The Street, Ickham, Kent",CT3 1QQ,1.18314,51.27880,postcode,postcode_centroid,28,False
 Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Friday,Thanington,New House Lane,"New House Lane, Thanington, Kent",CT4 7BG,1.06652,51.26001,postcode,postcode_centroid,86,False
 Kent,E10000016,Sturry Mobile Library,Sturry Mobile Library Blue Route - Tuesday,Chilham,Taylors Hill Car Park,"Taylors Hill Car Park, Chilham, Canterbury, Kent",CT4 8BZ,0.96107,51.24418,postcode,postcode_centroid,43,False
@@ -3554,10 +3564,13 @@ LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 1 - Tuesday,Moneyreagh,Church Road,"Church Road, Moneyreagh, Northern Ireland, BT23 6BB",BT23 6BB,-5.82799,54.53364,postcode,postcode_centroid,74,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 1 - Wednesday,Ballyhalbert,High Street,"High Street, Ballyhalbert, Northern Ireland, BT22 1BL",BT22 1BL,-5.46206,54.49488,postcode,postcode_centroid,104,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 1 - Wednesday,Glastry,Manse Road,"Manse Road, Glastry, Northern Ireland, BT22 1DR",BT22 1DR,-5.49523,54.48182,postcode,postcode_centroid,482,False
+LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Friday,Magheraconluce,Lakeland Manor,"Lakeland Manor, Magheraconluce, Northern Ireland, BT26 6RE",BT26 6RE,-6.00724,54.42587,postcode,postcode_centroid,200,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Friday,Anahilt,Glebe Manor,"Glebe Manor, Anahilt, Northern Ireland, BT26 6NS",BT26 6NS,-5.99913,54.43894,postcode,postcode_centroid,93,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Friday,Legacurry,Ballynahinch Road,"Ballynahinch Road, Legacurry, Northern Ireland, BT27 5GZ",BT27 5GZ,-6.01066,54.47778,postcode,postcode_centroid,70,False
+LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Monday,Stoneyford,The Lodge,"The Lodge, Stoneyford, Northern Ireland, BT28 3AW",BT28 3AW,-6.11881,54.56549,postcode,postcode_centroid,200,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Monday,Dundrod,Leathemstown Road,"Leathemstown Road, Dundrod, Northern Ireland, BT29 4HX",BT29 4HX,-6.12137,54.61364,postcode,postcode_centroid,62,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Monday,Ballinderry Lower,Drumart Crescent,"Drumart Crescent, Ballinderry Lower, Northern Ireland, BT28 2LS",BT28 2LS,-6.25546,54.54490,postcode,postcode_centroid,59,False
+LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Thursday,Drumbeg,Drumbeg Road,"Drumbeg Road, Drumbeg, Northern Ireland, BT17 9LD",BT17 9LD,-5.98051,54.53462,postcode,postcode_centroid,200,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Thursday,Drumbeg,Rosevale Avenue,"Rosevale Avenue, Drumbeg, Northern Ireland, BT17 9LG",BT17 9LG,-5.98346,54.52996,postcode,postcode_centroid,42,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Tuesday,Lisburn,Drumbeg Drive,"Drumbeg Drive, Lisburn, Northern Ireland, BT28 1QJ",BT28 1QJ,-6.06384,54.50360,postcode,postcode_centroid,32,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Wednesday,Milltown,Derriaghy Road,"Derriaghy Road, Milltown, Northern Ireland, BT28 3TP",BT28 3TP,-6.04034,54.54203,postcode,postcode_centroid,35,False
@@ -3576,9 +3589,13 @@ LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 3 - Tuesday,Millisle,Moss Rd Park and Garden,"Moss Rd Park and Garden, Millisle, Northern Ireland, BT22 2DS",BT22 2DS,-5.53767,54.60797,postcode,postcode_centroid,33,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 3 - Tuesday,Conlig,The Green,"The Green, Conlig, Northern Ireland, BT23 7PS",BT23 7PS,-5.67875,54.62872,postcode,postcode_centroid,48,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 3 - Wednesday,Groomsport,Main street,"Main street, Groomsport, Northern Ireland, BT19 6JR",BT71 7HJ,-6.70116,54.41310,community,shared_fallback_point,10000,False
+LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 3 - Wednesday,Ballywalter,Main Street,"Main Street, Ballywalter, Northern Ireland, BT22 2PJ",BT22 2PJ,-5.48598,54.54501,postcode,postcode_centroid,200,False
+LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Friday,"Ballynahinch Road, Hillsborough",Village Centre Hillsborough,"Village Centre Hillsborough, Ballynahinch Road, Hillsborough, Northern Ireland, BT26 6AR",BT26 6AR,-6.07926,54.46406,postcode,postcode_centroid,200,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Friday,"Carnreagh Avenue, Hillsborough",Carnreagh,"Carnreagh, Carnreagh Avenue, Hillsborough, Northern Ireland, BT26 6LL",BT26 6LL,-6.06832,54.46785,postcode,postcode_centroid,54,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Friday,Culcavy,Culcavey road,"Culcavey road, Culcavy, Northern Ireland, BT26 6HQ",BT26 6HQ,-6.08857,54.47693,postcode,postcode_centroid,62,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Friday,Ravernet,Legacurry Road,"Legacurry Road, Ravernet, Northern Ireland, BT27 5LZ",BT27 5LZ,-6.04450,54.48109,postcode,postcode_centroid,53,False
+LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Monday,Dundrod,Bamford Park,"Bamford Park, Dundrod, Northern Ireland, BT29 4HX",BT29 4HX,-6.12137,54.61364,postcode,postcode_centroid,62,False
+LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Thursday,Kinallen,Heatherbank,"Heatherbank, Kinallen, Northern Ireland, BT25 2BA",BT25 2BA,-6.07360,54.38175,postcode,postcode_centroid,200,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Thursday,Dromara,Rathfriland Road,"Rathfriland Road, Dromara, Northern Ireland, BT25 2BH",BT25 2BH,-6.01810,54.37957,postcode,postcode_centroid,34,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Tuesday,Dunmurry,Rowan Drive,"Rowan Drive, Dunmurry, Northern Ireland, BT17 9PX",BT17 9PX,-6.01186,54.54389,postcode,postcode_centroid,47,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Tuesday,Lisburn,Moss Road,"Moss Road, Lisburn, Northern Ireland, BT27 4NX",BT27 4NX,-6.03556,54.53056,postcode,postcode_centroid,36,False
@@ -3609,8 +3626,8 @@ LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Friday,Roden Stre
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Monday,Oranmore Drive,Oranmore Drive,"Oranmore Drive, Oranmore Drive, Northern Ireland, BT11 9LD",BT11 9LD,-6.00782,54.56585,postcode,postcode_centroid,35,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Monday,Tullymore Community Centre,Tullymore Community Centre,"Tullymore Community Centre, Tullymore Community Centre, Northern Ireland, BT11 8NE",BT11 8NE,-6.00146,54.57518,postcode,postcode_centroid,57,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Monday,Andersonstown Crescent,Andersonstown Crescent,"Andersonstown Crescent, Andersonstown Crescent, Northern Ireland, BT11 8FJ",BT11 8FJ,-5.98261,54.58140,postcode,postcode_centroid,36,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Tuesday,Abbey Court​​ Fold,Abbey Court​​ Fold,"Abbey Court​​ Fold, Abbey Court​​ Fold, Northern Ireland, BT5 7JE",BT5 7JE,-5.83315,54.59182,postcode,postcode_centroid,40,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Tuesday,Ardcarn Green​,Ardcarn Green​,"Ardcarn Green​, Ardcarn Green​, Northern Ireland, BT5 7RS",BT5 7RS,-5.82418,54.59112,postcode,postcode_centroid,69,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Tuesday,Abbey Court Fold,Abbey Court Fold,"Abbey Court Fold, Abbey Court Fold, Northern Ireland, BT5 7JE",BT5 7JE,-5.83315,54.59182,postcode,postcode_centroid,40,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Tuesday,Ardcarn Green,Ardcarn Green,"Ardcarn Green, Ardcarn Green, Northern Ireland, BT5 7RS",BT5 7RS,-5.82418,54.59112,postcode,postcode_centroid,69,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Tuesday,St. Elizabeth Court,St. Elizabeth Court,"St. Elizabeth Court, St. Elizabeth Court, Northern Ireland, BT16 1HX",BT16 1HX,-5.80546,54.59636,postcode,postcode_centroid,53,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Tuesday,My Lady’s Road,My Lady’s Road,"My Lady’s Road, My Lady’s Road, Northern Ireland, BT6 8FD",BT6 8FD,-5.90493,54.59087,postcode,postcode_centroid,25,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Tuesday,Short Strand,Short Strand,"Short Strand, Short Strand, Northern Ireland, BT5 4AS",BT5 4AS,-5.91247,54.59688,postcode,postcode_centroid,47,False
@@ -3630,7 +3647,8 @@ LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 4 - Tuesday,Henderson
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 4 - Tuesday,Shops,Knocknagoney Drive,"Knocknagoney Drive, Shops, Northern Ireland, BT4 2PZ",BT4 2PZ,-5.85253,54.61725,postcode,postcode_centroid,33,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 4 - Tuesday,Garnerville Drive,Garnerville Drive,"Garnerville Drive, Garnerville Drive, Northern Ireland, BT4 2NZ",BT4 2NZ,-5.85780,54.61313,postcode,postcode_centroid,41,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 4 - Tuesday,Inverary Fold,Inverary Fold,"Inverary Fold, Inverary Fold, Northern Ireland, BT4 1SU",BT4 1SU,-5.87325,54.60944,postcode,postcode_centroid,49,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 4 - Wednesday,Glen Road​​,Glen Road​​,"Glen Road​​, Glen Road​​, Northern Ireland, BT11 8BA",BT11 8BB,-5.98303,54.58380,postcode,postcode_centroid,45,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 4 - Wednesday,Divismore Park,Divismore Park,"Divismore Park, Divismore Park, Northern Ireland, BT12 7JE",BT12 7JE,-5.98129,54.59611,postcode,postcode_centroid,200,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 4 - Wednesday,Glen Road,Glen Road,"Glen Road, Glen Road, Northern Ireland, BT11 8BA",BT11 8BB,-5.98303,54.58380,postcode,postcode_centroid,45,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 4 - Wednesday,St James Drive,St James Drive,"St James Drive, St James Drive, Northern Ireland, BT12 6EJ",BT12 6EJ,-5.96771,54.58853,postcode,postcode_centroid,30,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 4 - Wednesday,Richmond Park,Richmond Park,"Richmond Park, Richmond Park, Northern Ireland, BT10 0HB",BT9 5EF,-5.93637,54.57005,postcode,postcode_centroid,62,False
 LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 1 - Friday,Newtownabbey,Bawnmore Drive,"Bawnmore Drive, Newtownabbey, Northern Ireland, BT36 7GD",BT36 7GD,-5.92234,54.65073,postcode,postcode_centroid,43,False
@@ -3641,7 +3659,7 @@ LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 1 - Tuesd
 LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 1 - Tuesday,Islandmagee,Ballystrudder Gardens,"Ballystrudder Gardens, Islandmagee, Northern Ireland, BT40 3ST",BT40 3ST,-5.71153,54.77819,postcode,postcode_centroid,50,False
 LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 1 - Wednesday,"Lylehill Road, Templepatrick",Wallace Park Playing fields,"Wallace Park Playing fields, Lylehill Road, Templepatrick, Northern Ireland, BT39 0AQ",BT39 0AQ,-6.09166,54.69995,postcode,postcode_centroid,60,False
 LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 2 - Friday,Newtownabbey,Arthur Avenue,"Arthur Avenue, Newtownabbey, Northern Ireland, BT36 7EJ",BT36 7EJ,-5.92623,54.65274,postcode,postcode_centroid,52,False
-LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 2 - Monday,Ballycarry​​,Brackenberg Road,"Brackenberg Road, Ballycarry​​, Northern Ireland, BT38 9HX",BT38 9HX,-5.75521,54.77141,postcode,postcode_centroid,32,False
+LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 2 - Monday,Ballycarry,Brackenberg Road,"Brackenberg Road, Ballycarry, Northern Ireland, BT38 9HX",BT38 9HX,-5.75521,54.77141,postcode,postcode_centroid,32,False
 LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 2 - Monday,Ballycarry,Main Street,"Main Street, Ballycarry, Northern Ireland, BT38 9HG",BT38 9HG,-5.75144,54.77376,postcode,postcode_centroid,32,False
 LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 2 - Thursday,Church Hall Car Park,Ballyeaston,"Ballyeaston, Church Hall Car Park, Northern Ireland, BT39 9SL",BT39 9SL,-5.99564,54.77306,postcode,postcode_centroid,133,False
 LibrariesNI,N92000002,Carrickfergus Mobile,Carrickfergus Mobile - Week 2 - Thursday,Ballynure,Downey Bungalows,"Downey Bungalows, Ballynure, Northern Ireland, BT39 9TT",BT39 9TT,-5.95483,54.77465,postcode,postcode_centroid,62,False
@@ -3660,6 +3678,7 @@ LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 1 - Monday,Bushmill
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 1 - Monday,Bushmills,Hamill Terrace Car Park,"Hamill Terrace Car Park, Bushmills, Northern Ireland, BT57 8QR",BT57 8QR,-6.52160,55.20194,postcode,postcode_centroid,56,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 1 - Monday,"Ballytober, Bushmills",Lay-by,"Lay-by, Ballytober, Bushmills, Northern Ireland, BT57 8RU",BT53 6NU,-6.55727,55.12935,community,shared_fallback_point,10000,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 1 - Tuesday,"Rhee Lane, Aghadowey",Lay-by,"Lay-by, Rhee Lane, Aghadowey, Northern Ireland, BT51 4BU",BT53 6NU,-6.55727,55.12935,community,shared_fallback_point,10000,False
+LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 1 - Tuesday,"Drumadragh Estate, Coleraine",Lay-by,"Lay-by, Drumadragh Estate, Coleraine, Northern Ireland, BT52 2PA",BT52 2PA,-6.62237,55.15769,postcode,postcode_centroid,200,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 1 - Tuesday,"Islandmore, Coleraine",Ballylagan Road,"Ballylagan Road, Islandmore, Coleraine, Northern Ireland, BT52 2PH",BT52 2PH,-6.62939,55.17554,postcode,postcode_centroid,67,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 1 - Tuesday,Ballymoney,Seacon,"Seacon, Ballymoney, Northern Ireland, BT53 6QB",BT53 6QB,-6.56218,55.09795,postcode,postcode_centroid,364,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 1 - Wednesday,"Glenullin, Garvagh",Car Park,"Car Park, Glenullin, Garvagh, Northern Ireland, BT51 5DS",BT23 6QG,-5.65239,54.48213,postcode,postcode_centroid,55,False
@@ -3670,12 +3689,17 @@ LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Friday,"Ballyvo
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Friday,Ballintoy,Main Street,"Main Street, Ballintoy, Northern Ireland, BT54 6LX",BT54 6LX,-6.35767,55.23647,postcode,postcode_centroid,140,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Friday,Lisnagunogue,Lay-by,"Lay-by, Lisnagunogue, Northern Ireland, BT57 8TE",BT53 6NU,-6.55727,55.12935,community,shared_fallback_point,10000,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Friday,Mosside,Rockfield Gardens,"Rockfield Gardens, Mosside, Northern Ireland, BT53 8QN",BT53 8QN,-6.41010,55.15424,postcode,postcode_centroid,36,False
+LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Monday,Stranocum,Main Street,"Main Street, Stranocum, Northern Ireland, BT53 8PQ",BT53 8PQ,-6.41886,55.11027,postcode,postcode_centroid,200,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Monday,Liscolman,Orby Drive,"Orby Drive, Liscolman, Northern Ireland, BT53 8EB",BT53 8EB,-6.45514,55.16986,postcode,postcode_centroid,64,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Monday,Derrykeighan,Lay-by,"Lay-by, Derrykeighan, Northern Ireland, BT53 8AS",BT53 6NU,-6.55727,55.12935,community,shared_fallback_point,10000,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Monday,Dervock,Main Street,"Main Street, Dervock, Northern Ireland, BT53 8BT",,-6.46847,55.12334,street,osm_street_approx,300,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Thursday,Portballintrae,Beach Road,"Beach Road, Portballintrae, Northern Ireland, BT57 8RT",BT57 8RT,-6.54283,55.21891,postcode,postcode_centroid,25,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Thursday,Coleraine,Ballyhome Road,"Ballyhome Road, Coleraine, Northern Ireland, BT52 2LU",BT52 2LU,-6.59509,55.17737,postcode,postcode_centroid,509,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Thursday,Ballybogey,Lay-by,"Lay-by, Ballybogey, Northern Ireland, BT52 6NU",BT53 6NU,-6.55727,55.12935,community,shared_fallback_point,10000,False
+LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Tuesday,"Finvoy, Ballymoney",Hebron Heights,"Hebron Heights, Finvoy, Ballymoney, Northern Ireland, BT53 7LQ",BT53 7LQ,-6.50238,55.00363,postcode,postcode_centroid,200,False
+LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Tuesday,Ballymoney,Dempsey Park/Coral Close,"Dempsey Park/Coral Close, Ballymoney, Northern Ireland, BT53 7NY",BT53 7NY,-6.56844,55.01635,postcode,postcode_centroid,200,False
+LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Tuesday,Bendooragh,The Crossroads,"The Crossroads, Bendooragh, Northern Ireland, BT53 7ND",BT53 7ND,-6.54928,55.04790,postcode,postcode_centroid,200,False
+LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Tuesday,"Macfin, Ballymoney",Railway View,"Railway View, Macfin, Ballymoney, Northern Ireland, BT53 6QU",BT53 6QU,-6.58977,55.07987,postcode,postcode_centroid,200,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Tuesday,Balnamore,Post Office/Shop,"Post Office/Shop, Balnamore, Northern Ireland, BT53 7PT",BT53 7PT,-6.56349,55.06492,postcode,postcode_centroid,48,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Wednesday,Armoy,Main Street,"Main Street, Armoy, Northern Ireland, BT53 8RQ",BT53 8RQ,-6.32625,55.13111,postcode,postcode_centroid,40,False
 LibrariesNI,N92000002,Causeway Mobile,Causeway Mobile - Week 2 - Wednesday,"Clintyfinnan, Armoy",Millrace Terrace,"Millrace Terrace, Clintyfinnan, Armoy, Northern Ireland, BT53 8TL",BT53 8TL,-6.36450,55.12219,postcode,postcode_centroid,25,False
@@ -3736,6 +3760,7 @@ LibrariesNI,N92000002,Dungannon Mobile,Dungannon Mobile - Week 2 - Wednesday,Aug
 LibrariesNI,N92000002,Newry Mobile,Newry Mobile - Week 1 - Thursday,Forkhill,Longfield Heights,"Longfield Heights, Forkhill, Northern Ireland, BT45 9PW",BT35 9PW,-6.45116,54.08450,postcode,postcode_centroid,60,False
 LibrariesNI,N92000002,Newry Mobile,Newry Mobile - Week 1 - Thursday,Forkhill Road,Forkhill Road,"Forkhill Road, Forkhill Road, Northern Ireland, BT35 9XJ",BT35 9XJ,-6.47081,54.10211,postcode,postcode_centroid,228,False
 LibrariesNI,N92000002,Newry Mobile,Newry Mobile - Week 1 - Thursday,"Forkhill Road, Mullaghbawn",Beside Church,"Beside Church, Forkhill Road, Mullaghbawn, Northern Ireland, BT35 9RA",BT35 9RA,-6.47692,54.10703,postcode,postcode_centroid,78,False
+LibrariesNI,N92000002,Newry Mobile,Newry Mobile - Week 1 - Tuesday,Mayobridge,St. Ann's Park,"St. Ann's Park, Mayobridge, Northern Ireland",,-6.22688,54.18158,community,settlement_centroid,1000,False
 LibrariesNI,N92000002,Newry Mobile,Newry Mobile - Week 1 - Tuesday,Park View Cloughoge,Park View Cloughoge,"Park View Cloughoge, Park View Cloughoge, Northern Ireland, BT35 8LX",BT35 8LX,-6.35592,54.14100,postcode,postcode_centroid,57,False
 LibrariesNI,N92000002,Newry Mobile,Newry Mobile - Week 1 - Wednesday,Mountain View Park Dromintee,Mountain View Park Dromintee,"Mountain View Park Dromintee, Mountain View Park Dromintee, Northern Ireland, BT35 8TE",BT35 8TE,-6.41809,54.08694,postcode,postcode_centroid,87,False
 LibrariesNI,N92000002,Newry Mobile,Newry Mobile - Week 1 - Wednesday,Carrickcroppen Road,Carrickcroppen Road,"Carrickcroppen Road, Carrickcroppen Road, Northern Ireland, BT35 7HA",BT35 7HA,-6.41942,54.18889,postcode,postcode_centroid,272,False
@@ -3762,41 +3787,43 @@ LibrariesNI,N92000002,North West Mobile,North West Mobile - Week 2 - Monday,Faug
 LibrariesNI,N92000002,North West Mobile,North West Mobile - Week 2 - Thursday,Prehen,Prehen Park,"Prehen Park, Prehen, Northern Ireland, BT47 2PA",BT47 2PA,-7.34203,54.97868,postcode,postcode_centroid,54,False
 LibrariesNI,N92000002,North West Mobile,North West Mobile - Week 2 - Tuesday,Main Street Eglinton,Main Street Eglinton,"Main Street Eglinton, Main Street Eglinton, Northern Ireland, BT47 3AD",BT47 3AD,-7.17457,55.02753,postcode,postcode_centroid,38,False
 LibrariesNI,N92000002,North West Mobile,North West Mobile - Week 2 - Wednesday,Ballmagroaty Estate,Ballmagroaty Estate,"Ballmagroaty Estate, Ballmagroaty Estate, Northern Ireland, BT48 0PJ",BT48 0PJ,-7.34576,55.01999,postcode,postcode_centroid,29,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Friday,Kesh,Fortview Park,"Fortview Park, Kesh, Northern Ireland, BT93 1TD",BT93 1TD,-7.72030,54.51566,postcode,postcode_centroid,113,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Friday,Car Park outside Credit Union,Ederney,"Ederney, Car Park outside Credit Union, Northern Ireland, BT93 0DH",BT93 0DH,-7.65827,54.53314,postcode,postcode_centroid,41,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Monday,Victoria Bridge,Melmount Road,"Melmount Road, Victoria Bridge, Northern Ireland, BT82 9JH",BT82 9JH,-7.45735,54.75938,postcode,postcode_centroid,71,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Thursday,Beragh Main Street,Beragh Main Street,"Beragh Main Street, Beragh Main Street, Northern Ireland, BT79 0UD",BT79 0UD,-7.16868,54.55019,postcode,postcode_centroid,54,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Thursday,Sixmilecross Main Street,Sixmilecross Main Street,"Sixmilecross Main Street, Sixmilecross Main Street, Northern Ireland, BT79 9DQ",BT79 9DQ,-7.12052,54.55623,postcode,postcode_centroid,52,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Tuesday,Seskinore at Primary School,Letfern Road,"Letfern Road, Seskinore at Primary School, Northern Ireland, BT78 1UQ",BT78 1UQ,-7.25257,54.51679,postcode,postcode_centroid,72,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Tuesday,Eskra,Eskra,"Eskra, Eskra, Northern Ireland, BT78 2RJ",BT78 2RJ,-7.20164,54.48455,postcode,postcode_centroid,280,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Tuesday,Clements Bungalows in lay-by,terraced houses,"terraced houses, Clements Bungalows in lay-by, Northern Ireland, BT79 0YW",BT79 0YW,-7.20744,54.52601,postcode,postcode_centroid,258,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Wednesday,Mountjoy on Castletown Road,Church,"Church, Mountjoy on Castletown Road, Northern Ireland, BT78 5NT",BT78 5NT,-7.35088,54.64077,postcode,postcode_centroid,202,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Friday,Derrygonnelly,Rosnarich Close Car Park,"Rosnarich Close Car Park, Derrygonnelly, Northern Ireland, BT92 2AB",BT92 2AB,-7.66900,54.29096,postcode,postcode_centroid,295,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Friday,Monea lay-by,road at Church,"road at Church, Monea lay-by, Northern Ireland, BT74 8GF",BT74 8GF,-7.75751,54.38914,postcode,postcode_centroid,45,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Thursday,Plumbridge in lay-by,agricultural market,"agricultural market, Plumbridge in lay-by, Northern Ireland, BT79 8AA",BT79 8AA,-7.24913,54.76832,postcode,postcode_centroid,88,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Thursday,Gortin on Main street,Gortin on Main street,"Gortin on Main street, Gortin on Main street, Northern Ireland, BT79 8NH",BT79 8NH,-7.23218,54.71752,postcode,postcode_centroid,64,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Tuesday,Altamuskin,Community Centre,"Community Centre, Altamuskin, Northern Ireland, BT79 9JA",BT79 9JA,-7.08541,54.52481,postcode,postcode_centroid,284,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Tuesday,Carrickmore car park,the Youth Centre,"the Youth Centre, Carrickmore car park, Northern Ireland, BT79 9JR",BT79 9JR,-7.04380,54.59151,postcode,postcode_centroid,111,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Tuesday,Mullaslin 'Hilltop' on Drumnakilly Road,Mullaslin 'Hilltop' on Drumnakilly Road,"Mullaslin 'Hilltop' on Drumnakilly Road, Mullaslin 'Hilltop' on Drumnakilly Road, Northern Ireland, BT79 9PU",BT79 9PU,-7.09483,54.60364,postcode,postcode_centroid,469,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Wednesday,Dromore in Kenwell's car park,Dromore in Kenwell's car park,"Dromore in Kenwell's car park, Dromore in Kenwell's car park, Northern Ireland, BT78 3AB",BT78 3AB,-7.45875,54.51337,postcode,postcode_centroid,25,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Wednesday,Drumquin,Main Street,"Main Street, Drumquin, Northern Ireland, BT78 4SD",BT71 7HJ,-6.70116,54.41310,community,shared_fallback_point,10000,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Friday,Aghagay Meadows,Newtonbutler,"Newtonbutler, Aghagay Meadows, Northern Ireland, BT92 8AE",BT92 8AE,-7.36102,54.18549,postcode,postcode_centroid,97,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Monday,"Main Street, opposite Melvin Centre",Garrison Town Centre,"Garrison Town Centre, Main Street, opposite Melvin Centre, Northern Ireland",BT93 4ET,-8.08899,54.41422,postcode,postcode_centroid,41,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Thursday,Mountfield,Mullan Park,"Mullan Park, Mountfield, Northern Ireland, BT79 7QA",BT79 7QA,-7.16938,54.64550,postcode,postcode_centroid,73,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Tuesday,Killen,22 Main Street,"22 Main Street, Killen, Northern Ireland, BT81 7SE",BT81 7SE,-7.62796,54.67242,postcode,postcode_centroid,58,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Tuesday,Ardstraw,Abbey Villas,"Abbey Villas, Ardstraw, Northern Ireland, BT78 4HJ",BT78 4HJ,-7.45538,54.73197,postcode,postcode_centroid,56,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Wednesday,Trillick,Main Street,"Main Street, Trillick, Northern Ireland, BT78 3RJ",BT71 7HJ,-6.70116,54.41310,community,shared_fallback_point,10000,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Wednesday,opposite Nisa shop on Main Street,Tempo,"Tempo, opposite Nisa shop on Main Street, Northern Ireland, BT94 3LW",BT94 3LA,-7.41798,54.40349,postcode,postcode_centroid,200,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Wednesday,Clabby,Morrow Park,"Morrow Park, Clabby, Northern Ireland, BT75 0QZ",BT75 0QZ,-7.37035,54.40143,postcode,postcode_centroid,52,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Friday,Rosslea Outside Community Centre on Clones Road,Rosslea Outside Community Centre on Clones Road,"Rosslea Outside Community Centre on Clones Road, Rosslea Outside Community Centre on Clones Road, Northern Ireland, BT92 7DD",BT92 7DD,-7.17256,54.23947,postcode,postcode_centroid,37,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Friday,Maguiresbridge car park,Catholic Church,"Catholic Church, Maguiresbridge car park, Northern Ireland, BT94 4RZ",BT94 4RZ,-7.46465,54.29362,postcode,postcode_centroid,45,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Monday,Teemore Village Lay-by outside Chapel,Teemore Village Lay-by outside Chapel,"Teemore Village Lay-by outside Chapel, Teemore Village Lay-by outside Chapel, Northern Ireland, BT92 2QF",BT92 9QQ,-7.52930,54.15422,postcode,postcode_centroid,116,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Monday,Derrylin Village (Outside St Aidan’s Secondary School),Derrylin Village (Outside St Aidan’s Secondary School),"Derrylin Village (Outside St Aidan’s Secondary School), Derrylin Village (Outside St Aidan’s Secondary School), Northern Ireland, BT92 9GE",BT92 9LD,-7.56571,54.18981,postcode,postcode_centroid,43,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Thursday,Gardiners Cross,Gardiners Cross,"Gardiners Cross, Gardiners Cross, Northern Ireland",BT94 3JP,-7.46427,54.36401,postcode,postcode_centroid,352,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Thursday,Brookeborough Main Street,Brookeborough Main Street,"Brookeborough Main Street, Brookeborough Main Street, Northern Ireland",BT94 4EZ,-7.40528,54.31512,exact,manual_verified,5,True
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Tuesday,Brockagh Bridge,Brockagh Bridge,"Brockagh Bridge, Brockagh Bridge, Northern Ireland, BT92 1AF",BT92 1AF,-7.76485,54.28358,postcode,postcode_centroid,409,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Tuesday,Belcoo Public Car Park,Belcoo Public Car Park,"Belcoo Public Car Park, Belcoo Public Car Park, Northern Ireland, BT93 5FB",BT93 5FB,-7.87207,54.29601,postcode,postcode_centroid,55,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Wednesday,Rockfield Outside St Davogs PS,Belleek,"Belleek, Rockfield Outside St Davogs PS, Northern Ireland",BT93 3FJ,-8.09066,54.48132,postcode,postcode_centroid,41,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Friday,Derrygonnelly,Rosnarich Close Car Park,"Rosnarich Close Car Park, Derrygonnelly, Northern Ireland, BT92 2AB",BT92 2AB,-7.66900,54.29096,postcode,postcode_centroid,295,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Friday,Monea lay-by,road at Church,"road at Church, Monea lay-by, Northern Ireland, BT74 8GF",BT74 8GF,-7.75751,54.38914,postcode,postcode_centroid,45,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Thursday,Plumbridge in lay-by,agricultural market,"agricultural market, Plumbridge in lay-by, Northern Ireland, BT79 8AA",BT79 8AA,-7.24913,54.76832,postcode,postcode_centroid,88,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Thursday,Gortin on Main street,Gortin on Main street,"Gortin on Main street, Gortin on Main street, Northern Ireland, BT79 8NH",BT79 8NH,-7.23218,54.71752,postcode,postcode_centroid,64,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Tuesday,Altamuskin,Community Centre,"Community Centre, Altamuskin, Northern Ireland, BT79 9JA",BT79 9JA,-7.08541,54.52481,postcode,postcode_centroid,284,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Tuesday,Carrickmore car park,the Youth Centre,"the Youth Centre, Carrickmore car park, Northern Ireland, BT79 9JR",BT79 9JR,-7.04380,54.59151,postcode,postcode_centroid,111,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Tuesday,Mullaslin 'Hilltop' on Drumnakilly Road,Mullaslin 'Hilltop' on Drumnakilly Road,"Mullaslin 'Hilltop' on Drumnakilly Road, Mullaslin 'Hilltop' on Drumnakilly Road, Northern Ireland, BT79 9PU",BT79 9PU,-7.09483,54.60364,postcode,postcode_centroid,469,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Wednesday,Dromore in Kenwell's car park,Dromore in Kenwell's car park,"Dromore in Kenwell's car park, Dromore in Kenwell's car park, Northern Ireland, BT78 3AB",BT78 3AB,-7.45875,54.51337,postcode,postcode_centroid,25,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 1 - Wednesday,Drumquin,Main Street,"Main Street, Drumquin, Northern Ireland, BT78 4SD",BT71 7HJ,-6.70116,54.41310,community,shared_fallback_point,10000,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Friday,Aghagay Meadows,Newtonbutler,"Newtonbutler, Aghagay Meadows, Northern Ireland, BT92 8AE",BT92 8AE,-7.36102,54.18549,postcode,postcode_centroid,97,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Monday,"Main Street, opposite Melvin Centre",Garrison Town Centre,"Garrison Town Centre, Main Street, opposite Melvin Centre, Northern Ireland",BT93 4ET,-8.08899,54.41422,postcode,postcode_centroid,41,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Thursday,Mountfield,Mullan Park,"Mullan Park, Mountfield, Northern Ireland, BT79 7QA",BT79 7QA,-7.16938,54.64550,postcode,postcode_centroid,73,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Tuesday,Killen,22 Main Street,"22 Main Street, Killen, Northern Ireland, BT81 7SE",BT81 7SE,-7.62796,54.67242,postcode,postcode_centroid,58,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Tuesday,Ardstraw,Abbey Villas,"Abbey Villas, Ardstraw, Northern Ireland, BT78 4HJ",BT78 4HJ,-7.45538,54.73197,postcode,postcode_centroid,56,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Wednesday,Trillick,Main Street,"Main Street, Trillick, Northern Ireland, BT78 3RJ",BT71 7HJ,-6.70116,54.41310,community,shared_fallback_point,10000,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Wednesday,opposite Nisa shop on Main Street,Tempo,"Tempo, opposite Nisa shop on Main Street, Northern Ireland, BT94 3LW",BT94 3LA,-7.41798,54.40349,postcode,postcode_centroid,200,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 2 - Wednesday,Clabby,Morrow Park,"Morrow Park, Clabby, Northern Ireland, BT75 0QZ",BT75 0QZ,-7.37035,54.40143,postcode,postcode_centroid,52,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Friday,Rosslea Outside Community Centre on Clones Road,Rosslea Outside Community Centre on Clones Road,"Rosslea Outside Community Centre on Clones Road, Rosslea Outside Community Centre on Clones Road, Northern Ireland, BT92 7DD",BT92 7DD,-7.17256,54.23947,postcode,postcode_centroid,37,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Friday,Maguiresbridge car park,Catholic Church,"Catholic Church, Maguiresbridge car park, Northern Ireland, BT94 4RZ",BT94 4RZ,-7.46465,54.29362,postcode,postcode_centroid,45,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Monday,Teemore Village Lay-by outside Chapel,Teemore Village Lay-by outside Chapel,"Teemore Village Lay-by outside Chapel, Teemore Village Lay-by outside Chapel, Northern Ireland, BT92 2QF",BT92 9QQ,-7.52930,54.15422,postcode,postcode_centroid,116,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Monday,Derrylin Village (Outside St Aidan’s Secondary School),Derrylin Village (Outside St Aidan’s Secondary School),"Derrylin Village (Outside St Aidan’s Secondary School), Derrylin Village (Outside St Aidan’s Secondary School), Northern Ireland, BT92 9GE",BT92 9LD,-7.56571,54.18981,postcode,postcode_centroid,43,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Thursday,Gardiners Cross,Gardiners Cross,"Gardiners Cross, Gardiners Cross, Northern Ireland",BT94 3JP,-7.46427,54.36401,postcode,postcode_centroid,352,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Thursday,Brookeborough Main Street,Brookeborough Main Street,"Brookeborough Main Street, Brookeborough Main Street, Northern Ireland",BT94 4EZ,-7.40528,54.31512,exact,manual_verified,5,True
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Tuesday,Brockagh Bridge,Brockagh Bridge,"Brockagh Bridge, Brockagh Bridge, Northern Ireland, BT92 1AF",BT92 1AF,-7.76485,54.28358,postcode,postcode_centroid,409,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Tuesday,Belcoo Public Car Park,Belcoo Public Car Park,"Belcoo Public Car Park, Belcoo Public Car Park, Northern Ireland, BT93 5FB",BT93 5FB,-7.87207,54.29601,postcode,postcode_centroid,55,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Wednesday,Tullyhommon outside Methodist Church,Tullyhommon outside Methodist Church,"Tullyhommon outside Methodist Church, Tullyhommon outside Methodist Church, Northern Ireland, BT93 8BD",BT93 8BD,-7.82873,54.54899,postcode,postcode_centroid,200,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Wednesday,"Station Rd, Belleek",Car park at Stepping Stones Playgroup,"Car park at Stepping Stones Playgroup, Station Rd, Belleek, Northern Ireland, BT93 3FX",BT93 3FX,-8.09214,54.48032,postcode,postcode_centroid,200,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Wednesday,Rockfield Outside St Davogs PS,Belleek,"Belleek, Rockfield Outside St Davogs PS, Northern Ireland",BT93 3FJ,-8.09066,54.48132,postcode,postcode_centroid,41,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Friday,Kesh,Fortview Park,"Fortview Park, Kesh, Northern Ireland, BT93 1TD",BT93 1TD,-7.72030,54.51566,postcode,postcode_centroid,113,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Friday,Car Park outside Credit Union,Ederney,"Ederney, Car Park outside Credit Union, Northern Ireland, BT93 0DH",BT93 0DH,-7.65827,54.53314,postcode,postcode_centroid,41,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Monday,Victoria Bridge,Melmount Road,"Melmount Road, Victoria Bridge, Northern Ireland, BT82 9JH",BT82 9JH,-7.45735,54.75938,postcode,postcode_centroid,71,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Thursday,Beragh Main Street,Beragh Main Street,"Beragh Main Street, Beragh Main Street, Northern Ireland, BT79 0UD",BT79 0UD,-7.16868,54.55019,postcode,postcode_centroid,54,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Thursday,Sixmilecross Main Street,Sixmilecross Main Street,"Sixmilecross Main Street, Sixmilecross Main Street, Northern Ireland, BT79 9DQ",BT79 9DQ,-7.12052,54.55623,postcode,postcode_centroid,52,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Tuesday,Seskinore at Primary School,Letfern Road,"Letfern Road, Seskinore at Primary School, Northern Ireland, BT78 1UQ",BT78 1UQ,-7.25257,54.51679,postcode,postcode_centroid,72,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Tuesday,Eskra,Eskra,"Eskra, Eskra, Northern Ireland, BT78 2RJ",BT78 2RJ,-7.20164,54.48455,postcode,postcode_centroid,280,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Tuesday,Clements Bungalows in lay-by,terraced houses,"terraced houses, Clements Bungalows in lay-by, Northern Ireland, BT79 0YW",BT79 0YW,-7.20744,54.52601,postcode,postcode_centroid,258,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Wednesday,Mountjoy on Castletown Road,Church,"Church, Mountjoy on Castletown Road, Northern Ireland, BT78 5NT",BT78 5NT,-7.35088,54.64077,postcode,postcode_centroid,202,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 3 Route 1,Great Limber,Grasby Road Cottage,"Grasby Road Cottage, Great Limber, Lincolnshire",DN37 8LB,-0.28612,53.56012,exact,manual_verified,5,True
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 3 Route 1,Tealby,"Kings Head, Kingsway","Kings Head, Kingsway, Tealby, Lincolnshire",LN8 3YA,-0.26282,53.39852,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 3 Route 1,Binbrook,Meadow Drive,"Meadow Drive, Binbrook, Lincolnshire",LN8 6DA,-0.17578,53.42995,street,osm_street_approx,300,False
@@ -3807,18 +3834,23 @@ Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 4,Conish
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 4,North Cotes,Kenneth Campbell Road,"Kenneth Campbell Road, North Cotes, Lincolnshire",DN36 5XU,0.06230,53.49980,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 4,North Cotes,Village Hall,"Village Hall, North Cotes, Lincolnshire",,0.03353,53.48654,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 4,Fulstow,Cross Keys Public House,"Cross Keys Public House, Fulstow, Lincolnshire",,0.00403,53.45449,community,settlement_centroid,1000,False
-Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Monday 1,Grainthorpe,Fen Lane Great Carlton,"Fen Lane Great Carlton -, Grainthorpe, Lincolnshire",,0.08356,53.45307,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Monday 1,Grainthorpe,Fen Lane,"Fen Lane, Grainthorpe, Lincolnshire",,0.08356,53.45307,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Monday 1,North Thoresby,Wesley Centre,"Wesley Centre, North Thoresby, Lincolnshire",,-0.05573,53.46652,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Monday 1,Marshchapel,White Horse Public House,"White Horse Public House, Marshchapel, Lincolnshire",,0.04782,53.47166,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Monday 1,Marshchapel,School,"School, Marshchapel, Lincolnshire",,0.04744,53.47234,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Monday 1,Binbrook,The Square,"The Square, Binbrook, Lincolnshire",,-0.17998,53.42831,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 2,Donington on Bain,Post Office,"Post Office, Donington on Bain, Lincolnshire",,-0.13035,53.32971,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 2,Benniworth,Tennyson Close,"Tennyson Close, Benniworth, Lincolnshire",LN8 6JL,-0.19153,53.32282,street,osm_street_approx,300,False
-Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 2,Stickney,Village Hall Stickney,"Village Hall Stickney -, Stickney, Lincolnshire",PE22 8BG,-0.00117,53.09371,landmark,osm_poi,35,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 2,Stickney,Village Hall,"Village Hall, Stickney, Lincolnshire",PE22 8BG,-0.00117,53.09371,postcode,postcode_centroid,200,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 2,Stickney,William Lovell School,"William Lovell School, Stickney, Lincolnshire",PE22 8AY,0.00353,53.09117,landmark,osm_poi,35,False
-Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 2,Stickney,Horbling Lane Stow - Ingham,"Horbling Lane Stow - Ingham, Stickney, Lincolnshire",,0.00496,53.09326,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 2,Stickney,Horbling Lane,"Horbling Lane, Stickney, Lincolnshire",,0.00496,53.09326,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 2,Firsby,Station Road,"Station Road, Firsby, Lincolnshire",,0.17614,53.14731,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 3,Holton le Clay,Peppercorn Walk,"Peppercorn Walk, Holton le Clay, Lincolnshire",DN36 5DQ,-0.06119,53.50419,street,osm_street_approx,300,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 3,Holton le Clay,Pinfold Lane,"Pinfold Lane, Holton le Clay, Lincolnshire",DN36 5DH,-0.05904,53.50490,street,osm_street_approx,300,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 3,Holton le Clay,Wold View,"Wold View, Holton le Clay, Lincolnshire",DN36 5EG,-0.06533,53.50437,street,osm_street_approx,300,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 3,Holton le Clay,Louth Road,"Louth Road, Holton le Clay, Lincolnshire",DN36 5FR,-0.06777,53.51212,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,East Kirkby,Treehouse Children’s Centre,"Treehouse Children’s Centre, East Kirkby, Lincolnshire",,-0.00685,53.14033,community,settlement_centroid,1000,False
-Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,East Kirkby,Red Lion East Kirkby,"Red Lion East Kirkby -, East Kirkby, Lincolnshire",PE23 4DB,-0.00672,53.14035,street,osm_street_approx,300,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,East Kirkby,Red Lion,"Red Lion, East Kirkby, Lincolnshire",PE23 4DB,-0.00672,53.14035,postcode,postcode_centroid,200,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,West Keal,Village Hall,"Village Hall, West Keal, Lincolnshire",,0.03197,53.14575,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,Keal Coates,Layby-Coach House PH,"Layby-Coach House PH, Keal Coates, Lincolnshire",PE23 4EF,0.02413,53.15541,exact,manual_verified,5,True
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,Stickford,Council Houses,"Council Houses, Stickford, Lincolnshire",,0.03711,53.11792,street,osm_street_approx,300,False
@@ -3827,7 +3859,7 @@ Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,Toyn
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Chapel St Leonards,Ancaster Avenue,"Ancaster Avenue, Chapel St Leonards, Lincolnshire",PE24 5UW,0.33628,53.22760,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Chapel St Leonards,Village Hall,"Village Hall, Chapel St Leonards, Lincolnshire",,0.33302,53.22470,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Friskney,Mantle Green,"Mantle Green, Friskney, Lincolnshire",PE22 8DZ,0.19923,53.07942,street,osm_street_approx,300,False
-Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Little Steeping,Ings Lane Long,"Ings Lane Long, Little Steeping, Lincolnshire",,0.14502,53.14306,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Little Steeping,Ings Lane,"Ings Lane, Little Steeping, Lincolnshire",,0.14502,53.14306,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Toynton St Peters,9 Eastville Road,"9 Eastville Road, Toynton St Peters, Lincolnshire",PE23 5LA,0.07125,53.14125,exact,manual_verified,5,True
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 2,Skegness,Butlins Resort,"Butlins Resort, Skegness, Lincolnshire",PE25 1NJ,0.34985,53.17915,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 3,Manby,ELDC Car Park,"ELDC Car Park, Manby, Lincolnshire",,0.09662,53.36285,community,settlement_centroid,1000,False
@@ -3844,6 +3876,7 @@ Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Wednesday 2,Tet
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Wednesday 2,North Somercotes,Bank End,"Bank End, North Somercotes, Lincolnshire",LN11 7LN,0.12749,53.45352,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Wednesday 2,North Somercotes,Village Hall,"Village Hall, North Somercotes, Lincolnshire",,0.14521,53.44517,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Wednesday 2,North Somercotes,Axe & Cleaver,"Axe & Cleaver, North Somercotes, Lincolnshire",LN11 7PL,0.13300,53.44624,street,osm_street_approx,300,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Wednesday 2,North Somercotes,Gibson Gardens,"Gibson Gardens, North Somercotes, Lincolnshire",,0.14074,53.44578,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Wednesday 3,Huttoft,Village Hall,"Village Hall, Huttoft, Lincolnshire",LN4 3QY,-0.32295,53.12472,community,shared_fallback_point,10000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Wednesday 3,Swaby,Church Lane,"Church Lane, Swaby, Lincolnshire",,0.07876,53.27533,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Wednesday 3,Brinkhill,Old Post Office,"Old Post Office, Brinkhill, Lincolnshire",,0.05487,53.24158,community,settlement_centroid,1000,False
@@ -3859,11 +3892,12 @@ Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,Fisk
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,North Greetwell,West Field Drive,"West Field Drive, North Greetwell, Lincolnshire",,-0.47945,53.25102,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,Lincoln,Harper's Road,"Harper's Road, Lincoln, Lincolnshire",,-0.53844,53.23484,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,Nettleham Fields,Marigold Close,"Marigold Close, Nettleham Fields, Lincolnshire",LN2 4FZ,-0.51824,53.25413,exact,manual_verified,5,True
-Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Monday 4,Fulbeck,Hare & Hounds Fulstow - Cross,"Hare & Hounds Fulstow - Cross, Fulbeck, Lincolnshire",,-0.58766,53.04198,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Monday 4,Fulbeck,Hare & Hounds,"Hare & Hounds, Fulbeck, Lincolnshire",,-0.58766,53.04198,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Monday 4,Frieston,The Green,"The Green, Frieston, Lincolnshire",LN5 0NN,-0.55925,53.07245,community,shared_fallback_point,10000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Monday 4,Gelston,The Green,"The Green, Gelston, Lincolnshire",,-0.63988,52.99667,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Monday 4,Barrowby,Coop Car Park Low Road,"Coop Car Park Low Road, Barrowby, Lincolnshire",,-0.69219,52.91734,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 1,West Common,Long Leys Road,"Long Leys Road, West Common, Lincolnshire",LN1 1DT,-0.55812,53.24012,exact,manual_verified,5,True
+Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 1&3,Washingborough,Community Centre,"Community Centre, Washingborough, Lincolnshire",,-0.47471,53.22317,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 1&3,Bardney,Village Hall,"Village Hall, Bardney, Lincolnshire",LN3 5TB,-0.29971,53.18650,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 2,Thorpe on the Hill,Lincoln Lane,"Lincoln Lane, Thorpe on the Hill, Lincolnshire",LN6 9BG,-0.64488,53.18007,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 2,Haddington,Council Houses,"Council Houses, Haddington, Lincolnshire",,-0.63289,53.15668,street,osm_street_approx,300,False
@@ -3906,7 +3940,7 @@ Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 3,U
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 3,Kexby,Post Box,"Post Box, Kexby, Lincolnshire",,-0.69254,53.36228,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 4,Burton Waters,Main Car Park,"Main Car Park, Burton Waters, Lincolnshire",LN1 2RE,-0.56913,53.25914,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 4,Sturton by Stow,"The Close, Opposite Village Hall","The Close, Opposite Village Hall, Sturton by Stow, Lincolnshire",,-0.66542,53.31569,community,settlement_centroid,1000,False
-Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 4,Stow,Ingham Road/ South Drive Junction Sturton by,"Ingham Road/ South Drive Junction Sturton by, Stow, Lincolnshire",,-0.36890,52.90149,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 4,Stow,Ingham Road/ South Drive Junction,"Ingham Road/ South Drive Junction, Stow, Lincolnshire",,-0.36890,52.90149,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 1,Benington,The Beonna,"The Beonna, Benington, Lincolnshire",PE22 0BT,0.08031,52.99776,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 1,Haltoft End,Forge Close,"Forge Close, Haltoft End, Lincolnshire",PE22 0PL,0.03768,52.98625,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Friday 1,Antons Gowt,Meer Booth Road,"Meer Booth Road, Antons Gowt, Lincolnshire",,-0.07053,53.01064,community,settlement_centroid,1000,False
@@ -3952,7 +3986,7 @@ Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Thursday 2,Gr
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Thursday 3,Lutton,Village Hall,"Village Hall, Lutton, Lincolnshire",,0.12333,52.80745,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Thursday 3,Tydd St Mary,Kiln Drive,"Kiln Drive, Tydd St Mary, Lincolnshire",PE13 5RH,0.13067,52.74531,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Thursday 3,Fleet Hargate,Community Centre,"Community Centre, Fleet Hargate, Lincolnshire",,0.06607,52.80336,landmark,osm_poi,35,False
-Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Thursday 3,Sutterton,Glebe Way Sutton St,"Glebe Way Sutton St, Sutterton, Lincolnshire",,-0.09151,52.90422,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Thursday 3,Sutterton,Glebe Way,"Glebe Way, Sutterton, Lincolnshire",,-0.09151,52.90422,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Thursday 4,Freiston,Church View,"Church View, Freiston, Lincolnshire",PE22 0NP,0.04909,52.97427,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Thursday 4,Leverton,Lacey’s Drive,"Lacey’s Drive, Leverton, Lincolnshire",PE22 0BA,0.08189,53.00808,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Thursday 4,Old Leake,Church Road,"Church Road, Old Leake, Lincolnshire",PE22 9NU,0.09622,53.03258,landmark,osm_poi,35,False
@@ -3978,15 +4012,15 @@ Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Tuesday 3,Mou
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Tuesday 4,Timberland,Church Lane,"Church Lane, Timberland, Lincolnshire",,-0.32717,53.10936,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Tuesday 4,South Kyme,Village Hall,"Village Hall, South Kyme, Lincolnshire",LN4 3QY,-0.32295,53.12472,community,shared_fallback_point,10000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Tuesday 4,North Kyme,Village Hall,"Village Hall, North Kyme, Lincolnshire",LN4 3QY,-0.32295,53.12472,community,shared_fallback_point,10000,False
-Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Tuesday 4,Mareham le Fen,Community Centre Marshchapel,"Community Centre Marshchapel -, Mareham le Fen, Lincolnshire",,-0.09015,53.13360,community,settlement_centroid,1000,False
-Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Tuesday 4,Dogdyke,Marina View Donington on,"Marina View Donington on, Dogdyke, Lincolnshire",,-0.19383,53.08270,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Tuesday 4,Mareham le Fen,Community Centre,"Community Centre, Mareham le Fen, Lincolnshire",,-0.09015,53.13360,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Tuesday 4,Dogdyke,Marina View,"Marina View, Dogdyke, Lincolnshire",,-0.19383,53.08270,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 1,Butterwick,Village Hall,"Village Hall, Butterwick, Lincolnshire",LN4 3QY,-0.32295,53.12472,community,shared_fallback_point,10000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 1,Wrangle,Parish Hall,"Parish Hall, Wrangle, Lincolnshire",PE22 9EW,0.12289,53.03673,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 1,Fishtoft,Red Cow Public House,"Red Cow Public House, Fishtoft, Lincolnshire",,0.02676,52.96126,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 2,Billingborough,Village Hall,"Village Hall, Billingborough, Lincolnshire",,-0.33975,52.89312,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 2,Dunsby,Main Road / Fen Road Junction,"Main Road / Fen Road Junction, Dunsby, Lincolnshire",,-0.36006,52.82811,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 2,Haconby,Main Street,"Main Street, Haconby, Lincolnshire",PE10 0UR,-0.36324,52.81488,street,osm_street_approx,300,False
-Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 2,Rippingale,The Church Ropsley,"The Church Ropsley -, Rippingale, Lincolnshire",,-0.37077,52.83662,community,settlement_centroid,1000,False
+Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 2,Rippingale,The Church,"The Church, Rippingale, Lincolnshire",,-0.37077,52.83662,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 2,Swaton,"Church, Swaton Lane","Church, Swaton Lane, Swaton, Lincolnshire",,-0.31879,52.92153,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 3 Route 1,Ingoldsby,The Church,"The Church, Ingoldsby, Lincolnshire",LN5 9HR,-0.64659,53.11087,postcode,postcode_centroid,42,False
 Lincolnshire,E10000019,Mobile Library South,Mobile Library South - Wednesday 3 Route 1,Little Humby,Village Green,"Village Green, Little Humby, Lincolnshire",,-0.46174,53.03703,street,osm_street_approx,300,False
@@ -4256,7 +4290,7 @@ Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 218,Rackhe
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 218,Salhouse,Cheyney Avenue - Outside No81,"Cheyney Avenue - Outside No81, Salhouse",NR13 6SF,1.41380,52.67546,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 218,Salhouse,Farman Close - Near No.2,"Farman Close - Near No.2, Salhouse",NR13 6QD,1.41116,52.67580,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 218,Little Plumstead,Macmillan Way Old Hospital Site Opp Beech Drive,"Macmillan Way Old Hospital Site Opp Beech Drive, Little Plumstead",NR13 5FE,1.41358,52.64595,exact,council_gis,10,False
-Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 219,Hapton,Hillside Farm Dunthorne'S Corner,"Hillside Farm Dunthorne'S Corner, Hapton",NR15 1SG,1.20267,52.52380,exact,council_gis,10,False
+Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 219,Hapton,Hillside Farm Dunthorne's Corner,"Hillside Farm Dunthorne'S Corner, Hapton",NR15 1SG,1.20267,52.52380,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 219,Forncetts,Red House Farm,"Red House Farm, Forncetts",NR16 1JR,1.19651,52.51459,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 219,Forncetts,Spicer Lane Cottages,"Spicer Lane Cottages, Forncetts",NR16 1JS,1.18489,52.50369,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 219,Forncetts,Church,"Church, Forncetts",NR16 1HX,1.18494,52.49097,exact,council_gis,10,False
@@ -4321,7 +4355,7 @@ Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 318,Aslact
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 318,Great Moulton,Heather Way,"Heather Way, Great Moulton",NR15 2HP,1.18838,52.46420,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 318,Aslacton,Sheval Close,"Sheval Close, Aslacton",NR15 2DT,1.17535,52.45893,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 318,Tivetshall,"South View-Larkfield, Rectory Rd","South View-Larkfield, Rectory Rd, Tivetshall",NR15 2DD,1.20186,52.42653,exact,council_gis,10,False
-Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 318,Tivetshall,St Mary'S - Post Office,"St Mary'S - Post Office, Tivetshall",NR15 2AL,1.19060,52.42791,exact,council_gis,10,False
+Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 318,Tivetshall,St Mary's - Post Office,"St Mary'S - Post Office, Tivetshall",NR15 2AL,1.19060,52.42791,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 318,Tivetshall,Vilage Hall,"Vilage Hall, Tivetshall",NR15 2BU,1.18817,52.43115,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 318,Gissing,Burston Road - Council Houses,"Burston Road - Council Houses, Gissing",IP22 5UF,1.15351,52.42010,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 318,Heywood,The Heywood,"The Heywood, Heywood",IP22 5TD,1.11833,52.41656,exact,council_gis,10,False
@@ -4409,7 +4443,7 @@ Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 409,Rought
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 409,Gresham,Lower Gresham Council Houses,"Lower Gresham Council Houses, Gresham",NR11 8RE,1.23108,52.89821,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 409,Thwaite,Thwaite Common,"Thwaite Common, Thwaite",NR11 7QG,1.27035,52.84381,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 409,Erpingham,Spread Eagle Freehouse,"Spread Eagle Freehouse, Erpingham",NR11 7QY,1.25087,52.84034,exact,council_gis,10,False
-Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 409,Aldborough,Howett'S Bungalow,"Howett'S Bungalow, Aldborough",NR11 7PN,1.24889,52.85813,exact,council_gis,10,False
+Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 409,Aldborough,Howett's Bungalow,"Howett'S Bungalow, Aldborough",NR11 7PN,1.24889,52.85813,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 409,Aldborough,Margaret Lilly Way,"Margaret Lilly Way, Aldborough",NR11 7PA,1.24043,52.86302,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 409,Roughton,School Lay By,"School Lay By, Roughton",NR11 8AF,1.29753,52.88509,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 409,Hanworth Common,The Pond,"The Pond, Hanworth Common",NR11 7HP,1.25722,52.87153,exact,council_gis,10,False
@@ -4511,9 +4545,9 @@ Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Easton
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Easton,Marlingford Way,"Marlingford Way, Easton",NR9 5HB,1.15820,52.65259,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Easton,Kennedy Close,"Kennedy Close, Easton",NR9 5EY,1.15297,52.65323,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Easton,St Peters Drive,"St Peters Drive, Easton",NR9 5HF,1.15404,52.65366,exact,council_gis,10,False
-Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Queen'S Hills,School - Queen'S Hills,"School - Queen'S Hills, Queen'S Hills",NR8 5AZ,1.18091,52.66614,exact,council_gis,10,False
-Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Queen'S Hills,"Fairway, Queen'S Hills (Opp 32/34)","Fairway, Queen'S Hills (Opp 32/34), Queen'S Hills",NR8 5EU,1.18111,52.66425,exact,council_gis,10,False
-Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Queen'S Hills,Queen'S Hills Community Centre,"Queen'S Hills Community Centre, Queen'S Hills",NR8 5GT,1.18711,52.66862,exact,council_gis,10,False
+Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Queen's Hills,School - Queen's Hills,"School - Queen'S Hills, Queen'S Hills",NR8 5AZ,1.18091,52.66614,exact,council_gis,10,False
+Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Queen's Hills,"Fairway, Queen's Hills (Opp 32/34)","Fairway, Queen'S Hills (Opp 32/34), Queen'S Hills",NR8 5EU,1.18111,52.66425,exact,council_gis,10,False
+Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 423,Queen's Hills,Queen's Hills Community Centre,"Queen'S Hills Community Centre, Queen'S Hills",NR8 5GT,1.18711,52.66862,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 424,Earsham,Village Hall,"Village Hall, Earsham",NR35 2TZ,1.41674,52.45027,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 424,Denton,Norwich Road (Just Past Sunbeam Cottage),"Norwich Road (Just Past Sunbeam Cottage), Denton",IP20 0BB,1.35299,52.45373,exact,council_gis,10,False
 Norfolk,E10000020,Central Mobile Library,Central Mobile Library Route 424,Denton,Village Hall (Norwich Road),"Village Hall (Norwich Road), Denton",IP20 0BD,1.35491,52.44831,exact,council_gis,10,False
@@ -4710,15 +4744,15 @@ Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South 
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South Wootton,Poplar Drive/Larch Close,"Poplar Drive/Larch Close, South Wootton",PE30 3JX,0.44071,52.77636,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South Wootton,Oak Ave,"Oak Ave, South Wootton",PE30 3JR,0.44110,52.77764,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South Wootton,Thetford Way,"Thetford Way, South Wootton",PE30 3TG,0.43585,52.78202,exact,council_gis,10,False
-Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South Wootton,Castleacre Close - St Augustine'S Way,"Castleacre Close - St Augustine'S Way, South Wootton",PE30 3TE,0.43605,52.78348,exact,council_gis,10,False
-Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South Wootton,Shops - St Augustine'S Way,"Shops - St Augustine'S Way, South Wootton",PE30 3TN,0.43708,52.78479,exact,council_gis,10,False
+Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South Wootton,Castleacre Close - St Augustine's Way,"Castleacre Close - St Augustine'S Way, South Wootton",PE30 3TE,0.43605,52.78348,exact,council_gis,10,False
+Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South Wootton,Shops - St Augustine's Way,"Shops - St Augustine'S Way, South Wootton",PE30 3TN,0.43708,52.78479,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South Wootton,Burghley Road/Ickworth Close,"Burghley Road/Ickworth Close, South Wootton",PE30 3TU,0.44610,52.77301,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,South Wootton,Asda Car Park,"Asda Car Park, South Wootton",PE30 3UG,0.44712,52.77429,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 302,Castle Rising,"Alms Houses, Castle Rising","Alms Houses, Castle Rising, Castle Rising",PE31 6AG,0.47064,52.79575,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 303,Tilney All Saints,School Road Post Box,"School Road Post Box, Tilney All Saints",PE34 4RS,0.31149,52.72810,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 303,Tilney All Saints,Willow Drive,"Willow Drive, Tilney All Saints",PE34 4SU,0.31155,52.73006,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 303,Tilney All Saints,Village Hall,"Village Hall, Tilney All Saints",PE34 4SW,0.32117,52.73755,exact,council_gis,10,False
-Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 303,Shepherd'S Gate,Shepherds Gate Cottage,"Shepherds Gate Cottage, Shepherd'S Gate",PE34 4RP,0.30344,52.73667,exact,council_gis,10,False
+Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 303,Shepherd's Gate,Shepherds Gate Cottage,"Shepherds Gate Cottage, Shepherd'S Gate",PE34 4RP,0.30344,52.73667,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 303,Hay Green,High House,"High House, Hay Green",PE34 4PU,0.28222,52.74137,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 303,Wigg St Mary,Sluice Road,"Sluice Road, Wigg St Mary",PE34 3EQ,0.34404,52.69937,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 303,Islington,Coronation Hall (Opp Bus Stop),"Coronation Hall (Opp Bus Stop), Islington",PE34 3BJ,0.32837,52.69971,exact,council_gis,10,False
@@ -4819,7 +4853,7 @@ Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 404,Feltwe
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 404,Feltwell,Fairfield Way,"Fairfield Way, Feltwell",IP26 4AT,0.52761,52.48572,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 404,Feltwell,Church,"Church, Feltwell",IP26 4DA,0.52375,52.48747,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 404,Feltwell,St Nicholas Drive,"St Nicholas Drive, Feltwell",IP26 4DW,0.52435,52.49019,exact,council_gis,10,False
-Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 404,Feltwell,Munson'S Lane Nr Junct Old Methwold Rd,"Munson'S Lane Nr Junct Old Methwold Rd, Feltwell",IP26 4DE,0.52886,52.49025,exact,council_gis,10,False
+Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 404,Feltwell,Munson's Lane Nr Junct Old Methwold Rd,"Munson'S Lane Nr Junct Old Methwold Rd, Feltwell",IP26 4DE,0.52886,52.49025,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 404,Feltwell,Hereward Way,"Hereward Way, Feltwell",IP26 4BP,0.51258,52.48610,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 501,West Raynham,Bus Shelter,"Bus Shelter, West Raynham",NR21 7EZ,0.77615,52.79286,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 501,Pockthorpe,Pond End,"Pond End, Pockthorpe",PE31 8TB,0.69734,52.81142,exact,council_gis,10,False
@@ -4873,7 +4907,7 @@ Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 504,Walton
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 504,Walton Highway,The Highwayman Public House,"The Highwayman Public House, Walton Highway",PE14 7DE,0.20570,52.69467,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 504,West Walton,St Marys Rd Layby,"St Marys Rd Layby, West Walton",PE14 7EH,0.18341,52.69708,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 504,Walpole Marsh,Wheatsheaf,"Wheatsheaf, Walpole Marsh",PE14 7JG,0.19072,52.73513,exact,council_gis,10,False
-Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 504,Walpole Marsh,French'S Road - Council Houses,"French'S Road - Council Houses, Walpole Marsh",PE14 7JF,0.19348,52.73301,exact,council_gis,10,False
+Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 504,Walpole Marsh,French's Road - Council Houses,"French'S Road - Council Houses, Walpole Marsh",PE14 7JF,0.19348,52.73301,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 504,Walpole St Peter,Church Road - Opp Church,"Church Road - Opp Church, Walpole St Peter",PE14 7NS,0.22292,52.72908,exact,council_gis,10,False
 Norfolk,E10000020,Dereham Mobile Library,Dereham Mobile Library Route 504,Walpole Highway,Village Sign Layby,"Village Sign Layby, Walpole Highway",PE14 7QA,0.24288,52.70149,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 105,Scarning,Mayfair,"Mayfair, Scarning",NR19 2LN,0.89047,52.67105,exact,council_gis,10,False
@@ -4891,7 +4925,7 @@ Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 205,Hillborough,Westgate Street (No.12),"Westgate Street (No.12), Hillborough",IP26 5BN,0.68287,52.57042,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 205,Ickburgh,Ashburton Road,"Ashburton Road, Ickburgh",IP26 5JA,0.66010,52.51657,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 205,Mundford,Bracken Rise,"Bracken Rise, Mundford",IP26 5JS,0.64637,52.51199,exact,council_gis,10,False
-Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 205,Mundford Poss Merge,Impson Way,"Impson Way, Mundford Poss Merge",IP26 5JU,0.64889,52.51115,exact,council_gis,10,False
+Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 205,Mundford,Impson Way,"Impson Way, Mundford Poss Merge",IP26 5JU,0.64889,52.51115,postcode,postcode_centroid,200,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 205,Mundford,Brecklands,"Brecklands, Mundford",IP26 5EF,0.65378,52.50824,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 205,Mundford,Church Lane,"Church Lane, Mundford",IP26 5DL,0.65342,52.51213,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 205,Mundford,Wissey View,"Wissey View, Mundford",IP26 5DZ,0.65177,52.51340,exact,council_gis,10,False
@@ -4915,12 +4949,12 @@ Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 207,Shipdham,Old School,"Old School, Shipdham",IP25 7LA,0.89485,52.62935,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Beachamwell,Old Post Office,"Old Post Office, Beachamwell",PE37 8BD,0.58397,52.61806,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Gooderstone,Walnut Place,"Walnut Place, Gooderstone",PE33 9BZ,0.59936,52.58821,exact,council_gis,10,False
-Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Oxborough,St John'S Close,"St John'S Close, Oxborough",PE33 9PU,0.57192,52.58489,exact,council_gis,10,False
+Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Oxborough,St John's Close,"St John'S Close, Oxborough",PE33 9PU,0.57192,52.58489,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Boughton,Mill Road,"Mill Road, Boughton",PE33 9AJ,0.50526,52.58961,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Barton Bendish,Hatherley Gardens,"Hatherley Gardens, Barton Bendish",PE33 9DR,0.52872,52.62257,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Narborough,Old Vicarage Park,"Old Vicarage Park, Narborough",PE32 1TL,0.58191,52.68451,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Narborough,Westfields,"Westfields, Narborough",PE32 1SY,0.58584,52.68162,exact,council_gis,10,False
-Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Marham,Donato'S Pizza Hse - The Street,"Donato'S Pizza Hse - The Street, Marham",PE33 9JP,0.54363,52.66683,exact,council_gis,10,False
+Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Marham,Donato's Pizza Hse - The Street,"Donato'S Pizza Hse - The Street, Marham",PE33 9JP,0.54363,52.66683,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Marham,Villebois,"Villebois, Marham",PE33 9JD,0.52657,52.66084,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Marham,Village Hall,"Village Hall, Marham",PE33 9JA,0.52566,52.65872,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 208,Shouldham,Woodward Close,"Woodward Close, Shouldham",PE33 0DE,0.47830,52.65334,exact,council_gis,10,False
@@ -5001,7 +5035,7 @@ Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 406,Stoke Ferry,Stokes Stores - Oxborough Road,"Stokes Stores - Oxborough Road, Stoke Ferry",PE33 9SY,0.51853,52.57109,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 406,Methwold,Lancaster Close,"Lancaster Close, Methwold",IP26 4NZ,0.55630,52.52212,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 406,Methwold,Eldens Lane,"Eldens Lane, Methwold",IP26 4PS,0.54495,52.52168,exact,council_gis,10,False
-Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 406,Methwold,St George'S Hall Car Park,"St George'S Hall Car Park, Methwold",IP26 4NT,0.55296,52.52304,exact,council_gis,10,False
+Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 406,Methwold,St George's Hall Car Park,"St George'S Hall Car Park, Methwold",IP26 4NT,0.55296,52.52304,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 406,Northwold,Little London,"Little London, Northwold",IP26 5NQ,0.59762,52.53870,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 406,Northwold,Council Houses,"Council Houses, Northwold",IP26 5LN,0.57994,52.54162,exact,council_gis,10,False
 Norfolk,E10000020,East Dereham Mobile Library,East Dereham Mobile Library Route 406,Cranwich,Lay-By,"Lay-By, Cranwich",IP26 5JN,0.61755,52.52442,exact,council_gis,10,False
@@ -5541,6 +5575,7 @@ Nottinghamshire,E10000024,East Mobile,East Mobile Route 6,Lambley,Chedington Ave
 Nottinghamshire,E10000024,East Mobile,East Mobile Route 6,Lambley,Grange Close,"Grange Close, Lambley, Nottinghamshire",NG4 4QJ,-1.05751,53.00130,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,East Mobile,East Mobile Route 6,Lambley,Lambley Day Nursery,"Lambley Day Nursery, Lambley, Nottinghamshire",NG4 4QB,-1.06211,53.00328,landmark,osm_poi,35,False
 Nottinghamshire,E10000024,East Mobile,East South Mobile Route 1,Winkburn,Post Box,"Post Box, Winkburn, Nottinghamshire",NG22 8PQ,-0.94027,53.11855,community,settlement_centroid,1000,False
+Nottinghamshire,E10000024,East Mobile,East South Mobile Route 1,Caunton,BT Exchange,"BT Exchange, Caunton, Nottinghamshire",NG23 6AF,-0.88613,53.13265,postcode,postcode_centroid,200,False
 Nottinghamshire,E10000024,East Mobile,East South Mobile Route 1,Caunton,Dean Close,"Dean Close, Caunton, Nottinghamshire",NG23 6AE,-0.88653,53.13111,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,East Mobile,East South Mobile Route 1,Bathley,Hop Yard Lane,"Hop Yard Lane, Bathley, Nottinghamshire",NG23 6DB,-0.83747,53.12244,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,East Mobile,East South Mobile Route 1,Bathley,War Memorial,"War Memorial, Bathley, Nottinghamshire",NG23 6DB,-0.83747,53.12244,community,settlement_centroid,1000,False
@@ -5650,15 +5685,6 @@ Nottinghamshire,E10000024,East Mobile,East South Mobile Route 9,South Scarle,Chu
 Nottinghamshire,E10000024,East Mobile,East South Mobile Route 9,Brough,Collingham Lane,"Collingham Lane, Brough, Nottinghamshire",NG23 7DX,-0.74930,53.14502,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,East Mobile,East South Mobile Route 9,Newark,Stephen Rd,"Stephen Rd, Newark, Nottinghamshire",NG24 2BG,-0.79619,53.09409,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,East Mobile,East South Mobile Route 9,Newark,Winthorpe Road,"Winthorpe Road, Newark, Nottinghamshire",NG24 2BL,-0.79590,53.09093,street,osm_street_approx,300,False
-Nottinghamshire,E10000024,East Mobile,North Mobile Route 2,East Markham,High Street – Judes Park,"High Street – Judes Park, East Markham, Nottinghamshire",NG22 0FH,-0.89381,53.25191,community,settlement_centroid,1000,False
-Nottinghamshire,E10000024,East Mobile,North Mobile Route 2,East Markham,High Street – Old Hall Lane,"High Street – Old Hall Lane, East Markham, Nottinghamshire",NG22 0FH,-0.89381,53.25191,community,settlement_centroid,1000,False
-Nottinghamshire,E10000024,East Mobile,North Mobile Route 2,East Markham,Queens Hotel,"Queens Hotel, East Markham, Nottinghamshire",NG22 0RE,-0.89018,53.25076,landmark,osm_poi,35,False
-Nottinghamshire,E10000024,East Mobile,North Mobile Route 2,East Markham,Mark Lane,"Mark Lane, East Markham, Nottinghamshire",NG22 0QU,-0.89678,53.24665,street,osm_street_approx,300,False
-Nottinghamshire,E10000024,East Mobile,North Mobile Route 2,Elkesley,Headland Avenue,"Headland Avenue, Elkesley, Nottinghamshire",DN22 8AH,-0.97658,53.27249,street,osm_street_approx,300,False
-Nottinghamshire,E10000024,East Mobile,North Mobile Route 2,Elkesley,School,"School, Elkesley, Nottinghamshire",,-0.95452,53.26621,landmark,osm_poi,35,False
-Nottinghamshire,E10000024,East Mobile,North Mobile Route 2,Elkesley,Holly Bush Close,"Holly Bush Close, Elkesley, Nottinghamshire",DN22 8AU,-0.97141,53.27331,street,osm_street_approx,300,False
-Nottinghamshire,E10000024,East Mobile,North Mobile Route 2,Bothamsall,Church/Hillside View,"Church/Hillside View, Bothamsall, Nottinghamshire",DN22 8DT,-0.98981,53.25327,community,settlement_centroid,1000,False
-Nottinghamshire,E10000024,East Mobile,North Mobile Route 2,Perlethorpe,Cottages,"Cottages, Perlethorpe, Nottinghamshire",NG21 0PD,-1.09936,53.08829,postcode,postcode_centroid,497,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 1,Barnby Moor,The Coppice,"The Coppice, Barnby Moor, Nottinghamshire",DN22 8QY,-0.99916,53.35101,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 1,Sutton cum Lound,46 Station Road,"46 Station Road, Sutton cum Lound, Nottinghamshire",DN22 8PT,-0.97966,53.35545,community,shared_fallback_point,10000,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 1,Sutton cum Lound,22 Station Road,"22 Station Road, Sutton cum Lound, Nottinghamshire",DN22 8PT,-0.97966,53.35545,community,shared_fallback_point,10000,False
@@ -5731,6 +5757,15 @@ Nottinghamshire,E10000024,North Mobile,North Mobile Route 16,Ranskill,Station Ro
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 16,Ranskill,Station Avenue no.57,"Station Avenue no.57, Ranskill, Nottinghamshire",DN22 8LG,-1.01077,53.38477,landmark,osm_poi,35,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 16,Torworth,Great North Road / Holds Lane,"Great North Road / Holds Lane, Torworth, Nottinghamshire",DN22 8NU,-1.01258,53.37226,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 16,Torworth,Underwood Avenue,"Underwood Avenue, Torworth, Nottinghamshire",DN22 8NS,-1.01274,53.37593,street,osm_street_approx,300,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 2,East Markham,High Street – Judes Park,"High Street – Judes Park, East Markham, Nottinghamshire",NG22 0FH,-0.89381,53.25191,community,settlement_centroid,1000,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 2,East Markham,High Street – Old Hall Lane,"High Street – Old Hall Lane, East Markham, Nottinghamshire",NG22 0FH,-0.89381,53.25191,community,settlement_centroid,1000,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 2,East Markham,Queens Hotel,"Queens Hotel, East Markham, Nottinghamshire",NG22 0RE,-0.89018,53.25076,landmark,osm_poi,35,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 2,East Markham,Mark Lane,"Mark Lane, East Markham, Nottinghamshire",NG22 0QU,-0.89678,53.24665,street,osm_street_approx,300,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 2,Elkesley,Headland Avenue,"Headland Avenue, Elkesley, Nottinghamshire",DN22 8AH,-0.97658,53.27249,street,osm_street_approx,300,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 2,Elkesley,School,"School, Elkesley, Nottinghamshire",,-0.95452,53.26621,landmark,osm_poi,35,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 2,Elkesley,Holly Bush Close,"Holly Bush Close, Elkesley, Nottinghamshire",DN22 8AU,-0.97141,53.27331,street,osm_street_approx,300,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 2,Bothamsall,Church/Hillside View,"Church/Hillside View, Bothamsall, Nottinghamshire",DN22 8DT,-0.98981,53.25327,community,settlement_centroid,1000,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 2,Perlethorpe,Cottages,"Cottages, Perlethorpe, Nottinghamshire",NG21 0PD,-1.09936,53.08829,postcode,postcode_centroid,497,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 3,Retford,Allison Avenue/Grove Road,"Allison Avenue/Grove Road, Retford, Nottinghamshire",DN22 7JL,-0.92768,53.30475,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 3,Rampton,Treswell Road,"Treswell Road, Rampton, Nottinghamshire",DN22 0GG,-0.80717,53.29851,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 3,Stokeham,Manor Farm,"Manor Farm, Stokeham, Nottinghamshire",DN22 0JZ,-0.82609,53.28269,street,osm_street_approx,300,False
@@ -5779,6 +5814,15 @@ Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Shireoaks,82 Shireoa
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Shireoaks,Village Hall,"Village Hall, Shireoaks, Nottinghamshire",,-1.17018,53.32207,landmark,osm_poi,35,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Shireoaks,Cornwall Road / York Place,"Cornwall Road / York Place, Shireoaks, Nottinghamshire",S81 8PS,-1.16584,53.32584,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Shireoaks,Woodside Road / Elmtree Close,"Woodside Road / Elmtree Close, Shireoaks, Nottinghamshire",S81 8PS,-1.16584,53.32584,community,settlement_centroid,1000,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 9,Rufford,"Rufford Lane, Brickyard Cottage","Rufford Lane, Brickyard Cottage, Rufford, Nottinghamshire",NG22 0EQ,-1.00777,53.18794,postcode,postcode_centroid,200,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 9,Wellow,"Maypole Road, Bus Stop","Maypole Road, Bus Stop, Wellow, Nottinghamshire",NG22 0EF,-0.99752,53.18431,postcode,postcode_centroid,200,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 9,Whinney Lane,Dukeries College,"Dukeries College, Whinney Lane, Nottinghamshire",NG22 9JD,-0.99716,53.20829,postcode,postcode_centroid,200,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 9,Walesby,Red Lion,"Red Lion, Walesby, Nottinghamshire",NG22 9NU,-0.97716,53.22885,postcode,postcode_centroid,200,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 9,Walesby,19 New Hill,"19 New Hill, Walesby, Nottinghamshire",NG22 9PB,-0.98074,53.23034,postcode,postcode_centroid,200,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 9,Bevercotes,Lound Hall Estate,"Lound Hall Estate, Bevercotes, Nottinghamshire",NG22 0PS,-0.95470,53.24590,postcode,postcode_centroid,200,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 9,Milton,The Barn,"The Barn, Milton, Nottinghamshire",NG22 0PP,-0.93283,53.25114,postcode,postcode_centroid,200,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 9,Tuxford,Landa Grove / Welbeck Place,"Landa Grove / Welbeck Place, Tuxford, Nottinghamshire",NG22 0JG,-0.88642,53.23295,postcode,postcode_centroid,200,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 9,Egmanton,Kirton Road Layby,"Kirton Road Layby, Egmanton, Nottinghamshire",NG22 0HF,-0.90479,53.21171,postcode,postcode_centroid,200,False
 Nottinghamshire,E10000024,West Mobile,Gotham,Gotham,"Opposite the Sun Inn, The Square","The Square, Gotham, Nottinghamshire, NG11 0HX",NG11 0HX,-1.20460,52.86606,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,Tuxford,Tuxford,"Sun Inn car park, 1 Newcastle Street","1 Newcastle Street, Tuxford, Newark, NG22 0LN",NG22 0LN,-0.89943,53.22883,postcode,postcode_centroid,44,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 1,Pleasley,"Clarence Street, New England Way","Clarence Street, New England Way, Pleasley, Nottinghamshire",NG19 7PB,-1.24748,53.17304,community,settlement_centroid,1000,False
@@ -5841,7 +5885,6 @@ Nottinghamshire,E10000024,West Mobile,West Mobile Route 2,Attenborough,"Haddon C
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 2,Chilwell,The Crescent,"The Crescent, Chilwell, Nottinghamshire",NG9 5JX,-1.23786,52.91268,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 2,Beeston,Abel Collins Home,"Abel Collins Home, Beeston, Nottinghamshire",NG9 2NJ,-1.21591,52.92738,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 2,Beeston,"Central Avenue, Bexhill Court","Central Avenue, Bexhill Court, Beeston, Nottinghamshire",NG9 2NJ,-1.21591,52.92738,community,settlement_centroid,1000,False
-Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Annesley,"Acacia Centre, Acacia Ave","Acacia Centre, Acacia Ave, Annesley, Nottinghamshire",NG17 9BH,-1.25023,53.07908,landmark,osm_poi,35,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,New Nuthall,Ayscough Avenue,"Ayscough Avenue, New Nuthall, Nottinghamshire",NG16 1BY,-1.23961,52.99083,exact,manual_verified,5,True
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Nuthall,Temple Drive – Drummond Drive end opp No. 8,"Temple Drive – Drummond Drive end opp No. 8, Nuthall, Nottinghamshire",NG16 1BU,-1.23353,52.99523,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Nuthall,"Gloucester Avenue, No. 14","Gloucester Avenue, No. 14, Nuthall, Nottinghamshire",NG16 1AL,-1.21334,52.98611,street,osm_street_approx,300,False
@@ -5850,6 +5893,7 @@ Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Nuthall,"Carter’s Wo
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Nuthall,"Horsendale Avenue, No. 69","Horsendale Avenue, No. 69, Nuthall, Nottinghamshire",NG16 1AN,-1.21774,52.98687,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Watnall,"Chaworth Avenue, No. 10","Chaworth Avenue, No. 10, Watnall, Nottinghamshire",NG16 1JB,-1.25605,53.01076,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Watnall,"Rolleston Crescent, No. 12","Rolleston Crescent, No. 12, Watnall, Nottinghamshire",NG16 1JU,-1.25692,53.00903,street,osm_street_approx,300,False
+Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Annesley,"Acacia Centre, Acacia Ave","Acacia Centre, Acacia Ave, Annesley, Nottinghamshire",NG17 9BH,-1.25023,53.07908,landmark,osm_poi,35,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Kirkby,Forest Cottage,"Forest Cottage, Kirkby, Nottinghamshire",,-1.24485,53.09994,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Bestwood,Killarney Park(Sandy Oaks Village),"Killarney Park(Sandy Oaks Village), Bestwood, Nottinghamshire",NG6 8ZG,-1.17852,53.02309,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Ravenshead,Longdale Nursery,"Longdale Nursery, Ravenshead, Nottinghamshire",NG15 9AH,-1.15286,53.07444,landmark,osm_poi,35,False
@@ -5879,7 +5923,7 @@ Nottinghamshire,E10000024,West Mobile,West Mobile Route 6,Newstead,The Newstead 
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 6,Annesley,Brooklyn Day Nursery,"Brooklyn Day Nursery, Annesley, Nottinghamshire",NG15 0AQ,-1.24090,53.07570,landmark,osm_poi,35,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 6,Annesley,"Derby Road, Nr. Bright Sparks Nursery","Derby Road, Nr. Bright Sparks Nursery, Annesley, Nottinghamshire",NG15 0AA,-1.23378,53.07565,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 6,Mansfield,Oakham Close (next to Smarties Day Nursery),"Oakham Close (next to Smarties Day Nursery), Mansfield, Nottinghamshire",NG18 1JB,-1.19635,53.14464,community,shared_fallback_point,2000,False
-Nottinghamshire,E10000024,West Mobile,West Mobile Route 6,Harlow Wood,"Bloor Homes – Pines Way, No.3","Bloor Homes – Pines Way, No.3, Harlow Wood, Nottinghamshire",NG18 4UX,-1.17990,53.10947,community,settlement_centroid,1000,False
+Nottinghamshire,E10000024,West Mobile,West Mobile Route 6,Harlow Wood,"Bloor Homes – Pines Way, No.7","Bloor Homes – Pines Way, No.7, Harlow Wood, Nottinghamshire",NG18 4UX,-1.17990,53.10947,postcode,postcode_centroid,200,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Bagthorpe,School Road,"School Road, Bagthorpe, Nottinghamshire",NG16 6AU,-1.29593,53.07567,landmark,osm_poi,35,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Westwood,"Barrows Hill Lane, No. 67","Barrows Hill Lane, No. 67, Westwood, Nottinghamshire",NG16 5HJ,-1.32094,53.06514,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Westwood,Main Road Near No 207,"Main Road Near No 207, Westwood, Nottinghamshire",NG16 5JR,-1.32512,53.06029,community,settlement_centroid,1000,False
@@ -6563,6 +6607,7 @@ Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Brompton Regis,Geor
 Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Brompton Regis,Combeshead,"Combeshead, Brompton Regis, Somerset, TA22 9LE",TA22 9LE,-3.51497,51.08688,postcode,postcode_centroid,468,False
 Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Bridgetown (Exe Valley),Week Lane,"Week Lane, Bridgetown (Exe Valley), Somerset, TA22 9JN",TA22 9JN,-3.54004,51.08737,postcode,postcode_centroid,117,False
 Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Winsford,Winsford Centre,"Winsford Centre, Winsford, Somerset, TA24 7JQ",TA24 7JQ,-3.56524,51.10372,postcode,postcode_centroid,99,False
+Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Withypool,Hawthorn Bungalows,"Hawthorn Bungalows, Withypool, Somerset, TA24 7QY",TA24 7QY,,,unlocated,none,0,False
 Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Exford,Centre,"Centre, Exford, Somerset, TA24 7PU",TA24 7PU,-3.64087,51.13265,postcode,postcode_centroid,54,False
 Somerset,E06000066,Somerset Mobile Library,Route B - Wednesday,Templecombe,Sticky Fingers Playgroup,"Sticky Fingers Playgroup, Templecombe, Somerset, BA8 0HP",BA8 0HP,-2.41608,51.00247,postcode,postcode_centroid,46,False
 Somerset,E06000066,Somerset Mobile Library,Route B - Wednesday,Horsington,The Half Moon Inn,"The Half Moon Inn, Horsington, Somerset, BA8 0EF",BA8 0EF,-2.42681,51.01291,postcode,postcode_centroid,63,False
@@ -6619,6 +6664,7 @@ Somerset,E06000066,Somerset Mobile Library,Route H - Friday,Bagley,Snake Lane,"S
 Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Greenham,Greenham Bridge,"Greenham Bridge, Greenham, Somerset, TA21 0JN",TA21 0JN,-3.31267,50.97336,postcode,postcode_centroid,171,False
 Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Lydeard St Lawrence,Old Post Office,"Old Post Office, Lydeard St Lawrence, Somerset, TA4 3SB",TA4 3SB,-3.24606,51.08428,postcode,postcode_centroid,39,False
 Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Cotford St Luke,Graham Way,"Graham Way, Cotford St Luke, Somerset, TA4 1GQ",TA4 1GQ,-3.18693,51.03788,postcode,postcode_centroid,25,False
+Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Cotford St Luke,Fledglings,"Fledglings, Cotford St Luke, Somerset",,,,unlocated,none,0,False
 Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Hillfarance,Hillfarance Church,"Hillfarance Church, Hillfarance, Somerset, TA4 1AW",TA4 1AW,-3.18975,51.01550,postcode,postcode_centroid,289,False
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Benter,Fire Engine,"Fire Engine, Benter, Somerset, BA3 5BJ",BA3 5BJ,-2.51100,51.24250,postcode,postcode_centroid,207,False
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Stratton-on-the-Fosse,Red House Farm,"Red House Farm, Stratton-on-the-Fosse, Somerset, BA3 4QE",BA3 4QE,-2.46887,51.27017,postcode,postcode_centroid,319,False
@@ -6626,6 +6672,7 @@ Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Coleford,British 
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Stoke St Michael,St Michael’s Close,"St Michael’s Close, Stoke St Michael, Somerset, BA3 5LG",BA3 5LG,-2.48323,51.22242,postcode,postcode_centroid,43,False
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Leigh upon Mendip,Vicky’s Place,"Vicky’s Place, Leigh upon Mendip, Somerset, BA3 5QQ",BA3 5QQ,-2.44352,51.22347,postcode,postcode_centroid,58,False
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Chantry,Bullen Mead,"Bullen Mead, Chantry, Somerset, BA11 3LG",BA11 3LG,-2.40820,51.21985,postcode,postcode_centroid,91,False
+Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Wanstrow,Village Hall,"Village Hall, Wanstrow, Somerset",,,,unlocated,none,0,False
 Somerset,E06000066,Somerset Mobile Library,Route K - Thursday,Prestleigh,Next Steps Children’s Centre,"Next Steps Children’s Centre, Prestleigh, Somerset, BA4 6QL",BA4 6QL,-2.52350,51.15580,postcode,postcode_centroid,137,False
 Somerset,E06000066,Somerset Mobile Library,Route K - Thursday,North Wootton,Church Hall,"Church Hall, North Wootton, Somerset, BA4 4HA",BA4 4HA,-2.62601,51.17382,postcode,postcode_centroid,57,False
 Somerset,E06000066,Somerset Mobile Library,Route K - Thursday,Doulting,Doulting School Car Park,"Doulting School Car Park, Doulting, Somerset, BA4 4PL",BA4 4PL,-2.50548,51.18846,postcode,postcode_centroid,42,False
@@ -6646,6 +6693,7 @@ Somerset,E06000066,Somerset Mobile Library,Route M - Tuesday,Edington,Lower Holy
 Somerset,E06000066,Somerset Mobile Library,Route M - Tuesday,Chilton Polden,Old Vicarage Close,"Old Vicarage Close, Chilton Polden, Somerset, TA7 9DY",TA7 9DY,-2.89382,51.15438,postcode,postcode_centroid,49,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Monkton Heathfield,Village Hall,"Village Hall, Monkton Heathfield, Somerset, TA2 8QZ",TA2 8QZ,-3.05465,51.05249,postcode,postcode_centroid,166,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Kingston St Mary,Leach’s Field,"Leach’s Field, Kingston St Mary, Somerset, TA2 8JL",TA2 8JL,-3.11546,51.06027,postcode,postcode_centroid,51,False
+Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Kingston St Mary,Little Wildings Nursery,"Little Wildings Nursery, Kingston St Mary, Somerset",,,,unlocated,none,0,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Spaxton,Village Hall,"Village Hall, Spaxton, Somerset, TA5 1BS",TA5 1BS,-3.10667,51.12561,postcode,postcode_centroid,81,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Goathurst,Entrance to Halswell House,"Entrance to Halswell House, Goathurst, Somerset, TA5 2DE",TA5 2DE,-3.06306,51.10437,postcode,postcode_centroid,110,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Durston,Durston Village Hall,"Durston Village Hall, Durston, Somerset, TA3 5AG",TA3 5AG,-3.01543,51.04763,postcode,postcode_centroid,149,False
@@ -6653,6 +6701,7 @@ Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Durston,"Outwood 
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,North Curry,Queens Square,"Queens Square, North Curry, Somerset, TA3 6JS",TA3 6JS,-2.97271,51.02334,postcode,postcode_centroid,27,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Stoke St Gregory,Church,"Church, Stoke St Gregory, Somerset, TA3 6EG",TA3 6EG,-2.93336,51.03925,postcode,postcode_centroid,95,False
 Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Creech St Michael,Village Hall,"Village Hall, Creech St Michael, Somerset, TA3 5QQ",TA3 5QQ,-3.03889,51.02544,postcode,postcode_centroid,34,False
+Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Creech St Michael,Karebears Nursery,"Karebears Nursery, Creech St Michael, Somerset",,,,unlocated,none,0,False
 Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Hatch Beauchamp,Village Hall,"Village Hall, Hatch Beauchamp, Somerset, TA3 6SQ",TA3 6SQ,-2.99260,50.97886,postcode,postcode_centroid,46,False
 Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Broadway,Bus Stop,"Bus Stop, Broadway, Somerset, TA19 9RG",TA19 9RG,-2.96554,50.93447,postcode,postcode_centroid,35,False
 Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Ilton,Merrifields,"Merrifields, Ilton, Somerset, TA19 9HA",TA19 9HA,-2.93122,50.95088,postcode,postcode_centroid,81,False
