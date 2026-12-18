@@ -18,6 +18,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 from _common import sanitize_row
+from location_overrides import load_overrides, require_applied
 
 csv.field_size_limit(10_000_000)
 
@@ -115,15 +116,26 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
     if not (row.get("geox") or row.get("GeoX") or "").strip() or not (row.get("geoy") or row.get("GeoY") or "").strip():
         return "unlocated", "none", 0, False
 
-    if full_k in manual_pins and isinstance(manual_pins[full_k], dict):
-        pin = manual_pins[full_k]
-        pin_acc = pin.get("accuracy", "exact")
-        if pin_acc in ("inaccurate", "approximate", "street", "community"):
-            tier = "street" if pin_acc in ("inaccurate", "approximate", "street") else "community"
-            return tier, pin.get("source", "street_approximate"), int(pin.get("estimated_radius_m", 400)), False
+    def matches_coordinates(entry):
+        if not isinstance(entry, dict):
+            return False
+        try:
+            return all(round(float(row.get(field) or row.get(legacy)), 5) ==
+                       round(float(entry[field]), 5)
+                       for field, legacy in (("geox", "GeoX"), ("geoy", "GeoY")))
+        except (KeyError, TypeError, ValueError):
+            return False
+
+    pin = manual_pins.get(full_k)
+    pin_conflict = isinstance(pin, dict) and not matches_coordinates(pin)
+    if matches_coordinates(pin):
         return "exact", "manual_verified", 5, True
 
-    # Exact only when this stop's coordinates appear in the council's archived map data
+    ref_entry = ref_stops.get(full_k) if ref_stops else None
+    if (matches_coordinates(ref_entry) and ref_entry.get("source") == "council_gis"
+            and ref_entry.get("source_url")):
+        return "exact", "council_gis", 10, False
+
     if gis_verified and evidence_key(row) in gis_verified:
         return "exact", "council_gis", 10, False
 
@@ -167,16 +179,20 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
             return "community", "settlement_centroid", max(1000, round(postcode_mismatch_m)), False
         return "postcode", "postcode_centroid", 200, False
 
-    ref_entry = ref_stops.get(full_k) if ref_stops else None
-    ref_src = ref_entry.get("source", "") if isinstance(ref_entry, dict) else ""
+    ref_src = ref_entry.get("source", "") if matches_coordinates(ref_entry) else ""
 
     if ref_src in ("osm_search", "nominatim"):
+        if ref_entry.get("accuracy") == "street":
+            return "street", "osm_street_approx", 300, False
         if is_poi:
             return "landmark", "osm_poi", 35, False
         return "street", "osm_street_approx", 300, False
 
     if ref_src == "place_api":
         return "community", "settlement_centroid", 1000, False
+
+    if ref_src == "osm_settlement":
+        return "community", "osm_settlement", 1000, False
 
     if ref_src == "postcode_api":
         return postcode_result()
@@ -187,6 +203,19 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
         if pc:
             return postcode_result()
         return "community", "settlement_centroid", 1000, False
+
+    if pin_conflict or (isinstance(ref_entry, dict) and not matches_coordinates(ref_entry)):
+        distances = []
+        for entry in (pin, ref_entry):
+            if isinstance(entry, dict) and not matches_coordinates(entry):
+                try:
+                    distances.append(haversine_m(
+                        float(row.get("geox") or row.get("GeoX")),
+                        float(row.get("geoy") or row.get("GeoY")),
+                        float(entry["geox"]), float(entry["geoy"])))
+                except (KeyError, TypeError, ValueError):
+                    pass
+        return "community", "unverified_coordinates", max(1000, round(max(distances, default=0))), False
 
     if pc:
         return postcode_result()
@@ -226,7 +255,8 @@ def combine_datasets():
 
     print(f"Combining {len(csv_files)} local authority datasets...")
 
-    manual_pins = load_json_dict(MANUAL_PINS_FILE)
+    manual_pins = load_overrides(MANUAL_PINS_FILE)
+    unmatched_overrides = set(manual_pins)
     ref_stops = load_json_dict(STOPS_REF_FILE)
     postcode_radii = load_json_dict(POSTCODE_RADII_FILE)
     pc_centroids = load_json_dict(POSTCODE_CENTROIDS_FILE)
@@ -255,6 +285,11 @@ def combine_datasets():
 
             for row in reader:
                 row = sanitize_row(row)
+                require_applied(row, manual_pins)
+                unmatched_overrides.discard("::".join(normalise_key(row.get(field) or row.get(legacy, ""))
+                                                       for field, legacy in (("local_authority", "Local authority"),
+                                                                             ("community", "Community"),
+                                                                             ("stop", "Stop"))))
                 all_rows.append(row)
 
                 tier, source, radius_m, verified = determine_accuracy(row, manual_pins, ref_stops, gis_verified, shared_points, pc_centroids)
@@ -320,6 +355,9 @@ def combine_datasets():
                         non_geocoded_count += 1
                 except ValueError:
                     non_geocoded_count += 1
+
+    if unmatched_overrides:
+        raise ValueError(f"Reviewed overrides have no matching stop: {', '.join(sorted(unmatched_overrides))}")
 
     # 1. Write unified CSV
     with open(OUTPUT_CSV, mode='w', encoding='utf-8', newline='') as f:

@@ -1,0 +1,8 @@
+title: UK mobile libraries data
+description: Documentation and downloads for the UK mobile library dataset.
+url: https://data.mobilelibraries.org
+baseurl: ""
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+show_downloads: false

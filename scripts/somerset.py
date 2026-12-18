@@ -7,6 +7,7 @@ validates against Frictionless Schema, and updates services.csv.
 
 from _common import normalise_postcode
 import os
+import argparse
 import re
 import csv
 import json
@@ -15,7 +16,8 @@ import requests
 from pathlib import Path
 import pdfplumber
 from datetime import date, timedelta
-from itertools import takewhile
+from urllib.parse import urlsplit
+from bs4 import BeautifulSoup
 
 from _common import create_mobile_library_file, normalise_postcode, clean_time_24h
 from geocoder import Geocoder
@@ -34,15 +36,21 @@ HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
 
 def download_raw_pdf():
-    """Download the Somerset timetable PDF to RAW_DIR if not cached and return its path."""
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    """Verify that the current published timetable still matches the archived PDF."""
     filepath = RAW_DIR / 'mobile_library_routes_2026_2027.pdf'
-    if not filepath.exists():
-        print(f'Downloading Somerset timetable PDF...')
-        r = requests.get(PDF_URL, headers=HEADERS, timeout=25)
-        r.raise_for_status()
-        filepath.write_bytes(r.content)
-        print(f'Saved raw PDF to {filepath}')
+    page = requests.get(BASE_URL, headers=HEADERS, timeout=25)
+    page.raise_for_status()
+    links = [a.get('href', '') for a in BeautifulSoup(page.content, 'html.parser').select('a[href]')
+             if 'mobile library routes' in a.get_text(' ', strip=True).lower()]
+    expected = urlsplit(PDF_URL)
+    matches = [link for link in links if (urlsplit(link).netloc, urlsplit(link).path)
+               == (expected.netloc, expected.path)]
+    if len(links) != 1 or len(matches) != 1:
+        raise ValueError('Somerset timetable link changed; review and archive the new source before ingesting')
+    response = requests.get(matches[0], headers=HEADERS, timeout=25)
+    response.raise_for_status()
+    if not filepath.exists() or response.content != filepath.read_bytes():
+        raise ValueError('Somerset timetable PDF changed or archive is missing; review and archive it before ingesting')
     return filepath
 
 
@@ -80,19 +88,25 @@ def parse_visit_dates(page, day):
     return dates
 
 
-def visit_cycle(dates):
-    """Start, end and exceptions of the 4-weekly cycle that begins at the first listed date.
+def visit_cycle(dates, as_of=None):
+    """Select the current or next published four-week cycle, including missed visits."""
+    if not dates or sorted(set(dates)) != dates:
+        raise ValueError('Visit dates must be nonempty, unique and in order')
+    as_of = as_of or date.today()
+    cycles = [[dates[0]]]
+    for visit in dates[1:]:
+        if (visit - cycles[-1][0]).days % 28:
+            cycles.append([])
+        cycles[-1].append(visit)
+    cycle = next((visits for visits in cycles if visits[-1] >= as_of), None)
+    if cycle is None:
+        raise ValueError(f'No Somerset visit dates remain on or after {as_of}')
+    slots = [cycle[0] + timedelta(days=28 * k)
+             for k in range((cycle[-1] - cycle[0]).days // 28 + 1)]
+    return cycle[0], cycle[-1], [d for d in slots if d not in cycle]
 
-    Unlisted slots on that rhythm (Easter, October) become exceptions. The council moves the
-    rhythm two weeks over Christmas, which one start date and frequency can't express, so the
-    cycle ends at the last date before that shift and the later dates are returned separately.
-    """
-    cycle = list(takewhile(lambda d: (d - dates[0]).days % 28 == 0, dates))
-    slots = [dates[0] + timedelta(weeks=4 * k) for k in range((cycle[-1] - dates[0]).days // 28 + 1)]
-    return cycle[0], cycle[-1], [d for d in slots if d not in cycle], dates[len(cycle):]
 
-
-def parse_somerset_pdf(filepath):
+def parse_somerset_pdf(filepath, as_of=None):
     """Parse timetable route pages from the Somerset PDF and return a list of raw stop dicts."""
     # Postcodes may have a stray space in the outward code ('TA 24 7QY'); time ranges use '.' or ':'
     postcode_re = re.compile(r'([A-Z]{1,2}\s?\d[A-Z\d]?\s*\d[A-Z]{2})\b')
@@ -112,7 +126,7 @@ def parse_somerset_pdf(filepath):
             if not m_route or not day:
                 raise ValueError(f'Cannot read route letter and day from {header!r}')
             route_name = f'Route {m_route.group(1)} - {day}'
-            start, end, exceptions, _later = visit_cycle(parse_visit_dates(page, day))
+            start, end, exceptions = visit_cycle(parse_visit_dates(page, day), as_of)
 
             current_comm = ''
             for line in lines[intro_end + 1:]:
@@ -146,6 +160,29 @@ def parse_somerset_pdf(filepath):
                     })
 
     return stops
+
+
+def refresh_archived_schedule(as_of=None):
+    """Refresh dates only from the archived PDF, retaining the existing stop locations."""
+    source = parse_somerset_pdf(RAW_DIR / 'mobile_library_routes_2026_2027.pdf', as_of)
+    fields = ('route', 'community', 'stop', 'day', 'arrival', 'departure')
+    lookup = {tuple(stop[field] for field in fields): stop for stop in source}
+    if len(lookup) != len(source):
+        raise ValueError('Duplicate Somerset stop identities in the archived PDF')
+    with DATA_FILE.open(encoding='utf-8', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    if len(rows) != len(source):
+        raise ValueError('Somerset stop count differs from the archived PDF; review before refreshing')
+    for row in rows:
+        key = tuple(row[field] for field in fields)
+        stop = lookup.pop(key, None)
+        if stop is None:
+            raise ValueError(f'Somerset stop differs from the archived PDF: {key}')
+        for field in ('start', 'end', 'exceptions'):
+            row[field] = stop[field]
+    if lookup:
+        raise ValueError('Some Somerset source stops were not matched')
+    create_mobile_library_file('somerset.csv', rows)
 
 
 def run():
@@ -221,4 +258,12 @@ def run():
 
 
 if __name__ == '__main__':
-    run()
+    parser = argparse.ArgumentParser(description='Refresh Somerset mobile library data.')
+    parser.add_argument('--refresh-archived-schedule', action='store_true',
+                        help='Update dates from the archived PDF without downloading or geocoding; verify the source separately')
+    args = parser.parse_args()
+    if args.refresh_archived_schedule:
+        print('Using the archived timetable without checking the current council source.')
+        refresh_archived_schedule()
+    else:
+        run()

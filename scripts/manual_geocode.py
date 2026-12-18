@@ -1,13 +1,12 @@
 """Manual Geocoding and Coordinate Verification Tool.
 
-Allows manual inspection, review, and pin-dropping (e.g. from Google Maps or Street View)
-for mobile library stops. Manually verified pins are saved to geocache/manual_pins.json,
-permanently protecting them from being overwritten by automated scrapers.
+Records explicitly reviewed, stop-specific coordinate overrides in geocache/manual_pins.json.
 
 Usage:
   python scripts/manual_geocode.py --export-queue
   python scripts/manual_geocode.py --import-queue data/geocoding_review_queue.csv
-  python scripts/manual_geocode.py --update --authority conwy --stop "Parish Hall Car Park" --lat 53.02340 --lon -3.56120 --notes "Checked on Street View"
+  python scripts/manual_geocode.py --update --authority conwy --community "Example" --stop "Village Hall" --lat 53.02340 --lon -3.56120 --reviewed-by "Reviewer" --notes "Checked against council stop map"
+  python scripts/manual_geocode.py --apply-overrides
   python scripts/manual_geocode.py --review [--limit 10]
 """
 
@@ -15,15 +14,21 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
+import os
 import re
 import sys
+import tempfile
 import urllib.parse
 from pathlib import Path
+from datetime import date
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _common import describe_frequency
+from combine import determine_accuracy
+from location_overrides import load_overrides, stop_key, validate_override
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -42,27 +47,32 @@ def normalise_key(text: str) -> str:
 
 def load_manual_pins() -> dict[str, Any]:
     """Load manually verified pins from geocache/manual_pins.json."""
-    if MANUAL_PINS_FILE.exists():
-        try:
-            return json.loads(MANUAL_PINS_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            pass
-    return {}
+    return load_overrides(MANUAL_PINS_FILE)
 
 
 def save_manual_pins(pins: dict[str, Any]) -> None:
     """Save manually verified pins to geocache/manual_pins.json."""
-    GEOCACHE_DIR.mkdir(parents=True, exist_ok=True)
-    MANUAL_PINS_FILE.write_text(json.dumps(pins, indent=2), encoding="utf-8")
+    atomic_write(MANUAL_PINS_FILE, json.dumps(pins, indent=2) + "\n")
+
+
+def atomic_write(path: Path, contents: str) -> None:
+    """Replace a file only after its complete replacement has been written."""
+    fd, temp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    try:
+        if path.exists():
+            os.fchmod(fd, path.stat().st_mode & 0o777)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
+            stream.write(contents)
+        Path(temp_name).replace(path)
+    finally:
+        if Path(temp_name).exists():
+            Path(temp_name).unlink()
 
 
 def load_bboxes() -> dict[str, Any]:
     """Load authority bounding boxes."""
     if BBOX_FILE.exists():
-        try:
-            return json.loads(BBOX_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+        return json.loads(BBOX_FILE.read_text(encoding="utf-8"))
     return {}
 
 
@@ -88,10 +98,8 @@ def is_in_bbox(lat: float, lon: float, bbox: dict[str, float] | None) -> bool:
             bbox.get("min_lon", -180) <= lon <= bbox.get("max_lon", 180))
 
 
-def apply_manual_pin(authority: str, community: str, stop: str, lat: float, lon: float,
-                     postcode: str = "", notes: str = "", source: str = "manual_street_view") -> dict[str, Any]:
-    """Record a manual pin, protect it in manual_pins.json, and update the authority CSV."""
-    pins = load_manual_pins()
+def reviewed_entry(authority: str, community: str, stop: str, lat: float, lon: float,
+                   postcode: str = "", notes: str = "", reviewed_by: str = "") -> tuple[str, dict[str, Any]]:
     bboxes = load_bboxes()
     bbox = get_authority_bbox(authority, bboxes)
 
@@ -101,11 +109,7 @@ def apply_manual_pin(authority: str, community: str, stop: str, lat: float, lon:
     if bbox and not is_in_bbox(lat, lon, bbox):
         print(f"Warning: Coordinates ({lat}, {lon}) fall outside the bounding box for {authority}!")
 
-    auth_k = normalise_key(authority)
-    comm_k = normalise_key(community)
-    stop_k = normalise_key(stop)
-    full_k = f"{auth_k}::{comm_k}::{stop_k}"
-    short_k = f"{auth_k}::{stop_k}"
+    full_k = stop_key(authority, community, stop)
 
     entry = {
         "authority": authority,
@@ -114,112 +118,78 @@ def apply_manual_pin(authority: str, community: str, stop: str, lat: float, lon:
         "postcode": postcode,
         "geox": lon,
         "geoy": lat,
-        "source": source,
+        "source": "manual_override",
         "accuracy": "exact",
         "verified": True,
         "notes": notes,
-        "updated_at": "2026-11-22"
+        "reviewed_by": reviewed_by,
+        "reviewed_on": date.today().isoformat()
     }
+    validate_override(full_k, entry)
+    return full_k, entry
 
+
+def apply_manual_pin(authority: str, community: str, stop: str, lat: float, lon: float,
+                     postcode: str = "", notes: str = "", reviewed_by: str = "") -> dict[str, Any]:
+    """Record a reviewed override and update matching authority records."""
+    pins = load_manual_pins()
+    full_k, entry = reviewed_entry(authority, community, stop, lat, lon, postcode, notes, reviewed_by)
+    changes = prepare_authority_updates({full_k: entry})
     pins[full_k] = entry
-    if short_k not in pins:
-        pins[short_k] = entry
     save_manual_pins(pins)
-
-    # Also update stops_reference.json
-    if STOPS_REF_FILE.exists():
-        try:
-            ref = json.loads(STOPS_REF_FILE.read_text(encoding="utf-8"))
-            ref[full_k] = entry
-            ref[short_k] = entry
-            STOPS_REF_FILE.write_text(json.dumps(ref, indent=2), encoding="utf-8")
-        except Exception:
-            pass
-
-    # Update authority CSV
-    update_authority_csv(authority, stop, lat, lon, community)
-    print(f"✓ Successfully locked manual pin for [{authority}] {community} - {stop}: {lat}, {lon}")
+    write_authority_updates(changes)
+    print(f"✓ Saved reviewed override for [{authority}] {community} - {stop}: {lat}, {lon}")
     return entry
 
 
-def update_authority_csv(authority: str, stop: str, lat: float, lon: float, community: str = "") -> bool:
-    """Find and update the coordinates in data/<slug>.csv."""
-    # Try finding the authority file
-    slug = re.sub(r"[^a-z0-9]+", "_", authority.lower()).strip("_")
-    csv_file = DATA_DIR / f"{slug}.csv"
-    if not csv_file.exists():
-        matches = [f for f in DATA_DIR.glob("*.csv") if normalise_key(f.stem) in normalise_key(authority)]
-        if matches:
+def prepare_authority_updates(entries: dict[str, Any]) -> dict[Path, tuple[list[str], list[dict[str, str]]]]:
+    """Read and validate every affected file before writing any changes."""
+    changes = {}
+    for key, entry in entries.items():
+        validate_override(key, entry)
+        slug = re.sub(r"[^a-z0-9]+", "_", entry["authority"].lower()).strip("_")
+        csv_file = DATA_DIR / f"{slug}.csv"
+        if not csv_file.exists():
+            matches = [f for f in DATA_DIR.glob("*.csv")
+                       if normalise_key(f.stem) == normalise_key(entry["authority"])]
+            if len(matches) != 1:
+                raise ValueError(f"Cannot locate a unique CSV for {entry['authority']}")
             csv_file = matches[0]
-        else:
-            print(f"Notice: Could not locate CSV file for authority {authority}")
-            return False
+        if csv_file not in changes:
+            with csv_file.open(encoding="utf-8", newline="") as stream:
+                reader = csv.DictReader(stream)
+                if not reader.fieldnames:
+                    raise ValueError(f"Missing CSV header in {csv_file}")
+                changes[csv_file] = (reader.fieldnames, list(reader))
+        _, rows = changes[csv_file]
+        matches = [row for row in rows
+                   if "::".join(normalise_key(row.get(field) or row.get(legacy))
+                                for field, legacy in (("local_authority", "Local authority"),
+                                                      ("community", "Community"), ("stop", "Stop"))) == key]
+        if not matches:
+            raise ValueError(f"No stop found for {entry['authority']} / {entry['community']} / {entry['stop']}")
+        for row in matches:
+            row["geox" if "geox" in row else "GeoX"] = f"{float(entry['geox']):.5f}"
+            row["geoy" if "geoy" in row else "GeoY"] = f"{float(entry['geoy']):.5f}"
+            if entry.get("postcode"):
+                row["postcode" if "postcode" in row else "Postcode"] = entry["postcode"]
+    return changes
 
-    rows = []
-    fieldnames = []
-    matched_count = 0
-    with open(csv_file, mode="r", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        fieldnames = reader.fieldnames
-        for r in reader:
-            stop_match = normalise_key(r.get("stop") or r.get("Stop", "")) == normalise_key(stop)
-            comm_match = not community or normalise_key(r.get("community") or r.get("Community", "")) == normalise_key(community)
-            if stop_match and comm_match:
-                if "geox" in r:
-                    r["geox"] = f"{lon:.5f}"
-                    r["geoy"] = f"{lat:.5f}"
-                else:
-                    r["GeoX"] = f"{lon:.5f}"
-                    r["GeoY"] = f"{lat:.5f}"
-                matched_count += 1
-            rows.append(r)
 
-    if matched_count > 0:
-        with open(csv_file, mode="w", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames)
-            writer.writeheader()
-            writer.writerows(rows)
-        print(f"✓ Updated {matched_count} stop row(s) in {csv_file.name}")
-        return True
-    return False
+def write_authority_updates(changes: dict[Path, tuple[list[str], list[dict[str, str]]]]) -> None:
+    for path, (fieldnames, rows) in changes.items():
+        output = io.StringIO(newline="")
+        writer = csv.DictWriter(output, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+        atomic_write(path, output.getvalue())
+        print(f"Updated {path.name}")
 
 
 def determine_accuracy_tier(row: dict[str, str], manual_pins: dict[str, Any]) -> tuple[str, str, int, str]:
     """Determine accuracy tier, source, estimated error radius, and review priority."""
-    auth = row.get("local_authority") or row.get("Local authority", "")
-    comm = row.get("community") or row.get("Community", "")
-    stop = row.get("stop") or row.get("Stop", "")
-    pc = row.get("Postcode", "").strip().upper()
-
-    auth_k = normalise_key(auth)
-    comm_k = normalise_key(comm)
-    stop_k = normalise_key(stop)
-
-    full_k = f"{auth_k}::{comm_k}::{stop_k}"
-    short_k = f"{auth_k}::{stop_k}"
-
-    if full_k in manual_pins or short_k in manual_pins:
-        return "exact", "manual_verified", 5, "Low"
-
-    # Check authority GIS (Shropshire, Lancashire, Essex, etc.)
-    gis_authorities = {"shropshire", "lancashire", "essex", "norfolk", "bath_and_north_east_somerset"}
-    auth_slug = re.sub(r"[^a-z0-9]+", "_", auth.lower()).strip("_")
-    if auth_slug in gis_authorities:
-        return "exact", "council_gis", 10, "Low"
-
-    # Check if stop name clearly specifies a landmark
-    landmark_keywords = ["hall", "school", "pub", "inn", "church", "centre", "center", "car park", "surgery"]
-    has_landmark_name = any(kw in stop.lower() or kw in row.get("Address", "").lower() for kw in landmark_keywords)
-
-    if pc:
-        if has_landmark_name:
-            return "landmark", "named_facility", 25, "Medium"
-        return "postcode", "postcode_centroid", 100, "Medium"
-
-    if has_landmark_name:
-        return "landmark", "community_facility", 50, "High"
-
-    return "community", "settlement_centroid", 1000, "High"
+    tier, source, radius, _ = determine_accuracy(row, manual_pins)
+    return tier, source, radius, "High" if tier in ("community", "unlocated") else "Low"
 
 
 def export_review_queue(output_path: Path) -> None:
@@ -280,7 +250,7 @@ def export_review_queue(output_path: Path) -> None:
         plaus_notes = "; ".join(plaus_flagged.get(k4, [])[:2])
         if k4 in plaus_flagged and tier in ("postcode", "street", "community"):
             priority = "Critical"
-        elif tier == "community":
+        elif tier in ("community", "unlocated"):
             priority = "High"
         elif tier == "street" and not any(w in stop.lower() for w in short_street_words):
             priority = "Medium"
@@ -309,6 +279,9 @@ def export_review_queue(output_path: Path) -> None:
             "streetview_link": streetview_link,
             "new_latitude": "",
             "new_longitude": "",
+            "verified": "",
+            "reviewed_by": "",
+            "verification_notes": "",
             "notes": plaus_notes
         })
 
@@ -320,7 +293,7 @@ def export_review_queue(output_path: Path) -> None:
         "review_priority", "accuracy_tier", "estimated_radius_m", "local_authority",
         "community", "stop", "address", "postcode", "visit_frequency", "current_latitude", "current_longitude",
         "geocoding_source", "google_maps_search", "streetview_link",
-        "new_latitude", "new_longitude", "notes"
+        "new_latitude", "new_longitude", "verified", "reviewed_by", "verification_notes", "notes"
     ]
 
     with open(output_path, mode="w", encoding="utf-8", newline="") as f:
@@ -339,31 +312,39 @@ def export_review_queue(output_path: Path) -> None:
 def import_review_queue(queue_path: Path) -> None:
     """Import user-completed coordinates from a review spreadsheet and lock them as manual pins."""
     if not queue_path.exists():
-        print(f"Error: {queue_path} does not exist.")
-        return
+        raise FileNotFoundError(f"Review queue does not exist: {queue_path}")
 
     with open(queue_path, mode="r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
-    updated_count = 0
+    entries = {}
     for r in rows:
         new_lat = r.get("new_latitude", "").strip()
         new_lon = r.get("new_longitude", "").strip()
-        if new_lat and new_lon:
-            try:
-                lat = float(new_lat)
-                lon = float(new_lon)
-                auth = r.get("local_authority", "")
-                comm = r.get("community", "")
-                stop = r.get("stop", "")
-                pc = r.get("postcode", "")
-                notes = r.get("notes", "") or "Imported from review queue"
-                apply_manual_pin(auth, comm, stop, lat, lon, pc, notes=notes)
-                updated_count += 1
-            except ValueError:
-                print(f"Invalid coordinate: lat='{new_lat}', lon='{new_lon}' for stop {r.get('stop')}")
+        if new_lat or new_lon:
+            if not new_lat or not new_lon:
+                raise ValueError(f"Both coordinates are required for {r.get('stop')}")
+            lat, lon = float(new_lat), float(new_lon)
+            auth = r.get("local_authority", "")
+            comm = r.get("community", "")
+            stop = r.get("stop", "")
+            pc = r.get("postcode", "")
+            notes = r.get("verification_notes", "").strip()
+            reviewer = r.get("reviewed_by", "").strip()
+            if r.get("verified", "").strip().lower() != "yes":
+                raise ValueError(f"Review requires verified=yes for {stop}")
+            key, entry = reviewed_entry(auth, comm, stop, lat, lon, pc, notes, reviewer)
+            if key in entries and entries[key] != entry:
+                raise ValueError(f"Conflicting reviews for {auth} / {comm} / {stop}")
+            entries[key] = entry
 
-    print(f"✓ Successfully imported and locked {updated_count} manual pins.")
+    if entries:
+        pins = load_manual_pins()
+        changes = prepare_authority_updates(entries)
+        pins.update(entries)
+        save_manual_pins(pins)
+        write_authority_updates(changes)
+    print(f"Imported {len(entries)} reviewed overrides.")
 
 
 def interactive_review(limit: int = 10) -> None:
@@ -413,7 +394,10 @@ def interactive_review(limit: int = 10) -> None:
         if val:
             coords = re.findall(r"[-+]?\d*\.\d+|\d+", val)
             if len(coords) >= 2:
-                apply_manual_pin(auth, comm, stop, float(coords[0]), float(coords[1]), pc, notes="Terminal review")
+                reviewer = input("  Reviewed by: ").strip()
+                notes = input("  Verification evidence: ").strip()
+                apply_manual_pin(auth, comm, stop, float(coords[0]), float(coords[1]), pc,
+                                 notes=notes, reviewed_by=reviewer)
             else:
                 print("  Skipped (coordinates not recognized).")
         print()
@@ -432,7 +416,9 @@ def main() -> None:
     parser.add_argument("--lat", type=float, help="Latitude")
     parser.add_argument("--lon", type=float, help="Longitude")
     parser.add_argument("--postcode", type=str, default="", help="Postcode")
-    parser.add_argument("--notes", type=str, default="Manual verification", help="Verification notes")
+    parser.add_argument("--notes", type=str, default="", help="Verification evidence")
+    parser.add_argument("--reviewed-by", type=str, default="", help="Person or team who verified the location")
+    parser.add_argument("--apply-overrides", action="store_true", help="Reapply reviewed overrides after refreshing council data")
 
     args = parser.parse_args()
 
@@ -441,10 +427,12 @@ def main() -> None:
     elif args.import_queue:
         import_review_queue(Path(args.import_queue))
     elif args.update:
-        if not args.authority or not args.stop or args.lat is None or args.lon is None:
-            print("Error: --update requires --authority, --stop, --lat, and --lon")
-            return
-        apply_manual_pin(args.authority, args.community, args.stop, args.lat, args.lon, args.postcode, notes=args.notes)
+        if not all((args.authority, args.community, args.stop, args.reviewed_by, args.notes)) or args.lat is None or args.lon is None:
+            parser.error("--update requires --authority, --community, --stop, --lat, --lon, --reviewed-by and --notes")
+        apply_manual_pin(args.authority, args.community, args.stop, args.lat, args.lon, args.postcode,
+                         notes=args.notes, reviewed_by=args.reviewed_by)
+    elif args.apply_overrides:
+        write_authority_updates(prepare_authority_updates(load_manual_pins()))
     elif args.review:
         interactive_review(limit=args.limit)
     else:

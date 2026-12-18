@@ -1,3 +1,4 @@
 mobile,route,reason
+Mobile A,Route 8,At least one stop has no coordinates.
 Mobile B,Route 7,Stop times overlap; a single vehicle cannot be established.
 Mobile C,Route 3,Stop times overlap; a single vehicle cannot be established.

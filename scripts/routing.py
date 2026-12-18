@@ -28,6 +28,7 @@ import sys
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 from _common import sanitize_row
+from location_overrides import load_overrides, require_applied
 from audit_plausibility import travel_time_mismatch
 from start_dates import WEEKDAYS, start_issue
 
@@ -295,9 +296,11 @@ def generate_routes_for_authority(
             return False
 
     routes = collections.defaultdict(list)
+    overrides = load_overrides()
     with open(stop_file, mode="r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
+            require_applied(row, overrides)
             mobile = row.get("mobile_name") or row.get("Mobile name") or row.get("mobile") or row.get("Mobile") or ""
             route = row.get("Route") or row.get("route") or ""
             routes[(mobile, route)].append(row)

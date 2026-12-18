@@ -357,6 +357,24 @@ class GenerateRoutesTests(unittest.TestCase):
 
 
 class RouteTripValidationTests(unittest.TestCase):
+    def test_expiry_checks_all_stop_records_and_reports_both_categories(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            data_dir = Path(temp_dir)
+            authority = data_dir / "sample.csv"
+            authority.write_text(
+                "stop,end\nFirst,2027-02-01\nSecond,2026-12-10\n"
+                "Third,2026-12-18\nFourth,2026-12-28\nFifth,\n",
+                encoding="utf-8",
+            )
+            (data_dir / "uk_mobile_library_stops.csv").write_text(
+                "stop,end\nDuplicate,2026-12-10\n", encoding="utf-8"
+            )
+            expired, expiring = validate.timetable_expiry(
+                sorted(data_dir.glob("*.csv")), "2026-12-18", "2027-01-17"
+            )
+        self.assertEqual({"sample": ["2026-12-10"]}, expired)
+        self.assertEqual({"sample": ["2026-12-18", "2026-12-28"]}, expiring)
+
     def test_route_trip_relationships_match_stops(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             data_dir = Path(temp_dir)

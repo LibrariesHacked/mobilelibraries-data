@@ -7,7 +7,8 @@ Resolves coordinates, validates schema compliance, writes data/midlothian.csv,
 and updates services.csv and geocache.
 """
 
-from _common import clean_time, get_html, parse_time_range, reverse_geocode_postcode
+from _common import cached_reviewed_location, clean_time, get_html, parse_time_range, reverse_geocode_postcode
+from location_overrides import find_override, load_overrides
 import os
 import re
 import csv
@@ -176,6 +177,7 @@ def main():
     geo_cache = {}
     postcode_cache = {}
     stops_records = []
+    overrides = load_overrides()
 
     print(f"[{DATASET_SLUG}] Processing {len(MIDLOTHIAN_SCHEDULE)} schedule stops...")
 
@@ -183,16 +185,23 @@ def main():
         arrival, departure = parse_time_range(time_range)
         address = f"{stop_name}, {community}" if stop_name != community else community
 
-        # Find coordinates
+        reference = (find_override(overrides, AUTHORITY_NAME, community, stop_name)
+                     or cached_reviewed_location(geocache, AUTHORITY_NAME, community, stop_name))
+        if (reference and reference.get("source") == "council_gis"
+                and (reference.get("arrival"), reference.get("departure")) != (arrival, departure)):
+            reference = None
+
         lat, lng = None, None
         c_clean = re.sub(r"[^a-z0-9]", "", (community + " " + stop_name).lower())
 
-        # Check legacy coords
-        for lk, (ly, lx) in legacy_coords.items():
-            # Require words > 4 chars to avoid false positives on short tokens
-            if community.lower() in lk and any(w in lk for w in stop_name.lower().split() if len(w) > 4):
-                lat, lng = ly, lx
-                break
+        if reference:
+            lat, lng = reference["geoy"], reference["geox"]
+        else:
+            for lk, (ly, lx) in legacy_coords.items():
+                # Require words > 4 chars to avoid false positives on short tokens
+                if community.lower() in lk and any(w in lk for w in stop_name.lower().split() if len(w) > 4):
+                    lat, lng = ly, lx
+                    break
 
         # Check geocache
         if not lat:
@@ -213,7 +222,9 @@ def main():
 
         # Resolve postcode
         postcode = ""
-        if lat and lng:
+        if reference:
+            postcode = reference.get("postcode", "")
+        elif lat and lng:
             postcode = reverse_geocode_postcode(lat, lng, postcode_cache)
 
         route_name = f"{week_num} {day_name}"

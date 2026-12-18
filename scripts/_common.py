@@ -11,6 +11,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
+from location_overrides import find_override, load_overrides, override_row
 
 DATA_OUTPUT = Path(__file__).resolve().parent.parent / 'data'
 SCHEMA_PATH = Path(__file__).resolve().parent.parent / 'schemas' / 'mobile-library-stops.json'
@@ -87,6 +88,19 @@ def sanitize_row(row):
     return [sanitize_text(cell) for cell in row]
 
 
+def cached_reviewed_location(references, authority, community, stop):
+    """Return a stop-specific reference with a documented source when one exists."""
+    key = '::'.join(re.sub(r'[^a-z0-9]', '', text.lower())
+                    for text in (authority, community, stop))
+    entry = references.get(key)
+    if (isinstance(entry, dict)
+            and entry.get('source') in ('osm_search', 'osm_settlement', 'council_gis')
+            and entry.get('source_url')
+            and entry.get('geox') is not None and entry.get('geoy') is not None):
+        return entry
+    return None
+
+
 def create_mobile_library_file(filename, stops):
     """
     Writes stops into a standard CSV file adhering to mobile-library-stops.json.
@@ -95,6 +109,7 @@ def create_mobile_library_file(filename, stops):
     """
     output_path = DATA_OUTPUT / filename
     DATA_OUTPUT.mkdir(parents=True, exist_ok=True)
+    overrides = load_overrides()
 
     normalized_stops = []
     for item in stops:
@@ -106,7 +121,10 @@ def create_mobile_library_file(filename, stops):
                 row.append(val)
         else:
             row = list(item)
-        row = sanitize_row(row)
+        if len(row) != len(SCHEMA_COLUMNS):
+            raise ValueError(f"Expected {len(SCHEMA_COLUMNS)} stop fields, got {len(row)}")
+        mapped = override_row(dict(zip(SCHEMA_COLUMNS, row)), overrides)
+        row = [mapped[column] for column in SCHEMA_COLUMNS]
         row = sanitize_row(row)
         for col_idx in (8, 9):
             val = str(row[col_idx]).strip()
@@ -363,28 +381,13 @@ def to_24h(text, pm_from=1, pm_to=5):
 
 
 def load_geocache():
-    """Load the shared place -> (lat, lng) cache, overlaying manually verified pins."""
+    """Load the shared place -> (lat, lng) cache."""
     cache = {}
     if GEOCACHE_PATH.exists():
         try:
             cache = json.loads(GEOCACHE_PATH.read_text(encoding='utf-8'))
         except Exception:
             cache = {}
-    if MANUAL_PINS_PATH.exists():
-        try:
-            manual = json.loads(MANUAL_PINS_PATH.read_text(encoding='utf-8'))
-            for k, entry in manual.items():
-                if isinstance(entry, dict) and 'geoy' in entry and 'geox' in entry:
-                    lat, lng = round(float(entry['geoy']), 5), round(float(entry['geox']), 5)
-                    cache[k] = [lat, lng]
-                    auth = entry.get('authority', '')
-                    comm = entry.get('community', '')
-                    stop = entry.get('stop', '')
-                    if auth and stop:
-                        cache[f"{auth}:{comm}:{stop}".lower()] = [lat, lng]
-                        cache[f"{auth}:{stop}".lower()] = [lat, lng]
-        except Exception:
-            pass
     return cache
 
 
@@ -402,6 +405,10 @@ def geocode_place(authority, community, stop, cache, session, bbox, county, defa
     -> Postcodes.io (enforcing candidate is strictly inside `bbox`) -> `default` centroid.
     `renames` maps awkward timetable spellings to searchable place names.
     """
+    override = find_override(load_overrides(), authority, community, stop)
+    if override is not None:
+        return float(override['geoy']), float(override['geox'])
+
     full_key = f'{authority}:{community}:{stop}'.lower()
     if full_key in cache:
         res = tuple(cache[full_key])

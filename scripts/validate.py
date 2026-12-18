@@ -128,6 +128,24 @@ def validate_route_trip_files(data_dir: Path) -> list[str]:
     return issues
 
 
+def timetable_expiry(csv_files: list[Path], today: str, soon: str) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """Find expired and soon-expiring stop schedules, grouped by authority."""
+    expired = {}
+    expiring = {}
+    for csv_file in csv_files:
+        if (csv_file.name.startswith(("uk_", "library-services"))
+                or "review_queue" in csv_file.name):
+            continue
+        with csv_file.open(mode="r", encoding="utf-8", newline="") as file:
+            for row in csv.DictReader(file):
+                end = (row.get("end") or row.get("End") or "").strip()
+                if end and end < today:
+                    expired.setdefault(csv_file.stem, []).append(end)
+                elif end and end <= soon:
+                    expiring.setdefault(csv_file.stem, []).append(end)
+    return expired, expiring
+
+
 def main() -> int:
     errors = 0
     print("=" * 60)
@@ -236,37 +254,18 @@ def main() -> int:
     print("\n3. Checking timetable validity dates...")
     today = datetime.now().strftime("%Y-%m-%d")
     soon = (datetime.now() + timedelta(days=30)).strftime("%Y-%m-%d")
-    expired_authorities = {}
-    expiring_soon = {}
-
-    for csv_file in csv_files:
-        if (
-            csv_file.name.startswith("uk_")
-            or csv_file.name.startswith("library-services")
-            or "review_queue" in csv_file.name
-        ):
-            continue
-        with open(csv_file, mode="r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                end_str = (row.get("end") or row.get("End") or "").strip()
-                if end_str:
-                    if end_str < today:
-                        expired_authorities[csv_file.stem] = end_str
-                    elif today <= end_str <= soon:
-                        expiring_soon[csv_file.stem] = end_str
-                    break
-
+    expired_authorities, expiring_soon = timetable_expiry(csv_files, today, soon)
     if expired_authorities:
-        print(f"⚠️ Notice: {len(expired_authorities)} authority timetables have past End dates:")
-        for auth, dt in sorted(expired_authorities.items()):
-            print(f"   - {auth}: expired on {dt}")
-    elif expiring_soon:
-        print(f"ℹ️ Notice: {len(expiring_soon)} authority timetables expire within 30 days:")
-        for auth, dt in sorted(expiring_soon.items()):
-            print(f"   - {auth}: expires on {dt}")
-    else:
-        print(f"✓ All active timetables are current and valid for future visits.")
+        print(f"⚠️ Notice: stop schedules have passed their end dates in {len(expired_authorities)} authorities:")
+        for auth, dates in sorted(expired_authorities.items()):
+            print(f"   - {auth}: {len(dates)} stop records; most recent end date {max(dates)}")
+    if expiring_soon:
+        print(f"ℹ️ Notice: stop schedules end within 30 days in {len(expiring_soon)} authorities:")
+        for auth, dates in sorted(expiring_soon.items()):
+            print(f"   - {auth}: {len(dates)} stop records; earliest end date {min(dates)}")
+    if not expired_authorities and not expiring_soon:
+        print("✓ No stop schedules with an end date have expired or are due to end within 30 days.")
+    print("  Stop records without an end date cannot be checked for expiry.")
 
     if coord_issues > 0:
         print(f"❌ Found {coord_issues} coordinate precision warnings.")

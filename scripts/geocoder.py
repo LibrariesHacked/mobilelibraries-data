@@ -2,12 +2,9 @@
 Unified Geocoding Engine with Reference Cache and Hierarchy Resolution.
 
 Priority resolution strategy:
-1. Exact reference cache lookup (from previously verified stops: auth::comm::stop).
-2. Stop name reference lookup within authority (auth::stop).
-3. Postcode lookup via Postcodes.io (if full UK postcode provided).
-4. Community / place resolution via Postcodes.io places API.
-5. Fallback geocoding via OpenStreetMap Nominatim.
-6. Local cache preservation in geocache/stops_reference.json.
+1. Explicitly reviewed stop-specific overrides.
+2. Stop-specific council-map references and other cached references.
+3. Postcodes, open-map search and community-level fallbacks.
 """
 
 import json
@@ -16,6 +13,7 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from location_overrides import find_override, load_overrides
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / 'geocache'
 CACHE_FILE = CACHE_DIR / 'stops_reference.json'
@@ -50,11 +48,7 @@ class Geocoder:
 
     def _load_caches(self):
         """Load persisted manual pins, reference stops, and place caches from disk."""
-        if MANUAL_PINS_FILE.exists():
-            try:
-                self.manual_pins = json.loads(MANUAL_PINS_FILE.read_text(encoding='utf-8'))
-            except Exception as e:
-                print(f"Warning: could not read {MANUAL_PINS_FILE}: {e}")
+        self.manual_pins = load_overrides(MANUAL_PINS_FILE)
 
         if CACHE_FILE.exists():
             try:
@@ -99,39 +93,16 @@ class Geocoder:
                 bbox.get('min_lon', -180) <= lon <= bbox.get('max_lon', 180))
 
     def save_caches(self):
-        """Write manual_pins, reference_stops, and places_cache dictionaries to disk as JSON."""
+        """Write reference and place caches without modifying reviewed overrides."""
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        MANUAL_PINS_FILE.write_text(json.dumps(self.manual_pins, indent=2), encoding='utf-8')
         CACHE_FILE.write_text(json.dumps(self.reference_stops, indent=2), encoding='utf-8')
         PLACES_CACHE_FILE.write_text(json.dumps(self.places_cache, indent=2), encoding='utf-8')
 
-    def add_manual_pin(self, authority, community, stop, geox, geoy, postcode='', notes=''):
-        """Record a manually verified pin, permanently protected from automated overwrite."""
-        auth_k = normalise_key(authority)
-        comm_k = normalise_key(community)
-        stop_k = normalise_key(stop)
-        full_k = f"{auth_k}::{comm_k}::{stop_k}"
-        short_k = f"{auth_k}::{stop_k}"
-
-        entry = {
-            'authority': authority,
-            'community': community,
-            'stop': stop,
-            'postcode': postcode,
-            'geox': round(float(geox), 5),
-            'geoy': round(float(geoy), 5),
-            'source': 'manual_verified',
-            'accuracy': 'exact',
-            'verified': True,
-            'notes': notes,
-            'updated_at': time.strftime('%Y-%m-%d')
-        }
-        self.manual_pins[full_k] = entry
-        self.reference_stops[full_k] = entry
-        if short_k not in self.manual_pins:
-            self.manual_pins[short_k] = entry
-            self.reference_stops[short_k] = entry
-        self.save_caches()
+    def add_manual_pin(self, authority, community, stop, geox, geoy, postcode='', notes='', reviewed_by=''):
+        """Record an explicitly reviewed, stop-specific override."""
+        from manual_geocode import apply_manual_pin
+        entry = apply_manual_pin(authority, community, stop, geoy, geox, postcode, notes, reviewed_by)
+        self.manual_pins = load_overrides(MANUAL_PINS_FILE)
         return entry
 
     def resolve(self, authority, community, stop, postcode='', address=''):
@@ -144,31 +115,41 @@ class Geocoder:
         stop_k = normalise_key(stop)
         bbox = self.get_bbox(authority)
 
-        # 0. Check manually verified pins first (highest priority, cannot be overridden)
         full_k = f"{auth_k}::{comm_k}::{stop_k}"
-        if full_k in self.manual_pins:
-            entry = self.manual_pins[full_k]
-            if self.is_in_bbox(entry.get('geoy'), entry.get('geox'), bbox):
-                return {
-                    'geox': entry['geox'],
-                    'geoy': entry['geoy'],
-                    'postcode': entry.get('postcode') or postcode,
-                    'source': 'manual_verified',
-                    'accuracy': 'exact'
-                }
+        override = find_override(self.manual_pins, authority, community, stop)
+        if override is not None:
+            return {
+                'geox': override['geox'], 'geoy': override['geoy'],
+                'postcode': override.get('postcode') or postcode,
+                'source': 'manual_override', 'accuracy': 'exact'
+            }
+        council = self.reference_stops.get(full_k)
+        if (isinstance(council, dict) and council.get('source') == 'council_gis'
+                and council.get('source_url')
+                and council.get('geox') is not None and council.get('geoy') is not None):
+            return {
+                'geox': council['geox'],
+                'geoy': council['geoy'],
+                'postcode': council.get('postcode') or postcode,
+                'source': 'ref_cache:council_gis',
+                'accuracy': 'exact'
+            }
 
         # 1. Match full reference key (auth + community + stop)
         if full_k in self.reference_stops:
             entry = self.reference_stops[full_k]
-            if self.is_in_bbox(entry.get('geoy'), entry.get('geox'), bbox):
+            if isinstance(entry, list) and len(entry) == 2:
+                entry = {'geoy': entry[0], 'geox': entry[1], 'source': 'known'}
+            if (isinstance(entry, dict) and entry.get('geoy') is not None
+                    and entry.get('geox') is not None
+                    and self.is_in_bbox(entry['geoy'], entry['geox'], bbox)):
                 src = entry.get('source', 'known')
-                acc = 'exact' if any(w in src for w in ('gis', 'arcgis', 'gazetteer', 'manual', 'verified')) else 'landmark'
                 return {
                     'geox': entry['geox'],
                     'geoy': entry['geoy'],
                     'postcode': entry.get('postcode') or postcode,
                     'source': f"ref_cache:{src}",
-                    'accuracy': acc
+                    'accuracy': 'landmark'
                 }
 
         # 2. Postcode lookup if valid full UK postcode (highest spatial precision for specific address)
@@ -178,21 +159,6 @@ class Geocoder:
             if geo and self.is_in_bbox(geo.get('geoy'), geo.get('geox'), bbox):
                 self.remember_stop(authority, community, stop, geo['geox'], geo['geoy'], clean_pc, 'postcode_api')
                 return geo
-
-        # 3. Match short key (auth + stop) only if stop is specific and not a generic place type
-        # Note: Short key matching is restricted to distinctive named stops (not generic descriptors)
-        if False and short_k in self.reference_stops:
-            entry = self.reference_stops[short_k]
-            if self.is_in_bbox(entry.get('geoy'), entry.get('geox'), bbox):
-                src = entry.get('source', 'known')
-                acc = 'exact' if any(w in src for w in ('gis', 'arcgis', 'gazetteer', 'manual', 'verified')) else 'landmark'
-                return {
-                    'geox': entry['geox'],
-                    'geoy': entry['geoy'],
-                    'postcode': entry.get('postcode') or postcode,
-                    'source': f"ref_cache_short:{src}",
-                    'accuracy': acc
-                }
 
         # 4. Lookup street/POI via Nominatim before falling back to settlement centroid
         if stop:
@@ -221,7 +187,7 @@ class Geocoder:
 
         full_k = f"{auth_k}::{comm_k}::{stop_k}"
         short_k = f"{auth_k}::{stop_k}"
-        if full_k in self.manual_pins or short_k in self.manual_pins:
+        if full_k in self.manual_pins:
             # Protected manually verified pin - never overwrite
             return
 

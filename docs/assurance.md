@@ -1,27 +1,26 @@
-# Data quality, assurance, and AI provenance
+# How we check the data
 
-This page sets out how stop records are verified, how coordinate uncertainty and routing plausibility are measured, and how councils are asked to audit the dataset each year.
+We bring together council information and use automated checks to help keep the dataset consistent. This page explains those checks, how locations are described and where further review is needed.
 
-> **Audit in progress:** The statements and status lists below have not all been independently verified and may be outdated. Location tiers and radii are heuristics, not measured error bounds; matching a coordinate in an archived source does not prove it belongs to a particular stop. See the [audit handoff](accuracy-audit-checkpoint.md) for current known gaps.
+> **Further checks:** Location labels and distances are estimates. Even if a point appears on a council map, we have not always checked that it marks the right stop. See the [audit checkpoint](accuracy-audit-checkpoint.md) for known gaps.
 
 ## 1. AI provenance and audit trail
 
-* **No AI-generated stops:** AI has **not** been used to invent, estimate, or hallucinate any stop names, times, or schedules.
-* **December 2026 audit:** AI assistants were used to audit the dataset and to re-derive and correct start dates, days, frequencies and route labels against archived council sources (section 5). Every change is a diff in version control and is limited to values the council's own source supports; changes still need human sign-off before government use.
+* **December 2026 audit:** AI assistants helped audit and change stop records and scrapers. Changes are recorded in version control but still require independent source review; some recurrence phases remain uncertain.
 * **Scripted extraction since 2016:** Data collection started in 2016 using council-specific Python scripts (`scripts/<council>.py`). AI has only assisted in writing and maintaining those extraction scripts.
-* **Full source traceability:** Every stop in [`data/uk_mobile_library_stops.csv`](../data/uk_mobile_library_stops.csv) links via `timetable` to its official council page and is backed by an archived raw source file in `raw/<council>/<YYYY-MM-DD>/` (HTML, PDF, DOCX, ArcGIS JSON, or Google My Maps KML).
+* **Source traceability:** Records can include a `timetable` link and council source material is archived under `raw/`, but completeness and record-level traceability have not yet been independently verified.
 * **Automated validation:** [`scripts/validate.py`](../scripts/validate.py) enforces Frictionless Table Schema types, 5-decimal coordinate precision, RFC 5545 repeat rules, chronological `arrival <= departure`, clean single-line text, and route-trip integrity on every push ([`monitor.yml`](../.github/workflows/monitor.yml)).
 
 ## 2. Coordinate margin of error
 
 Rather than assuming every map pin is exact, [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv) assigns each stop a tier and an estimated error radius (`estimated_radius_m`):
 
-* **Exact (`5–10 m`):** Manually verified pins (`manual_verified`) or coordinates that can be found in the council's archived map data (`council_gis`, checked per stop by [`scripts/verify_gis_provenance.py`](../scripts/verify_gis_provenance.py)).
+* **Exact (`5–10 m`):** Explicitly reviewed overrides (`manual_verified`) or coordinates found in the council's archived map data (`council_gis`). Some map points have been matched by stop name and time; others are matched by coordinate using [`scripts/verify_gis_provenance.py`](../scripts/verify_gis_provenance.py). Old manual pins were removed; a coordinate match alone does not confirm that it belongs to the right stop.
 * **Named landmark (`35 m`):** Matched physical building or named point of interest (`osm_poi`, `gazetteer_poi`).
-* **Published postcode (`25–1,500 m`, median `62 m`):** For stops with a *council-published* UK postcode (`postcode_centroid`), [`scripts/compute_postcode_radii.py`](../scripts/compute_postcode_radii.py) measures half the median distance to the nearest 3 neighbouring postcodes via Postcodes.io — giving tighter radii in towns (`~25–80 m`) and realistic wider radii in sparse rural parishes (`up to 1,500 m`).
+* **Postcode centre (`25–1,500 m`, median `62 m`):** For stops located using a UK postcode (`postcode_centroid`), [`scripts/compute_postcode_radii.py`](../scripts/compute_postcode_radii.py) measures half the median distance to the nearest 3 neighbouring postcodes via Postcodes.io. Postcodes may come from the council or a geographic lookup; the source has not been checked for every stop.
 * **Street or village centre (`300–1,000 m`):** Road midpoints (`osm_street_approx`, `street_approximate`) or village/town centre fallbacks (`settlement_centroid`).
 * **Shared or conflicting points (`1,000–10,000+ m`):** A point shared by 5+ different stops (`shared_fallback_point`), or a coordinate more than 2 km from its own postcode centroid, is graded `community` rather than `postcode`.
-* **Not located (`unlocated`):** Home visits and stops with no published location have no coordinates or postcode.
+* **Not located (`unlocated`):** Stops without coordinates, including locations still to be checked.
 
 ## 3. Timetable and routing plausibility checks
 
@@ -68,5 +67,6 @@ Not every council has had the same level of checking. This is the honest positio
 
 * **Checked field by field against the archived source (stops, days, times, frequency, route labels) and corrected where wrong:** Birmingham, Cheshire West and Chester, Conwy, East Riding of Yorkshire, Edinburgh, Flintshire, Hillingdon, Leicester, Midlothian, Neath Port Talbot, North Somerset, North Yorkshire, Peterborough, Portsmouth, Shetland Islands, Staffordshire, Suffolk, West Dunbartonshire, Wiltshire, Worcestershire, York. Examples of errors found and fixed: North Yorkshire's frequency was fortnightly but the council runs every 4 weeks; North Somerset had four stops on the wrong day; Hillingdon's alternating-week stops had the wrong frequency; Suffolk had nine wrong stop types; Staffordshire's scraper read only the first of two route-listing pages, so 42 stops were missing; East Riding matched four venues to the wrong schedules.
 * **Start dates re-derived from the council's own dated source, but other fields not yet independently reconciled:** Angus, Bedford, Derbyshire, Fife, Highland (also 82 corrected days), Shropshire, Stirling, The Scottish Borders. Other councils whose scripts already read real visit dates: Bath and North East Somerset, Carmarthenshire, East Ayrshire, Lancashire, Leicestershire, Orkney Islands, Perth and Kinross, South Ayrshire, Walsall, Warwickshire.
-* **Start date is nominal (the archived source gives no dates):** Cambridgeshire, Cheshire East, Cornwall, County Durham, Essex, Kent, LibrariesNI, Lincolnshire, Norfolk, North Lincolnshire, Northumberland, Nottinghamshire, Pembrokeshire, Portsmouth, Somerset, Stockton-on-Tees. Weekday and week order are correct, but which calendar week is "Week 1" needs confirming with the council (the annual FOI request covers this). Several of these councils publish an online week calendar that has not yet been archived and parsed.
+* **Start date is nominal (the archived source gives no dates):** Cambridgeshire, Cheshire East, Cornwall, County Durham, Essex, Kent, LibrariesNI, Lincolnshire, Norfolk, North Lincolnshire, Northumberland, Nottinghamshire, Pembrokeshire, Portsmouth, Stockton-on-Tees. Weekday and week order are correct, but which calendar week is "Week 1" needs confirming with the council (the annual FOI request covers this). Several of these councils publish an online week calendar that has not yet been archived and parsed.
+* **Somerset:** Start and end dates are taken from the archived timetable's listed visits. The dataset uses the current four-week cycle, or the next one after it ends. The council's linked PDF could not be downloaded on 18 December, so its live contents could not be checked against the archive.
 * **Known gaps:** 42 new Staffordshire stops have no coordinates yet and need geocoding; Angus route labels for Van 1 Monday and Van 2 Wednesday/Thursday are wrong in the CSV; Flintshire's source is a May 2023 snapshot whose current validity is unconfirmed; Shetland times are council-given for only about 15 stops; Libraries NI has 8 stops in the Republic of Ireland.

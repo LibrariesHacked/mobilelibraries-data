@@ -1,4 +1,61 @@
 {
+  "fife::lundinmill::lundinmillprimaryschool": {
+    "authority": "Fife",
+    "community": "Lundin Mill",
+    "stop": "Lundin Mill Primary School",
+    "postcode": "",
+    "geox": -2.94506,
+    "geoy": 56.21356,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/124190811",
+    "notes": "Named school; the exact vehicle stopping point is not specified."
+  },
+  "fife::newgilstonhall::newgilstonhall": {
+    "authority": "Fife",
+    "community": "New Gilston Hall",
+    "stop": "New Gilston Hall",
+    "postcode": "",
+    "geox": -2.91918,
+    "geoy": 56.26264,
+    "source": "osm_settlement",
+    "source_url": "https://www.openstreetmap.org/node/1293923787",
+    "notes": "New Gilston settlement, not a confirmed hall or vehicle stopping point."
+  },
+  "thescottishborders::gordon::stationroad": {
+    "authority": "The Scottish Borders",
+    "community": "Gordon",
+    "stop": "Station Road",
+    "postcode": "",
+    "geox": -2.56251,
+    "geoy": 55.6845,
+    "source": "osm_search",
+    "accuracy": "street",
+    "source_url": "https://www.openstreetmap.org/way/342639094",
+    "notes": "Approximate road location; the timetable does not specify the stopping point."
+  },
+  "thescottishborders::whitsomelaws::wildcatcottage": {
+    "authority": "The Scottish Borders",
+    "community": "Whitsome Laws",
+    "stop": "Wildcat Cottage",
+    "postcode": "",
+    "geox": -2.26272,
+    "geoy": 55.7503,
+    "source": "osm_settlement",
+    "source_url": "https://www.openstreetmap.org/node/2359468179",
+    "notes": "Whitsome Laws settlement, not a confirmed cottage or vehicle stopping point."
+  },
+  "thescottishborders::newtownstbos::whitefieldcres": {
+    "authority": "The Scottish Borders",
+    "community": "Newtown St Bos",
+    "stop": "Whitefield Cres",
+    "postcode": "",
+    "geox": -2.6754,
+    "geoy": 55.5749,
+    "source": "osm_search",
+    "accuracy": "street",
+    "source_url": "https://www.openstreetmap.org/way/39548266",
+    "notes": "Approximate Whitefield Crescent road location; the stopping point is not specified."
+  },
   "cornwall::otterham::stjuliothall": {
     "authority": "Cornwall",
     "community": "Otterham",
@@ -180,9 +237,9 @@
   },
   "aberdeenshire::stfergusrenouardcourt::stfergusrenouardcourt": {
     "authority": "Aberdeenshire",
-    "community": "St Fergus \u2013 Renouard Court",
-    "stop": "St Fergus \u2013 Renouard Court",
-    "address": "St Fergus \u2013 Renouard Court, St Fergus \u2013 Renouard Court",
+    "community": "St Fergus – Renouard Court",
+    "stop": "St Fergus – Renouard Court",
+    "address": "St Fergus – Renouard Court, St Fergus – Renouard Court",
     "postcode": "",
     "geox": -1.8365648,
     "geoy": 57.5565685,
@@ -2100,9 +2157,9 @@
   },
   "aberdeenshire::glenkindieareaburnsview::glenkindieareaburnsview": {
     "authority": "Aberdeenshire",
-    "community": "Glenkindie Area \u2013 Burns View",
-    "stop": "Glenkindie Area \u2013 Burns View",
-    "address": "Glenkindie Area \u2013 Burns View, Glenkindie Area \u2013 Burns View",
+    "community": "Glenkindie Area – Burns View",
+    "stop": "Glenkindie Area – Burns View",
+    "address": "Glenkindie Area – Burns View, Glenkindie Area – Burns View",
     "postcode": "",
     "geox": -2.9385537,
     "geoy": 57.2119797,
@@ -2110,9 +2167,9 @@
   },
   "aberdeenshire::glenkindieareaburnsview": {
     "authority": "Aberdeenshire",
-    "community": "Glenkindie Area \u2013 Burns View",
-    "stop": "Glenkindie Area \u2013 Burns View",
-    "address": "Glenkindie Area \u2013 Burns View, Glenkindie Area \u2013 Burns View",
+    "community": "Glenkindie Area – Burns View",
+    "stop": "Glenkindie Area – Burns View",
+    "address": "Glenkindie Area – Burns View, Glenkindie Area – Burns View",
     "postcode": "",
     "geox": -2.9385537,
     "geoy": 57.2119797,
@@ -2120,9 +2177,9 @@
   },
   "aberdeenshire::drumlithieglenbervieroad::drumlithieglenbervieroad": {
     "authority": "Aberdeenshire",
-    "community": "Drumlithie \u2013 Glenbervie Road",
-    "stop": "Drumlithie \u2013 Glenbervie Road",
-    "address": "Drumlithie \u2013 Glenbervie Road, Drumlithie \u2013 Glenbervie Road",
+    "community": "Drumlithie – Glenbervie Road",
+    "stop": "Drumlithie – Glenbervie Road",
+    "address": "Drumlithie – Glenbervie Road, Drumlithie – Glenbervie Road",
     "postcode": "",
     "geox": -2.3532172,
     "geoy": 56.9184378,
@@ -2410,9 +2467,9 @@
   },
   "aberdeenshire::inchmarlopinefield::inchmarlopinefield": {
     "authority": "Aberdeenshire",
-    "community": "Inchmarlo \u2013 Pinefield",
-    "stop": "Inchmarlo \u2013 Pinefield",
-    "address": "Inchmarlo \u2013 Pinefield, Inchmarlo \u2013 Pinefield",
+    "community": "Inchmarlo – Pinefield",
+    "stop": "Inchmarlo – Pinefield",
+    "address": "Inchmarlo – Pinefield, Inchmarlo – Pinefield",
     "postcode": "",
     "geox": -2.544683,
     "geoy": 57.062525,
@@ -2420,9 +2477,9 @@
   },
   "aberdeenshire::inchmarlopinefield": {
     "authority": "Aberdeenshire",
-    "community": "Inchmarlo \u2013 Pinefield",
-    "stop": "Inchmarlo \u2013 Pinefield",
-    "address": "Inchmarlo \u2013 Pinefield, Inchmarlo \u2013 Pinefield",
+    "community": "Inchmarlo – Pinefield",
+    "stop": "Inchmarlo – Pinefield",
+    "address": "Inchmarlo – Pinefield, Inchmarlo – Pinefield",
     "postcode": "",
     "geox": -2.544683,
     "geoy": 57.062525,
@@ -2580,9 +2637,9 @@
   },
   "aberdeenshire::stonehavenmowatcourt::stonehavenmowatcourt": {
     "authority": "Aberdeenshire",
-    "community": "Stonehaven \u2013 Mowat Court",
-    "stop": "Stonehaven \u2013 Mowat Court",
-    "address": "Stonehaven \u2013 Mowat Court, Stonehaven \u2013 Mowat Court",
+    "community": "Stonehaven – Mowat Court",
+    "stop": "Stonehaven – Mowat Court",
+    "address": "Stonehaven – Mowat Court, Stonehaven – Mowat Court",
     "postcode": "",
     "geox": -2.230899,
     "geoy": 56.969092,
@@ -2940,9 +2997,9 @@
   },
   "aberdeenshire::lumphananplaygroupthehut::lumphananplaygroupthehut": {
     "authority": "Aberdeenshire",
-    "community": "Lumphanan \u2013 Playgroup \u2013 The Hut",
-    "stop": "Lumphanan \u2013 Playgroup \u2013 The Hut",
-    "address": "Lumphanan \u2013 Playgroup \u2013 The Hut, Lumphanan \u2013 Playgroup \u2013 The Hut",
+    "community": "Lumphanan – Playgroup – The Hut",
+    "stop": "Lumphanan – Playgroup – The Hut",
+    "address": "Lumphanan – Playgroup – The Hut, Lumphanan – Playgroup – The Hut",
     "postcode": "",
     "geox": -2.686332,
     "geoy": 57.129196,
@@ -2950,9 +3007,9 @@
   },
   "aberdeenshire::lumphananplaygroupthehut": {
     "authority": "Aberdeenshire",
-    "community": "Lumphanan \u2013 Playgroup \u2013 The Hut",
-    "stop": "Lumphanan \u2013 Playgroup \u2013 The Hut",
-    "address": "Lumphanan \u2013 Playgroup \u2013 The Hut, Lumphanan \u2013 Playgroup \u2013 The Hut",
+    "community": "Lumphanan – Playgroup – The Hut",
+    "stop": "Lumphanan – Playgroup – The Hut",
+    "address": "Lumphanan – Playgroup – The Hut, Lumphanan – Playgroup – The Hut",
     "postcode": "",
     "geox": -2.686332,
     "geoy": 57.129196,
@@ -14126,8 +14183,8 @@
   "essex::colchester::severallslanecaravanpark": {
     "authority": "Essex",
     "community": "Colchester",
-    "stop": "Severalls Lane\u00a0Caravan Park",
-    "address": "Severalls Lane\u00a0Caravan Park, Colchester",
+    "stop": "Severalls Lane Caravan Park",
+    "address": "Severalls Lane Caravan Park, Colchester",
     "postcode": "CO4 5YZ",
     "geox": 0.915142,
     "geoy": 51.927109,
@@ -17198,7 +17255,7 @@
   "leicestershire::seagrave::villagehall": {
     "authority": "Leicestershire",
     "community": "Seagrave",
-    "stop": "Village Hall\u2013",
+    "stop": "Village Hall–",
     "postcode": "LE12 7LU",
     "geox": -1.08848,
     "geoy": 52.75334,
@@ -17209,7 +17266,7 @@
   "leicestershire::quorn::suttonclose": {
     "authority": "Leicestershire",
     "community": "Quorn",
-    "stop": "Sutton Close\u2013",
+    "stop": "Sutton Close–",
     "postcode": "LE12 8GA",
     "geox": -1.17789,
     "geoy": 52.74307,
@@ -17248,17 +17305,6 @@
     "geox": -1.182555,
     "geoy": 52.692694,
     "source": "leicestershire.csv"
-  },
-  "leicestershire::thurcaston::leicesterroad": {
-    "authority": "Leicestershire",
-    "community": "Thurcaston",
-    "stop": "Leicester Road",
-    "postcode": "LE7 7JG",
-    "geox": -1.15423,
-    "geoy": 52.69058,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
   },
   "leicestershire::belton::villagehall": {
     "authority": "Leicestershire",
@@ -17362,8 +17408,8 @@
   "leicestershire::thorpearnold::churchlagslane": {
     "authority": "Leicestershire",
     "community": "Thorpe Arnold",
-    "stop": "Church\u2014Lag\u2019s Lane",
-    "address": "Church\u2014Lag\u2019s Lane, Thorpe Arnold, Leicestershire",
+    "stop": "Church—Lag’s Lane",
+    "address": "Church—Lag’s Lane, Thorpe Arnold, Leicestershire",
     "postcode": "",
     "geox": -0.85906,
     "geoy": 52.772417,
@@ -17372,8 +17418,8 @@
   "leicestershire::waltham::mainstreetpostoffice": {
     "authority": "Leicestershire",
     "community": "Waltham",
-    "stop": "Main Street\u2014Post Office",
-    "address": "Main Street\u2014Post Office, Waltham, Leicestershire",
+    "stop": "Main Street—Post Office",
+    "address": "Main Street—Post Office, Waltham, Leicestershire",
     "postcode": "",
     "geox": 1.016482,
     "geoy": 51.198003,
@@ -17897,8 +17943,8 @@
   "leicestershire::shenton::mainstreetpostbox": {
     "authority": "Leicestershire",
     "community": "Shenton",
-    "stop": "Main Street\u2014Post box",
-    "address": "Main Street\u2014Post box, Shenton, Leicestershire",
+    "stop": "Main Street—Post box",
+    "address": "Main Street—Post box, Shenton, Leicestershire",
     "postcode": "",
     "geox": -1.429927,
     "geoy": 52.599451,
@@ -17907,7 +17953,7 @@
   "leicestershire::upton::mainstreetpostbox": {
     "authority": "Leicestershire",
     "community": "Upton",
-    "stop": "Main Street\u2014Post box",
+    "stop": "Main Street—Post box",
     "postcode": "",
     "geox": -1.4637,
     "geoy": 52.59353,
@@ -17917,8 +17963,8 @@
   "leicestershire::sibson::stbotolphschurchsheepyroad": {
     "authority": "Leicestershire",
     "community": "Sibson",
-    "stop": "St Botolph\u2019s Church Sheepy Road",
-    "address": "St Botolph\u2019s Church Sheepy Road, Sibson, Leicestershire",
+    "stop": "St Botolph’s Church Sheepy Road",
+    "address": "St Botolph’s Church Sheepy Road, Sibson, Leicestershire",
     "postcode": "",
     "geox": -1.478991,
     "geoy": 52.604226,
@@ -18671,8 +18717,8 @@
   "leicestershire::thringstone::melroseroadnrthepark": {
     "authority": "Leicestershire",
     "community": "Thringstone",
-    "stop": "Melrose Road\u2014nr the park",
-    "address": "Melrose Road\u2014nr the park, Thringstone, Leicestershire",
+    "stop": "Melrose Road—nr the park",
+    "address": "Melrose Road—nr the park, Thringstone, Leicestershire",
     "postcode": "",
     "geox": -1.370617,
     "geoy": 52.753983,
@@ -18903,8 +18949,8 @@
   "leicestershire::ellistown::whitehillroadnrschool": {
     "authority": "Leicestershire",
     "community": "Ellistown",
-    "stop": "Whitehill Road\u2014nr school",
-    "address": "Whitehill Road\u2014nr school, Ellistown, Leicestershire",
+    "stop": "Whitehill Road—nr school",
+    "address": "Whitehill Road—nr school, Ellistown, Leicestershire",
     "postcode": "",
     "geox": -1.364137,
     "geoy": 52.694247,
@@ -19158,8 +19204,8 @@
   "leicestershire::shackerstone::mainstreetnearbusstop": {
     "authority": "Leicestershire",
     "community": "Shackerstone",
-    "stop": "Main Street\u2014near bus stop",
-    "address": "Main Street\u2014near bus stop, Shackerstone, Leicestershire",
+    "stop": "Main Street—near bus stop",
+    "address": "Main Street—near bus stop, Shackerstone, Leicestershire",
     "postcode": "",
     "geox": -1.449472,
     "geoy": 52.657358,
@@ -19262,8 +19308,8 @@
   "leicestershire::coleortonmoor::themoorlandsoppserviceroad": {
     "authority": "Leicestershire",
     "community": "Coleorton Moor",
-    "stop": "The Moorlands\u2014opp service road",
-    "address": "The Moorlands\u2014opp service road, Coleorton Moor, Leicestershire",
+    "stop": "The Moorlands—opp service road",
+    "address": "The Moorlands—opp service road, Coleorton Moor, Leicestershire",
     "postcode": "",
     "geox": -1.4041,
     "geoy": 52.744339,
@@ -19377,8 +19423,8 @@
   "leicestershire::stantonunderbardon::mainstreetnrbellclose": {
     "authority": "Leicestershire",
     "community": "Stanton under Bardon",
-    "stop": "Main Street\u2014nr Bell Close",
-    "address": "Main Street\u2014nr Bell Close, Stanton under Bardon, Leicestershire",
+    "stop": "Main Street—nr Bell Close",
+    "address": "Main Street—nr Bell Close, Stanton under Bardon, Leicestershire",
     "postcode": "",
     "geox": -1.311315,
     "geoy": 52.688549,
@@ -19387,8 +19433,8 @@
   "leicestershire::stantonunderbardon::mainstreetnreverardway": {
     "authority": "Leicestershire",
     "community": "Stanton under Bardon",
-    "stop": "Main Street\u2014nr Everard Way",
-    "address": "Main Street\u2014nr Everard Way, Stanton under Bardon, Leicestershire",
+    "stop": "Main Street—nr Everard Way",
+    "address": "Main Street—nr Everard Way, Stanton under Bardon, Leicestershire",
     "postcode": "",
     "geox": -1.311315,
     "geoy": 52.688549,
@@ -19470,8 +19516,8 @@
   "leicestershire::chilcote::churchlanenrhurstcourt": {
     "authority": "Leicestershire",
     "community": "Chilcote",
-    "stop": "Church Lane\u2014nr Hurst Court",
-    "address": "Church Lane\u2014nr Hurst Court, Chilcote, Leicestershire",
+    "stop": "Church Lane—nr Hurst Court",
+    "address": "Church Lane—nr Hurst Court, Chilcote, Leicestershire",
     "postcode": "",
     "geox": -1.5803,
     "geoy": 52.699875,
@@ -20533,8 +20579,8 @@
   "librariesni::::ballywaltermainstreet": {
     "authority": "LibrariesNI",
     "community": "",
-    "stop": "Ballywalter Main\u00a0Street",
-    "address": "Ballywalter Main\u00a0Street",
+    "stop": "Ballywalter Main Street",
+    "address": "Ballywalter Main Street",
     "postcode": "BT222PJ",
     "geox": -5.48598,
     "geoy": 54.545011,
@@ -22253,8 +22299,8 @@
   "librariesni::::birchwoodgrangeclonmakaterdbirches": {
     "authority": "LibrariesNI",
     "community": "",
-    "stop": "Birchwood\u00a0Grange, Clonmakate Rd Birches",
-    "address": "Birchwood\u00a0Grange, Clonmakate Rd Birches",
+    "stop": "Birchwood Grange, Clonmakate Rd Birches",
+    "address": "Birchwood Grange, Clonmakate Rd Birches",
     "postcode": "BT621NZ",
     "geox": -6.545337,
     "geoy": 54.482328,
@@ -22263,8 +22309,8 @@
   "librariesni::birchwoodgrangeclonmakaterdbirches": {
     "authority": "LibrariesNI",
     "community": "",
-    "stop": "Birchwood\u00a0Grange, Clonmakate Rd Birches",
-    "address": "Birchwood\u00a0Grange, Clonmakate Rd Birches",
+    "stop": "Birchwood Grange, Clonmakate Rd Birches",
+    "address": "Birchwood Grange, Clonmakate Rd Birches",
     "postcode": "BT621NZ",
     "geox": -6.545337,
     "geoy": 54.482328,
@@ -22323,8 +22369,8 @@
   "librariesni::craigavon::beechclosebleary": {
     "authority": "LibrariesNI",
     "community": "Craigavon",
-    "stop": "Beech Close\u00a0Bleary",
-    "address": "Beech Close\u00a0Bleary, Craigavon",
+    "stop": "Beech Close Bleary",
+    "address": "Beech Close Bleary, Craigavon",
     "postcode": "BT635LN",
     "geox": -6.352297,
     "geoy": 54.423211,
@@ -25002,9 +25048,9 @@
   },
   "librariesni::oppositesparonmainstreet::tempo": {
     "authority": "LibrariesNI",
-    "community": "opposite Spar\u00a0on\u00a0Main Street",
+    "community": "opposite Spar on Main Street",
     "stop": "Tempo",
-    "address": "Tempo, opposite Spar\u00a0on\u00a0Main Street",
+    "address": "Tempo, opposite Spar on Main Street",
     "postcode": "BT943LA",
     "geox": -7.41798,
     "geoy": 54.403494,
@@ -25012,9 +25058,9 @@
   },
   "librariesni::tempo": {
     "authority": "LibrariesNI",
-    "community": "opposite Spar\u00a0on\u00a0Main Street",
+    "community": "opposite Spar on Main Street",
     "stop": "Tempo",
-    "address": "Tempo, opposite Spar\u00a0on\u00a0Main Street",
+    "address": "Tempo, opposite Spar on Main Street",
     "postcode": "BT943LA",
     "geox": -7.41798,
     "geoy": 54.403494,
@@ -25043,8 +25089,8 @@
   "librariesni::::victoriabridgeat10melmountroad": {
     "authority": "LibrariesNI",
     "community": "",
-    "stop": "Victoria Bridge at 10\u00a0Melmount Road",
-    "address": "Victoria Bridge at 10\u00a0Melmount Road",
+    "stop": "Victoria Bridge at 10 Melmount Road",
+    "address": "Victoria Bridge at 10 Melmount Road",
     "postcode": "BT829JH",
     "geox": -7.457228,
     "geoy": 54.759477,
@@ -25053,8 +25099,8 @@
   "librariesni::::mountjoyoncastletownroadatpresbyterianchurch": {
     "authority": "LibrariesNI",
     "community": "",
-    "stop": "Mountjoy on Castletown Road\u00a0at Presbyterian Church",
-    "address": "Mountjoy on Castletown Road\u00a0at Presbyterian Church",
+    "stop": "Mountjoy on Castletown Road at Presbyterian Church",
+    "address": "Mountjoy on Castletown Road at Presbyterian Church",
     "postcode": "BT785NT",
     "geox": -7.350875,
     "geoy": 54.640781,
@@ -25083,8 +25129,8 @@
   "librariesni::::beraghatmainstreet": {
     "authority": "LibrariesNI",
     "community": "",
-    "stop": "Beragh at\u00a0Main Street",
-    "address": "Beragh at\u00a0Main Street",
+    "stop": "Beragh at Main Street",
+    "address": "Beragh at Main Street",
     "postcode": "BT799DQ",
     "geox": -7.120515,
     "geoy": 54.556239,
@@ -25093,8 +25139,8 @@
   "librariesni::::sixmilecrossatmainstreet": {
     "authority": "LibrariesNI",
     "community": "",
-    "stop": "Sixmilecross at\u00a0Main Street",
-    "address": "Sixmilecross at\u00a0Main Street",
+    "stop": "Sixmilecross at Main Street",
+    "address": "Sixmilecross at Main Street",
     "postcode": "BT790SZ",
     "geox": -7.159572,
     "geoy": 54.550264,
@@ -25163,8 +25209,8 @@
   "librariesni::::mullaslinhilltopondrumnakillyroad": {
     "authority": "LibrariesNI",
     "community": "",
-    "stop": "Mullaslin \u2018Hilltop' on Drumnakilly Road",
-    "address": "Mullaslin \u2018Hilltop' on Drumnakilly Road",
+    "stop": "Mullaslin ‘Hilltop' on Drumnakilly Road",
+    "address": "Mullaslin ‘Hilltop' on Drumnakilly Road",
     "postcode": "BT799PU",
     "geox": -7.094827,
     "geoy": 54.603644,
@@ -25203,8 +25249,8 @@
   "librariesni::::gortinatmainstreet": {
     "authority": "LibrariesNI",
     "community": "",
-    "stop": "Gortin at\u00a0Main Street",
-    "address": "Gortin at\u00a0Main Street",
+    "stop": "Gortin at Main Street",
+    "address": "Gortin at Main Street",
     "postcode": "BT798NH",
     "geox": -7.232295,
     "geoy": 54.717272,
@@ -25654,11 +25700,13 @@
     "authority": "Midlothian",
     "community": "Temple",
     "stop": "Temple",
-    "address": "Temple",
-    "postcode": "",
-    "geox": -3.0908309,
-    "geoy": 55.8146238,
-    "source": "midlothian.csv"
+    "geox": -3.0904256,
+    "geoy": 55.8143974,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "15:00",
+    "departure": "15:30",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
   },
   "midlothian::temple": {
     "authority": "Midlothian",
@@ -52363,8 +52411,8 @@
   "suffolk::barrow::sharpeshill": {
     "authority": "Suffolk",
     "community": "Barrow",
-    "stop": "Sharpe\u2019s Hill",
-    "address": "Sharpe\u2019s Hill, Barrow",
+    "stop": "Sharpe’s Hill",
+    "address": "Sharpe’s Hill, Barrow",
     "postcode": "",
     "geox": 0.59455,
     "geoy": 52.24603,
@@ -52373,8 +52421,8 @@
   "suffolk::sharpeshill": {
     "authority": "Suffolk",
     "community": "Barrow",
-    "stop": "Sharpe\u2019s Hill",
-    "address": "Sharpe\u2019s Hill, Barrow",
+    "stop": "Sharpe’s Hill",
+    "address": "Sharpe’s Hill, Barrow",
     "postcode": "",
     "geox": 0.59455,
     "geoy": 52.24603,
@@ -52423,8 +52471,8 @@
   "suffolk::greatsaxham::twitescorner": {
     "authority": "Suffolk",
     "community": "Great Saxham",
-    "stop": "Twite\u2019s Corner",
-    "address": "Twite\u2019s Corner, Great Saxham",
+    "stop": "Twite’s Corner",
+    "address": "Twite’s Corner, Great Saxham",
     "postcode": "",
     "geox": 0.62004,
     "geoy": 52.23515,
@@ -52433,8 +52481,8 @@
   "suffolk::twitescorner": {
     "authority": "Suffolk",
     "community": "Great Saxham",
-    "stop": "Twite\u2019s Corner",
-    "address": "Twite\u2019s Corner, Great Saxham",
+    "stop": "Twite’s Corner",
+    "address": "Twite’s Corner, Great Saxham",
     "postcode": "",
     "geox": 0.62004,
     "geoy": 52.23515,
@@ -52843,8 +52891,8 @@
   "suffolk::rougham::mouselane": {
     "authority": "Suffolk",
     "community": "Rougham",
-    "stop": "Mouse\u00a0Lane",
-    "address": "Mouse\u00a0Lane, Rougham",
+    "stop": "Mouse Lane",
+    "address": "Mouse Lane, Rougham",
     "postcode": "",
     "geox": 0.78483,
     "geoy": 52.23194,
@@ -52983,8 +53031,8 @@
   "suffolk::hawkedon::oldqueenshead": {
     "authority": "Suffolk",
     "community": "Hawkedon",
-    "stop": "Old \u2018Queens Head\u2019",
-    "address": "Old \u2018Queens Head\u2019, Hawkedon",
+    "stop": "Old ‘Queens Head’",
+    "address": "Old ‘Queens Head’, Hawkedon",
     "postcode": "",
     "geox": 0.62482,
     "geoy": 52.14596,
@@ -52993,8 +53041,8 @@
   "suffolk::oldqueenshead": {
     "authority": "Suffolk",
     "community": "Hawkedon",
-    "stop": "Old \u2018Queens Head\u2019",
-    "address": "Old \u2018Queens Head\u2019, Hawkedon",
+    "stop": "Old ‘Queens Head’",
+    "address": "Old ‘Queens Head’, Hawkedon",
     "postcode": "",
     "geox": 0.62482,
     "geoy": 52.14596,
@@ -53183,8 +53231,8 @@
   "suffolk::exning::laceyslane": {
     "authority": "Suffolk",
     "community": "Exning",
-    "stop": "Lacey\u2019s Lane",
-    "address": "Lacey\u2019s Lane, Exning",
+    "stop": "Lacey’s Lane",
+    "address": "Lacey’s Lane, Exning",
     "postcode": "",
     "geox": 0.36875,
     "geoy": 52.26135,
@@ -53773,8 +53821,8 @@
   "suffolk::stradishall::stmargaretsplace": {
     "authority": "Suffolk",
     "community": "Stradishall",
-    "stop": "St Margaret\u2019s Place",
-    "address": "St Margaret\u2019s Place, Stradishall",
+    "stop": "St Margaret’s Place",
+    "address": "St Margaret’s Place, Stradishall",
     "postcode": "",
     "geox": 0.55376,
     "geoy": 52.14485,
@@ -53783,8 +53831,8 @@
   "suffolk::stmargaretsplace": {
     "authority": "Suffolk",
     "community": "Stradishall",
-    "stop": "St Margaret\u2019s Place",
-    "address": "St Margaret\u2019s Place, Stradishall",
+    "stop": "St Margaret’s Place",
+    "address": "St Margaret’s Place, Stradishall",
     "postcode": "",
     "geox": 0.55376,
     "geoy": 52.14485,
@@ -55213,8 +55261,8 @@
   "suffolk::leavenheath::wrightsway": {
     "authority": "Suffolk",
     "community": "Leavenheath",
-    "stop": "Wright\u2019s Way",
-    "address": "Wright\u2019s Way, Leavenheath",
+    "stop": "Wright’s Way",
+    "address": "Wright’s Way, Leavenheath",
     "postcode": "",
     "geox": 0.83728,
     "geoy": 51.9924,
@@ -55223,8 +55271,8 @@
   "suffolk::wrightsway": {
     "authority": "Suffolk",
     "community": "Leavenheath",
-    "stop": "Wright\u2019s Way",
-    "address": "Wright\u2019s Way, Leavenheath",
+    "stop": "Wright’s Way",
+    "address": "Wright’s Way, Leavenheath",
     "postcode": "",
     "geox": 0.83728,
     "geoy": 51.9924,
@@ -55253,8 +55301,8 @@
   "suffolk::nayland::parkersway": {
     "authority": "Suffolk",
     "community": "Nayland",
-    "stop": "Parker\u2019s Way",
-    "address": "Parker\u2019s Way, Nayland",
+    "stop": "Parker’s Way",
+    "address": "Parker’s Way, Nayland",
     "postcode": "",
     "geox": 0.86975,
     "geoy": 51.97294,
@@ -55313,8 +55361,8 @@
   "suffolk::kirton::graysorchard": {
     "authority": "Suffolk",
     "community": "Kirton",
-    "stop": "Gray\u2019s Orchard",
-    "address": "Gray\u2019s Orchard, Kirton",
+    "stop": "Gray’s Orchard",
+    "address": "Gray’s Orchard, Kirton",
     "postcode": "",
     "geox": 1.32298,
     "geoy": 52.00446,
@@ -55323,8 +55371,8 @@
   "suffolk::graysorchard": {
     "authority": "Suffolk",
     "community": "Kirton",
-    "stop": "Gray\u2019s Orchard",
-    "address": "Gray\u2019s Orchard, Kirton",
+    "stop": "Gray’s Orchard",
+    "address": "Gray’s Orchard, Kirton",
     "postcode": "",
     "geox": 1.32298,
     "geoy": 52.00446,
@@ -55383,8 +55431,8 @@
   "suffolk::trimleystmary::stennettsclose": {
     "authority": "Suffolk",
     "community": "Trimley St Mary",
-    "stop": "Stennett\u2019s Close",
-    "address": "Stennett\u2019s Close, Trimley St Mary",
+    "stop": "Stennett’s Close",
+    "address": "Stennett’s Close, Trimley St Mary",
     "postcode": "",
     "geox": 1.31459,
     "geoy": 51.98023,
@@ -55403,8 +55451,8 @@
   "suffolk::trimleystmary::faulkenersway": {
     "authority": "Suffolk",
     "community": "Trimley St Mary",
-    "stop": "Faulkener\u2019s Way",
-    "address": "Faulkener\u2019s Way, Trimley St Mary",
+    "stop": "Faulkener’s Way",
+    "address": "Faulkener’s Way, Trimley St Mary",
     "postcode": "",
     "geox": 1.32305,
     "geoy": 51.98032,
@@ -55413,8 +55461,8 @@
   "suffolk::faulkenersway": {
     "authority": "Suffolk",
     "community": "Trimley St Mary",
-    "stop": "Faulkener\u2019s Way",
-    "address": "Faulkener\u2019s Way, Trimley St Mary",
+    "stop": "Faulkener’s Way",
+    "address": "Faulkener’s Way, Trimley St Mary",
     "postcode": "",
     "geox": 1.32305,
     "geoy": 51.98032,
@@ -55683,8 +55731,8 @@
   "suffolk::littlebealings::admiralshead": {
     "authority": "Suffolk",
     "community": "Little Bealings",
-    "stop": "Admiral\u2019s Head",
-    "address": "Admiral\u2019s Head, Little Bealings",
+    "stop": "Admiral’s Head",
+    "address": "Admiral’s Head, Little Bealings",
     "postcode": "",
     "geox": 1.25267,
     "geoy": 52.0845,
@@ -55693,8 +55741,8 @@
   "suffolk::admiralshead": {
     "authority": "Suffolk",
     "community": "Little Bealings",
-    "stop": "Admiral\u2019s Head",
-    "address": "Admiral\u2019s Head, Little Bealings",
+    "stop": "Admiral’s Head",
+    "address": "Admiral’s Head, Little Bealings",
     "postcode": "",
     "geox": 1.25267,
     "geoy": 52.0845,
@@ -56173,8 +56221,8 @@
   "suffolk::washbrook::pearsonsway": {
     "authority": "Suffolk",
     "community": "Washbrook",
-    "stop": "Pearson\u2019s Way",
-    "address": "Pearson\u2019s Way, Washbrook",
+    "stop": "Pearson’s Way",
+    "address": "Pearson’s Way, Washbrook",
     "postcode": "",
     "geox": 1.08756,
     "geoy": 52.03685,
@@ -56183,8 +56231,8 @@
   "suffolk::pearsonsway": {
     "authority": "Suffolk",
     "community": "Washbrook",
-    "stop": "Pearson\u2019s Way",
-    "address": "Pearson\u2019s Way, Washbrook",
+    "stop": "Pearson’s Way",
+    "address": "Pearson’s Way, Washbrook",
     "postcode": "",
     "geox": 1.08756,
     "geoy": 52.03685,
@@ -56443,8 +56491,8 @@
   "suffolk::harkstead::thebakersarms": {
     "authority": "Suffolk",
     "community": "Harkstead",
-    "stop": "The Baker\u2019s Arms",
-    "address": "The Baker\u2019s Arms, Harkstead",
+    "stop": "The Baker’s Arms",
+    "address": "The Baker’s Arms, Harkstead",
     "postcode": "",
     "geox": 1.18336,
     "geoy": 51.96846,
@@ -56453,8 +56501,8 @@
   "suffolk::thebakersarms": {
     "authority": "Suffolk",
     "community": "Harkstead",
-    "stop": "The Baker\u2019s Arms",
-    "address": "The Baker\u2019s Arms, Harkstead",
+    "stop": "The Baker’s Arms",
+    "address": "The Baker’s Arms, Harkstead",
     "postcode": "",
     "geox": 1.18336,
     "geoy": 51.96846,
@@ -56993,8 +57041,8 @@
   "suffolk::bramford::stmarysclose": {
     "authority": "Suffolk",
     "community": "Bramford",
-    "stop": "St Mary\u2019s Close",
-    "address": "St Mary\u2019s Close, Bramford",
+    "stop": "St Mary’s Close",
+    "address": "St Mary’s Close, Bramford",
     "postcode": "",
     "geox": 1.09977,
     "geoy": 52.07377,
@@ -58323,8 +58371,8 @@
   "suffolk::ilketshallstandrew::tookscommon": {
     "authority": "Suffolk",
     "community": "Ilketshall St Andrew",
-    "stop": "Took\u2019s Common",
-    "address": "Took\u2019s Common, Ilketshall St Andrew",
+    "stop": "Took’s Common",
+    "address": "Took’s Common, Ilketshall St Andrew",
     "postcode": "",
     "geox": 1.50328,
     "geoy": 52.42556,
@@ -58333,8 +58381,8 @@
   "suffolk::tookscommon": {
     "authority": "Suffolk",
     "community": "Ilketshall St Andrew",
-    "stop": "Took\u2019s Common",
-    "address": "Took\u2019s Common, Ilketshall St Andrew",
+    "stop": "Took’s Common",
+    "address": "Took’s Common, Ilketshall St Andrew",
     "postcode": "",
     "geox": 1.50328,
     "geoy": 52.42556,
@@ -58413,8 +58461,8 @@
   "suffolk::bramfield::queensheadph": {
     "authority": "Suffolk",
     "community": "Bramfield",
-    "stop": "Queen\u2019s Head PH",
-    "address": "Queen\u2019s Head PH, Bramfield",
+    "stop": "Queen’s Head PH",
+    "address": "Queen’s Head PH, Bramfield",
     "postcode": "",
     "geox": 1.51888,
     "geoy": 52.30977,
@@ -58423,8 +58471,8 @@
   "suffolk::queensheadph": {
     "authority": "Suffolk",
     "community": "Bramfield",
-    "stop": "Queen\u2019s Head PH",
-    "address": "Queen\u2019s Head PH, Bramfield",
+    "stop": "Queen’s Head PH",
+    "address": "Queen’s Head PH, Bramfield",
     "postcode": "",
     "geox": 1.51888,
     "geoy": 52.30977,
@@ -58633,8 +58681,8 @@
   "suffolk::westhall::villagehall": {
     "authority": "Suffolk",
     "community": "Westhall",
-    "stop": "Village\u00a0Hall",
-    "address": "Village\u00a0Hall, Westhall",
+    "stop": "Village Hall",
+    "address": "Village Hall, Westhall",
     "postcode": "",
     "geox": 1.5379,
     "geoy": 52.38046,
@@ -58723,8 +58771,8 @@
   "suffolk::melton::standrewsplace": {
     "authority": "Suffolk",
     "community": "Melton",
-    "stop": "St Andrew\u2019s Place",
-    "address": "St Andrew\u2019s Place, Melton",
+    "stop": "St Andrew’s Place",
+    "address": "St Andrew’s Place, Melton",
     "postcode": "",
     "geox": 1.33632,
     "geoy": 52.10672,
@@ -58733,8 +58781,8 @@
   "suffolk::standrewsplace": {
     "authority": "Suffolk",
     "community": "Melton",
-    "stop": "St Andrew\u2019s Place",
-    "address": "St Andrew\u2019s Place, Melton",
+    "stop": "St Andrew’s Place",
+    "address": "St Andrew’s Place, Melton",
     "postcode": "",
     "geox": 1.33632,
     "geoy": 52.10672,
@@ -59303,8 +59351,8 @@
   "suffolk::brandeston::queensheadph": {
     "authority": "Suffolk",
     "community": "Brandeston",
-    "stop": "Queen\u2019s Head PH",
-    "address": "Queen\u2019s Head PH, Brandeston",
+    "stop": "Queen’s Head PH",
+    "address": "Queen’s Head PH, Brandeston",
     "postcode": "",
     "geox": 1.28968,
     "geoy": 52.1975,
@@ -59553,8 +59601,8 @@
   "suffolk::corton::wheatacredrive": {
     "authority": "Suffolk",
     "community": "Corton",
-    "stop": "Wheatacre\u00a0Drive",
-    "address": "Wheatacre\u00a0Drive, Corton",
+    "stop": "Wheatacre Drive",
+    "address": "Wheatacre Drive, Corton",
     "postcode": "",
     "geox": 1.74204,
     "geoy": 52.51391,
@@ -64570,8 +64618,8 @@
   "westdunbartonshire::alexandriadumbartonshelteredhousing::oakbankshelteredhousing": {
     "authority": "West Dunbartonshire",
     "community": "Alexandria & Dumbarton Sheltered Housing",
-    "stop": "Oakbank\u00a0Sheltered Housing",
-    "address": "Oakbank\u00a0Sheltered Housing\u00a0, Alexandria & Dumbarton Sheltered Housing",
+    "stop": "Oakbank Sheltered Housing",
+    "address": "Oakbank Sheltered Housing , Alexandria & Dumbarton Sheltered Housing",
     "postcode": "",
     "geox": -4.579491,
     "geoy": 55.9875079,
@@ -64580,8 +64628,8 @@
   "westdunbartonshire::oakbankshelteredhousing": {
     "authority": "West Dunbartonshire",
     "community": "Alexandria & Dumbarton Sheltered Housing",
-    "stop": "Oakbank\u00a0Sheltered Housing",
-    "address": "Oakbank\u00a0Sheltered Housing\u00a0, Alexandria & Dumbarton Sheltered Housing",
+    "stop": "Oakbank Sheltered Housing",
+    "address": "Oakbank Sheltered Housing , Alexandria & Dumbarton Sheltered Housing",
     "postcode": "",
     "geox": -4.579491,
     "geoy": 55.9875079,
@@ -64610,8 +64658,8 @@
   "westdunbartonshire::alexandriadumbartonshelteredhousing::churchcourtshelteredhousing": {
     "authority": "West Dunbartonshire",
     "community": "Alexandria & Dumbarton Sheltered Housing",
-    "stop": "Church Court\u00a0Sheltered Housing",
-    "address": "Church Court\u00a0Sheltered Housing, Alexandria & Dumbarton Sheltered Housing",
+    "stop": "Church Court Sheltered Housing",
+    "address": "Church Court Sheltered Housing, Alexandria & Dumbarton Sheltered Housing",
     "postcode": "",
     "geox": -4.5684645,
     "geoy": 55.944637,
@@ -64720,8 +64768,8 @@
   "westdunbartonshire::dalmuirandfaifley::kirkoswalddriveatthecoop": {
     "authority": "West Dunbartonshire",
     "community": "Dalmuir and Faifley",
-    "stop": "Kirkoswald Drive\u00a0at the co-op",
-    "address": "Kirkoswald Drive\u00a0at the co-op, Dalmuir and Faifley",
+    "stop": "Kirkoswald Drive at the co-op",
+    "address": "Kirkoswald Drive at the co-op, Dalmuir and Faifley",
     "postcode": "",
     "geox": -4.3934798,
     "geoy": 55.9113349,
@@ -64810,8 +64858,8 @@
   "westdunbartonshire::dumbartoneast::cornerofhighmainsgeilsquadrant": {
     "authority": "West Dunbartonshire",
     "community": "Dumbarton east",
-    "stop": "Corner of Highmains\u00a0- Geils Quadrant",
-    "address": "Corner of Highmains\u00a0- Geils Quadrant, Dumbarton east",
+    "stop": "Corner of Highmains - Geils Quadrant",
+    "address": "Corner of Highmains - Geils Quadrant, Dumbarton east",
     "postcode": "",
     "geox": -4.5431685,
     "geoy": 55.9421946,
@@ -64820,8 +64868,8 @@
   "westdunbartonshire::cornerofhighmainsgeilsquadrant": {
     "authority": "West Dunbartonshire",
     "community": "Dumbarton east",
-    "stop": "Corner of Highmains\u00a0- Geils Quadrant",
-    "address": "Corner of Highmains\u00a0- Geils Quadrant, Dumbarton east",
+    "stop": "Corner of Highmains - Geils Quadrant",
+    "address": "Corner of Highmains - Geils Quadrant, Dumbarton east",
     "postcode": "",
     "geox": -4.5431685,
     "geoy": 55.9421946,
@@ -65591,8 +65639,8 @@
   "wiltshire::heytesbury::stjohns": {
     "authority": "Wiltshire",
     "community": "Heytesbury",
-    "stop": "St John\u2019s",
-    "address": "St John\u2019s, Heytesbury",
+    "stop": "St John’s",
+    "address": "St John’s, Heytesbury",
     "postcode": "",
     "geox": -2.10662,
     "geoy": 51.18298,
@@ -65601,8 +65649,8 @@
   "wiltshire::stjohns": {
     "authority": "Wiltshire",
     "community": "Heytesbury",
-    "stop": "St John\u2019s",
-    "address": "St John\u2019s, Heytesbury",
+    "stop": "St John’s",
+    "address": "St John’s, Heytesbury",
     "postcode": "",
     "geox": -2.10662,
     "geoy": 51.18298,
@@ -65923,7 +65971,7 @@
   "wiltshire::potterne::stmarysclose": {
     "authority": "Wiltshire",
     "community": "Potterne",
-    "stop": "St Mary\u2019s Close",
+    "stop": "St Mary’s Close",
     "postcode": "SN10 5NG",
     "geox": -2.00366,
     "geoy": 51.32772,
@@ -66453,8 +66501,8 @@
   "wiltshire::pewsham::kingslodgeschool": {
     "authority": "Wiltshire",
     "community": "Pewsham",
-    "stop": "King\u2019s Lodge School",
-    "address": "King\u2019s Lodge School, Pewsham",
+    "stop": "King’s Lodge School",
+    "address": "King’s Lodge School, Pewsham",
     "postcode": "",
     "geox": -2.101087,
     "geoy": 51.447245,
@@ -67114,8 +67162,8 @@
   "wiltshire::marlborough::stlukescourt": {
     "authority": "Wiltshire",
     "community": "Marlborough",
-    "stop": "St. Luke\u2019s Court",
-    "address": "St. Luke\u2019s Court, Marlborough",
+    "stop": "St. Luke’s Court",
+    "address": "St. Luke’s Court, Marlborough",
     "postcode": "",
     "geox": -1.73582,
     "geoy": 51.425336,
@@ -67878,8 +67926,8 @@
   "wiltshire::lockeridge::whodathoughtit": {
     "authority": "Wiltshire",
     "community": "Lockeridge",
-    "stop": "Who\u2019d a Thought It",
-    "address": "Who\u2019d a Thought It, Lockeridge",
+    "stop": "Who’d a Thought It",
+    "address": "Who’d a Thought It, Lockeridge",
     "postcode": "",
     "geox": -1.78901,
     "geoy": 51.40989,
@@ -67888,8 +67936,8 @@
   "wiltshire::whodathoughtit": {
     "authority": "Wiltshire",
     "community": "Lockeridge",
-    "stop": "Who\u2019d a Thought It",
-    "address": "Who\u2019d a Thought It, Lockeridge",
+    "stop": "Who’d a Thought It",
+    "address": "Who’d a Thought It, Lockeridge",
     "postcode": "",
     "geox": -1.78901,
     "geoy": 51.40989,
@@ -68124,8 +68172,8 @@
   "wiltshire::teffont::laybyoppositefrithsbarn": {
     "authority": "Wiltshire",
     "community": "Teffont",
-    "stop": "Lay-by opposite Frith\u2019s Barn",
-    "address": "Lay-by opposite Frith\u2019s Barn, Teffont",
+    "stop": "Lay-by opposite Frith’s Barn",
+    "address": "Lay-by opposite Frith’s Barn, Teffont",
     "postcode": "",
     "geox": -2.01584,
     "geoy": 51.09259,
@@ -68134,8 +68182,8 @@
   "wiltshire::laybyoppositefrithsbarn": {
     "authority": "Wiltshire",
     "community": "Teffont",
-    "stop": "Lay-by opposite Frith\u2019s Barn",
-    "address": "Lay-by opposite Frith\u2019s Barn, Teffont",
+    "stop": "Lay-by opposite Frith’s Barn",
+    "address": "Lay-by opposite Frith’s Barn, Teffont",
     "postcode": "",
     "geox": -2.01584,
     "geoy": 51.09259,
@@ -70343,8 +70391,8 @@
   "worcestershire::leigh::sintonhoopersclose": {
     "authority": "Worcestershire",
     "community": "Leigh",
-    "stop": "Sinton\u00a0\u00a0\u00a0 Hoopers Close",
-    "address": "Sinton\u00a0\u00a0\u00a0 Hoopers Close, Leigh",
+    "stop": "Sinton    Hoopers Close",
+    "address": "Sinton    Hoopers Close, Leigh",
     "postcode": "",
     "geox": -2.318094,
     "geoy": 52.178823,
@@ -70443,8 +70491,8 @@
   "worcestershire::clowstop::baytonturn": {
     "authority": "Worcestershire",
     "community": "Clows Top",
-    "stop": "Bayton\u00a0 Turn",
-    "address": "Bayton\u00a0 Turn, Clows Top",
+    "stop": "Bayton  Turn",
+    "address": "Bayton  Turn, Clows Top",
     "postcode": "",
     "geox": -2.420832,
     "geoy": 52.34401,
@@ -70453,8 +70501,8 @@
   "worcestershire::baytonturn": {
     "authority": "Worcestershire",
     "community": "Clows Top",
-    "stop": "Bayton\u00a0 Turn",
-    "address": "Bayton\u00a0 Turn, Clows Top",
+    "stop": "Bayton  Turn",
+    "address": "Bayton  Turn, Clows Top",
     "postcode": "",
     "geox": -2.420832,
     "geoy": 52.34401,
@@ -73679,7 +73727,7 @@
   "derbyshire::buxton::pavilioncarecentrestjohnsroad": {
     "authority": "Derbyshire",
     "community": "Buxton",
-    "stop": "Pavilion Care Centre, St\nJohn\u2019s Road",
+    "stop": "Pavilion Care Centre, St\nJohn’s Road",
     "postcode": "",
     "geox": -1.915168,
     "geoy": 53.255229,
@@ -74655,7 +74703,7 @@
   "derbyshire::northwingfield::minerswelfarecarpark": {
     "authority": "Derbyshire",
     "community": "North Wingfield",
-    "stop": "Miners\u2019 Welfare Car Park",
+    "stop": "Miners’ Welfare Car Park",
     "postcode": "S42 5NN",
     "geox": -1.38565,
     "geoy": 53.18197,
@@ -75061,22 +75109,6 @@
     "accuracy": "landmark",
     "updated_at": "2026-11-22"
   },
-  "derbyshire::walton::waltonbacklane": [
-    53.21917,
-    -1.46699
-  ],
-  "derbyshire::walton::elginclose": [
-    53.22387,
-    -1.46262
-  ],
-  "derbyshire::walton::fenlandway": [
-    53.22413,
-    -1.47182
-  ],
-  "derbyshire::fenlandway": [
-    53.22413,
-    -1.47182
-  ],
   "derbyshire::waltonontrent::bellsendroad": {
     "authority": "Derbyshire",
     "community": "Walton on Trent",
@@ -81111,7 +81143,7 @@
   "bathandnortheastsomerset::bath::stjohnsalmshouses": {
     "authority": "Bath and North East Somerset",
     "community": "Bath",
-    "stop": "St. John\u2019s Almshouses",
+    "stop": "St. John’s Almshouses",
     "postcode": "BA1 3NF",
     "geox": -2.390688,
     "geoy": 51.388625,
@@ -81174,7 +81206,7 @@
   "bathandnortheastsomerset::comptonmartin::ringobells": {
     "authority": "Bath and North East Somerset",
     "community": "Compton Martin",
-    "stop": "Ring O\u2019 Bells",
+    "stop": "Ring O’ Bells",
     "postcode": "BS40 6JE",
     "geox": -2.657966,
     "geoy": 51.311294,
@@ -81183,7 +81215,7 @@
   "bathandnortheastsomerset::ringobells": {
     "authority": "Bath and North East Somerset",
     "community": "Compton Martin",
-    "stop": "Ring O\u2019 Bells",
+    "stop": "Ring O’ Bells",
     "postcode": "BS40 6JE",
     "geox": -2.657966,
     "geoy": 51.311294,
@@ -81236,7 +81268,7 @@
   },
   "staffordshire::kingsbromley::richardcrosseschool": {
     "authority": "Staffordshire",
-    "community": "King\u2019s Bromley",
+    "community": "King’s Bromley",
     "stop": "Richard Crosse school",
     "postcode": "DE13 7JE",
     "geox": -1.82133,
@@ -81311,7 +81343,7 @@
   },
   "staffordshire::baldwinsgate::primaryschool": {
     "authority": "Staffordshire",
-    "community": "Baldwin\u2019s Gate",
+    "community": "Baldwin’s Gate",
     "stop": "Primary school",
     "postcode": "",
     "geox": -2.305342,
@@ -81359,7 +81391,7 @@
   "staffordshire::derrington::stmatthewschurch": {
     "authority": "Staffordshire",
     "community": "Derrington",
-    "stop": "St Matthew\u2019s Church",
+    "stop": "St Matthew’s Church",
     "postcode": "",
     "geox": -2.163321,
     "geoy": 52.801052,
@@ -81777,7 +81809,7 @@
   "nottinghamshire::southwell::childrenshousenursery": {
     "authority": "Nottinghamshire",
     "community": "Southwell",
-    "stop": "Children\u2019s House Nursery",
+    "stop": "Children’s House Nursery",
     "postcode": "",
     "geox": -0.955316,
     "geoy": 53.07799,
@@ -83628,7 +83660,7 @@
   "nottinghamshire::retford::queenscourt": {
     "authority": "Nottinghamshire",
     "community": "Retford",
-    "stop": "Queen\u2019s Court",
+    "stop": "Queen’s Court",
     "postcode": "",
     "geox": -0.942461,
     "geoy": 53.322628,
@@ -83677,7 +83709,7 @@
   "nottinghamshire::eastmarkham::highstreetjudespark": {
     "authority": "Nottinghamshire",
     "community": "East Markham",
-    "stop": "High Street \u2013 Judes Park",
+    "stop": "High Street – Judes Park",
     "postcode": "",
     "geox": -0.893814,
     "geoy": 53.25191,
@@ -83686,7 +83718,7 @@
   "nottinghamshire::eastmarkham::highstreetoldhalllane": {
     "authority": "Nottinghamshire",
     "community": "East Markham",
-    "stop": "High Street \u2013 Old Hall Lane",
+    "stop": "High Street – Old Hall Lane",
     "postcode": "",
     "geox": -0.893814,
     "geoy": 53.25191,
@@ -83997,7 +84029,7 @@
   "nottinghamshire::clayworth::kingsfarmhousetownstreet": {
     "authority": "Nottinghamshire",
     "community": "Clayworth",
-    "stop": "King\u2019s Farmhouse / Town Street",
+    "stop": "King’s Farmhouse / Town Street",
     "postcode": "",
     "geox": -0.904111,
     "geoy": 53.38437,
@@ -84349,7 +84381,7 @@
   "nottinghamshire::ossington::speakerscottages": {
     "authority": "Nottinghamshire",
     "community": "Ossington",
-    "stop": "Speaker\u2019s Cottages",
+    "stop": "Speaker’s Cottages",
     "postcode": "",
     "geox": -0.868631,
     "geoy": 53.174086,
@@ -84494,7 +84526,7 @@
   "nottinghamshire::harby::queeneleanorsschool": {
     "authority": "Nottinghamshire",
     "community": "Harby",
-    "stop": "Queen Eleanor\u2019s School",
+    "stop": "Queen Eleanor’s School",
     "postcode": "",
     "geox": -0.683711,
     "geoy": 53.227679,
@@ -85040,7 +85072,7 @@
   "nottinghamshire::attenborough::stmarysclose": {
     "authority": "Nottinghamshire",
     "community": "Attenborough",
-    "stop": "St. Mary\u2019s Close",
+    "stop": "St. Mary’s Close",
     "postcode": "NG9 6AT",
     "geox": -1.2318,
     "geoy": 52.9055,
@@ -85195,7 +85227,7 @@
   "nottinghamshire::nuthall::templedrivedrummonddriveendoppno8": {
     "authority": "Nottinghamshire",
     "community": "Nuthall",
-    "stop": "Temple Drive \u2013 Drummond Drive end opp No. 8",
+    "stop": "Temple Drive – Drummond Drive end opp No. 8",
     "postcode": "",
     "geox": -1.233531,
     "geoy": 52.99523,
@@ -85226,7 +85258,7 @@
   "nottinghamshire::nuthall::carterswooddriveno02": {
     "authority": "Nottinghamshire",
     "community": "Nuthall",
-    "stop": "Carter\u2019s Wood Drive, No. 02",
+    "stop": "Carter’s Wood Drive, No. 02",
     "postcode": "",
     "geox": -1.233531,
     "geoy": 52.99523,
@@ -85578,7 +85610,7 @@
   "nottinghamshire::harlowwood::bloorhomespineswayno3": {
     "authority": "Nottinghamshire",
     "community": "Harlow Wood",
-    "stop": "Bloor Homes \u2013 Pines Way, No.3",
+    "stop": "Bloor Homes – Pines Way, No.3",
     "postcode": "",
     "geox": -1.179904,
     "geoy": 53.109468,
@@ -85587,7 +85619,7 @@
   "nottinghamshire::bloorhomespineswayno3": {
     "authority": "Nottinghamshire",
     "community": "Harlow Wood",
-    "stop": "Bloor Homes \u2013 Pines Way, No.3",
+    "stop": "Bloor Homes – Pines Way, No.3",
     "postcode": "",
     "geox": -1.179904,
     "geoy": 53.109468,
@@ -86221,7 +86253,7 @@
   "nottinghamshire::mansfield::wynndaledrivecherubschildrenscentre": {
     "authority": "Nottinghamshire",
     "community": "Mansfield",
-    "stop": "Wynndale Drive Cherubs Children\u2019s centre",
+    "stop": "Wynndale Drive Cherubs Children’s centre",
     "postcode": "",
     "geox": -1.196353,
     "geoy": 53.144638,
@@ -90336,7 +90368,7 @@
   "highland::achnasheen::arthursterrace": {
     "authority": "Highland",
     "community": "Achnasheen",
-    "stop": "Arthur\u00e2\u0080\u0099s Terrace",
+    "stop": "Arthurâs Terrace",
     "postcode": "",
     "geox": -5.081564,
     "geoy": 57.576672,
@@ -90345,7 +90377,7 @@
   "highland::arthursterrace": {
     "authority": "Highland",
     "community": "Achnasheen",
-    "stop": "Arthur\u00e2\u0080\u0099s Terrace",
+    "stop": "Arthurâs Terrace",
     "postcode": "",
     "geox": -5.081564,
     "geoy": 57.576672,
@@ -90824,7 +90856,7 @@
   "librariesni::dundalkroadnewtownhamilton::newtownmensshed": {
     "authority": "LibrariesNI",
     "community": "Dundalk Road, Newtownhamilton",
-    "stop": "New Town Men\u2019s Shed",
+    "stop": "New Town Men’s Shed",
     "postcode": "BT35 0RG",
     "geox": -6.575827,
     "geoy": 54.188375,
@@ -90833,7 +90865,7 @@
   "librariesni::newtownmensshed": {
     "authority": "LibrariesNI",
     "community": "Dundalk Road, Newtownhamilton",
-    "stop": "New Town Men\u2019s Shed",
+    "stop": "New Town Men’s Shed",
     "postcode": "BT35 0RG",
     "geox": -6.575827,
     "geoy": 54.188375,
@@ -91417,8 +91449,8 @@
   },
   "librariesni::myladysroad::myladysroad": {
     "authority": "LibrariesNI",
-    "community": "My Lady\u2019s Road",
-    "stop": "My Lady\u2019s Road",
+    "community": "My Lady’s Road",
+    "stop": "My Lady’s Road",
     "postcode": "BT6 8FD",
     "geox": -5.904933,
     "geoy": 54.590872,
@@ -91507,8 +91539,8 @@
   },
   "librariesni::tatesavenue::tatesavenue": {
     "authority": "LibrariesNI",
-    "community": "Tate\u2019s Avenue",
-    "stop": "Tate\u2019s Avenue",
+    "community": "Tate’s Avenue",
+    "stop": "Tate’s Avenue",
     "postcode": "BT12 7NB",
     "geox": -5.964591,
     "geoy": 54.593094,
@@ -91606,7 +91638,7 @@
   },
   "librariesni::shaneshillroad::kilwaughtervillagehall": {
     "authority": "LibrariesNI",
-    "community": "Shane\u2019s Hill Road",
+    "community": "Shane’s Hill Road",
     "stop": "Kilwaughter Village Hall",
     "postcode": "BT40 2PA",
     "geox": -5.889533,
@@ -91688,7 +91720,7 @@
   "librariesni::balleringarvagh::stcolumbaspark": {
     "authority": "LibrariesNI",
     "community": "Ballerin, Garvagh",
-    "stop": "St. Columba\u2019s Park",
+    "stop": "St. Columba’s Park",
     "postcode": "BT51 5DU",
     "geox": -6.733648,
     "geoy": 55.021743,
@@ -91804,8 +91836,8 @@
   },
   "librariesni::donacloneyhillviewpkoppositenisasupermarket::donacloneyhillviewpkoppositenisasupermarket": {
     "authority": "LibrariesNI",
-    "community": "Donacloney \u2013 Hillview Pk (opposite Nisa Supermarket)",
-    "stop": "Donacloney \u2013 Hillview Pk (opposite Nisa Supermarket)",
+    "community": "Donacloney – Hillview Pk (opposite Nisa Supermarket)",
+    "stop": "Donacloney – Hillview Pk (opposite Nisa Supermarket)",
     "postcode": "BT66 7LR",
     "geox": -6.259206,
     "geoy": 54.4195,
@@ -91813,8 +91845,8 @@
   },
   "librariesni::donacloneyhillviewpkoppositenisasupermarket": {
     "authority": "LibrariesNI",
-    "community": "Donacloney \u2013 Hillview Pk (opposite Nisa Supermarket)",
-    "stop": "Donacloney \u2013 Hillview Pk (opposite Nisa Supermarket)",
+    "community": "Donacloney – Hillview Pk (opposite Nisa Supermarket)",
+    "stop": "Donacloney – Hillview Pk (opposite Nisa Supermarket)",
     "postcode": "BT66 7LR",
     "geox": -6.259206,
     "geoy": 54.4195,
@@ -92308,8 +92340,8 @@
   },
   "librariesni::abbeycourtfold::abbeycourtfold": {
     "authority": "LibrariesNI",
-    "community": "Abbey Court\u200b\u200b Fold",
-    "stop": "Abbey Court\u200b\u200b Fold",
+    "community": "Abbey Court​​ Fold",
+    "stop": "Abbey Court​​ Fold",
     "postcode": "BT5 7JE",
     "geox": -5.833152,
     "geoy": 54.591818,
@@ -92317,7 +92349,7 @@
   },
   "librariesni::ballycarry::brackenbergroad": {
     "authority": "LibrariesNI",
-    "community": "Ballycarry\u200b\u200b",
+    "community": "Ballycarry​​",
     "stop": "Brackenberg Road",
     "postcode": "BT38 9HX",
     "geox": -5.755209,
@@ -92757,7 +92789,7 @@
   "angus::padanaram::stniniansroad": {
     "authority": "Angus",
     "community": "Padanaram",
-    "stop": "St Ninian\u2019s Road",
+    "stop": "St Ninian’s Road",
     "postcode": "",
     "geox": -2.934438,
     "geoy": 56.65126,
@@ -94090,7 +94122,7 @@
   "northyorkshire::sherburn::sthildasstreetoppositetheprimaryschool": {
     "authority": "North Yorkshire",
     "community": "Sherburn",
-    "stop": "St Hilda\u2019s Street, opposite the primary school",
+    "stop": "St Hilda’s Street, opposite the primary school",
     "postcode": "",
     "geox": -0.532869,
     "geoy": 54.177689,
@@ -94502,7 +94534,7 @@
   "somerset::stokestmichael::stmichaelsclose": {
     "authority": "Somerset",
     "community": "Stoke St Michael",
-    "stop": "St Michael\u2019s Close",
+    "stop": "St Michael’s Close",
     "postcode": "BA3 5LG",
     "geox": -2.483229,
     "geoy": 51.222423,
@@ -94511,7 +94543,7 @@
   "somerset::leighuponmendip::vickysplace": {
     "authority": "Somerset",
     "community": "Leigh upon Mendip",
-    "stop": "Vicky\u2019s Place",
+    "stop": "Vicky’s Place",
     "postcode": "BA3 5QQ",
     "geox": -2.443516,
     "geoy": 51.223471,
@@ -94520,7 +94552,7 @@
   "somerset::vickysplace": {
     "authority": "Somerset",
     "community": "Leigh upon Mendip",
-    "stop": "Vicky\u2019s Place",
+    "stop": "Vicky’s Place",
     "postcode": "BA3 5QQ",
     "geox": -2.443516,
     "geoy": 51.223471,
@@ -94529,7 +94561,7 @@
   "somerset::prestleigh::nextstepschildrenscentre": {
     "authority": "Somerset",
     "community": "Prestleigh",
-    "stop": "Next Steps Children\u2019s Centre",
+    "stop": "Next Steps Children’s Centre",
     "postcode": "BA4 6QL",
     "geox": -2.5235,
     "geoy": 51.155798,
@@ -94740,7 +94772,7 @@
   "northsomerset::churchill::doctorssurgerycarparkpuddingpielane": {
     "authority": "North Somerset",
     "community": "Churchill",
-    "stop": "Doctor\u2019s surgery car park (Pudding Pie Lane)",
+    "stop": "Doctor’s surgery car park (Pudding Pie Lane)",
     "postcode": "",
     "geox": -2.804151,
     "geoy": 51.335292,
@@ -101122,7 +101154,7 @@
     "northing": null,
     "updated": "2026-11-19"
   },
-  "west dunbartonshire|alexandria & dumbarton sheltered housing|crosslet house \u2013 next to care home|g82 3ns": {
+  "west dunbartonshire|alexandria & dumbarton sheltered housing|crosslet house – next to care home|g82 3ns": {
     "latitude": 55.946671,
     "longitude": -4.54275,
     "postcode": "G82 3NS",
@@ -104278,9 +104310,9 @@
   },
   "cheshire_east::hassallgreen::charlessquare": {
     "authority": "Cheshire East",
-    "community": "Hassall\u00a0Green",
+    "community": "Hassall Green",
     "stop": "Charles Square",
-    "address": "Charles Square, Hassall\u00a0Green",
+    "address": "Charles Square, Hassall Green",
     "postcode": "CW11 4SH",
     "geox": -2.33066,
     "geoy": 53.12287,
@@ -104349,8 +104381,8 @@
   "cheshire_east::gawsworth::churchlane": {
     "authority": "Cheshire East",
     "community": "Gawsworth",
-    "stop": "Church\u00a0Lane",
-    "address": "Church\u00a0Lane, Gawsworth",
+    "stop": "Church Lane",
+    "address": "Church Lane, Gawsworth",
     "postcode": "",
     "geox": -2.168955,
     "geoy": 53.230977,
@@ -106094,8 +106126,8 @@
   "bedford::bedford::goldingtonchildrenscentre": {
     "authority": "Bedford",
     "community": "Bedford",
-    "stop": "Goldington Children\u2019s Centre",
-    "address": "Goldington Children\u2019s Centre, Bedford",
+    "stop": "Goldington Children’s Centre",
+    "address": "Goldington Children’s Centre, Bedford",
     "postcode": "MK40 1PE",
     "geox": -0.46849,
     "geoy": 52.136844,
@@ -106486,8 +106518,8 @@
   "bedford::riseley::communityhubgiddygoatcaf": {
     "authority": "Bedford",
     "community": "Riseley",
-    "stop": "Community Hub/Giddy Goat Caf\u00e9",
-    "address": "Community Hub/Giddy Goat Caf\u00e9, Riseley",
+    "stop": "Community Hub/Giddy Goat Café",
+    "address": "Community Hub/Giddy Goat Café, Riseley",
     "postcode": "MK44 1SJ",
     "geox": -0.474296,
     "geoy": 52.254218,
@@ -125079,7 +125111,7 @@
     56.213219,
     -2.952193
   ],
-  "fife:cupar:st. columba\u2019s prim. school": [
+  "fife:cupar:st. columba’s prim. school": [
     56.319451,
     -3.01165
   ],
@@ -125439,7 +125471,7 @@
     51.491104,
     -2.108409
   ],
-  "wiltshire:pewsham:king\u2019s lodge school": [
+  "wiltshire:pewsham:king’s lodge school": [
     51.447285,
     -2.101757
   ],
@@ -125503,7 +125535,7 @@
     51.327192,
     -2.007327
   ],
-  "wiltshire:potterne:st mary\u2019s close": [
+  "wiltshire:potterne:st mary’s close": [
     51.327192,
     -2.00384
   ],
@@ -125855,7 +125887,7 @@
     51.378441,
     -1.945582
   ],
-  "wiltshire:lockeridge:who\u2019d a thought it": [
+  "wiltshire:lockeridge:who’d a thought it": [
     51.410086,
     -1.788984
   ],
@@ -126743,7 +126775,7 @@
     51.41927,
     -1.73249
   ],
-  "wiltshire:marlborough:st. luke\u2019s court": [
+  "wiltshire:marlborough:st. luke’s court": [
     51.425336,
     -1.73582
   ],
@@ -127735,7 +127767,7 @@
     52.35287,
     0.89029
   ],
-  "suffolk:barrow:sharpe\u2019s hill": [
+  "suffolk:barrow:sharpe’s hill": [
     52.24603,
     0.59455
   ],
@@ -127931,7 +127963,7 @@
     52.20534,
     0.79831
   ],
-  "suffolk:bramford:st mary\u2019s close": [
+  "suffolk:bramford:st mary’s close": [
     52.07377,
     1.09977
   ],
@@ -127963,7 +127995,7 @@
     52.38377,
     1.57969
   ],
-  "suffolk:brandeston:queen\u2019s head ph": [
+  "suffolk:brandeston:queen’s head ph": [
     52.1975,
     1.28968
   ],
@@ -128659,7 +128691,7 @@
     52.26708,
     0.36432
   ],
-  "suffolk:exning:lacey\u2019s lane": [
+  "suffolk:exning:lacey’s lane": [
     52.26135,
     0.36875
   ],
@@ -128915,7 +128947,7 @@
     52.30766,
     0.76779
   ],
-  "suffolk:great saxham:twite\u2019s corner": [
+  "suffolk:great saxham:twite’s corner": [
     52.23515,
     0.62004
   ],
@@ -129311,7 +129343,7 @@
     52.43049,
     1.50569
   ],
-  "suffolk:ilketshall st andrew:took\u2019s common": [
+  "suffolk:ilketshall st andrew:took’s common": [
     52.42556,
     1.50328
   ],
@@ -129375,7 +129407,7 @@
     52.01085,
     1.31995
   ],
-  "suffolk:kirton:gray\u2019s orchard": [
+  "suffolk:kirton:gray’s orchard": [
     52.00446,
     1.32298
   ],
@@ -129435,7 +129467,7 @@
     52.30203,
     1.36277
   ],
-  "suffolk:leavenheath:wright\u2019s way": [
+  "suffolk:leavenheath:wright’s way": [
     51.9924,
     0.83728
   ],
@@ -129475,7 +129507,7 @@
     52.19308,
     0.51223
   ],
-  "suffolk:little bealings:admiral\u2019s head": [
+  "suffolk:little bealings:admiral’s head": [
     52.0845,
     1.25267
   ],
@@ -129627,7 +129659,7 @@
     52.06097,
     1.272164
   ],
-  "suffolk:melton:st andrew\u2019s place": [
+  "suffolk:melton:st andrew’s place": [
     52.10672,
     1.33632
   ],
@@ -129771,7 +129803,7 @@
     52.01325,
     1.21501
   ],
-  "suffolk:nayland:parker\u2019s way": [
+  "suffolk:nayland:parker’s way": [
     51.97294,
     0.86975
   ],
@@ -130547,7 +130579,7 @@
     52.14485,
     0.55376
   ],
-  "suffolk:stradishall:st margaret\u2019s place": [
+  "suffolk:stradishall:st margaret’s place": [
     52.14485,
     0.55376
   ],
@@ -130747,7 +130779,7 @@
     51.98032,
     1.32305
   ],
-  "suffolk:trimley st mary:stennett\u2019s close": [
+  "suffolk:trimley st mary:stennett’s close": [
     51.98023,
     1.31459
   ],
@@ -130883,7 +130915,7 @@
     52.03774,
     1.08979
   ],
-  "suffolk:washbrook:pearson\u2019s way": [
+  "suffolk:washbrook:pearson’s way": [
     52.03685,
     1.08756
   ],
@@ -132395,7 +132427,7 @@
     53.185012,
     -3.840405
   ],
-  "conwy:ty\u2019n y groes:y llew coch car park": [
+  "conwy:ty’n y groes:y llew coch car park": [
     53.234248,
     -3.8348
   ],
@@ -132434,10 +132466,6 @@
   "LL24 0AE": [
     53.092349,
     -3.801067
-  ],
-  "conwy:capel curig:caffi siabod": [
-    53.10264,
-    -3.90615
   ],
   "conwy:dolwyddelan:cenotaph": [
     53.051883,
@@ -133287,7 +133315,7 @@
     51.8017,
     -4.9708
   ],
-  "pembrokeshire:solva:car park opp. st aidan\u2019s church": [
+  "pembrokeshire:solva:car park opp. st aidan’s church": [
     51.874119,
     -5.197255
   ],
@@ -134471,306 +134499,133 @@
     "geoy": 53.897886,
     "source": "york.csv"
   },
-  "bedford::kempstonrural::themaypolewilkinsonroad": [
-    52.10972,
-    -0.51476
-  ],
-  "kent::bidborough::villagehall": [
-    51.16975,
-    0.23496
-  ],
-  "staffordshire::hoptonheights::battleridge": [
-    52.83119,
-    -2.07893
-  ],
-  "staffordshire::battleridge": [
-    52.83119,
-    -2.07893
-  ],
-  "stirling::brigoturk::duncraggonroad": [
-    56.23148,
-    -4.36644
-  ],
-  "northyorkshire::alanbrookebarracks::garagesoffelmroad": [
-    54.2057,
-    -1.39724
-  ],
-  "northyorkshire::rafleeming::nexttotherafakidznursery": [
-    54.29332,
-    -1.52856
-  ],
-  "northyorkshire::yorkshiregateway::yorkshiregateway": [
-    53.76589,
-    -1.29015
-  ],
-  "northyorkshire::yorkshiregateway": [
-    53.76589,
-    -1.29015
-  ],
-  "nottinghamshire::welbeck::thewinnings": [
-    53.25993,
-    -1.18521
-  ],
-  "nottinghamshire::newnuthall::ayscoughavenue": [
-    52.99083,
-    -1.23961
-  ],
-  "nottinghamshire::lindy::churchlaneno11": [
-    53.05127,
-    -1.20224
-  ],
-  "nottinghamshire::oldbrinsley::churchwalkno1": [
-    53.03595,
-    -1.31435
-  ],
-  "nottinghamshire::underwoodwestwood::palmerstonstreetoppositeno1": [
-    53.06224,
-    -1.32635
-  ],
-  "derbyshire::crichcarr::cliffinncarpark": [
-    53.08425,
-    -1.50331
-  ],
-  "derbyshire::holmehall::wardgatewaysupermarket": [
-    53.25002,
-    -1.45708
-  ],
-  "derbyshire::wardgatewaysupermarket": [
-    53.25002,
-    -1.45708
-  ],
-  "derbyshire::holmehall::carsingtonclosenrschool": [
-    53.24532,
-    -1.4729
-  ],
-  "cheshireeast::gradeleygreen::greenfieldsfarm": [
-    53.07682,
-    -2.59368
-  ],
-  "cheshireeast::cholmondeley::postoffice": [
-    53.04983,
-    -2.66872
-  ],
-  "cheshireeast::wychwoodpark::conferencecentre": [
-    53.0501,
-    -2.39317
-  ],
-  "cheshireeast::lymegreen::lymeview": [
-    53.23187,
-    -2.12595
-  ],
-  "cheshireeast::lymeview": [
-    53.23187,
-    -2.12595
-  ],
-  "cheshireeast::astonbybudworth::hieldgrove": [
-    53.31317,
-    -2.53611
-  ],
-  "cheshireeast::hieldgrove": [
-    53.31317,
-    -2.53611
-  ],
-  "cheshireeast::overalderley::festivaldrive": [
-    53.29012,
-    -2.20154
-  ],
-  "cheshireeast::rope::glaisdaleclose": [
-    53.07693,
-    -2.45896
-  ],
-  "thescottishborders::romannobr::schoolarea": [
-    55.72331,
-    -3.32823
-  ],
-  "thescottishborders::wolfelee::wolfeleelodge": [
-    55.39024,
-    -2.65568
-  ],
-  "thescottishborders::upperburnmouth::upperburnmouthfarmcottages": [
-    55.84229,
-    -2.07531
-  ],
-  "thescottishborders::thepeel::peelgardens": [
-    55.60544,
-    -2.90089
-  ],
-  "thescottishborders::peelgardens": [
-    55.60544,
-    -2.90089
-  ],
-  "thescottishborders::newtownstbos::whitefieldcresc": [
-    55.57733,
-    -2.67131
-  ],
-  "thescottishborders::whitefieldcresc": [
-    55.57733,
-    -2.67131
-  ],
-  "thescottishborders::newtownstbos::sproustonroad": [
-    55.57144,
-    -2.67119
-  ],
-  "thescottishborders::macksmill::macksmill": [
-    55.68074,
-    -2.56394
-  ],
-  "thescottishborders::macksmill": [
-    55.68074,
-    -2.56394
-  ],
-  "thescottishborders::carfraemill::carpark": [
-    55.7725,
-    -2.78489
-  ],
-  "thescottishborders::easterhowlaws::cottages": [
-    55.8261,
-    -2.43833
-  ],
-  "countydurham::cockfieldstation::cockfieldstation": [
-    54.61289,
-    -1.81071
-  ],
-  "countydurham::cockfieldstation": [
-    54.61289,
-    -1.81071
-  ],
-  "countydurham::copleylane::glencrest": [
-    54.62292,
-    -1.85523
-  ],
-  "countydurham::glencrest": [
-    54.62292,
-    -1.85523
-  ],
-  "countydurham::esperley::oakwoodhall": [
-    54.60821,
-    -1.79901
-  ],
-  "countydurham::hamsterleycolliery::denecourt": [
-    54.9035,
-    -1.81523
-  ],
-  "countydurham::hamsterleyforest::informationcentre": [
-    54.67311,
-    -1.88514
-  ],
-  "countydurham::lunedale::chapelcottage": [
-    54.63683,
-    -2.1455
-  ],
-  "countydurham::sherburnvillage::communitycentre": [
-    54.77416,
-    -1.50266
-  ],
-  "countydurham::southside::crowehowle": [
-    54.63523,
-    -1.83791
-  ],
-  "countydurham::crowehowle": [
-    54.63523,
-    -1.83791
-  ],
-  "countydurham::tofthillhwf::highwetherfarm": [
-    54.65171,
-    -1.74887
-  ],
-  "countydurham::wham::hawthornehouse": [
-    54.62698,
-    -1.8258
-  ],
-  "perthandkinross::kinlochrannochprimaryschool::kinlochrannochprimaryschool": [
-    56.70055,
-    -4.18848
-  ],
-  "perthandkinross::stfillans::villageshop": [
-    56.39235,
-    -4.11698
-  ],
-  "perthandkinross::villageshop": [
-    56.39235,
-    -4.11698
-  ],
-  "perthandkinross::pitcairngreenprimaryschool::pitcairngreenprimaryschool": [
-    56.42651,
-    -3.51537
-  ],
-  "perthandkinross::connachercourt::connachercourt": [
-    56.70348,
-    -3.72524
-  ],
-  "perthandkinross::causewaycourt::shelteredhousing": [
-    56.20575,
-    -3.42547
-  ],
-  "perthandkinross::shelteredhousing": [
-    56.20575,
-    -3.42547
-  ],
-  "perthandkinross::pitlochry::aldourgardenshousing": [
-    56.70399,
-    -3.72613
-  ],
-  "perthandkinross::aldourgardenshousing": [
-    56.70399,
-    -3.72613
-  ],
-  "perthandkinross::pitlochry::fishersviewhousing": [
-    56.70593,
-    -3.74682
-  ],
-  "perthandkinross::fishersviewhousing": [
-    56.70593,
-    -3.74682
-  ],
-  "perthandkinross::meiglevillage::thesquarenearcommunitygarden": [
-    56.58829,
-    -3.16268
-  ],
-  "perthandkinross::couparangus::outsidetownhall": [
-    56.54648,
-    -3.26616
-  ],
-  "perthandkinross::meiklour::monument": [
-    56.54157,
-    -3.37168
-  ],
-  "perthandkinross::monument": [
-    56.54157,
-    -3.37168
-  ],
-  "perthandkinross::errolprimary::schoolpupilsonly": [
-    56.39238,
-    -3.21308
-  ],
-  "perthandkinross::cleishprimaryschool::cleishprimaryschool": [
-    56.16627,
-    -3.45859
-  ],
-  "perthandkinross::bridgeoftiltstore::bridgeoftiltstore": [
-    56.76715,
-    -3.83851
-  ],
-  "perthandkinross::bridgeoftiltstore": [
-    56.76715,
-    -3.83851
-  ],
-  "midlothian::northmiddleton::northmiddletonvillagehall": [
-    55.82024,
-    -3.02405
-  ],
-  "midlothian::auchendinny::glencorsecentre": [
-    55.8477,
-    -3.19096
-  ],
+  "thescottishborders::romannobr::schoolarea": {
+    "authority": "The Scottish Borders",
+    "community": "Romanno Br",
+    "stop": "School Area",
+    "postcode": "EH46 7BY",
+    "geox": -3.34138,
+    "geoy": 55.71762,
+    "source": "council_gis",
+    "source_url": "raw/the_scottish_borders/2026-12-09/west.kml",
+    "notes": "Council map names Romanno Bridge and matches the timetable time."
+  },
+  "thescottishborders::wolfelee::wolfeleelodge": {
+    "authority": "The Scottish Borders",
+    "community": "Wolfelee",
+    "stop": "Wolfelee lodge",
+    "postcode": "TD9 8JU",
+    "geox": -2.64681,
+    "geoy": 55.37889,
+    "source": "council_gis",
+    "source_url": "raw/the_scottish_borders/2026-12-09/west.kml",
+    "notes": "Council map names Wolfelee and matches the timetable time."
+  },
+  "thescottishborders::upperburnmouth::upperburnmouthfarmcottages": {
+    "authority": "The Scottish Borders",
+    "community": "Upper Burnmouth",
+    "stop": "Upper burnmouth farm cottages",
+    "postcode": "",
+    "geox": -2.70547,
+    "geoy": 55.25341,
+    "source": "council_gis",
+    "source_url": "raw/the_scottish_borders/2026-12-09/west.kml",
+    "notes": "Council map names Upper Burnmouth; the timetable has the same visit time. The previously assigned postcode belonged to a different Upper Burnmouth."
+  },
+  "thescottishborders::thepeel::peelgardens": {
+    "authority": "The Scottish Borders",
+    "community": "The Peel",
+    "stop": "Peel Gardens",
+    "postcode": "TD1 3LP",
+    "geox": -2.90234,
+    "geoy": 55.60548,
+    "source": "council_gis",
+    "source_url": "raw/the_scottish_borders/2026-12-09/west.kml",
+    "notes": "Council map names Peel Gardens and matches the timetable time."
+  },
+  "thescottishborders::newtownstbos::sproustonroad": {
+    "authority": "The Scottish Borders",
+    "community": "Newtown St Bos",
+    "stop": "Sprouston road",
+    "postcode": "",
+    "geox": -2.67583,
+    "geoy": 55.57879,
+    "source": "osm_search",
+    "accuracy": "street",
+    "source_url": "https://www.openstreetmap.org/way/39362026",
+    "notes": "Approximate road location; the stopping point is not specified. The older manual pin is retained separately for review."
+  },
+  "thescottishborders::macksmill::macksmill": {
+    "authority": "The Scottish Borders",
+    "community": "Macksmill",
+    "stop": "Macksmill",
+    "postcode": "TD3 6LW",
+    "geox": -2.54299,
+    "geoy": 55.69534,
+    "source": "council_gis",
+    "source_url": "raw/the_scottish_borders/2026-12-09/east.kml",
+    "notes": "Council map names Macksmill and matches the timetable time."
+  },
+  "thescottishborders::carfraemill::carpark": {
+    "authority": "The Scottish Borders",
+    "community": "Carfraemill",
+    "stop": "Car Park",
+    "postcode": "TD2 6RA",
+    "geox": -2.78527,
+    "geoy": 55.77115,
+    "source": "council_gis",
+    "source_url": "raw/the_scottish_borders/2026-12-09/east.kml",
+    "notes": "Council map names Carfraemill and matches the timetable time."
+  },
+  "thescottishborders::easterhowlaws::cottages": {
+    "authority": "The Scottish Borders",
+    "community": "Easter Howlaws",
+    "stop": "Cottages",
+    "postcode": "",
+    "geox": -2.43346,
+    "geoy": 55.67923,
+    "source": "council_gis",
+    "source_url": "raw/the_scottish_borders/2026-12-09/east.kml",
+    "notes": "Council map names Easter Howlaws and matches the timetable time; the former postcode is 16 km from this point."
+  },
+  "midlothian::northmiddleton::northmiddletonvillagehall": {
+    "authority": "Midlothian",
+    "community": "North Middleton",
+    "stop": "North Middleton Village Hall",
+    "geox": -3.0273287,
+    "geoy": 55.8189203,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/665895608",
+    "notes": "OpenStreetMap named landmark; the exact vehicle stopping point is not confirmed.",
+    "postcode": "EH23 4QU"
+  },
+  "midlothian::auchendinny::glencorsecentre": {
+    "authority": "Midlothian",
+    "community": "Auchendinny",
+    "stop": "Glencorse Centre",
+    "geox": -3.1909375,
+    "geoy": 55.8486504,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/265120976",
+    "notes": "OpenStreetMap named landmark; the exact vehicle stopping point is not confirmed.",
+    "postcode": "EH26 0GJ"
+  },
   "midlothian::penicuik::aaronhouse": [
     55.83717,
     -3.22583
   ],
-  "midlothian::penicuik::broomhilldaycentre": [
-    55.82462,
-    -3.22412
-  ],
+  "midlothian::penicuik::broomhilldaycentre": {
+    "authority": "Midlothian",
+    "community": "Penicuik",
+    "stop": "Broomhill Day Centre",
+    "geox": -3.2291744,
+    "geoy": 55.8315563,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "13:45",
+    "departure": "14:30",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
   "midlothian::auchendinny::glencorsecarehomearea": [
     55.8477,
     -3.19096
@@ -134779,29 +134634,20 @@
     55.8477,
     -3.19096
   ],
-  "midlothian::penicuik::scotscorner": [
-    55.84474,
-    -3.20891
-  ],
+  "midlothian::penicuik::scotscorner": {
+    "authority": "Midlothian",
+    "community": "Penicuik",
+    "stop": "Scots Corner",
+    "geox": -3.2076137,
+    "geoy": 55.8495017,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/684226696",
+    "notes": "OpenStreetMap named landmark; the exact vehicle stopping point is not confirmed.",
+    "postcode": "EH26 0EW"
+  },
   "midlothian::scotscorner": [
     55.84474,
     -3.20891
-  ],
-  "midlothian::roslin::stclairmews": [
-    55.85912,
-    -3.16611
-  ],
-  "midlothian::stclairmews": [
-    55.85912,
-    -3.16611
-  ],
-  "midlothian::roslin::sinclairgardens": [
-    55.85614,
-    -3.15909
-  ],
-  "midlothian::sinclairgardens": [
-    55.85614,
-    -3.15909
   ],
   "midlothian::pathhead::pathheadromancampway": [
     55.86595,
@@ -134819,377 +134665,19 @@
     55.86801,
     -2.96888
   ],
-  "midlothian::fala::fala": [
-    55.85802,
-    -2.90459
-  ],
+  "midlothian::fala::fala": {
+    "authority": "Midlothian",
+    "community": "Fala",
+    "stop": "Fala",
+    "geox": -2.8991475,
+    "geoy": 55.8385987,
+    "source": "osm_settlement",
+    "source_url": "https://www.openstreetmap.org/node/13802760",
+    "notes": "OpenStreetMap named settlement; the exact vehicle stopping point is not confirmed."
+  },
   "midlothian::fala": [
     55.85802,
     -2.90459
-  ],
-  "midlothian::shawfair::chapteronenurseryshawfair": [
-    55.91207,
-    -3.08736
-  ],
-  "angus::muirfieldnursery::muirfieldnursery": [
-    56.56518,
-    -2.60975
-  ],
-  "angus::crachie::crachie": [
-    56.61725,
-    -2.80064
-  ],
-  "angus::crachie": [
-    56.61725,
-    -2.80064
-  ],
-  "angus::steppingstonesnursery::forfarcamous": [
-    56.65394,
-    -2.89579
-  ],
-  "angus::forfarcamous": [
-    56.65394,
-    -2.89579
-  ],
-  "angus::tannadicenursery::tannadicenursery": [
-    56.71261,
-    -2.85791
-  ],
-  "angus::charletonfruitfarm::charletonfruitfarm": [
-    56.73967,
-    -2.45485
-  ],
-  "angus::charlestonnursery::charlestonnursery": [
-    56.59842,
-    -3.00793
-  ],
-  "angus::kinpurniegardens::kinpurniegardens": [
-    56.55851,
-    -3.14529
-  ],
-  "angus::kinpurniegardens": [
-    56.55851,
-    -3.14529
-  ],
-  "angus::eassiehallbookchat::eassiehallbookchat": [
-    56.61317,
-    -3.05842
-  ],
-  "angus::glamissquare::glamissquare": [
-    56.64056,
-    -2.89382
-  ],
-  "angus::glenclova::uppergellabridge": [
-    56.78517,
-    -3.12534
-  ],
-  "angus::uppergellabridge": [
-    56.78517,
-    -3.12534
-  ],
-  "angus::glenprosen::churchcarpark": [
-    56.78305,
-    -3.11472
-  ],
-  "angus::glenprosen::homefarm": [
-    56.78305,
-    -3.11472
-  ],
-  "angus::lemontreenursery::byreidhall": [
-    56.64681,
-    -2.8913
-  ],
-  "angus::glenislabyvillagehall::glenislabyvillagehall": [
-    56.73007,
-    -3.28518
-  ],
-  "angus::gowanbankdunnichenavenue::gowanbankdunnichenavenue": [
-    56.55315,
-    -2.60938
-  ],
-  "librariesni::edenderryvillage::edenderryvillage": [
-    54.54015,
-    -5.96055
-  ],
-  "librariesni::edenderryvillage": [
-    54.54015,
-    -5.96055
-  ],
-  "librariesni::braniel::glenroadshops": [
-    54.58024,
-    -5.8693
-  ],
-  "librariesni::castlereaghroad::orbyparade": [
-    54.58826,
-    -5.89029
-  ],
-  "librariesni::orbyparade": [
-    54.58826,
-    -5.89029
-  ],
-  "librariesni::cliftonvilleroad::wyndhamavenue": [
-    54.61793,
-    -5.94575
-  ],
-  "librariesni::oldparkroad::cliftondenecrescent": [
-    54.61169,
-    -5.94945
-  ],
-  "librariesni::cliftondenecrescent": [
-    54.61169,
-    -5.94945
-  ],
-  "librariesni::ligonielroad::wolfhillcentre": [
-    54.62424,
-    -5.97898
-  ],
-  "librariesni::crumlinroad::ligonielroadjunction": [
-    54.62908,
-    -5.99135
-  ],
-  "librariesni::sydenhamavenue::sycamoregrove": [
-    54.60359,
-    -5.86248
-  ],
-  "librariesni::sycamoregrove": [
-    54.60359,
-    -5.86248
-  ],
-  "librariesni::donegallparkavenue::castlegardens": [
-    54.64383,
-    -5.93476
-  ],
-  "librariesni::castlegardens": [
-    54.64383,
-    -5.93476
-  ],
-  "librariesni::shoreroad::greenislandclose": [
-    54.63792,
-    -5.92832
-  ],
-  "librariesni::ballygomartinroad::cairnmartincourt": [
-    54.613,
-    -5.96618
-  ],
-  "librariesni::westcircularroad::springfieldparade": [
-    54.60628,
-    -5.97659
-  ],
-  "librariesni::springfieldparade": [
-    54.60628,
-    -5.97659
-  ],
-  "librariesni::glencairn::glencairnwalk": [
-    54.60851,
-    -5.983
-  ],
-  "librariesni::glencairnwalk": [
-    54.60851,
-    -5.983
-  ],
-  "librariesni::forthrivercrescent::corkeyhouse": [
-    54.61782,
-    -5.97817
-  ],
-  "librariesni::brookeboroughmainstreet::brookeboroughmainstreet": [
-    54.31512,
-    -7.40528
-  ],
-  "librariesni::newtowncunninghammainstreetcodonegalroi::newtowncunninghammainstreetcodonegalroi": [
-    54.99263,
-    -7.51694
-  ],
-  "librariesni::manorcunninghammainstreetroi::manorcunninghammainstreetroi": [
-    54.95464,
-    -7.62227
-  ],
-  "librariesni::swillyviewinchislandcodonegalroi::swillyviewinchislandcodonegalroi": [
-    55.06635,
-    -7.49754
-  ],
-  "librariesni::swillyviewinchislandcodonegalroi": [
-    55.06635,
-    -7.49754
-  ],
-  "librariesni::burnfootvillagecodonegalroi::burnfootvillagecodonegalroi": [
-    55.05836,
-    -7.40511
-  ],
-  "librariesni::burnfootvillagecodonegalroi": [
-    55.05836,
-    -7.40511
-  ],
-  "librariesni::carrigansvillagemainstreetcodonegalroi::carrigansvillagemainstreetcodonegalroi": [
-    54.95093,
-    -7.42948
-  ],
-  "librariesni::killeavillagemainstreetcodonegalroi::killeavillagemainstreetcodonegalroi": [
-    54.97799,
-    -7.40939
-  ],
-  "librariesni::stbaithainschurchstjohnstoncodonegalroi::stbaithainschurchstjohnstoncodonegalroi": [
-    54.93452,
-    -7.45824
-  ],
-  "librariesni::ardbaithainestatestjonnstoncodonegalroi::ardbaithainestatestjonnstoncodonegalroi": [
-    54.93452,
-    -7.45824
-  ],
-  "librariesni::ardbaithainestatestjonnstoncodonegalroi": [
-    54.93452,
-    -7.45824
-  ],
-  "cornwall::linkroadcarpark::linkroadcarpark": [
-    50.53791,
-    -4.94056
-  ],
-  "cornwall::quethiockbusstop::quethiockbusstop": [
-    50.45848,
-    -4.37845
-  ],
-  "cornwall::quethiockbusstop": [
-    50.45848,
-    -4.37845
-  ],
-  "cornwall::stdominicshop::stdominicshop": [
-    50.48777,
-    -4.2545
-  ],
-  "cornwall::stdominicshop": [
-    50.48777,
-    -4.2545
-  ],
-  "cornwall::truscotthouse::truscotthouse": [
-    50.6464,
-    -4.40387
-  ],
-  "cornwall::honicombepark::honicombepark": [
-    50.53298,
-    -4.30541
-  ],
-  "cornwall::lowermetherell::lowermetherell": [
-    50.50202,
-    -4.24539
-  ],
-  "cornwall::lowermetherell": [
-    50.50202,
-    -4.24539
-  ],
-  "cornwall::marshgatevillagehall::marshgatevillagehall": [
-    50.69724,
-    -4.61888
-  ],
-  "cornwall::stbrewardmethodistchurch::stbrewardmethodistchurch": [
-    50.56415,
-    -4.68832
-  ],
-  "cornwall::tregonethagreen::tregonethagreen": [
-    50.4393,
-    -4.88042
-  ],
-  "cornwall::pednacarne::pednacarne": [
-    50.46123,
-    -4.92209
-  ],
-  "cornwall::pednacarne": [
-    50.46123,
-    -4.92209
-  ],
-  "cornwall::heliganhouse::heliganhouse": [
-    50.28409,
-    -4.80959
-  ],
-  "cornwall::ruanhighlaneslayby::ruanhighlaneslayby": [
-    50.2375,
-    -4.92852
-  ],
-  "cornwall::gwennappit::gwennappit": [
-    50.22586,
-    -5.20677
-  ],
-  "cornwall::gwennappit": [
-    50.22586,
-    -5.20677
-  ],
-  "cornwall::mounthawke::highfieldroad": [
-    50.27873,
-    -5.21356
-  ],
-  "cornwall::trebahcross::busstop": [
-    50.10667,
-    -5.12183
-  ],
-  "cornwall::restronguetpoint::restronguetpoint": [
-    50.19693,
-    -5.05702
-  ],
-  "cornwall::restronguetpoint": [
-    50.19693,
-    -5.05702
-  ],
-  "cornwall::cosawespark::cosawespark": [
-    50.19611,
-    -5.12836
-  ],
-  "cornwall::perranwellinfokiosk::perranwellinfokiosk": [
-    50.21317,
-    -5.11918
-  ],
-  "cornwall::perranwellinfokiosk": [
-    50.21317,
-    -5.11918
-  ],
-  "cornwall::porthreath::porthreatharms": [
-    50.26109,
-    -5.28815
-  ],
-  "cornwall::porthreatharms": [
-    50.26109,
-    -5.28815
-  ],
-  "lincolnshire::brantroad::librarysite": [
-    53.19521,
-    -0.54832
-  ],
-  "lincolnshire::librarysite": [
-    53.19521,
-    -0.54832
-  ],
-  "lincolnshire::greatlimber::grasbyroadcottage": [
-    53.56012,
-    -0.28612
-  ],
-  "lincolnshire::hawthornhillrosewoodpark::hawthornhillrosewoodpark": [
-    53.11182,
-    -0.19325
-  ],
-  "lincolnshire::kealcoates::laybycoachhouseph": [
-    53.15541,
-    0.02413
-  ],
-  "lincolnshire::morton::longmeadows": [
-    52.79315,
-    -0.37812
-  ],
-  "lincolnshire::longmeadows": [
-    52.79315,
-    -0.37812
-  ],
-  "lincolnshire::nettlehamfields::marigoldclose": [
-    53.25413,
-    -0.51824
-  ],
-  "lincolnshire::toyntonstpeters::9eastvilleroad": [
-    53.14125,
-    0.07125
-  ],
-  "lincolnshire::westcommon::longleysroad": [
-    53.24012,
-    -0.55812
-  ],
-  "lincolnshire::withamsthughessouth::academyschool": [
-    53.15941,
-    -0.66512
   ],
   "lincolnshire::ancaster::erminestreet": {
     "authority": "Lincolnshire",
@@ -135585,7 +135073,7 @@
   "lincolnshire::eastkirkby::treehousechildrenscentre": {
     "authority": "Lincolnshire",
     "community": "East Kirkby",
-    "stop": "Treehouse Children\u2019s Centre",
+    "stop": "Treehouse Children’s Centre",
     "postcode": "",
     "geox": -0.006845,
     "geoy": 53.140334,
@@ -136017,7 +135505,7 @@
   "lincolnshire::leverton::laceysdrive": {
     "authority": "Lincolnshire",
     "community": "Leverton",
-    "stop": "Lacey\u2019s Drive",
+    "stop": "Lacey’s Drive",
     "postcode": "PE22 0BA",
     "geox": 0.08189,
     "geoy": 53.00808,
@@ -136548,18 +136036,6 @@
     "accuracy": "landmark",
     "updated_at": "2026-11-22"
   },
-  "lincolnshire::upton::rosecrown": [
-    53.37161,
-    -0.69481
-  ],
-  "lincolnshire::rosecrown": [
-    53.37161,
-    -0.69481
-  ],
-  "lincolnshire::gosbertonrisegate::majorumhall": [
-    52.85384,
-    -0.19601
-  ],
   "highland::golspiehospital::golspiehospital": {
     "authority": "Highland",
     "community": "Golspie Hospital",
@@ -138590,11 +138066,11 @@
     "geoy": 56.974335,
     "source": "highland_gazetteer"
   },
-  "highland::dalwhinnieapiarycaf\u00e3\u00a9::dalwhinnieapiarycaf\u00e3\u00a9": {
+  "highland::dalwhinnieapiarycafã©::dalwhinnieapiarycafã©": {
     "authority": "Highland",
-    "community": "Dalwhinnie Apiary Caf\u00c3\u00a9",
-    "stop": "Dalwhinnie Apiary Caf\u00c3\u00a9",
-    "address": "Dalwhinnie Apiary Caf\u00c3\u00a9, Dalwhinnie Apiary Caf\u00c3\u00a9, Highland",
+    "community": "Dalwhinnie Apiary CafÃ©",
+    "stop": "Dalwhinnie Apiary CafÃ©",
+    "address": "Dalwhinnie Apiary CafÃ©, Dalwhinnie Apiary CafÃ©, Highland",
     "postcode": "PH19 1AB",
     "geox": -4.242624,
     "geoy": 56.938426,
@@ -140860,21 +140336,21 @@
     "geoy": 58.513534,
     "source": "highland_gazetteer"
   },
-  "highland::achnasheen::arthur\u00e2\u0080\u0099sterrace": {
+  "highland::achnasheen::arthurâsterrace": {
     "authority": "Highland",
     "community": "Achnasheen",
-    "stop": "Arthur\u00e2\u0080\u0099s Terrace",
-    "address": "Arthur\u00e2\u0080\u0099s Terrace, Achnasheen, Highland",
+    "stop": "Arthurâs Terrace",
+    "address": "Arthurâs Terrace, Achnasheen, Highland",
     "postcode": "",
     "geox": -5.081564,
     "geoy": 57.576672,
     "source": "highland_gazetteer"
   },
-  "highland::arthur\u00e2\u0080\u0099sterrace": {
+  "highland::arthurâsterrace": {
     "authority": "Highland",
     "community": "Achnasheen",
-    "stop": "Arthur\u00e2\u0080\u0099s Terrace",
-    "address": "Arthur\u00e2\u0080\u0099s Terrace, Achnasheen, Highland",
+    "stop": "Arthurâs Terrace",
+    "address": "Arthurâs Terrace, Achnasheen, Highland",
     "postcode": "",
     "geox": -5.081564,
     "geoy": 57.576672,
@@ -141130,478 +140606,6 @@
     "geoy": 57.40527,
     "source": "highland_gazetteer"
   },
-  "conwy::capelcurig::caffisiabod": [
-    53.10264,
-    -3.90615
-  ],
-  "conwy::caffisiabod": [
-    53.10264,
-    -3.90615
-  ],
-  "derbyshire:walton:walton back lane": [
-    53.21917,
-    -1.46699
-  ],
-  "derbyshire:walton back lane": [
-    53.21917,
-    -1.46699
-  ],
-  "derbyshire:walton:elgin close": [
-    53.22387,
-    -1.46262
-  ],
-  "derbyshire:elgin close": [
-    53.22387,
-    -1.46262
-  ],
-  "derbyshire:walton:fenland way": [
-    53.22413,
-    -1.47182
-  ],
-  "derbyshire:fenland way": [
-    53.22413,
-    -1.47182
-  ],
-  "cornwall:trebah cross:bus stop": [
-    50.10667,
-    -5.12183
-  ],
-  "cornwall:bus stop": [
-    50.10667,
-    -5.12183
-  ],
-  "bedford:kempston rural:the maypole, wilkinson road": [
-    52.10972,
-    -0.51476
-  ],
-  "bedford:the maypole, wilkinson road": [
-    52.10972,
-    -0.51476
-  ],
-  "kent:bidborough:village hall": [
-    51.16975,
-    0.23496
-  ],
-  "kent:village hall": [
-    51.16975,
-    0.23496
-  ],
-  "staffordshire:hopton heights:battle ridge": [
-    52.83119,
-    -2.07893
-  ],
-  "staffordshire:battle ridge": [
-    52.83119,
-    -2.07893
-  ],
-  "stirling:brig o'turk:duncraggon road": [
-    56.23148,
-    -4.36644
-  ],
-  "stirling:duncraggon road": [
-    56.23148,
-    -4.36644
-  ],
-  "north yorkshire:alanbrooke barracks:garages off elm road": [
-    54.2057,
-    -1.39724
-  ],
-  "north yorkshire:garages off elm road": [
-    54.2057,
-    -1.39724
-  ],
-  "north yorkshire:raf leeming:next to the rafakidz nursery": [
-    54.29332,
-    -1.52856
-  ],
-  "north yorkshire:next to the rafakidz nursery": [
-    54.29332,
-    -1.52856
-  ],
-  "north yorkshire:yorkshire gateway:yorkshire gateway": [
-    53.76589,
-    -1.29015
-  ],
-  "north yorkshire:yorkshire gateway": [
-    53.76589,
-    -1.29015
-  ],
-  "nottinghamshire:welbeck:the winnings": [
-    53.25993,
-    -1.18521
-  ],
-  "nottinghamshire:the winnings": [
-    53.25993,
-    -1.18521
-  ],
-  "nottinghamshire:new nuthall:ayscough avenue": [
-    52.99083,
-    -1.23961
-  ],
-  "nottinghamshire:ayscough avenue": [
-    52.99083,
-    -1.23961
-  ],
-  "nottinghamshire:lindy:church lane, no. 11": [
-    53.05127,
-    -1.20224
-  ],
-  "nottinghamshire:church lane, no. 11": [
-    53.05127,
-    -1.20224
-  ],
-  "nottinghamshire:old brinsley:church walk, no. 1": [
-    53.03595,
-    -1.31435
-  ],
-  "nottinghamshire:church walk, no. 1": [
-    53.03595,
-    -1.31435
-  ],
-  "nottinghamshire:underwood (westwood):palmerston street opposite no.1": [
-    53.06224,
-    -1.32635
-  ],
-  "nottinghamshire:palmerston street opposite no.1": [
-    53.06224,
-    -1.32635
-  ],
-  "derbyshire:crich carr:cliff inn car park": [
-    53.08425,
-    -1.50331
-  ],
-  "derbyshire:cliff inn car park": [
-    53.08425,
-    -1.50331
-  ],
-  "derbyshire:holme hall:wardgate way supermarket": [
-    53.25002,
-    -1.45708
-  ],
-  "derbyshire:wardgate way supermarket": [
-    53.25002,
-    -1.45708
-  ],
-  "derbyshire:holme hall:carsington close (nr school)": [
-    53.24532,
-    -1.4729
-  ],
-  "derbyshire:carsington close (nr school)": [
-    53.24532,
-    -1.4729
-  ],
-  "cheshire east:gradeley green:greenfields farm": [
-    53.07682,
-    -2.59368
-  ],
-  "cheshire east:greenfields farm": [
-    53.07682,
-    -2.59368
-  ],
-  "cheshire east:cholmondeley:post office": [
-    53.04983,
-    -2.66872
-  ],
-  "cheshire east:post office": [
-    53.04983,
-    -2.66872
-  ],
-  "cheshire east:wychwood park:conference centre": [
-    53.0501,
-    -2.39317
-  ],
-  "cheshire east:conference centre": [
-    53.0501,
-    -2.39317
-  ],
-  "cheshire east:lyme green:lyme view": [
-    53.23187,
-    -2.12595
-  ],
-  "cheshire east:lyme view": [
-    53.23187,
-    -2.12595
-  ],
-  "cheshire east:aston by budworth:hield grove": [
-    53.31317,
-    -2.53611
-  ],
-  "cheshire east:hield grove": [
-    53.31317,
-    -2.53611
-  ],
-  "cheshire east:over alderley:festival drive": [
-    53.29012,
-    -2.20154
-  ],
-  "cheshire east:festival drive": [
-    53.29012,
-    -2.20154
-  ],
-  "cheshire east:rope:glaisdale close": [
-    53.07693,
-    -2.45896
-  ],
-  "cheshire east:glaisdale close": [
-    53.07693,
-    -2.45896
-  ],
-  "the scottish borders:romanno br:school area": [
-    55.72331,
-    -3.32823
-  ],
-  "the scottish borders:school area": [
-    55.72331,
-    -3.32823
-  ],
-  "the scottish borders:wolfelee:wolfelee lodge": [
-    55.39024,
-    -2.65568
-  ],
-  "the scottish borders:wolfelee lodge": [
-    55.39024,
-    -2.65568
-  ],
-  "the scottish borders:upper burnmouth:upper burnmouth farm cottages": [
-    55.84229,
-    -2.07531
-  ],
-  "the scottish borders:upper burnmouth farm cottages": [
-    55.84229,
-    -2.07531
-  ],
-  "the scottish borders:the peel:peel gardens": [
-    55.60544,
-    -2.90089
-  ],
-  "the scottish borders:peel gardens": [
-    55.60544,
-    -2.90089
-  ],
-  "the scottish borders:newtown stbos:whitefield cresc": [
-    55.57733,
-    -2.67131
-  ],
-  "the scottish borders:whitefield cresc": [
-    55.57733,
-    -2.67131
-  ],
-  "the scottish borders:newtown stbos:sprouston road": [
-    55.57144,
-    -2.67119
-  ],
-  "the scottish borders:sprouston road": [
-    55.57144,
-    -2.67119
-  ],
-  "the scottish borders:macksmill:macksmill": [
-    55.68074,
-    -2.56394
-  ],
-  "the scottish borders:macksmill": [
-    55.68074,
-    -2.56394
-  ],
-  "the scottish borders:carfraemill:car park": [
-    55.7725,
-    -2.78489
-  ],
-  "the scottish borders:car park": [
-    55.7725,
-    -2.78489
-  ],
-  "the scottish borders:easter howlaws:cottages": [
-    55.8261,
-    -2.43833
-  ],
-  "the scottish borders:cottages": [
-    55.8261,
-    -2.43833
-  ],
-  "county durham:cockfield station:cockfield station": [
-    54.61289,
-    -1.81071
-  ],
-  "county durham:cockfield station": [
-    54.61289,
-    -1.81071
-  ],
-  "county durham:copley lane:glen crest": [
-    54.62292,
-    -1.85523
-  ],
-  "county durham:glen crest": [
-    54.62292,
-    -1.85523
-  ],
-  "county durham:esperley:oakwood hall": [
-    54.60821,
-    -1.79901
-  ],
-  "county durham:oakwood hall": [
-    54.60821,
-    -1.79901
-  ],
-  "county durham:hamsterley colliery:dene court": [
-    54.9035,
-    -1.81523
-  ],
-  "county durham:dene court": [
-    54.9035,
-    -1.81523
-  ],
-  "county durham:hamsterley forest:information centre": [
-    54.67311,
-    -1.88514
-  ],
-  "county durham:information centre": [
-    54.67311,
-    -1.88514
-  ],
-  "county durham:lunedale:chapel cottage": [
-    54.63683,
-    -2.1455
-  ],
-  "county durham:chapel cottage": [
-    54.63683,
-    -2.1455
-  ],
-  "county durham:sherburn village:community centre": [
-    54.77416,
-    -1.50266
-  ],
-  "county durham:community centre": [
-    54.77416,
-    -1.50266
-  ],
-  "county durham:southside:crowe howle": [
-    54.63523,
-    -1.83791
-  ],
-  "county durham:crowe howle": [
-    54.63523,
-    -1.83791
-  ],
-  "county durham:toft hill hwf:high wether farm": [
-    54.65171,
-    -1.74887
-  ],
-  "county durham:high wether farm": [
-    54.65171,
-    -1.74887
-  ],
-  "county durham:wham:hawthorne house": [
-    54.62698,
-    -1.8258
-  ],
-  "county durham:hawthorne house": [
-    54.62698,
-    -1.8258
-  ],
-  "perth and kinross:kinloch rannoch primary school:kinloch rannoch primary school": [
-    56.70055,
-    -4.18848
-  ],
-  "perth and kinross:kinloch rannoch primary school": [
-    56.70055,
-    -4.18848
-  ],
-  "perth and kinross:st fillans:village shop": [
-    56.39235,
-    -4.11698
-  ],
-  "perth and kinross:village shop": [
-    56.39235,
-    -4.11698
-  ],
-  "perth and kinross:pitcairngreenprimary school:pitcairngreenprimary school": [
-    56.42651,
-    -3.51537
-  ],
-  "perth and kinross:pitcairngreenprimary school": [
-    56.42651,
-    -3.51537
-  ],
-  "perth and kinross:connacher court:connacher court": [
-    56.70348,
-    -3.72524
-  ],
-  "perth and kinross:connacher court": [
-    56.70348,
-    -3.72524
-  ],
-  "perth and kinross:causeway court:sheltered housing": [
-    56.20575,
-    -3.42547
-  ],
-  "perth and kinross:sheltered housing": [
-    56.20575,
-    -3.42547
-  ],
-  "perth and kinross:pitlochry:aldour gardens housing": [
-    56.70399,
-    -3.72613
-  ],
-  "perth and kinross:aldour gardens housing": [
-    56.70399,
-    -3.72613
-  ],
-  "perth and kinross:pitlochry:fisher\u2019s view housing": [
-    56.70593,
-    -3.74682
-  ],
-  "perth and kinross:fisher\u2019s view housing": [
-    56.70593,
-    -3.74682
-  ],
-  "perth and kinross:meiglevillage:the square (near community garden)": [
-    56.58829,
-    -3.16268
-  ],
-  "perth and kinross:the square (near community garden)": [
-    56.58829,
-    -3.16268
-  ],
-  "perth and kinross:coupar angus:outside town hall": [
-    56.54648,
-    -3.26616
-  ],
-  "perth and kinross:outside town hall": [
-    56.54648,
-    -3.26616
-  ],
-  "perth and kinross:meiklour:monument": [
-    56.54157,
-    -3.37168
-  ],
-  "perth and kinross:monument": [
-    56.54157,
-    -3.37168
-  ],
-  "perth and kinross:errol primary:(school pupils only)": [
-    56.39238,
-    -3.21308
-  ],
-  "perth and kinross:(school pupils only)": [
-    56.39238,
-    -3.21308
-  ],
-  "perth and kinross:cleish primary school:cleish primary school": [
-    56.16627,
-    -3.45859
-  ],
-  "perth and kinross:cleish primary school": [
-    56.16627,
-    -3.45859
-  ],
-  "perth and kinross:bridge of tiltstore:bridge of tiltstore": [
-    56.76715,
-    -3.83851
-  ],
-  "perth and kinross:bridge of tiltstore": [
-    56.76715,
-    -3.83851
-  ],
   "midlothian:north middleton:north middleton village hall": [
     55.82024,
     -3.02405
@@ -141650,22 +140654,6 @@
     55.84474,
     -3.20891
   ],
-  "midlothian:roslin:st clair mews": [
-    55.85912,
-    -3.16611
-  ],
-  "midlothian:st clair mews": [
-    55.85912,
-    -3.16611
-  ],
-  "midlothian:roslin:sinclair gardens": [
-    55.85614,
-    -3.15909
-  ],
-  "midlothian:sinclair gardens": [
-    55.85614,
-    -3.15909
-  ],
   "midlothian:pathhead:pathhead - roman camp way": [
     55.86595,
     -2.97326
@@ -141689,550 +140677,6 @@
   "midlothian:fala": [
     55.85802,
     -2.90459
-  ],
-  "midlothian:shawfair:chapter one nursery shawfair": [
-    55.91207,
-    -3.08736
-  ],
-  "midlothian:chapter one nursery shawfair": [
-    55.91207,
-    -3.08736
-  ],
-  "angus:muirfield nursery:muirfield nursery": [
-    56.56518,
-    -2.60975
-  ],
-  "angus:muirfield nursery": [
-    56.56518,
-    -2.60975
-  ],
-  "angus:crachie:crachie": [
-    56.61725,
-    -2.80064
-  ],
-  "angus:crachie": [
-    56.61725,
-    -2.80064
-  ],
-  "angus:stepping stones nursery:forfar camous": [
-    56.65394,
-    -2.89579
-  ],
-  "angus:forfar camous": [
-    56.65394,
-    -2.89579
-  ],
-  "angus:tannadice nursery:tannadice nursery": [
-    56.71261,
-    -2.85791
-  ],
-  "angus:tannadice nursery": [
-    56.71261,
-    -2.85791
-  ],
-  "angus:charleton fruit farm:charleton fruit farm": [
-    56.73967,
-    -2.45485
-  ],
-  "angus:charleton fruit farm": [
-    56.73967,
-    -2.45485
-  ],
-  "angus:charleston nursery:charleston nursery": [
-    56.59842,
-    -3.00793
-  ],
-  "angus:charleston nursery": [
-    56.59842,
-    -3.00793
-  ],
-  "angus:kinpurnie gardens:kinpurnie gardens": [
-    56.55851,
-    -3.14529
-  ],
-  "angus:kinpurnie gardens": [
-    56.55851,
-    -3.14529
-  ],
-  "angus:eassie hall book chat:": [
-    56.61317,
-    -3.05842
-  ],
-  "angus:glamis square:glamis square": [
-    56.64056,
-    -2.89382
-  ],
-  "angus:glamis square": [
-    56.64056,
-    -2.89382
-  ],
-  "angus:glen clova:upper gella bridge": [
-    56.78517,
-    -3.12534
-  ],
-  "angus:upper gella bridge": [
-    56.78517,
-    -3.12534
-  ],
-  "angus:glen prosen:church car park": [
-    56.78305,
-    -3.11472
-  ],
-  "angus:church car park": [
-    56.78305,
-    -3.11472
-  ],
-  "angus:glen prosen:home farm": [
-    56.78305,
-    -3.11472
-  ],
-  "angus:home farm": [
-    56.78305,
-    -3.11472
-  ],
-  "angus:lemon tree nursery:by reid hall": [
-    56.64681,
-    -2.8913
-  ],
-  "angus:by reid hall": [
-    56.64681,
-    -2.8913
-  ],
-  "angus:glenisla (by village hall:glenisla (by village hall": [
-    56.73007,
-    -3.28518
-  ],
-  "angus:glenisla (by village hall": [
-    56.73007,
-    -3.28518
-  ],
-  "angus:gowanbank (dunnichen avenue:gowanbank (dunnichen avenue": [
-    56.55315,
-    -2.60938
-  ],
-  "angus:gowanbank (dunnichen avenue": [
-    56.55315,
-    -2.60938
-  ],
-  "libraries ni:edenderry village:edenderry village": [
-    54.54015,
-    -5.96055
-  ],
-  "libraries ni:edenderry village": [
-    54.54015,
-    -5.96055
-  ],
-  "libraries ni:braniel:glen road shops": [
-    54.58024,
-    -5.8693
-  ],
-  "libraries ni:glen road shops": [
-    54.58024,
-    -5.8693
-  ],
-  "libraries ni:castlereagh road:orby parade": [
-    54.58826,
-    -5.89029
-  ],
-  "libraries ni:orby parade": [
-    54.58826,
-    -5.89029
-  ],
-  "libraries ni:cliftonville road:wyndham avenue": [
-    54.61793,
-    -5.94575
-  ],
-  "libraries ni:wyndham avenue": [
-    54.61793,
-    -5.94575
-  ],
-  "libraries ni:oldpark road:cliftondene crescent": [
-    54.61169,
-    -5.94945
-  ],
-  "libraries ni:cliftondene crescent": [
-    54.61169,
-    -5.94945
-  ],
-  "libraries ni:ligoniel road:wolfhill centre": [
-    54.62424,
-    -5.97898
-  ],
-  "libraries ni:wolfhill centre": [
-    54.62424,
-    -5.97898
-  ],
-  "libraries ni:crumlin road:ligoniel road junction": [
-    54.62908,
-    -5.99135
-  ],
-  "libraries ni:ligoniel road junction": [
-    54.62908,
-    -5.99135
-  ],
-  "libraries ni:sydenham avenue:sycamore grove": [
-    54.60359,
-    -5.86248
-  ],
-  "libraries ni:sycamore grove": [
-    54.60359,
-    -5.86248
-  ],
-  "libraries ni:donegall park avenue:castle gardens": [
-    54.64383,
-    -5.93476
-  ],
-  "libraries ni:castle gardens": [
-    54.64383,
-    -5.93476
-  ],
-  "libraries ni:shore road:greenisland close": [
-    54.63792,
-    -5.92832
-  ],
-  "libraries ni:greenisland close": [
-    54.63792,
-    -5.92832
-  ],
-  "libraries ni:ballygomartin road:cairnmartin court": [
-    54.613,
-    -5.96618
-  ],
-  "libraries ni:cairnmartin court": [
-    54.613,
-    -5.96618
-  ],
-  "libraries ni:west circular road:springfield parade": [
-    54.60628,
-    -5.97659
-  ],
-  "libraries ni:springfield parade": [
-    54.60628,
-    -5.97659
-  ],
-  "libraries ni:glencairn:glencairn walk": [
-    54.60851,
-    -5.983
-  ],
-  "libraries ni:glencairn walk": [
-    54.60851,
-    -5.983
-  ],
-  "libraries ni:forthriver crescent:corkey house": [
-    54.61782,
-    -5.97817
-  ],
-  "libraries ni:corkey house": [
-    54.61782,
-    -5.97817
-  ],
-  "libraries ni:brookeborough main street:brookeborough main street": [
-    54.31512,
-    -7.40528
-  ],
-  "libraries ni:brookeborough main street": [
-    54.31512,
-    -7.40528
-  ],
-  "libraries ni:newtowncunningham main street co donegal (roi):newtowncunningham main street co donegal (roi)": [
-    54.99263,
-    -7.51694
-  ],
-  "libraries ni:newtowncunningham main street co donegal (roi)": [
-    54.99263,
-    -7.51694
-  ],
-  "libraries ni:manorcunningham main street (roi):manorcunningham main street (roi)": [
-    54.95464,
-    -7.62227
-  ],
-  "libraries ni:manorcunningham main street (roi)": [
-    54.95464,
-    -7.62227
-  ],
-  "libraries ni:swilly view inch island co donegal (roi):swilly view inch island co donegal (roi)": [
-    55.06635,
-    -7.49754
-  ],
-  "libraries ni:swilly view inch island co donegal (roi)": [
-    55.06635,
-    -7.49754
-  ],
-  "libraries ni:burnfoot village co donegal (roi):burnfoot village co donegal (roi)": [
-    55.05836,
-    -7.40511
-  ],
-  "libraries ni:burnfoot village co donegal (roi)": [
-    55.05836,
-    -7.40511
-  ],
-  "libraries ni:carrigans village main street co donegal (roi):carrigans village main street co donegal (roi)": [
-    54.95093,
-    -7.42948
-  ],
-  "libraries ni:carrigans village main street co donegal (roi)": [
-    54.95093,
-    -7.42948
-  ],
-  "libraries ni:killea village main street co donegal (roi):killea village main street co donegal (roi)": [
-    54.97799,
-    -7.40939
-  ],
-  "libraries ni:killea village main street co donegal (roi)": [
-    54.97799,
-    -7.40939
-  ],
-  "libraries ni:st baithains church st johnston co donegal (roi):st baithains church st johnston co donegal (roi)": [
-    54.93452,
-    -7.45824
-  ],
-  "libraries ni:st baithains church st johnston co donegal (roi)": [
-    54.93452,
-    -7.45824
-  ],
-  "libraries ni:ardbaithain estate st jonnston co donegal (roi):ardbaithain estate st jonnston co donegal (roi)": [
-    54.93452,
-    -7.45824
-  ],
-  "libraries ni:ardbaithain estate st jonnston co donegal (roi)": [
-    54.93452,
-    -7.45824
-  ],
-  "cornwall:link road car park:link road car park": [
-    50.53791,
-    -4.94056
-  ],
-  "cornwall:link road car park": [
-    50.53791,
-    -4.94056
-  ],
-  "cornwall:quethiock bus stop:quethiock bus stop": [
-    50.45848,
-    -4.37845
-  ],
-  "cornwall:quethiock bus stop": [
-    50.45848,
-    -4.37845
-  ],
-  "cornwall:st dominic shop:st dominic shop": [
-    50.48777,
-    -4.2545
-  ],
-  "cornwall:st dominic shop": [
-    50.48777,
-    -4.2545
-  ],
-  "cornwall:truscott house:truscott house": [
-    50.6464,
-    -4.40387
-  ],
-  "cornwall:truscott house": [
-    50.6464,
-    -4.40387
-  ],
-  "cornwall:honicombe park:honicombe park": [
-    50.53298,
-    -4.30541
-  ],
-  "cornwall:honicombe park": [
-    50.53298,
-    -4.30541
-  ],
-  "cornwall:lower metherell:lower metherell": [
-    50.50202,
-    -4.24539
-  ],
-  "cornwall:lower metherell": [
-    50.50202,
-    -4.24539
-  ],
-  "cornwall:marshgatevillage hall:marshgatevillage hall": [
-    50.69724,
-    -4.61888
-  ],
-  "cornwall:marshgatevillage hall": [
-    50.69724,
-    -4.61888
-  ],
-  "cornwall:st breward methodist church:st breward methodist church": [
-    50.56415,
-    -4.68832
-  ],
-  "cornwall:st breward methodist church": [
-    50.56415,
-    -4.68832
-  ],
-  "cornwall:tregonetha green:tregonetha green": [
-    50.4393,
-    -4.88042
-  ],
-  "cornwall:tregonetha green": [
-    50.4393,
-    -4.88042
-  ],
-  "cornwall:pedna carne:pedna carne": [
-    50.46123,
-    -4.92209
-  ],
-  "cornwall:pedna carne": [
-    50.46123,
-    -4.92209
-  ],
-  "cornwall:heligan house:heligan house": [
-    50.28409,
-    -4.80959
-  ],
-  "cornwall:heligan house": [
-    50.28409,
-    -4.80959
-  ],
-  "cornwall:ruan high lanes layby:ruan high lanes layby": [
-    50.2375,
-    -4.92852
-  ],
-  "cornwall:ruan high lanes layby": [
-    50.2375,
-    -4.92852
-  ],
-  "cornwall:gwennap pit:gwennap pit": [
-    50.22586,
-    -5.20677
-  ],
-  "cornwall:gwennap pit": [
-    50.22586,
-    -5.20677
-  ],
-  "cornwall:mounthawke:highfield road": [
-    50.27873,
-    -5.21356
-  ],
-  "cornwall:highfield road": [
-    50.27873,
-    -5.21356
-  ],
-  "cornwall:restronguet point:restronguet point": [
-    50.19693,
-    -5.05702
-  ],
-  "cornwall:restronguet point": [
-    50.19693,
-    -5.05702
-  ],
-  "cornwall:cosawes park:cosawes park": [
-    50.19611,
-    -5.12836
-  ],
-  "cornwall:cosawes park": [
-    50.19611,
-    -5.12836
-  ],
-  "cornwall:perranwell info kiosk:perranwell info kiosk": [
-    50.21317,
-    -5.11918
-  ],
-  "cornwall:perranwell info kiosk": [
-    50.21317,
-    -5.11918
-  ],
-  "cornwall:porthreath:porthreath arms": [
-    50.26109,
-    -5.28815
-  ],
-  "cornwall:porthreath arms": [
-    50.26109,
-    -5.28815
-  ],
-  "lincolnshire:brant road:library site": [
-    53.19521,
-    -0.54832
-  ],
-  "lincolnshire:library site": [
-    53.19521,
-    -0.54832
-  ],
-  "lincolnshire:great limber:grasby road cottage": [
-    53.56012,
-    -0.28612
-  ],
-  "lincolnshire:grasby road cottage": [
-    53.56012,
-    -0.28612
-  ],
-  "lincolnshire:hawthorn hill rosewood park:hawthorn hill rosewood park": [
-    53.11182,
-    -0.19325
-  ],
-  "lincolnshire:hawthorn hill rosewood park": [
-    53.11182,
-    -0.19325
-  ],
-  "lincolnshire:keal coates:layby-coach house ph": [
-    53.15541,
-    0.02413
-  ],
-  "lincolnshire:layby-coach house ph": [
-    53.15541,
-    0.02413
-  ],
-  "lincolnshire:morton:long meadows": [
-    52.79315,
-    -0.37812
-  ],
-  "lincolnshire:long meadows": [
-    52.79315,
-    -0.37812
-  ],
-  "lincolnshire:nettleham fields:marigold close": [
-    53.25413,
-    -0.51824
-  ],
-  "lincolnshire:marigold close": [
-    53.25413,
-    -0.51824
-  ],
-  "lincolnshire:toynton st peters:9 eastville road": [
-    53.14125,
-    0.07125
-  ],
-  "lincolnshire:9 eastville road": [
-    53.14125,
-    0.07125
-  ],
-  "lincolnshire:west common:long leys road": [
-    53.24012,
-    -0.55812
-  ],
-  "lincolnshire:long leys road": [
-    53.24012,
-    -0.55812
-  ],
-  "lincolnshire:witham st hughes south:academy school": [
-    53.15941,
-    -0.66512
-  ],
-  "lincolnshire:academy school": [
-    53.15941,
-    -0.66512
-  ],
-  "lincolnshire:upton:rose & crown": [
-    53.37161,
-    -0.69481
-  ],
-  "lincolnshire:rose & crown": [
-    53.37161,
-    -0.69481
-  ],
-  "lincolnshire:gosberton risegate:majorum hall": [
-    52.85384,
-    -0.19601
-  ],
-  "lincolnshire:majorum hall": [
-    52.85384,
-    -0.19601
-  ],
-  "conwy:caffi siabod": [
-    53.10264,
-    -3.90615
   ],
   "nottinghamshire::elston::chapellane": {
     "authority": "Nottinghamshire",
@@ -145251,7 +143695,7 @@
   "cheshireeast::gawsworth::churchlane": {
     "authority": "Cheshire East",
     "community": "Gawsworth",
-    "stop": "Church\u00a0Lane",
+    "stop": "Church Lane",
     "postcode": "SK11 9RN",
     "geox": -2.16464,
     "geoy": 53.22545,
@@ -146539,12 +144983,13 @@
     "authority": "Midlothian",
     "community": "Bilston",
     "stop": "Bilston Primary School",
-    "postcode": "EH25 9SB",
-    "geox": -3.18419,
-    "geoy": 55.86908,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
+    "geox": -3.1839224,
+    "geoy": 55.8694419,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "11:00",
+    "departure": "11:45",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
   },
   "midlothian::penicuik::penicuikfamilylearningcentre": {
     "authority": "Midlothian",
@@ -146561,23 +145006,25 @@
     "authority": "Midlothian",
     "community": "Ladywood",
     "stop": "Ladywood Leisure Centre",
-    "postcode": "EH26 8DJ",
-    "geox": -3.21227,
-    "geoy": 55.83671,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
+    "geox": -3.2125893,
+    "geoy": 55.8367108,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "15:15",
+    "departure": "16:15",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
   },
   "midlothian::bonnyrigg::burnbraeprimaryschool": {
     "authority": "Midlothian",
     "community": "Bonnyrigg",
     "stop": "Burnbrae Primary School",
-    "postcode": "EH19 3GB",
-    "geox": -3.10671,
-    "geoy": 55.86569,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
+    "geox": -3.106593,
+    "geoy": 55.8657372,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "15:00",
+    "departure": "15:45",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
   },
   "midlothian::bonnyrigg::peddieroad": {
     "authority": "Midlothian",
@@ -146605,12 +145052,13 @@
     "authority": "Midlothian",
     "community": "Rosewell",
     "stop": "Rosewell Primary School",
-    "postcode": "EH24 9AN",
-    "geox": -3.13478,
-    "geoy": 55.85209,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
+    "geox": -3.1354895,
+    "geoy": 55.8524283,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "15:00",
+    "departure": "15:45",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
   },
   "midlothian::dalkeith::easterlangsidedrive": {
     "authority": "Midlothian",
@@ -146627,23 +145075,25 @@
     "authority": "Midlothian",
     "community": "Pathhead",
     "stop": "Pathhead Village Hall",
-    "postcode": "EH37 5QG",
-    "geox": -2.97058,
-    "geoy": 55.86889,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
+    "geox": -2.970665,
+    "geoy": 55.8688418,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "09:45",
+    "departure": "11:15",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
   },
   "midlothian::pathhead::tynewaterprimaryschool": {
     "authority": "Midlothian",
     "community": "Pathhead",
     "stop": "Tynewater Primary School",
-    "postcode": "EH37 5RA",
-    "geox": -2.97323,
-    "geoy": 55.8651,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
+    "geox": -2.9734167,
+    "geoy": 55.8652532,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "14:15",
+    "departure": "14:45",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
   },
   "midlothian::dalkeith::stdavidsprimaryschool": {
     "authority": "Midlothian",
@@ -146660,23 +145110,25 @@
     "authority": "Midlothian",
     "community": "North Middleton",
     "stop": "Moorfoot Primary School",
-    "postcode": "EH23 4QT",
-    "geox": -3.02252,
-    "geoy": 55.82165,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
+    "geox": -3.0223858,
+    "geoy": 55.8213058,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "14:00",
+    "departure": "15:15",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
   },
   "midlothian::cousland::couslandvillagehall": {
     "authority": "Midlothian",
     "community": "Cousland",
     "stop": "Cousland Village Hall",
-    "postcode": "EH22 2PN",
-    "geox": -3.00137,
-    "geoy": 55.90453,
-    "source": "osm_search",
-    "accuracy": "landmark",
-    "updated_at": "2026-11-22"
+    "geox": -3.0011643,
+    "geoy": 55.9044878,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "14:15",
+    "departure": "14:45",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
   },
   "westdunbartonshire::dumbarton::glencairnroad": {
     "authority": "West Dunbartonshire",
@@ -150425,7 +148877,7 @@
     "northing": null,
     "updated": "2026-12-09"
   },
-  "perth and kinross|pitlochry|fisher\u2019s view housing|ph16 5ab": {
+  "perth and kinross|pitlochry|fisher’s view housing|ph16 5ab": {
     "latitude": 56.703624,
     "longitude": -3.735509,
     "postcode": "PH16 5AB",
@@ -151746,5 +150198,257 @@
     "geoy": 52.26559,
     "source": "nominatim",
     "notes": "Automated corridor/endpoint repair (26.2 -> 4.4 km)"
+  },
+  "angus::kinpurniegardens::kinpurniegardens": {
+    "authority": "Angus",
+    "community": "Kinpurnie Gardens",
+    "stop": "Kinpurnie Gardens",
+    "geox": -3.1399354,
+    "geoy": 56.5596755,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/89952627",
+    "notes": "OpenStreetMap named road; the exact vehicle stopping point is not confirmed.",
+    "accuracy": "street"
+  },
+  "cheshireeast::lymegreen::lymeview": {
+    "authority": "Cheshire East",
+    "community": "Lyme Green",
+    "stop": "Lyme View",
+    "geox": -2.125112,
+    "geoy": 53.2339382,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/30007499",
+    "notes": "OpenStreetMap named road; the exact vehicle stopping point is not confirmed.",
+    "accuracy": "street"
+  },
+  "cheshireeast::astonbybudworth::hieldgrove": {
+    "authority": "Cheshire East",
+    "community": "Aston by Budworth",
+    "stop": "Hield Grove",
+    "geox": -2.4909092,
+    "geoy": 53.2969789,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/22714640",
+    "notes": "OpenStreetMap named road; the exact vehicle stopping point is not confirmed.",
+    "accuracy": "street"
+  },
+  "cheshireeast::overalderley::festivaldrive": {
+    "authority": "Cheshire East",
+    "community": "Over Alderley",
+    "stop": "Festival Drive",
+    "geox": -2.1975283,
+    "geoy": 53.2869777,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/23442798",
+    "notes": "OpenStreetMap named road; the exact vehicle stopping point is not confirmed.",
+    "accuracy": "street"
+  },
+  "cheshireeast::rope::glaisdaleclose": {
+    "authority": "Cheshire East",
+    "community": "Rope",
+    "stop": "Glaisdale Close",
+    "geox": -2.4582468,
+    "geoy": 53.0725262,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/4783624",
+    "notes": "OpenStreetMap named road; the exact vehicle stopping point is not confirmed.",
+    "accuracy": "street"
+  },
+  "cornwall::heliganhouse::heliganhouse": {
+    "authority": "Cornwall",
+    "community": "Heligan House",
+    "stop": "Heligan House",
+    "geox": -4.8098438,
+    "geoy": 50.2838245,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/161859263",
+    "notes": "OpenStreetMap named landmark; the exact vehicle stopping point is not confirmed.",
+    "postcode": "PL26 6EN"
+  },
+  "cornwall::gwennappit::gwennappit": {
+    "authority": "Cornwall",
+    "community": "Gwennap Pit",
+    "stop": "Gwennap Pit",
+    "geox": -5.202334,
+    "geoy": 50.2316492,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/413448935",
+    "notes": "OpenStreetMap named landmark; the exact vehicle stopping point is not confirmed.",
+    "postcode": "TR16 5ER"
+  },
+  "countydurham::hamsterleycolliery::denecourt": {
+    "authority": "County Durham",
+    "community": "Hamsterley Colliery",
+    "stop": "Dene Court",
+    "geox": -1.8180174,
+    "geoy": 54.9035442,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/84235583",
+    "notes": "OpenStreetMap named road; the exact vehicle stopping point is not confirmed.",
+    "accuracy": "street"
+  },
+  "derbyshire::walton::elginclose": {
+    "authority": "Derbyshire",
+    "community": "Walton",
+    "stop": "Elgin Close",
+    "geox": -1.4561651,
+    "geoy": 53.2207477,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/18498681",
+    "notes": "OpenStreetMap named road; the exact vehicle stopping point is not confirmed.",
+    "accuracy": "street"
+  },
+  "lincolnshire::gosbertonrisegate::majorumhall": {
+    "authority": "Lincolnshire",
+    "community": "Gosberton Risegate",
+    "stop": "Majorum Hall",
+    "geox": -0.1957032,
+    "geoy": 52.8541028,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/318003273",
+    "notes": "OpenStreetMap named landmark; the exact vehicle stopping point is not confirmed.",
+    "postcode": "PE11 4ET"
+  },
+  "midlothian::easterbush::arcadianurseryeasterbush": {
+    "authority": "Midlothian",
+    "community": "Easter Bush",
+    "stop": "Arcadia Nursery - Easter Bush",
+    "geox": -3.1982705,
+    "geoy": 55.8672519,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "09:30",
+    "departure": "10:45",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "midlothian::bilston::bilstoncorbycraig": {
+    "authority": "Midlothian",
+    "community": "Bilston",
+    "stop": "Bilston - Corby Craig",
+    "geox": -3.1816045,
+    "geoy": 55.8724178,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "12:00",
+    "departure": "12:30",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "midlothian::silverburn::silverburn": {
+    "authority": "Midlothian",
+    "community": "Silverburn",
+    "stop": "Silverburn",
+    "geox": -3.2724843,
+    "geoy": 55.8284727,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "13:30",
+    "departure": "14:00",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "midlothian::ladywood::ladywoodarmineplace": {
+    "authority": "Midlothian",
+    "community": "Ladywood",
+    "stop": "Ladywood - Armine Place",
+    "geox": -3.2072211,
+    "geoy": 55.8372505,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "14:35",
+    "departure": "15:15",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "midlothian::dalkeith::kippielawroad": {
+    "authority": "Midlothian",
+    "community": "Dalkeith",
+    "stop": "Kippielaw Road",
+    "geox": -3.0521052,
+    "geoy": 55.8859635,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "17:30",
+    "departure": "18:00",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "midlothian::dalkeith::gleneskhouse": {
+    "authority": "Midlothian",
+    "community": "Dalkeith",
+    "stop": "Glenesk House",
+    "geox": -3.0815386,
+    "geoy": 55.8898526,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "18:15",
+    "departure": "18:45",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "midlothian::edgehead::edgehead": {
+    "authority": "Midlothian",
+    "community": "Edgehead",
+    "stop": "Edgehead",
+    "geox": -3.0042209,
+    "geoy": 55.8756329,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "11:30",
+    "departure": "12:00",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "midlothian::dewartown::dewartown": {
+    "authority": "Midlothian",
+    "community": "Dewartown",
+    "stop": "Dewartown",
+    "geox": -2.995687,
+    "geoy": 55.8657296,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "12:15",
+    "departure": "12:45",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "midlothian::cranston::cranstonnursery": {
+    "authority": "Midlothian",
+    "community": "Cranston",
+    "stop": "Cranston Nursery",
+    "geox": -2.9925449,
+    "geoy": 55.8719465,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "13:30",
+    "departure": "14:00",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "midlothian::carrington::carrington": {
+    "authority": "Midlothian",
+    "community": "Carrington",
+    "stop": "Carrington",
+    "geox": -3.0887368,
+    "geoy": 55.8336481,
+    "source": "council_gis",
+    "source_url": "https://www.midlothian.gov.uk/info/427/libraries/446/mobile_library",
+    "arrival": "15:45",
+    "departure": "16:15",
+    "notes": "Council map point matched by stop name and visit time; archived in raw/midlothian/2026-12-09/midlothian_stops.kml."
+  },
+  "perthandkinross::kinlochrannochprimaryschool::kinlochrannochprimaryschool": {
+    "authority": "Perth and Kinross",
+    "community": "Kinloch Rannoch Primary School",
+    "stop": "Kinloch Rannoch Primary School",
+    "geox": -4.1843443,
+    "geoy": 56.7016913,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/424806854",
+    "notes": "OpenStreetMap named landmark; the exact vehicle stopping point is not confirmed.",
+    "postcode": "PH16 5PJ"
+  },
+  "perthandkinross::cleishprimaryschool::cleishprimaryschool": {
+    "authority": "Perth and Kinross",
+    "community": "Cleish Primary School",
+    "stop": "Cleish Primary School",
+    "geox": -3.4592468,
+    "geoy": 56.1662953,
+    "source": "osm_search",
+    "source_url": "https://www.openstreetmap.org/way/390998390",
+    "notes": "OpenStreetMap named landmark; the exact vehicle stopping point is not confirmed.",
+    "postcode": "KY13 0LR"
   }
 }

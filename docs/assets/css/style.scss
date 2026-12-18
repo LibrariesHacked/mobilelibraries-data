@@ -1,0 +1,31 @@
+---
+---
+@import "{{ site.theme }}";
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #dce6e6;
+}
+
+.main-content blockquote {
+  border-left-color: #b7791f;
+  background: #fff7e8;
+  color: #42371f;
+  padding: 1rem 1.25rem;
+}
+
+.main-content table {
+  display: table;
+  width: 100%;
+}
+
+@media screen and (max-width: 42em) {
+  .main-content table {
+    display: block;
+    overflow-x: auto;
+  }
+}

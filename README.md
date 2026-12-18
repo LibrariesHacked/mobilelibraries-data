@@ -5,14 +5,11 @@
 
 Open data on UK mobile library stops, timetables, driving routes, location accuracy, and council service status across all 210 active UK library authorities (plus 6 abolished historic councils). Part of [Libraries Hacked](https://www.librarieshacked.org); background at [Mobile Library Data Project](https://blog.librarydata.uk/mobile-library-data-project).
 
-> **Audit checkpoint:** The December 2026 reconciliation is incomplete. Some council files and routes disagree, and national outputs have not been rebuilt from the latest council files. See the [audit handoff](docs/accuracy-audit-checkpoint.md) before relying on or publishing this version.
+> **Audit checkpoint:** The December 2026 reconciliation is incomplete. National files have been rebuilt, but timetable phases, locations, route omissions and service statuses still need source review. See the [audit handoff](docs/accuracy-audit-checkpoint.md) before relying on or publishing this version.
 
 ## National summary
 
-* **Council coverage (210 active authorities):** **59 active services** (**54** `Active Verified` with public timetables, **4** `Active (No Public Timetable)`, **1** `Active - On Demand`), **48** `Discontinued` (with closure years), **103** `No Mobile (Urban/Home Delivery)`.
-* **Stops & routes (54 `Active Verified` services):** **8,314 distinct stop locations** (**8,503 scheduled stops on routes**), **1,306 routes**, **108 vehicles**.
-* **Road network:** **43,389.0 km (26,960.7 miles)** across **7,156 road legs** (**908.2 driving hours**; avg **6.06 km / 7.6 min** per leg). **66 legs over 50 km (5,441.3 km)** usually mean a mis-located stop and are flagged in `data/uk_mobile_library_plausibility.csv`.
-* **Location accuracy:** **40.8%** high confidence (33.8% exact, traced to council map data or manually verified; 7.0% named place), **37.9%** moderate (postcode centre, median `62 m` radius), **20.8%** low (10.7% street estimate, 10.1% village/town centre or shared fallback point), **0.6%** not located (home visits and stops awaiting geocoding).
+See [the generated briefing](docs/briefing.md) and [`data/summary.json`](data/summary.json) for the latest snapshot. Counts and accuracy tiers are derived from the dataset, not independent verification. Route totals omit groups that need review, and estimated road routes are not observed vehicle paths.
 
 ## How the data is built
 
@@ -29,8 +26,9 @@ flowchart LR
 
 ## Published files
 
-* **`data/uk_mobile_library_stops.csv`** / **`.geojson`**: All 8,503 scheduled stops across 8,314 distinct locations (19 columns).
-* **`data/uk_mobile_library_routes.csv`** / **`.geojson`**: 7,156 road legs and 1,206 route lines.
+* **`data/uk_mobile_library_stops.csv`** / **`.geojson`**: Combined scheduled stops; GeoJSON excludes stops without coordinates.
+* **`data/uk_mobile_library_routes.csv`** / **`.geojson`**: Estimated road legs and route lines.
+* **`data/uk_mobile_library_route_omissions.csv`**: Route groups omitted and reasons.
 * **`data/uk_mobile_library_stops_accuracy.csv`**: Location accuracy tier, source, and error radius per stop.
 * **`data/summary.json`**: National and per-council totals, coverage, and accuracy stats.
 * **`data/<council>.csv`**: Individual council stop tables (54 active services).
@@ -50,6 +48,8 @@ python scripts/<council>.py      # Refresh one council
 ```
 
 ## Documentation
+
+The Cayman documentation site is configured for [data.mobilelibraries.org](https://data.mobilelibraries.org/). It builds on pushes to `main` and can also be deployed manually through the **Build and deploy documentation** workflow after GitHub Pages and DNS are configured.
 
 * **[UK mobile libraries data briefing](docs/briefing.md)** — Nation totals, closure timeline, accuracy summary, and data limits.
 * **[Data quality, assurance, and AI provenance](docs/assurance.md)** — AI audit trail, plausibility checks, margin of error, and annual FOI tracking.
