@@ -39,6 +39,7 @@ If any routable section fails a routing or plausibility check, the entire group 
 python scripts/routing.py --authority lancashire          # Route one council
 python scripts/routing.py --all                         # Route all councils and combine
 python scripts/routing.py --combine                     # Combine existing route files
+python scripts/routing.py --verify                      # Check committed routes offline
 python scripts/routing.py --authority somerset --force  # Recalculate cached routes
 python scripts/routing.py --authority lancashire --force-engine  # Ignore official map lines
 ```

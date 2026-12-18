@@ -119,12 +119,28 @@ class GenerateRoutesTests(unittest.TestCase):
                                  [(t["origin_stop"], t["destination_stop"]) for t in trips])
                 self.assertEqual([("partial", 1), ("partial", 2)],
                                  [(f["properties"]["route_status"], f["properties"]["section"]) for f in features])
+                self.assertEqual([], routing.verify_routes_for_authority("sample"))
+
+                route_csv = routes_dir / "sample_routes.csv"
+                original_trips = route_csv.read_text(encoding="utf-8")
+                route_csv.write_text(original_trips.replace("Third", "First"), encoding="utf-8")
+                self.assertTrue(any("stop order" in issue for issue in routing.verify_routes_for_authority("sample")))
+                route_csv.write_text(original_trips, encoding="utf-8")
+                geojson_path = routes_dir / "sample_routes.geojson"
+                original_features = geojson_path.read_text(encoding="utf-8")
+                features[0]["properties"]["route_status"] = "complete"
+                geojson_path.write_text(json.dumps({"features": features}), encoding="utf-8")
+                self.assertTrue(any("partial route sections" in issue for issue in routing.verify_routes_for_authority("sample")))
+                geojson_path.write_text(json.dumps({"features": features[:1]}), encoding="utf-8")
+                self.assertTrue(any("route geometry" in issue for issue in routing.verify_routes_for_authority("sample")))
+                geojson_path.write_text(original_features, encoding="utf-8")
 
                 # The entire timetable must be sound, including the private visit.
                 stop_file.write_text(header + "\n".join(rows).replace("09:40,09:50", "09:25,09:50") + "\n",
                                      encoding="utf-8")
                 self.assertTrue(routing.generate_routes_for_authority("sample", engine="osrm"))
                 self.assertEqual(2, engine.call_count)
+                self.assertEqual([], routing.verify_routes_for_authority("sample"))
                 self.assertIn("overlap", (routes_dir / "sample_route_omissions.csv").read_text(encoding="utf-8"))
 
                 # Public gaps do not gain the private-visit exception.

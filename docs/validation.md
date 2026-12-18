@@ -41,3 +41,8 @@ python -m frictionless validate data/conwy.csv --schema schemas/mobile-library-s
 ## 3. Continuous integration
 
 [`.github/workflows/monitor.yml`](../.github/workflows/monitor.yml) runs these checks automatically on every push and pull request.
+It tests the routing code and checks committed route coverage, stop order,
+private gaps and timetable plausibility offline before rebuilding the national
+outputs. It does not reroute against a live server or verify that an existing
+road-routing omission would still occur with a different map extract. Rebuild
+affected council routes locally after changing their stops or timetables.

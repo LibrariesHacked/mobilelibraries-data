@@ -258,6 +258,104 @@ def load_existing_routes(output_geojson: Path, output_csv: Path) -> tuple[dict[t
     return existing_features, existing_trips
 
 
+def split_route_stops(stops: list[dict[str, str]]) -> list[list[dict[str, Any]]]:
+    sections: list[list[dict[str, Any]]] = [[]]
+    for stop in sorted(stops, key=lambda s: s.get("arrival") or s.get("Arrival", "")):
+        x = stop.get("GeoX") or stop.get("geox") or ""
+        y = stop.get("GeoY") or stop.get("geoy") or ""
+        if x and y:
+            sections[-1].append({
+                "stop": stop.get("Stop") or stop.get("stop") or "",
+                "x": round(float(x), 5),
+                "y": round(float(y), 5),
+                "raw": stop,
+            })
+        else:
+            sections.append([])
+    return sections
+
+
+def verify_routes_for_authority(slug: str) -> list[str]:
+    """Verify committed route coverage and stop order without consulting a routing service."""
+    issues = []
+    routes = collections.defaultdict(list)
+    with (DATA_DIR / f"{slug}.csv").open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            mobile = row.get("mobile_name") or row.get("Mobile name") or row.get("mobile") or row.get("Mobile") or ""
+            route = row.get("Route") or row.get("route") or ""
+            routes[(mobile, route)].append(row)
+
+    features = collections.defaultdict(list)
+    geojson = ROUTES_DIR / f"{slug}_routes.geojson"
+    trips_file = ROUTES_DIR / f"{slug}_routes.csv"
+    omissions_file = ROUTES_DIR / f"{slug}_route_omissions.csv"
+    with geojson.open(encoding="utf-8") as file:
+        for feature in json.load(file)["features"]:
+            props = feature["properties"]
+            features[(props["mobile"], props["route"])].append(props)
+    trips = collections.defaultdict(list)
+    with trips_file.open(encoding="utf-8", newline="") as file:
+        for trip in csv.DictReader(file):
+            trips[(trip["mobile"], trip["route"])].append(trip)
+    omissions = {}
+    with omissions_file.open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            key = (row["mobile"], row["route"])
+            if key in omissions or not row["reason"].strip():
+                issues.append(f"{slug} / {key}: duplicate or empty omission")
+            omissions[key] = row["reason"]
+
+    for key in sorted(set(routes) | set(features) | set(trips) | set(omissions)):
+        stops = routes.get(key, [])
+        if len(stops) < 2:
+            if key in features or key in trips or key in omissions:
+                issues.append(f"{slug} / {key}: output has no matching stop group")
+            continue
+        reason = route_omission_reason(slug, stops, allow_private_gaps=True)
+        if key in omissions:
+            if key in features or key in trips:
+                issues.append(f"{slug} / {key}: omitted group also has route output")
+            if reason and omissions[key] != reason:
+                issues.append(f"{slug} / {key}: omission reason is stale: {reason}")
+            continue
+        if reason:
+            issues.append(f"{slug} / {key}: unsafe route: {reason}")
+            continue
+        sections = split_route_stops(stops)
+        routable = [(index, section) for index, section in enumerate(sections, 1) if len(section) >= 2]
+        partial = len(sections) > 1
+        props = features.get(key, [])
+        if not routable or len(props) != len(routable):
+            issues.append(f"{slug} / {key}: missing or incorrect route geometry")
+            continue
+        if partial:
+            if [p.get("section") for p in props] != [index for index, _ in routable] or any(
+                p.get("route_status") != "partial" for p in props
+            ):
+                issues.append(f"{slug} / {key}: partial route sections are not correctly marked")
+        elif any(p.get("route_status") == "partial" for p in props):
+            issues.append(f"{slug} / {key}: complete route incorrectly marked partial")
+
+        expected = [(a, b) for _, section in routable for a, b in zip(section, section[1:])]
+        actual = trips.get(key, [])
+        if len(actual) != len(expected):
+            issues.append(f"{slug} / {key}: route leg count does not match contiguous stops")
+            continue
+        for (origin, destination), trip in zip(expected, actual):
+            try:
+                for endpoint, stop in (("origin", origin), ("destination", destination)):
+                    if (trip[f"{endpoint}_stop"] != stop["stop"]
+                            or round(float(trip[f"{endpoint}_stop_longitude"]), 5) != stop["x"]
+                            or round(float(trip[f"{endpoint}_stop_latitude"]), 5) != stop["y"]):
+                        raise ValueError(f"{endpoint} does not match stop order or coordinates")
+                travel_issue = route_travel_time_issue([origin, destination], [trip])
+                if travel_issue:
+                    raise ValueError(travel_issue)
+            except (ValueError, KeyError, TypeError) as error:
+                issues.append(f"{slug} / {key}: invalid route leg: {error}")
+    return issues
+
+
 def generate_routes_for_authority(
     slug: str,
     force: bool = False,
@@ -335,22 +433,7 @@ def generate_routes_for_authority(
             omissions.append({"mobile": mobile, "route": route, "reason": reason})
             print(f"[{slug}] Omitting {mobile} / {route}: {reason}")
             continue
-        # Chronological sorting by arrival time ensures sequential driving order
-        stops.sort(key=lambda s: s.get("arrival") or s.get("Arrival", ""))
-
-        sections = [[]]
-        for s in stops:
-            x = s.get("GeoX") or s.get("geox") or ""
-            y = s.get("GeoY") or s.get("geoy") or ""
-            if x and y:
-                sections[-1].append({
-                    "stop": s.get("Stop") or s.get("stop") or "",
-                    "x": round(float(x), 5),
-                    "y": round(float(y), 5),
-                    "raw": s,
-                })
-            else:
-                sections.append([])
+        sections = split_route_stops(stops)
 
         partial = len(sections) > 1
         routable = [(index, section) for index, section in enumerate(sections, 1) if len(section) >= 2]
@@ -745,13 +828,31 @@ if __name__ == "__main__":
     parser.add_argument("--authority", "-a", help="Dataset slug (e.g. shropshire, north_somerset)")
     parser.add_argument("--all", action="store_true", help="Generate routes for all datasets in data/")
     parser.add_argument("--combine", action="store_true", help="Combine existing route files into UK datasets")
+    parser.add_argument("--verify", action="store_true", help="Verify committed route coverage and stop order offline")
     parser.add_argument("--force", "-f", action="store_true", help="Force regenerate existing route files")
     parser.add_argument("--engine", choices=["auto", "ors", "osrm"], default="auto", help="Routing engine")
     parser.add_argument("--osrm-url", default=OSRM_URL_BASE, help=f"Custom OSRM routing endpoint (default: {DEFAULT_OSRM_URL})")
     parser.add_argument("--force-engine", action="store_true", help="Force synthetic engine routing even if official council polylines exist")
     args = parser.parse_args()
 
-    if args.authority:
+    if args.verify:
+        slugs = [args.authority] if args.authority else [
+            p.stem for p in sorted(DATA_DIR.glob("*.csv"))
+            if not (p.name.startswith(("uk_", "library-services")) or p.stem.endswith("_routes")
+                    or "review_queue" in p.name)
+        ]
+        issues = []
+        for slug in slugs:
+            try:
+                issues.extend(verify_routes_for_authority(slug))
+            except (OSError, ValueError, KeyError, TypeError, csv.Error) as error:
+                issues.append(f"{slug}: cannot verify route files: {error}")
+        if issues:
+            for issue in issues:
+                print(issue)
+            sys.exit(1)
+        print(f"✓ Verified committed routes for {len(slugs)} authorities without a routing service.")
+    elif args.authority:
         success = generate_routes_for_authority(
             args.authority,
             force=args.force,

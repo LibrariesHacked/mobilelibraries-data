@@ -41,9 +41,10 @@ jobs:
         run: |
           python scripts/validate.py
 
-      - name: Verify routes and routing engine
+      - name: Test routing engine and verify committed routes
         run: |
-          python scripts/routing.py --all
+          python -m unittest tests.test_routing
+          python scripts/routing.py --verify
 
       - name: Build and verify unified UK dataset and summary
         run: |
