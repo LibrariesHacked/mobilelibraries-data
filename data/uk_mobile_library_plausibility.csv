@@ -23,6 +23,7 @@ route_detour_reversal,Cambridgeshire,Cambridgeshire Mobile Library,Route H24,Orc
 long_leg,Carmarthenshire,Carmarthenshire Mobile Library,Route 1: Llanwrda - Llangadog - Tumble,Post Office -> Community Centre Car Park,postcode,postcode_centroid,32,Routed leg is 51.2 km (48 min); check both stop locations
 route_detour_reversal,Carmarthenshire,Carmarthenshire Mobile Library,Route 3: Blaen Y Coed - Capel Iwan - Drefach Felindre - Cynwyl Elfed,Town Square,postcode,postcode_centroid,180,Detour via Town Square adds 22.2 km (3.4x direct By the chapel on the main road -> Town Hall Car Park)
 route_detour_reversal,Cheshire East,Cheshire East Mobile Library,Week 1 Friday,Combermere Arms,postcode,postcode_centroid,36,Detour via Combermere Arms adds 9.0 km (13.2x direct Broadacre -> Sandyacre)
+route_detour_reversal,Cheshire East,Cheshire East Mobile Library,Week 1 Thursday,Village Hall,landmark,osm_poi,35,Detour via Village Hall adds 8.5 km (3.7x direct Post Office -> Pear Tree Farm)
 route_detour_reversal,Cheshire East,Cheshire East Mobile Library,Week 1 Tuesday,Home Farm Park,postcode,postcode_centroid,35,Detour via Home Farm Park adds 63.7 km (15.1x direct Badger Inn -> Church)
 route_detour_reversal,Cheshire West and Chester,Electric Mobile Library,Week two Wednesday,Church car park,postcode,postcode_centroid,57,Detour via Church car park adds 7.8 km (3.4x direct Post Office -> Church)
 route_detour_reversal,Cornwall,East Cornwall Mobile,East Mobile - Week 3 - Tuesday,Village Hall,community,settlement_centroid,1000,Detour via Village Hall adds 14.3 km (3.5x direct Quay Road -> Bus Stop)
@@ -137,13 +138,16 @@ route_detour_reversal,LibrariesNI,North West Mobile,North West Mobile - Week 1 -
 long_leg,LibrariesNI,Tyrone Mobile,Tyrone Mobile - Week 1 - Wednesday,Dromore in Kenwell's car park -> Main Street,community,shared_fallback_point,10000,Routed leg is 63.1 km (52 min); check both stop locations
 long_leg,LibrariesNI,Tyrone Mobile,Tyrone Mobile - Week 2 - Wednesday,Main Street -> Tempo,postcode,postcode_centroid,200,Routed leg is 61.1 km (49 min); check both stop locations
 route_detour_reversal,LibrariesNI,Tyrone Mobile,Tyrone Mobile - Week 4 - Tuesday,Eskra,postcode,postcode_centroid,280,Detour via Eskra adds 6.4 km (3.1x direct Letfern Road -> terraced houses)
+long_leg,Lincolnshire,Mobile Library East,Mobile Library East - Friday 3 Route 1,Meadow Drive -> The Green,community,shared_fallback_point,10000,Routed leg is 60.1 km (56 min); check both stop locations
 route_detour_reversal,Lincolnshire,Mobile Library East,Mobile Library East - Monday 1,Wesley Centre,community,settlement_centroid,1000,Detour via Wesley Centre adds 13.1 km (5.2x direct Fen Lane -> White Horse Public House)
+route_detour_reversal,Lincolnshire,Mobile Library North,Mobile Library North - Thursday 4,Village Hall,community,shared_fallback_point,10000,"Detour via Village Hall adds 41.3 km (15.3x direct Five Bells,High Street -> Academy School)"
 long_leg,Lincolnshire,Mobile Library North,Mobile Library North - Wednesday 4,"The Close, Opposite Village Hall -> Ingham Road/ South Drive Junction",community,settlement_centroid,1000,Routed leg is 60.3 km (51 min); check both stop locations
 route_detour_reversal,Lincolnshire,Mobile Library South,Mobile Library South - Friday 4 Route 1,Village Hall,community,shared_fallback_point,10000,Detour via Village Hall adds 17.8 km (11.2x direct Main Street -> East Green)
 route_detour_reversal,Lincolnshire,Mobile Library South,Mobile Library South - Monday 2,The Church,postcode,postcode_centroid,42,Detour via The Church adds 31.7 km (4.2x direct Gregory Close -> St Nicholas Close)
 route_detour_reversal,Lincolnshire,Mobile Library South,Mobile Library South - Thursday 1,Village Shop,community,settlement_centroid,1000,Detour via Village Shop adds 87.3 km (436.4x direct Village Hall -> Village Hall)
 route_detour_reversal,Lincolnshire,Mobile Library South,Mobile Library South - Thursday 2,Village Shop,community,settlement_centroid,1000,Detour via Village Shop adds 15.0 km (3.3x direct Village Hall -> Colster Way)
 route_detour_reversal,Lincolnshire,Mobile Library South,Mobile Library South - Thursday 3,Kiln Drive,street,osm_street_approx,300,Detour via Kiln Drive adds 10.8 km (3.8x direct Village Hall -> Community Centre)
+route_detour_reversal,Midlothian,Mabel,Week 1 Friday,Fala,community,osm_settlement,1000,Detour via Fala adds 10.8 km (3.3x direct Pathhead - Crichton Terrace -> Whitehill)
 route_detour_reversal,Norfolk,Central Mobile Library,Central Mobile Library Route 218,Village Hall,exact,council_gis,10,Detour via Village Hall adds 6.9 km (6.3x direct Village Hall -> Astley Road)
 route_detour_reversal,Norfolk,Central Mobile Library,Central Mobile Library Route 409,School Lay By,exact,council_gis,10,Detour via School Lay By adds 6.2 km (5.2x direct Margaret Lilly Way -> The Pond)
 route_detour_reversal,Norfolk,Dereham Mobile Library,Dereham Mobile Library Route 503,Council Bungalows +H/Call,exact,council_gis,10,"Detour via Council Bungalows +H/Call adds 8.3 km (5.9x direct Church Lane -> Common Lane, Outside School)"
@@ -177,7 +181,7 @@ postcode_coordinate_mismatch,Orkney Islands,Booky McBookface,Sanday,Lady Village
 postcode_coordinate_mismatch,Orkney Islands,Booky McBookface,Shapinsay,Shapinsay School,landmark,osm_poi,35,Coordinate is 6.8 km from the centroid of its postcode KW15 1PB
 route_detour_reversal,Perth and Kinross,Mobile One,Week One Wednesday,Car Park,postcode,postcode_centroid,44,Detour via Car Park adds 16.3 km (4.4x direct Percy Street -> Prieston Road)
 route_detour_reversal,Perth and Kinross,Mobile One,Week Three Tuesday,Tombreck,postcode,postcode_centroid,1500,Detour via Tombreck adds 19.4 km (4.9x direct Hall -> Church)
-route_detour_reversal,Perth and Kinross,Mobile One,Week Two Thursday,Cameron Court,postcode,postcode_centroid,40,Detour via Cameron Court adds 16.5 km (3.3x direct Duchlage Court -> Fowlis Wester)
+route_detour_reversal,Perth and Kinross,Mobile One,Week Two Thursday,village shop,community,osm_settlement,1000,Detour via village shop adds 17.9 km (3.1x direct Duchlage Court -> Cameron Court)
 route_detour_reversal,Perth and Kinross,Mobile One,Week Two Wednesday,Loch View,postcode,postcode_centroid,75,Detour via Loch View adds 54.2 km (4.4x direct Farm House -> Kinloch Rannoch Primary School)
 route_detour_reversal,Perth and Kinross,Mobile Two,Week One Tuesday,Madoch Centre,community,unverified_coordinates,8567,Detour via Madoch Centre adds 19.5 km (25.9x direct Yard Entrance -> Red Squirrel Nursery)
 long_leg,Perth and Kinross,Mobile Two,Week Three Thursday,bus stop -> Cleish Primary School,landmark,osm_poi,35,Routed leg is 65.7 km (56 min); check both stop locations

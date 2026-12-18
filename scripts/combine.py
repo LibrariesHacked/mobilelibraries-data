@@ -32,6 +32,7 @@ OUTPUT_ACCURACY_CSV = DATA_DIR / 'uk_mobile_library_stops_accuracy.csv'
 SUMMARY_JSON = DATA_DIR / 'summary.json'
 ROUTES_CSV = DATA_DIR / 'uk_mobile_library_routes.csv'
 ROUTES_GEOJSON = DATA_DIR / 'uk_mobile_library_routes.geojson'
+ROUTE_OMISSIONS_CSV = DATA_DIR / 'uk_mobile_library_route_omissions.csv'
 REF_SERVICES_CSV = DATA_DIR / 'library-services.csv'
 MANUAL_PINS_FILE = ROOT_DIR / 'geocache' / 'manual_pins.json'
 STOPS_REF_FILE = ROOT_DIR / 'geocache' / 'stops_reference.json'
@@ -139,13 +140,22 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
     if gis_verified and evidence_key(row) in gis_verified:
         return "exact", "council_gis", 10, False
 
+    ref_src = ref_entry.get("source", "") if matches_coordinates(ref_entry) else ""
+    community_radius = None
+    if ref_src in ("osm_settlement", "osm_area", "council_map_estimate"):
+        community_radius = ref_entry.get("estimated_radius_m", 1000)
+        if not isinstance(community_radius, int) or isinstance(community_radius, bool) or community_radius < 1000:
+            raise ValueError(f"Invalid community location radius for {full_k}: {community_radius!r}")
+
     # Many different stops at one point means the point is a fallback (e.g. a town or office postcode)
     if shared_points:
         x = (row.get("geox") or row.get("GeoX") or "").strip()
         y = (row.get("geoy") or row.get("GeoY") or "").strip()
         shared = shared_points.get((auth, x, y))
         if shared:
-            return "community", "shared_fallback_point", (10000 if shared[1] > 1 else 2000), False
+            return "community", "shared_fallback_point", max(
+                10000 if shared[1] > 1 else 2000, community_radius or 0
+            ), False
 
     # A "postcode centroid" must be near its postcode; otherwise the coordinate came from elsewhere
     postcode_mismatch_m = None
@@ -179,11 +189,11 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
             return "community", "settlement_centroid", max(1000, round(postcode_mismatch_m)), False
         return "postcode", "postcode_centroid", 200, False
 
-    ref_src = ref_entry.get("source", "") if matches_coordinates(ref_entry) else ""
-
     if ref_src in ("osm_search", "nominatim"):
         if ref_entry.get("accuracy") == "street":
             return "street", "osm_street_approx", 300, False
+        if ref_entry.get("accuracy") == "landmark" and ref_entry.get("source_url"):
+            return "landmark", "osm_poi", 35, False
         if is_poi:
             return "landmark", "osm_poi", 35, False
         return "street", "osm_street_approx", 300, False
@@ -191,8 +201,8 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
     if ref_src == "place_api":
         return "community", "settlement_centroid", 1000, False
 
-    if ref_src == "osm_settlement":
-        return "community", "osm_settlement", 1000, False
+    if community_radius is not None:
+        return "community", ref_src, community_radius, False
 
     if ref_src == "postcode_api":
         return postcode_result()
@@ -393,30 +403,15 @@ def combine_datasets():
 
     print(f"Saved {len(accuracy_rows)} accuracy records to {OUTPUT_ACCURACY_CSV.name}")
 
-    # 4. Combine nationwide route datasets if routes exist
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from routing import combine_routes
-        combine_routes()
-    except Exception as e:
-        print(f"Notice: Route combination skipped: {e}")
+    # 4. Combine routes and run checks before producing the summary.
+    from routing import combine_routes
+    import audit_plausibility
+    from generate_briefing import generate_briefing
 
-    # 5. Run plausibility audit, then generate summary JSON and briefing doc
-    plausibility_flags = []
-    try:
-        import audit_plausibility
-        plausibility_flags = audit_plausibility.run()
-    except Exception as e:
-        print(f"Notice: Plausibility audit skipped: {e}")
+    combine_routes()
+    plausibility_flags = audit_plausibility.run()
 
-    generate_summary(all_rows, accuracy_rows, plausibility_flags)
-    try:
-        from generate_briefing import generate_briefing
-        generate_briefing()
-    except Exception as e:
-        print(f"Notice: Briefing generation skipped: {e}")
-
-    # 6. Validate combined CSV against Frictionless Schema
+    # 5. Validate before publishing the summary and briefing.
     try:
         from frictionless import Resource, Schema
         schema = Schema(str(SCHEMA_PATH))
@@ -426,11 +421,33 @@ def combine_datasets():
         if rep.valid:
             print("Unified dataset passed Frictionless Table Schema validation! (valid=True)")
         else:
-            print(f"Validation warnings/errors on unified dataset: {len(rep.tasks[0].errors)}")
-            for err in rep.flatten(['rowNumber', 'fieldName', 'message'])[:5]:
-                print('  ', err)
+            errors = rep.flatten(['rowNumber', 'fieldName', 'message'])[:5]
+            raise ValueError(f"Unified dataset failed schema validation: {errors}")
     except ImportError:
-        print("Frictionless not installed; skipped schema validation.")
+        raise ImportError("Frictionless is required to validate the combined dataset") from None
+    generate_summary(all_rows, accuracy_rows, plausibility_flags)
+    generate_briefing()
+
+
+def count_route_omissions(path):
+    """Count omitted route groups separately from flags on published legs."""
+    counts = {'total': 0, 'missing_coordinates': 0, 'travel_time': 0, 'other': 0}
+    with path.open(encoding='utf-8', newline='') as stream:
+        reader = csv.DictReader(stream)
+        if not reader.fieldnames or 'reason' not in reader.fieldnames:
+            raise ValueError(f"Missing route omission reasons in {path}")
+        for row in reader:
+            reason = (row.get('reason') or '').strip()
+            if not reason:
+                raise ValueError(f"Empty route omission reason in {path}")
+            counts['total'] += 1
+            if reason == 'At least one stop has no coordinates.':
+                counts['missing_coordinates'] += 1
+            elif reason.startswith('Estimated travel from '):
+                counts['travel_time'] += 1
+            else:
+                counts['other'] += 1
+    return counts
 
 
 def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
@@ -693,6 +710,7 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
             'non_exact_flagged': sum(1 for x in (plausibility_flags or []) if x.get('accuracy_tier') in ('postcode', 'street', 'community')),
             'by_nation': plaus_nation_summary,
         },
+        'route_omissions': count_route_omissions(ROUTE_OMISSIONS_CSV),
         'authorities': authorities_list
     }
 

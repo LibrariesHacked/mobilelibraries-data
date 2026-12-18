@@ -45,6 +45,8 @@ Files are UTF-8 CSV or GeoJSON, unless otherwise stated.
   provide a view of coverage and the figures derived from this snapshot.
 - [How we check the data](assurance.md) and [automated checks](validation.md)
   explain what has and has not been checked.
+- [Council audit](council-audit.md) lists progress and the steps for reviewing
+  each council.
 
 Our automated checks look for problems such as missing fields and inconsistent
 dates. They cannot confirm every visit or location. Location labels and

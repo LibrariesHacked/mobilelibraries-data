@@ -85,10 +85,8 @@ def build_rows(weeks, geocode):
     """Rows for every stop. `weeks` maps week number to (url, parse_week output); `geocode` maps
     (community, venue) to (lat, lng, postcode).
 
-    Start is the earliest date the page lists for that weekday; End is the last date listed
-    anywhere (the page publishes dates up to the Christmas break only).
+    Start and End are the first and last dates listed for each weekday.
     """
-    end = max(d for _, stops in weeks.values() for stop in stops for d in stop[5])
     rows = []
     for week, (url, stops) in weeks.items():
         for day, community, venue, arrival, departure, dates in stops:
@@ -105,7 +103,7 @@ def build_rows(weeks, geocode):
                 'GeoX': lng, 'GeoY': lat, 'Day': day, 'Type': stop_type(venue),
                 'Arrival': arrival, 'Departure': departure,
                 'Frequency': FREQUENCY,
-                'Start': min(dates).isoformat(), 'End': end.isoformat(),
+                'Start': min(dates).isoformat(), 'End': max(dates).isoformat(),
                 'Exceptions': '', 'Timetable': url,
             }
             issue = start_issue({'start': row['Start'], 'day': day, 'frequency': FREQUENCY})

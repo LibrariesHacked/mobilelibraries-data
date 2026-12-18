@@ -52,6 +52,7 @@ def generate_briefing():
     sc = summary['service_coverage']
     by_status = sc['by_status']
     acc = summary['coordinate_accuracy']
+    omissions = summary['route_omissions']
 
     gen_raw = summary.get('generated_at', '')
     try:
@@ -113,7 +114,7 @@ def generate_briefing():
         '',
         f"Summary of UK mobile library provision, routes, location accuracy, and known data limits ({snapshot_label} snapshot).",
         '',
-        '> **About these figures:** This snapshot brings together council information and has passed automated checks. Location labels and distances are estimates, and some routes have been left out while they are checked. See the [list of omitted routes](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) for more detail.',
+        '> **About these figures:** This snapshot brings together council information. Automated checks help find problems; location labels and distances are estimates, and some routes have been left out while they are checked. See the [list of omitted routes](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) for more detail.',
         '',
         '## Headline figures',
         '',
@@ -209,11 +210,11 @@ def generate_briefing():
         '',
         '## Location accuracy',
         '',
-        'Every stop is graded in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv) rather than assuming all coordinates are exact:',
+        'Every stop has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). These grades are not a completed stop-by-stop audit, and the distances are not guaranteed limits:',
         '',
-        f"* **High confidence (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stops UK-wide):** **{acc['exact']['count']:,}** exact stops traced to council map data or verified pins (`5–10 m`) + **{acc['landmark']['count']:,}** matched landmarks (`35 m`).",
-        f"* **Moderate confidence (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` stops):** Published postcode centres (Voronoi half-neighbour radius `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`).",
-        f"* **Low confidence (`{acc['low_confidence_total']['percentage']}%`, `{acc['low_confidence_total']['count']:,}` stops):** **{acc['street']['count']:,}** street estimates (`300–400 m`) + **{acc['community']['count']:,}** village/town centres or shared fallback points (`1,000–10,000 m`).",
+        f"* **Higher-detail locations (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stop records):** **{acc['exact']['count']:,}** council map coordinates or reviewed overrides (`5–10 m`) and **{acc['landmark']['count']:,}** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.",
+        f"* **Postcode centres (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` records):** Estimated distance `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`. Not all postcodes have been checked against council sources.",
+        f"* **Low confidence (`{acc['low_confidence_total']['percentage']}%`, `{acc['low_confidence_total']['count']:,}` stops):** **{acc['street']['count']:,}** street estimates (`300–400 m`) + **{acc['community']['count']:,}** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).",
         f"* **Not located (`{acc['unlocated']['percentage']}%`, `{acc['unlocated']['count']:,}` stops):** these stops are listed without coordinates, including locations still to be checked.",
         '',
         '### Location accuracy by nation',
@@ -246,7 +247,9 @@ def generate_briefing():
         '',
         '### Routing & timetable plausibility by nation',
         '',
-        '| Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flagged | Share of stops |',
+        'These are review flags, not confirmed errors. Travel-time and long-leg checks below use published route legs; routes left out are counted separately after the table. The non-exact column counts flags, not necessarily different stops.',
+        '',
+        '| Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flags | Flags per 100 stops |',
         '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
     ])
 
@@ -269,6 +272,8 @@ def generate_briefing():
         f"| **UK total** | **{plaus.get('total_flags', 0):,}** | **{plaus.get('travel_time_mismatch', 0):,}** | "
         f"**{plaus.get('route_detour_reversal', 0):,}** | **{plaus.get('postcode_coordinate_mismatch', 0):,}** | "
         f"**{plaus.get('long_leg', 0):,}** | **{uk_ne:,}** | **{uk_pct_ne}%** |",
+        '',
+        f"**Routes left out:** {omissions['total']:,} route groups, including {omissions['missing_coordinates']:,} with missing locations and {omissions['travel_time']:,} where estimated travel time is much longer than the timetable allows. Another {omissions['other']:,} have other issues. See the [route omission report](../data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.",
         '',
         '## Data gaps & limits',
         '',

@@ -1,3 +1,4 @@
+import csv
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,6 +32,18 @@ class PrepareDocsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "not empty"):
                 prepare_docs.prepare(destination, "abc123")
             self.assertEqual("keep", existing.read_text(encoding="utf-8"))
+
+    def test_council_audit_tracks_every_published_service(self):
+        root = Path(__file__).resolve().parent.parent
+        with (root / "services.csv").open(encoding="utf-8", newline="") as stream:
+            expected = {r["local_authority"] for r in csv.DictReader(stream)
+                        if r["status"] == "Active Verified"}
+        rows = (root / "docs/council-audit.md").read_text(encoding="utf-8").splitlines()
+        tracked = [line.split("|")[1].strip() for line in rows
+                   if line.startswith("| ") and not line.startswith("| Council")
+                   and not line.startswith("| :")]
+        self.assertEqual(len(tracked), len(set(tracked)))
+        self.assertEqual(set(tracked), expected)
 
 
 if __name__ == "__main__":

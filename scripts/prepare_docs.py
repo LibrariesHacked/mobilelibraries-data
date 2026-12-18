@@ -21,6 +21,7 @@ PAGES = [
     ("Routes", "routing.html"),
     ("Services", "services-registry.html"),
     ("What needs checking", "accuracy-audit-checkpoint.html"),
+    ("Council audit", "council-audit.html"),
     ("How we check the data", "assurance.html"),
     ("Automated checks", "validation.html"),
     ("Usage", "usage.html"),

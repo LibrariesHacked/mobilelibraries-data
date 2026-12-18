@@ -15,13 +15,13 @@ dates forward using the archived PDF without changing coordinates. It does not
 check the live timetable; check the council source separately. Refresh the
 routes and national files afterwards.
 
-## 2. Combine nationwide files
+## 2. Rebuild routes and check the data
 
-```bash
-python scripts/combine.py
-```
+After refreshing the council, reapply any reviewed overrides, rebuild its
+routes, then combine and validate the national data. The commands and local
+OSRM setup are in [data checking and quality](validation.md).
 
-Builds:
+The combine step builds:
 
 * `data/uk_mobile_library_stops.csv` / `.geojson` (combined scheduled stops)
 * `data/uk_mobile_library_stops_accuracy.csv` (5-tier location accuracy)
@@ -30,7 +30,7 @@ Builds:
 * `data/library-services.csv` (council lookup copied from `services.csv`)
 * `data/summary.json` (national and per-council stats, coverage, and accuracy)
 
-## 3. Build road routes
+## 3. Other road route commands
 
 ```bash
 python scripts/routing.py --authority shropshire

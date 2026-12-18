@@ -1,16 +1,10 @@
 dataset_slug,mobile,route,reason
 angus,Van 1 - Isla,Van 1 - Isla - Week 1 - Thursday,Stop times overlap; a single vehicle cannot be established.
 angus,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,At least one stop has no coordinates.
-angus,Van 1 - Isla,Van 1 - Isla - Week 2 - Tuesday,At least one stop has no coordinates.
-angus,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,At least one stop has no coordinates.
-angus,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,At least one stop has no coordinates.
-angus,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,At least one stop has no coordinates.
-angus,Van 2 - Glen,Van 2 - Glen - Week 2 - Tuesday,At least one stop has no coordinates.
-angus,Van 2 - Glen,Van 2 - Glen - Week 2 - Wednesday,At least one stop has no coordinates.
+angus,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Stop times overlap; a single vehicle cannot be established.
 bath_and_north_east_somerset,Mobile Library,Fortnightly - Thursday,Stops have different recurrence phases.
 bath_and_north_east_somerset,Mobile Library,Fortnightly - Tuesday,Stops have different recurrence phases.
 bath_and_north_east_somerset,Mobile Library,Fortnightly - Wednesday,Stops have different recurrence phases.
-bedford,Bedford Borough Mobile Library,Saturday Week 1,At least one stop has no coordinates.
 cambridgeshire,Cambridgeshire Mobile Library,Route C23,Stops do not share one known recurrence.
 cambridgeshire,Cambridgeshire Mobile Library,Route F4,Stops do not share one known weekday.
 cambridgeshire,Cambridgeshire Mobile Library,Route H11,Stops do not share one known weekday.
@@ -19,33 +13,18 @@ cambridgeshire,Cambridgeshire Mobile Library,Route H23,Stops do not share one kn
 cambridgeshire,Cambridgeshire Mobile Library,Route H25,Stops do not share one known recurrence.
 carmarthenshire,Carmarthenshire Mobile Library,Route 1: Pendine - Llansadurnen - Laugharne - Red Roses,Stop times overlap; a single vehicle cannot be established.
 carmarthenshire,Carmarthenshire Mobile Library,Route 3: Llangain Hall - Llangain Ger-Y-Capel - Llansteffan Square - Llansteffan Y Wesle - Llanybri Hen Gapel - Llanybri Ger Y Marbell,Stop times overlap; a single vehicle cannot be established.
-cheshire_east,Cheshire East Mobile Library,Week 1 Thursday,At least one stop has no coordinates.
 cheshire_east,Cheshire East Mobile Library,Week 1 Tuesday,Estimated travel from Badger Inn to Home Farm Park takes 46.7 minutes; timetable allows 25.0 minutes.
 cheshire_east,Cheshire East Mobile Library,Week 1 Wednesday,Estimated travel from Barbridge Inn to Roundabouts Nursery car park takes 36.2 minutes; timetable allows 20.0 minutes.
-cheshire_east,Cheshire East Mobile Library,Week 2 Tuesday,At least one stop has no coordinates.
-conwy,Conwy Mobile Library,Route 2,At least one stop has no coordinates.
-cornwall,East Cornwall Mobile,East Mobile - Week 3 - Friday,At least one stop has no coordinates.
 cornwall,East Cornwall Mobile,East Mobile - Week 3 - Thursday,At least one stop has no coordinates.
-cornwall,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,At least one stop has no coordinates.
-cornwall,East Cornwall Mobile,East Mobile - Week 4 - Thursday,At least one stop has no coordinates.
-cornwall,West Cornwall Mobile,West Mobile - The Roseland - Monday,At least one stop has no coordinates.
-cornwall,West Cornwall Mobile,West Mobile - Week 1 - Thursday,At least one stop has no coordinates.
-cornwall,West Cornwall Mobile,West Mobile - Week 1 - Tuesday,At least one stop has no coordinates.
-cornwall,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,At least one stop has no coordinates.
-cornwall,West Cornwall Mobile,West Mobile - Week 2 - Tuesday,At least one stop has no coordinates.
 cornwall,West Cornwall Mobile,West Mobile - Week 2 - Wednesday,Estimated travel from Beach to Tregarne takes 37.7 minutes; timetable allows 15.0 minutes.
 county_durham,Durham Mobile Library,Week 1 Tuesday,At least one stop has no coordinates.
-county_durham,Durham Mobile Library,Week 1 Wednesday,At least one stop has no coordinates.
-county_durham,Durham Mobile Library,Week 2 Thursday,At least one stop has no coordinates.
-county_durham,Durham Mobile Library,Week 2 Tuesday,At least one stop has no coordinates.
+county_durham,Durham Mobile Library,Week 2 Thursday,A stop is more than 1 km from its snapped road position; location needs review.
 county_durham,Durham Mobile Library,Week 3 Monday,A stop is more than 1 km from its snapped road position; location needs review.
 county_durham,Durham Mobile Library,Week 3 Thursday,Estimated travel from Three Tuns to Village Hall takes 58.2 minutes; timetable allows 15.0 minutes.
-derbyshire,North Mobile (Buxton),Week 1 - Tuesday,At least one stop has no coordinates.
 derbyshire,North Mobile (Buxton),Week 1 - Wednesday,Estimated travel from Garage to Drury Lane takes 27.2 minutes; timetable allows 5.0 minutes.
 derbyshire,North Mobile (Buxton),Week 2 - Wednesday,Estimated travel from Car Park to The Square takes 19.3 minutes; timetable allows 5.0 minutes.
 derbyshire,North Mobile (Buxton),Week 3 - Thursday,Estimated travel from Village Hall to Hargate Hall Junction takes 21.2 minutes; timetable allows 5.0 minutes.
-derbyshire,North Mobile (Buxton),Week 3 - Wednesday,At least one stop has no coordinates.
-derbyshire,North Mobile (Buxton),Week 4 - Thursday,At least one stop has no coordinates.
+derbyshire,North Mobile (Buxton),Week 3 - Wednesday,Stop times overlap; a single vehicle cannot be established.
 east_riding_of_yorkshire,East Riding Mobile Library,Week 1 Monday,Source does not identify vehicles; week/day labels are synthetic.
 east_riding_of_yorkshire,East Riding Mobile Library,Week 1 Thursday,Source does not identify vehicles; week/day labels are synthetic.
 east_riding_of_yorkshire,East Riding Mobile Library,Week 1 Tuesday,Source does not identify vehicles; week/day labels are synthetic.
@@ -99,54 +78,33 @@ hillingdon,Hillingdon Mobile Library,Hillingdon Mobile Library Friday,Stops do n
 hillingdon,Hillingdon Mobile Library,Hillingdon Mobile Library Thursday,Stops do not share one known recurrence.
 hillingdon,Hillingdon Mobile Library,Hillingdon Mobile Library Wednesday,Stops do not share one known recurrence.
 kent,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Wednesday,Stops have different recurrence phases.
-kent,Northfleet Mobile Library,Northfleet Mobile Library Blue Route - Saturday,At least one stop has no coordinates.
 lancashire,ML1 (Brierfield),Route 1 - Monday,Estimated travel from Barley New Road to Barley Lane takes 18.7 minutes; timetable allows 5.0 minutes.
 lancashire,ML2 (Heysham),Route 19 - Friday,Stop times overlap; a single vehicle cannot be established.
 lancashire,ML5 (Clayton Green),Route 60 - Thursday,Stop times overlap; a single vehicle cannot be established.
 lancashire,ML5 (Clayton Green),Route 63 - Wednesday,Stop times overlap; a single vehicle cannot be established.
-leicestershire,Mobile A,Route 8,At least one stop has no coordinates.
 leicestershire,Mobile B,Route 7,Stop times overlap; a single vehicle cannot be established.
 leicestershire,Mobile C,Route 3,Stop times overlap; a single vehicle cannot be established.
 librariesni,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 1 - Thursday,Stop times overlap; a single vehicle cannot be established.
-librariesni,Belfast Mobile,Belfast Mobile - Week 1 - Friday,At least one stop has no coordinates.
-librariesni,Belfast Mobile,Belfast Mobile - Week 1 - Monday,At least one stop has no coordinates.
-librariesni,Belfast Mobile,Belfast Mobile - Week 1 - Tuesday,At least one stop has no coordinates.
-librariesni,Belfast Mobile,Belfast Mobile - Week 1 - Wednesday,At least one stop has no coordinates.
-librariesni,Belfast Mobile,Belfast Mobile - Week 2 - Monday,At least one stop has no coordinates.
-librariesni,Belfast Mobile,Belfast Mobile - Week 2 - Tuesday,At least one stop has no coordinates.
-librariesni,Belfast Mobile,Belfast Mobile - Week 2 - Wednesday,At least one stop has no coordinates.
 librariesni,Belfast Mobile,Belfast Mobile - Week 4 - Tuesday,Stop times overlap; a single vehicle cannot be established.
 librariesni,Causeway Mobile,Causeway Mobile - Week 1 - Wednesday,Estimated travel from Car Park to St. Columba’s Park takes 99.4 minutes; timetable allows 15.0 minutes.
 librariesni,Causeway Mobile,Causeway Mobile - Week 2 - Friday,Estimated travel from Main Street to Lay-by takes 21.1 minutes; timetable allows 10.0 minutes.
-librariesni,Cross Border Mobile,Cross Border Mobile - Week 2 - Thursday,At least one stop has no coordinates.
-librariesni,Cross Border Mobile,Cross Border Mobile - Week 2 - Tuesday,At least one stop has no coordinates.
-librariesni,Cross Border Mobile,Cross Border Mobile - Week 3 - Tuesday,At least one stop has no coordinates.
 librariesni,Newry Mobile,Newry Mobile - Week 1 - Thursday,Stop times overlap; a single vehicle cannot be established.
-librariesni,Tyrone Mobile,Tyrone Mobile - Week 3 - Thursday,At least one stop has no coordinates.
-lincolnshire,Mobile Library East,Mobile Library East - Friday 3 Route 1,At least one stop has no coordinates.
-lincolnshire,Mobile Library East,Mobile Library East - Thursday 4,At least one stop has no coordinates.
-lincolnshire,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,At least one stop has no coordinates.
-lincolnshire,Mobile Library North,Mobile Library North - Friday 2&4,At least one stop has no coordinates.
-lincolnshire,Mobile Library North,Mobile Library North - Friday 3,At least one stop has no coordinates.
-lincolnshire,Mobile Library North,Mobile Library North - Thursday 4,At least one stop has no coordinates.
+lincolnshire,Mobile Library East,Mobile Library East - Thursday 4,Estimated travel from Council Houses to Old School takes 74.1 minutes; timetable allows 15.0 minutes.
+lincolnshire,Mobile Library North,Mobile Library North - Friday 3,Estimated travel from Village Hall to Village Hall takes 27.2 minutes; timetable allows 15.0 minutes.
+lincolnshire,Mobile Library North,Mobile Library North - Thursday 4,Estimated travel from Village Hall to Academy School takes 34.6 minutes; timetable allows 15.0 minutes.
 lincolnshire,Mobile Library North,Mobile Library North - Tuesday 4,Estimated travel from Village Hall to Council Houses takes 48.2 minutes; timetable allows 15.0 minutes.
-lincolnshire,Mobile Library North,Mobile Library North - Wednesday 3,At least one stop has no coordinates.
 lincolnshire,Mobile Library South,Mobile Library South - Friday 1,At least one stop has no coordinates.
 lincolnshire,Mobile Library South,Mobile Library South - Friday 4 Route 1,At least one stop has no coordinates.
 lincolnshire,Mobile Library South,Mobile Library South - Monday 3,Estimated travel from Village Hall to Field Close takes 39.3 minutes; timetable allows 15.0 minutes.
 lincolnshire,Mobile Library South,Mobile Library South - Thursday 1,Estimated travel from Village Hall to Village Shop takes 57.0 minutes; timetable allows 15.0 minutes.
 lincolnshire,Mobile Library South,Mobile Library South - Tuesday 2 Route 1,"Estimated travel from The Green to Post Office, Hillgate takes 64.6 minutes; timetable allows 15.0 minutes."
-midlothian,Mabel,Week 1 Friday,At least one stop has no coordinates.
 midlothian,Mabel,Week 1 Monday,Stop times overlap; a single vehicle cannot be established.
 midlothian,Mabel,Week 1 Thursday,Stop times overlap; a single vehicle cannot be established.
-midlothian,Mabel,Week 2 Friday,At least one stop has no coordinates.
 midlothian,Mabel,Week 2 Monday,Stop times overlap; a single vehicle cannot be established.
-midlothian,Mabel,Week 2 Thursday,At least one stop has no coordinates.
 neath_port_talbot,Neath Port Talbot Mobile Library,Week 1 Thursday,Stop times overlap; a single vehicle cannot be established.
 neath_port_talbot,Neath Port Talbot Mobile Library,Week 3 Thursday,Estimated travel from Hodgsons Road to Ystalyfera Community Centre takes 22.3 minutes; timetable allows 10.0 minutes.
 neath_port_talbot,Neath Port Talbot Mobile Library,Week 3 Wednesday,Stop times overlap; a single vehicle cannot be established.
 norfolk,Central Mobile Library,Central Mobile Library Route 324,Stop times overlap; a single vehicle cannot be established.
-north_yorkshire,Supermobile Library,Week 1 Wednesday,At least one stop has no coordinates.
 north_yorkshire,Supermobile Library,Week 3 Tuesday,At least one stop has no coordinates.
 north_yorkshire,Supermobile Library,Week 4 Monday,"Estimated travel from station coach and car park, Station Road to coach park takes 102.2 minutes; timetable allows 30.0 minutes."
 northumberland,West Mobile Library,West Mobile Library Week 1 - Wednesday Oakwood to Great Whittingham,Stop times overlap; a single vehicle cannot be established.
@@ -162,43 +120,21 @@ nottinghamshire,North Mobile,North Mobile Route 3,Estimated travel from Blue Bel
 nottinghamshire,North Mobile,North Mobile Route 4,Stop times overlap; a single vehicle cannot be established.
 nottinghamshire,North Mobile,North Mobile Route 5,Estimated travel from High Street / Blue Bell Inn to Windy Ridge / Roe Lane takes 23.7 minutes; timetable allows 10.0 minutes.
 nottinghamshire,North Mobile,North Mobile Route 6,Stop times overlap; a single vehicle cannot be established.
-nottinghamshire,North Mobile,North Mobile Route 7,At least one stop has no coordinates.
 nottinghamshire,West Mobile,West Mobile Route 11,Estimated travel from Village to Church takes 28.4 minutes; timetable allows 5.0 minutes.
-nottinghamshire,West Mobile,West Mobile Route 3,At least one stop has no coordinates.
-nottinghamshire,West Mobile,West Mobile Route 4,At least one stop has no coordinates.
-nottinghamshire,West Mobile,West Mobile Route 7,At least one stop has no coordinates.
-nottinghamshire,West Mobile,West Mobile Route 8,At least one stop has no coordinates.
 orkney_islands,Booky McBookface,Hoy & Flotta,Estimated travel from French Road to Burnside (Flotta) takes 133.3 minutes; timetable allows 60.0 minutes.
 orkney_islands,Booky McBookface,Shapinsay,Estimated travel from Shapinsay School to North School takes 83.3 minutes; timetable allows 15.0 minutes.
 orkney_islands,Booky McBookface,Westray,Estimated travel from Kalisgarth to Old Kirk takes 387.9 minutes; timetable allows 45.0 minutes.
 perth_and_kinross,Mobile One,Week Three Thursday,At least one stop has no coordinates.
-perth_and_kinross,Mobile One,Week Three Wednesday,At least one stop has no coordinates.
-perth_and_kinross,Mobile One,Week Two Thursday,At least one stop has no coordinates.
 perth_and_kinross,Mobile One,Week Two Wednesday,Estimated travel from Farm House to Loch View takes 46.8 minutes; timetable allows 10.0 minutes.
 perth_and_kinross,Mobile Two,Week One Thursday,At least one stop has no coordinates.
 perth_and_kinross,Mobile Two,Week One Tuesday,Estimated travel from Yard Entrance to Madoch Centre takes 20.3 minutes; timetable allows 10.0 minutes.
-perth_and_kinross,Mobile Two,Week Two Tuesday,At least one stop has no coordinates.
-perth_and_kinross,Mobile Two,Week Two Wednesday,At least one stop has no coordinates.
 peterborough,Peterborough Mobile Library,Week 2 - Wednesday,Stop times overlap; a single vehicle cannot be established.
 peterborough,Peterborough Mobile Library,Week 3 - Thursday,Stop times overlap; a single vehicle cannot be established.
 shetland_islands,Mobile Library (Big Van),Sumburgh,Estimated travel from Virkie to Mainland's Shop takes 36.6 minutes; timetable allows 15.0 minutes.
 shropshire,Brookes Mobile Library,Brookes Mobile Library - Route 10,Estimated travel from phone box to no through road takes 30.5 minutes; timetable allows 15.0 minutes.
-somerset,Somerset Mobile Library,Route A - Tuesday,At least one stop has no coordinates.
-somerset,Somerset Mobile Library,Route I - Tuesday,At least one stop has no coordinates.
-somerset,Somerset Mobile Library,Route J - Wednesday,At least one stop has no coordinates.
-somerset,Somerset Mobile Library,Route N - Wednesday,At least one stop has no coordinates.
-somerset,Somerset Mobile Library,Route O - Thursday,At least one stop has no coordinates.
+somerset,Somerset Mobile Library,Route N - Wednesday,Stop times overlap; a single vehicle cannot be established.
+somerset,Somerset Mobile Library,Route O - Thursday,Stop times overlap; a single vehicle cannot be established.
 south_ayrshire,South Ayrshire Mobile Library,Week 2 Tuesday,Stop times overlap; a single vehicle cannot be established.
-staffordshire,Mobile 1,Mobile 1 - Week 2 - Monday,At least one stop has no coordinates.
-staffordshire,Mobile 2,Mobile 2 - Week 1 - Friday,At least one stop has no coordinates.
-staffordshire,Mobile 2,Mobile 2 - Week 1 - Thursday,At least one stop has no coordinates.
-staffordshire,Mobile 2,Mobile 2 - Week 1 - Tuesday,At least one stop has no coordinates.
-staffordshire,Mobile 2,Mobile 2 - Week 2 - Friday,At least one stop has no coordinates.
-staffordshire,Mobile 2,Mobile 2 - Week 2 - Monday,At least one stop has no coordinates.
-staffordshire,Mobile 2,Mobile 2 - Week 2 - Thursday,At least one stop has no coordinates.
-staffordshire,Mobile 2,Mobile 2 - Week 2 - Tuesday,At least one stop has no coordinates.
-staffordshire,Mobile 2,Mobile 2 - Week 2 - Wednesday,At least one stop has no coordinates.
-stirling,Mobile Library Van 1,Week 2 Monday,At least one stop has no coordinates.
 suffolk,Bury St Edmunds Mobile Library,Bury St Edmunds Mobile Library Route 1,Estimated travel from School Road to Village Hall takes 32.0 minutes; timetable allows 10.0 minutes.
 suffolk,Ipswich Mobile Library,Ipswich Mobile Library Route 15,Estimated travel from Copdock to Pearson’s Way takes 22.0 minutes; timetable allows 5.0 minutes.
 the_scottish_borders,Mobile East (LBMB2),Week 2 Monday,Estimated travel from School to Village Hall takes 35.6 minutes; timetable allows 10.0 minutes.

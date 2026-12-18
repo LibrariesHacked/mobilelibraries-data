@@ -41,18 +41,21 @@ git clone https://github.com/librarieshacked/mobilelibraries-data.git
 cd mobilelibraries-data
 pip install -r requirements.txt
 
-python scripts/validate.py       # Check schemas, precision, dates, and routes
-python scripts/combine.py        # Rebuild combined stops, routes, accuracy, and summary.json
-python scripts/routing.py --all  # Recalculate driving routes
 python scripts/<council>.py      # Refresh one council
+python scripts/manual_geocode.py --apply-overrides
+python scripts/routing.py --authority <council_slug> --engine osrm --osrm-url http://127.0.0.1:5099/route/v1/driving
+python scripts/combine.py        # Rebuild national data, checks, and briefing
+python scripts/validate.py       # Check schemas, precision, dates, and routes
 ```
 
+The route command expects [local OSRM](docs/routing.md#using-local-osrm).
 ## Documentation
 
 The Cayman documentation site is configured for [data.mobilelibraries.org](https://data.mobilelibraries.org/). It builds on pushes to `main` and can also be deployed manually through the **Build and deploy documentation** workflow after GitHub Pages and DNS are configured.
 
 * **[UK mobile libraries data briefing](docs/briefing.md)** — Nation totals, closure timeline, accuracy summary, and data limits.
 * **[Data quality, assurance, and AI provenance](docs/assurance.md)** — AI audit trail, plausibility checks, margin of error, and annual FOI tracking.
+* **[Council audit checklist](docs/council-audit.md)** — Review steps and progress across published services.
 * **[Data fields and visit schedules](docs/schema.md)** — 19 columns, unique key, repeat rules, exceptions.
 * **[Location and map coordinates](docs/geocoding.md)** — 5 accuracy tiers, lookup order, manual fixes.
 * **[Driving routes between stops](docs/routing.md)** — Council map lines, OSRM/ORS routing, outputs.

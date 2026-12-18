@@ -5,8 +5,9 @@ cross-references historical geocache and Nominatim/postcodes.io, validates schem
 and updates services.csv and geocache.
 """
 
-from _common import clean_time, create_mobile_library_file, get_html, parse_time_range, reverse_geocode_postcode
+from _common import cached_reviewed_location, clean_time, create_mobile_library_file, get_html, parse_time_range, reverse_geocode_postcode
 from geocoder import Geocoder
+from location_overrides import find_override
 import os
 import re
 import csv
@@ -191,8 +192,12 @@ def main():
 
             arrival, departure = parse_time_range(raw_time)
 
-            # Match coordinates
-            lat, lng, pc = match_geocache(community, stop_name)
+            reference = (find_override(shared_geocoder.manual_pins, AUTHORITY_NAME, community, stop_name)
+                         or cached_reviewed_location(geocache, AUTHORITY_NAME, community, stop_name))
+            if reference:
+                lat, lng, pc = reference["geoy"], reference["geox"], reference.get("postcode", "")
+            else:
+                lat, lng, pc = match_geocache(community, stop_name)
 
             if not lat or not lng:
                 # Fallback to the shared geocoder (postcode, street/landmark, then town centre),
@@ -211,7 +216,7 @@ def main():
                     lat, lng = geocode_nominatim(f"{community}, Perth and Kinross, Scotland")
                 time.sleep(0.5)
 
-            if lat and lng and not pc:
+            if lat and lng and not pc and not reference:
                 pc = reverse_geocode_postcode(float(lat), float(lng), postcode_cache)
 
             stops_records.append({

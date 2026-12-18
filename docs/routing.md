@@ -19,6 +19,10 @@ flowchart TD
 * **Official lines:** Stored in [`data/routes/official/`](../data/routes/official/) (`*_official_routes.geojson`) when councils publish real road geometry.
 * **Estimated road routing:** Uses **OSRM**'s car profile (`http://router.project-osrm.org/route/v1/driving`, or `--osrm-url` / `OSRM_URL`) or **OpenRouteService** HGV (`ORS_API_KEY`). Neither establishes the actual vehicle path or guarantees vehicle-specific restrictions.
 
+For national rebuilds, use the local OSRM setup below. It avoids relying on
+the public demonstration server. Pass `--engine osrm` explicitly so an
+`ORS_API_KEY` in the environment does not select a different engine.
+
 Cached routes with a known routing source reuse their geometry when stop coordinates and order are unchanged, while updating stop names in the trip rows. Older cached routes without source metadata are recalculated because their leg boundaries may be incorrect. Routing failures leave the authority's existing files unchanged and cause the command to fail.
 
 OSRM occasionally reports slightly different snapped points on either side of a waypoint. Differences of up to 5 m are joined in the line; larger gaps and disconnected steps fail routing for investigation.
@@ -36,6 +40,45 @@ python scripts/routing.py --combine                     # Combine existing route
 python scripts/routing.py --authority somerset --force  # Recalculate cached routes
 python scripts/routing.py --authority lancashire --force-engine  # Ignore official map lines
 ```
+
+## Using local OSRM
+
+Install OSRM's command-line tools and car profile, then work in a directory
+outside this repository with enough disk space and memory. Download
+Geofabrik's Britain and Ireland extract and its checksum:
+
+```bash
+curl -fLO https://download.geofabrik.de/europe/britain-and-ireland-latest.osm.pbf
+curl -fLO https://download.geofabrik.de/europe/britain-and-ireland-latest.osm.pbf.md5
+```
+
+Compare the downloaded file's MD5 with the published checksum before
+continuing (for example, `md5 -q britain-and-ireland-latest.osm.pbf` on macOS).
+If they differ, do not build routes from it. Record the extract date and OSRM
+version with the release. Replace `/path/to/car.lua` below with the installed
+OSRM car profile:
+
+```bash
+osrm-extract -p /path/to/car.lua britain-and-ireland-latest.osm.pbf
+osrm-partition britain-and-ireland-latest.osrm
+osrm-customize britain-and-ireland-latest.osrm
+osrm-routed --algorithm mld --ip 127.0.0.1 --port 5099 britain-and-ireland-latest.osrm
+```
+
+Leave that process running while building routes. In another terminal, from
+the repository, run:
+
+```bash
+python scripts/routing.py --authority somerset --engine osrm --osrm-url http://127.0.0.1:5099/route/v1/driving
+python scripts/combine.py
+python scripts/validate.py
+```
+
+Use the relevant council slug, or `--all` instead of `--authority somerset`.
+Add `--force` to recalculate cached routes when deliberately updating the road
+map; otherwise unchanged routes may be reused from an earlier extract. Stop
+the local server when finished. The last national rebuild used the Geofabrik
+extract dated 17 December 2026; see the [checkpoint](accuracy-audit-checkpoint.md).
 
 ## Outputs
 

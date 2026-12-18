@@ -225,6 +225,20 @@ def export_review_queue(output_path: Path) -> None:
                     plaus_flagged.setdefault((pr["local_authority"], pr["mobile_name"], pr["route"], a_s), []).append(pr["detail"])
                     plaus_flagged.setdefault((pr["local_authority"], pr["mobile_name"], pr["route"], b_s), []).append(pr["detail"])
 
+    with (ROOT / "services.csv").open(encoding="utf-8", newline="") as stream:
+        authorities = {row["dataset_slug"]: row["local_authority"]
+                       for row in csv.DictReader(stream)
+                       if row["dataset_slug"] and row["status"] != "Dissolved Historic Council"}
+    route_issues = {}
+    with (DATA_DIR / "uk_mobile_library_route_omissions.csv").open(
+            encoding="utf-8", newline="") as stream:
+        for omission in csv.DictReader(stream):
+            slug = omission["dataset_slug"]
+            if slug not in authorities:
+                raise ValueError(f"No authority found for omitted route dataset {slug}")
+            key = (authorities[slug], omission["mobile"], omission["route"])
+            route_issues.setdefault(key, []).append(omission["reason"])
+
     short_street_words = ("close", "court", "mews", "gardens", "cul-de-sac", "crescent", "walk", "grove", "place")
 
     queue = []
@@ -247,8 +261,11 @@ def export_review_queue(output_path: Path) -> None:
         else:
             tier, source, radius_m, _ = determine_accuracy_tier(r, manual_pins)
 
-        plaus_notes = "; ".join(plaus_flagged.get(k4, [])[:2])
-        if k4 in plaus_flagged and tier in ("postcode", "street", "community"):
+        route_notes = route_issues.get((auth, mob, rt), [])
+        plaus_notes = "; ".join(plaus_flagged.get(k4, [])[:2] +
+                                [f"Route omitted: {reason}" for reason in route_notes])
+        travel_issue = any(reason.startswith("Estimated travel from ") for reason in route_notes)
+        if (k4 in plaus_flagged or travel_issue) and tier in ("postcode", "street", "community"):
             priority = "Critical"
         elif tier in ("community", "unlocated"):
             priority = "High"
@@ -287,7 +304,8 @@ def export_review_queue(output_path: Path) -> None:
 
     # Sort Critical -> High -> Medium -> Low
     priority_order = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
-    queue.sort(key=lambda q: (priority_order.get(q["review_priority"], 4), q["local_authority"], q["community"]))
+    queue.sort(key=lambda q: (priority_order.get(q["review_priority"], 4),
+                              -q["estimated_radius_m"], q["local_authority"], q["community"]))
 
     fieldnames = [
         "review_priority", "accuracy_tier", "estimated_radius_m", "local_authority",

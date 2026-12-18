@@ -5,7 +5,7 @@ Harvests routes, timetables, and stops from Stirling Council official website
 Geocodes via postcodes.io, validates schema compliance, and updates services.csv and geocache.
 """
 
-from _common import bulk_lookup_postcodes
+from _common import bulk_lookup_postcodes, cached_reviewed_location
 import os
 import re
 import csv
@@ -220,6 +220,10 @@ def main():
             lat = coords_cache[pc]["lat"]
             lng = coords_cache[pc]["lon"]
             pc = coords_cache[pc]["postcode"]
+        if not lat or not lng:
+            reference = cached_reviewed_location(geocache, AUTHORITY_NAME, comm, stop)
+            if reference:
+                lat, lng = reference["geoy"], reference["geox"]
 
         address = f"{stop}, {comm}" if stop != comm else comm
 

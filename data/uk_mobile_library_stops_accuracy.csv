@@ -22,7 +22,7 @@ Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Muirdrum,Muirdrum,"
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Letham,Kirkgait,"Kirkgait, Letham, Angus",DD8 2XQ,-2.77099,56.62812,street,osm_street_approx,300,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Letham,Village Hall,"Village Hall, Letham, Angus",DD8 2PD,-2.77053,56.63027,landmark,osm_poi,35,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Letham,Blair’s Road,"Blair’s Road, Letham, Angus",DD8 2PE,-2.77523,56.62668,postcode,postcode_centroid,40,False
-Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Crachie,Crachie,"Crachie, Crachie, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,Crachie,Crachie,"Crachie, Crachie, Angus",,-2.81123,56.61463,community,osm_settlement,1500,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Wednesday,Carmyllie,by school,"by school, Carmyllie, Angus",DD11 2RD,-2.71137,56.58989,landmark,osm_poi,35,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Wednesday,Redford,Redford,"Redford, Redford, Angus",DD11 2RB,-2.71541,56.58725,postcode,postcode_centroid,223,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 1 - Wednesday,Letham Grange,Letham Grange,"Letham Grange, Letham Grange, Angus",DD11 4QD,-2.61170,56.60159,postcode,postcode_centroid,117,False
@@ -43,7 +43,7 @@ Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 2 - Thursday,Liff Nursery,by sc
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 2 - Thursday,Muirhead,Inver Terrace,"Inver Terrace, Muirhead, Angus",DD2 5LS,-3.06879,56.49679,street,osm_street_approx,300,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 2 - Thursday,Birkhill,Post Box Road,"Post Box Road, Birkhill, Angus",DD2 5PX,-3.05494,56.49643,street,osm_street_approx,300,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 2 - Thursday,Auchterhouse,Memorial,"Memorial, Auchterhouse, Angus",DD3 0QS,-3.06766,56.53002,street,osm_street_approx,300,False
-Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 2 - Tuesday,Stepping Stones Nursery,Forfar Camous,"Forfar Camous, Stepping Stones Nursery, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 2 - Tuesday,Stepping Stones Nursery,Forfar Camous,"Forfar Camous, Stepping Stones Nursery, Angus",,-2.88821,56.64430,community,osm_area,7600,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 2 - Tuesday,Bowriefauld,Bowriefauld,"Bowriefauld, Bowriefauld, Angus",DD8 2LX,-2.78997,56.62177,postcode,postcode_centroid,366,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 2 - Tuesday,Pitskelly Road,Carnoustie,"Carnoustie, Pitskelly Road, Angus",DD7 7SH,-2.73292,56.50257,street,osm_street_approx,300,False
 Angus,S12000041,Van 1 - Isla,Van 1 - Isla - Week 2 - Tuesday,Barry Downs,Caravan Park,"Caravan Park, Barry Downs, Angus",DD7 7DY,-2.77226,56.49259,postcode,postcode_centroid,87,False
@@ -63,27 +63,27 @@ Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Monday,Glen Esk,Tarfside,"T
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Monday,Edzell,opposite school,"opposite school, Edzell, Angus",DD9 7TA,-2.65702,56.81327,street,osm_street_approx,300,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Monday,Edzell,Dalhousie Street,"Dalhousie Street, Edzell, Angus",DD9 7UA,-2.65638,56.80834,street,osm_street_approx,300,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Monday,Little Brechin,Little Brechin,"Little Brechin, Little Brechin, Angus",DD9 6RQ,-2.68613,56.75299,postcode,postcode_centroid,568,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,Tannadice Nursery,Tannadice Nursery,"Tannadice Nursery, Tannadice Nursery, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,Tannadice Nursery,Tannadice Nursery,"Tannadice Nursery, Tannadice Nursery, Angus",,-2.85913,56.71245,community,osm_settlement,1000,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,Tannadice,main street,"main street, Tannadice, Angus",,-2.85913,56.71245,street,osm_street_approx,300,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,Brechin Castle Centre,Brechin Castle Centre,"Brechin Castle Centre, Brechin Castle Centre, Angus",DD9 6RL,-2.68882,56.72907,postcode,postcode_centroid,386,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,Stracathro,by School,"by School, Stracathro, Angus",,-2.63319,56.77842,community,settlement_centroid,1000,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,Charleton Fruit Farm,Charleton Fruit Farm,"Charleton Fruit Farm, Charleton Fruit Farm, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,Charleton Fruit Farm,Charleton Fruit Farm,"Charleton Fruit Farm, Charleton Fruit Farm, Angus",,-2.46221,56.74090,community,osm_area,1000,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,Ferryden,Grampian View,"Grampian View, Ferryden, Angus",DD10 9SX,-2.47322,56.69777,street,osm_street_approx,300,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,Ferryden,Ogilvie Terrace,"Ogilvie Terrace, Ferryden, Angus",DD10 9RG,-2.47114,56.70055,street,osm_street_approx,300,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Glamis,by school,"by school, Glamis, Angus",DD8 1RU,-3.00596,56.60722,landmark,osm_poi,35,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Charleston nursery,Charleston nursery,"Charleston nursery, Charleston nursery, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Charleston nursery,Charleston nursery,"Charleston nursery, Charleston nursery, Angus",,-3.00825,56.60639,community,osm_area,2000,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Charleston,Charleston,"Charleston, Charleston, Angus",DD8 1UF,-3.00709,56.59908,postcode,postcode_centroid,364,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Kinpurnie Gardens,Kinpurnie Gardens,"Kinpurnie Gardens, Kinpurnie Gardens, Angus",,-3.13994,56.55968,street,osm_street_approx,300,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Newtyle,by school,"by school, Newtyle, Angus",,-3.14621,56.55793,community,settlement_centroid,1000,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Eassie Hall Book Chat:,Eassie Hall Book Chat:,"Eassie Hall Book Chat:, Eassie Hall Book Chat:, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Eassie Hall Book Chat:,Eassie Hall Book Chat:,"Eassie Hall Book Chat:, Eassie Hall Book Chat:, Angus",,-3.05774,56.61363,community,osm_settlement,1500,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Glamis,Mary Countess Way,"Mary Countess Way, Glamis, Angus",DD8 1RF,-3.00513,56.60625,street,osm_street_approx,300,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Glamis Square,Glamis Square,"Glamis Square, Glamis Square, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Glamis Square,Glamis Square,"Glamis Square, Glamis Square, Angus",,-3.00308,56.60854,street,osm_street_approx,300,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Dykehead,Tulloch Wynd,"Tulloch Wynd, Dykehead, Angus",DD8 4EE,-3.00381,56.72888,street,osm_street_approx,300,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Glen Clova,Upper Gella Bridge,"Upper Gella Bridge, Glen Clova, Angus",,,,unlocated,none,0,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Glen Prosen,Church Car Park,"Church Car Park, Glen Prosen, Angus",,,,unlocated,none,0,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Glen Prosen,Home Farm,"Home Farm, Glen Prosen, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Glen Clova,Upper Gella Bridge,"Upper Gella Bridge, Glen Clova, Angus",,-3.07540,56.83226,community,osm_area,13200,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Glen Prosen,Church Car Park,"Church Car Park, Glen Prosen, Angus",,-3.09589,56.77346,community,osm_area,8800,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Glen Prosen,Home Farm,"Home Farm, Glen Prosen, Angus",,-3.09589,56.77346,community,osm_area,8800,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Cortachy,by school,"by school, Cortachy, Angus",,-2.99214,56.72494,community,settlement_centroid,1000,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Lemon Tree Nursery,by Reid Hall,"by Reid Hall, Lemon Tree Nursery, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Lemon Tree Nursery,by Reid Hall,"by Reid Hall, Lemon Tree Nursery, Angus",,-2.88961,56.64811,landmark,osm_poi,35,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Padanaram,St Ninian’s Road,"St Ninian’s Road, Padanaram, Angus",DD8 1PT,-2.93444,56.65126,community,settlement_centroid,1000,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Merlin Gardens,Kirriemuir Road,"Kirriemuir Road, Merlin Gardens, Angus",DD8 3FU,-2.90930,56.65325,street,osm_street_approx,300,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,Kingsmuir,Summerhill,"Summerhill, Kingsmuir, Angus",DD8 2EY,-2.85317,56.63285,street,osm_street_approx,300,False
@@ -104,7 +104,7 @@ Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Thursday,Hillside,Dickson A
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Thursday,Hillside,Dalgarno Park,"Dalgarno Park, Hillside, Angus",DD10 9JF,-2.48212,56.74731,street,osm_street_approx,300,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Thursday,Kinnaber,Kinnaber,"Kinnaber, Kinnaber, Angus",DD10 9EP,-2.46179,56.74386,postcode,postcode_centroid,319,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Thursday,Logie,Logie,"Logie, Logie, Angus",DD10 9LD,-2.49638,56.75944,postcode,postcode_centroid,727,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Tuesday,Glenisla (by Village Hall),Glenisla (by Village Hall),"Glenisla (by Village Hall, Glenisla (by Village Hall, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Tuesday,Glenisla (by Village Hall),Glenisla (by Village Hall),"Glenisla (by Village Hall, Glenisla (by Village Hall, Angus",,-3.28391,56.72965,community,osm_area,1500,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Tuesday,Glenisla,by school,"by school, Glenisla, Angus",,-3.28382,56.72965,community,settlement_centroid,1000,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Tuesday,Kingoldrum,Kingoldrum,"Kingoldrum, Kingoldrum, Angus",DD8 5HL,-3.08695,56.68290,postcode,postcode_centroid,49,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Tuesday,Westmuir,East Bank,"East Bank, Westmuir, Angus",DD8 5LL,-3.03874,56.66366,street,osm_street_approx,300,False
@@ -120,7 +120,7 @@ Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Wednesday,Rompers,Montrose 
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Wednesday,Basin View,Basin View,"Basin View, Basin View, Angus",DD10 9LX,-2.47962,56.72209,postcode,postcode_centroid,76,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Wednesday,Farnell,by Church,"by Church, Farnell, Angus",DD9 6UQ,-2.60995,56.68907,landmark,osm_poi,35,False
 Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Wednesday,Gowanbank,Osprey Drive,"Osprey Drive, Gowanbank, Angus",DD8 2UT,-2.86902,56.64963,street,osm_street_approx,300,False
-Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Wednesday,Gowanbank (Dunnichen Avenue),Gowanbank (Dunnichen Avenue),"Gowanbank (Dunnichen Avenue, Gowanbank (Dunnichen Avenue, Angus",,,,unlocated,none,0,False
+Angus,S12000041,Van 2 - Glen,Van 2 - Glen - Week 2 - Wednesday,Gowanbank (Dunnichen Avenue),Gowanbank (Dunnichen Avenue),"Gowanbank (Dunnichen Avenue, Gowanbank (Dunnichen Avenue, Angus",,-2.86736,56.65122,street,osm_street_approx,300,False
 Bath and North East Somerset,E06000022,Mobile Library,Fortnightly - Friday,Stanton Drew,Stanton Drew Village Hall,"Sandy Lane, Stanton Drew, BS39 4EL, Stanton Drew, Bath & North East Somerset",BS39 4EL,-2.58025,51.36599,exact,council_gis,10,False
 Bath and North East Somerset,E06000022,Mobile Library,Fortnightly - Friday,Norton Malreward,"Holy Trinity Church, Norton Malreward","Church Road, Norton Malreward, BS39 4EX, Norton Malreward, Bath & North East Somerset",BS39 4EX,-2.57196,51.38342,exact,council_gis,10,False
 Bath and North East Somerset,E06000022,Mobile Library,Fortnightly - Friday,Chew Magna,Lower Batch,"Lower Batch, Chew Magna, BS40 8RP, Chew Magna, Bath & North East Somerset",BS40 8RP,-2.60559,51.36718,exact,council_gis,10,False
@@ -217,7 +217,7 @@ Bedford,E06000055,Bedford Borough Mobile Library,Saturday Week 1,Harrold,The Gre
 Bedford,E06000055,Bedford Borough Mobile Library,Saturday Week 1,Harrold,Meadway,"Meadway, Harrold",MK43 7DA,-0.60458,52.20367,street,osm_street_approx,300,False
 Bedford,E06000055,Bedford Borough Mobile Library,Saturday Week 1,Stagsden,Royal George,"Royal George, Stagsden",MK43 8AQ,-0.56537,52.13139,postcode,postcode_centroid,90,False
 Bedford,E06000055,Bedford Borough Mobile Library,Saturday Week 1,Great Denham,The Community Centre,"The Community Centre, Great Denham",MK40 4FA,-0.51581,52.12973,postcode,postcode_centroid,97,False
-Bedford,E06000055,Bedford Borough Mobile Library,Saturday Week 1,Kempston Rural,"The Maypole, Wilkinson Road","The Maypole, Wilkinson Road, Kempston Rural",,,,unlocated,none,0,False
+Bedford,E06000055,Bedford Borough Mobile Library,Saturday Week 1,Kempston Rural,"The Maypole, Wilkinson Road","The Maypole, Wilkinson Road, Kempston Rural",,-0.53748,52.11954,community,osm_area,4400,False
 Bedford,E06000055,Bedford Borough Mobile Library,Tuesday Week 2,Renhold,Green End,"Green End, Renhold",MK41 0JY,-0.43087,52.16922,postcode,postcode_centroid,274,False
 Bedford,E06000055,Bedford Borough Mobile Library,Tuesday Week 2,Renhold,Lay-by Salph End,"Lay-by Salph End, Renhold",MK41 0JY,-0.43087,52.16922,postcode,postcode_centroid,274,False
 Bedford,E06000055,Bedford Borough Mobile Library,Tuesday Week 2,Renhold,Home Close,"Home Close, Renhold",MK41 0JY,-0.42528,52.16284,street,osm_street_approx,300,False
@@ -753,8 +753,8 @@ Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Wednesday,Barbridge,
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Wednesday,Willaston,Roundabouts Nursery car park,"Roundabouts Nursery car park, Willaston",SY13 4PP,-2.59786,52.91738,postcode,postcode_centroid,323,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Thursday,Ravensmoor,Farmers Arms,"Farmers Arms, Ravensmoor",CW5 8PP,-2.56770,53.05164,postcode,postcode_centroid,69,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Thursday,Faddiley,Goodwill Hall,"Goodwill Hall, Faddiley",CW5 8HY,-2.61191,53.07420,landmark,osm_poi,35,False
-Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Thursday,Gradeley Green,Greenfields Farm,"Greenfields Farm, Gradeley Green",,,,unlocated,none,0,False
-Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Thursday,Cholmondeley,Post Office,"Post Office, Cholmondeley",,,,unlocated,none,0,False
+Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Thursday,Gradeley Green,Greenfields Farm,"Greenfields Farm, Gradeley Green",,-2.59639,53.06629,community,osm_settlement,1000,False
+Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Thursday,Cholmondeley,Post Office,"Post Office, Cholmondeley",,-2.67929,53.05685,community,osm_area,3300,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Thursday,Bickerton,Village Hall,"Village Hall, Bickerton",SY14 8AU,-2.73335,53.07865,landmark,osm_poi,35,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Thursday,Holtridge,Pear Tree Farm,"Pear Tree Farm, Holtridge",SY13 4JA,-2.65380,53.03272,postcode,postcode_centroid,385,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 1 Thursday,Norbury,Gauntons Bank,"Gauntons Bank, Norbury",SY13 4LN,-2.65226,53.02323,postcode,postcode_centroid,86,False
@@ -777,7 +777,7 @@ Cheshire East,E06000049,Cheshire East Mobile Library,Week 2 Tuesday,Shavington,L
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 2 Tuesday,Wybunbury,Village Hall,"Village Hall, Wybunbury",CW5 7LZ,-2.45315,53.04534,landmark,osm_poi,35,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 2 Tuesday,Hatherton,Crosslands,"Crosslands, Hatherton",CW5 7QG,-2.47864,53.02896,postcode,postcode_centroid,205,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 2 Tuesday,Blakenhall,Beech Farm,"Beech Farm, Blakenhall",CW5 7NR,-2.40004,53.02904,postcode,postcode_centroid,373,False
-Cheshire East,E06000049,Cheshire East Mobile Library,Week 2 Tuesday,Wychwood Park,Conference Centre,"Conference Centre, Wychwood Park",,,,unlocated,none,0,False
+Cheshire East,E06000049,Cheshire East Mobile Library,Week 2 Tuesday,Wychwood Park,Conference Centre,"Conference Centre, Wychwood Park",,-2.39555,53.05298,community,osm_area,1500,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 2 Wednesday,Mow Cop,The Hollows,"The Hollows, Mow Cop",ST7 3NY,-2.21585,53.11261,postcode,postcode_centroid,54,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 2 Wednesday,Mount Pleasant,Clare Street,"Clare Street, Mount Pleasant",ST7 4PB,-2.22526,53.10624,street,osm_street_approx,300,False
 Cheshire East,E06000049,Cheshire East Mobile Library,Week 2 Wednesday,Mow Cop,Mow Cop Road (near Dales Green),"Mow Cop Road (near Dales Green), Mow Cop",ST7 3NY,-2.21585,53.11261,postcode,postcode_centroid,54,False
@@ -910,7 +910,7 @@ Conwy,W06000003,Conwy Mobile Library,Route 1,Eglwysbach,Maes Llan,"Maes Llan, Eg
 Conwy,W06000003,Conwy Mobile Library,Route 1,Glan Conwy,"Graig, Glan Conwy","Graig, Glan Conwy, Glan Conwy, Conwy",LL28 5LY,-3.79620,53.26819,postcode,postcode_centroid,25,False
 Conwy,W06000003,Conwy Mobile Library,Route 1,Glan Conwy,Maes Hyfryd,"Maes Hyfryd, Glan Conwy, Conwy",LL28 5LY,-3.79620,53.26819,postcode,postcode_centroid,25,False
 Conwy,W06000003,Conwy Mobile Library,Route 2,Betws y Coed,Gethin Terrace,"Gethin Terrace, Betws y Coed, Conwy",LL24 0AE,-3.80107,53.09235,postcode,postcode_centroid,53,False
-Conwy,W06000003,Conwy Mobile Library,Route 2,Capel Curig,Caffi Siabod,"Caffi Siabod, Capel Curig, Conwy",LL24 0EL,,,unlocated,none,0,False
+Conwy,W06000003,Conwy Mobile Library,Route 2,Capel Curig,Caffi Siabod,"Caffi Siabod, Capel Curig, Conwy",LL24 0EL,-3.91235,53.10505,community,osm_settlement,1000,False
 Conwy,W06000003,Conwy Mobile Library,Route 2,Dolwyddelan,Cenotaph,"Cenotaph, Dolwyddelan, Conwy",LL25 0TQ,-3.88580,53.05188,postcode,postcode_centroid,61,False
 Conwy,W06000003,Conwy Mobile Library,Route 2,Cwm Penmachno,Ddol Terrace,"Ddol Terrace, Cwm Penmachno, Conwy",LL24 0RP,-3.85657,53.01038,postcode,postcode_centroid,110,False
 Conwy,W06000003,Conwy Mobile Library,Route 2,Penmachno,Opposite the Church,"Opposite the Church, Penmachno, Conwy",LL24 0YA,-3.80405,53.03839,postcode,postcode_centroid,25,False
@@ -928,11 +928,11 @@ Conwy,W06000003,Conwy Mobile Library,Route 4,Bryn Rhyd yr Arian,By the bridge,"B
 Conwy,W06000003,Conwy Mobile Library,Route 4,Groes,Bronallt Estate,"Bronallt Estate, Groes, Conwy",LL16 5RT,-3.48738,53.17029,postcode,postcode_centroid,72,False
 Conwy,W06000003,Conwy Mobile Library,Route 4,Llannefydd,Maes Dolwen,"Maes Dolwen, Llannefydd, Conwy",LL16 5ED,-3.52524,53.22184,postcode,postcode_centroid,120,False
 Conwy,W06000003,Conwy Mobile Library,Route 4,Llanelian,Groes Road,"Groes Road, Llanelian, Conwy",LL29 8YA,-3.70571,53.27210,postcode,postcode_centroid,121,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Padstow - Monday,Link Road Car Park,Link Road Car Park,"Link Road Car Park, Link Road Car Park, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Padstow - Monday,Link Road Car Park,Link Road Car Park,"Link Road Car Park, Link Road Car Park, Cornwall",,-4.94156,50.53980,landmark,osm_poi,35,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,Bathpool,Moorfoot House,"Moorfoot House, Bathpool, Cornwall",,-4.42272,50.54841,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,Pensilva,Victoria Inn,"Victoria Inn, Pensilva, Cornwall",,-4.40697,50.50355,community,settlement_centroid,1000,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,Quethiock Bus stop,Quethiock Bus stop,"Quethiock Bus stop, Quethiock Bus stop, Cornwall",,,,unlocated,none,0,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,St Dominic shop,St Dominic shop,"St Dominic shop, St Dominic shop, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,Quethiock Bus stop,Quethiock Bus stop,"Quethiock Bus stop, Quethiock Bus stop, Cornwall",,-4.37720,50.45827,community,osm_area,6400,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,St Dominic shop,St Dominic shop,"St Dominic shop, St Dominic shop, Cornwall",,-4.25612,50.48860,community,osm_area,4300,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,Cargreen,Coombe Lane,"Coombe Lane, Cargreen, Cornwall",PL12 6PB,-4.20920,50.44498,street,osm_street_approx,300,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,Landrake,Square,"Square, Landrake, Cornwall",,-4.28958,50.42270,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Friday,Menheniot,Church,"Church, Menheniot, Cornwall",,-4.41194,50.44054,community,settlement_centroid,1000,False
@@ -945,8 +945,8 @@ Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Boyton,C
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Treburley,Monks Hill Close,"Monks Hill Close, Treburley, Cornwall",,-4.33210,50.57586,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Gunnislake,Car Park,"Car Park, Gunnislake, Cornwall",,-4.21348,50.52441,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Calstock,Quay,"Quay, Calstock, Cornwall",PL12 6TA,-4.22323,50.49120,street,osm_street_approx,300,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Honicombe Park,Honicombe Park,"Honicombe Park, Honicombe Park, Cornwall",,,,unlocated,none,0,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Lower Metherell,Lower Metherell,"Lower Metherell, Lower Metherell, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Honicombe Park,Honicombe Park,"Honicombe Park, Honicombe Park, Cornwall",,-4.24081,50.51169,street,osm_street_approx,300,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Thursday,Lower Metherell,Lower Metherell,"Lower Metherell, Lower Metherell, Cornwall",,-4.24475,50.50519,community,osm_settlement,2000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Tuesday,St Germans,Alms Houses,"Alms Houses, St Germans, Cornwall",,-4.31448,50.39744,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Tuesday,St Germans,Quay Road,"Quay Road, St Germans, Cornwall",PL12 5HN,-4.32517,50.41444,street,osm_street_approx,300,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Tuesday,Kingsand,Village Hall,"Village Hall, Kingsand, Cornwall",,-4.20282,50.33574,community,settlement_centroid,1000,False
@@ -960,7 +960,7 @@ Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,Canwort
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,Week St Mary,Square,"Square, Week St Mary, Cornwall",,-4.50068,50.74990,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,Whitstone,Hillhead,"Hillhead, Whitstone, Cornwall",,-4.45862,50.75947,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,Marhamchurch,St Marwenne Close,"St Marwenne Close, Marhamchurch, Cornwall",EX23 0HX,-4.52696,50.80450,street,osm_street_approx,300,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,St Breward Methodist Church,St Breward Methodist Church,"St Breward Methodist Church, St Breward Methodist Church, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 3 - Wednesday,St Breward Methodist Church,St Breward Methodist Church,"St Breward Methodist Church, St Breward Methodist Church, Cornwall",,-4.68983,50.55812,landmark,osm_poi,35,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Friday,St Tudy,Church,"Church, St Tudy, Cornwall",,-4.73083,50.55468,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Friday,Boscastle,Paradise Rd.,"Paradise Rd., Boscastle, Cornwall",PL35 0BA,-4.69344,50.68279,street,osm_street_approx,300,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Friday,Tintagel,King Arthurs car park,"King Arthurs car park, Tintagel, Cornwall",,-4.74975,50.66279,community,settlement_centroid,1000,False
@@ -970,13 +970,13 @@ Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Friday,Rock,Green
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Friday,Nanstallon,Church,"Church, Nanstallon, Cornwall",,-4.76631,50.46899,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Friday,Lanivet,Hall,"Hall, Lanivet, Cornwall",,-4.76475,50.44445,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Friday,Bugle,Molinnis Road,"Molinnis Road, Bugle, Cornwall",PL26 8WD,-4.78979,50.39929,landmark,osm_poi,35,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,Tregonetha Green,Tregonetha Green,"Tregonetha Green, Tregonetha Green, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,Tregonetha Green,Tregonetha Green,"Tregonetha Green, Tregonetha Green, Cornwall",,-4.87991,50.43934,community,osm_settlement,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,St Merryn,St Merryn,"St Merryn, St Merryn, Cornwall",,-4.99111,50.52590,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,Porth,Christian Way,"Christian Way, Porth, Cornwall",TR7 3LA,-5.05099,50.42185,street,osm_street_approx,300,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,Crantock,The Green,"The Green, Crantock, Cornwall",,-5.11070,50.40028,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,Cubert,Post Office,"Post Office, Cubert, Cornwall",,-5.11656,50.37916,community,settlement_centroid,1000,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,St Newlyn East,Curtis V C Close,"Curtis V C Close, St Newlyn East, Cornwall",,-5.05508,50.36689,community,settlement_centroid,1000,False
-Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,Pedna Carne,Pedna Carne,"Pedna Carne, Pedna Carne, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,Pedna Carne,Pedna Carne,"Pedna Carne, Pedna Carne, Cornwall",,-4.92973,50.38073,street,osm_street_approx,300,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Thursday,Indian Queens,Victory Hall,"Victory Hall, Indian Queens, Cornwall",TR9 6PN,-4.93310,50.39469,landmark,osm_poi,35,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Tuesday,Polperro,Main Car Park,"Main Car Park, Polperro, Cornwall",PL13 2RP,-4.52066,50.33166,street,osm_street_approx,300,False
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Tuesday,Brentfields,School,"School, Brentfields, Cornwall",PL13 2JJ,-4.51157,50.33341,postcode,postcode_centroid,94,False
@@ -998,7 +998,7 @@ Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Whitemo
 Cornwall,E06000052,East Cornwall Mobile,East Mobile - Week 4 - Wednesday,Roche,Harmony Cl.,"Harmony Cl., Roche, Cornwall",PL26 8ES,-4.83494,50.40618,street,osm_street_approx,300,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - The Roseland - Monday,Gerrans,Car Park,"Car Park, Gerrans, Cornwall",,-4.98110,50.17813,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - The Roseland - Monday,St Mawes,Millenium Rooms,"Millenium Rooms, St Mawes, Cornwall",,-5.01539,50.15884,community,settlement_centroid,1000,False
-Cornwall,E06000052,West Cornwall Mobile,West Mobile - The Roseland - Monday,Ruan High Lanes Layby,Ruan High Lanes Layby,"Ruan High Lanes Layby, Ruan High Lanes Layby, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,West Cornwall Mobile,West Mobile - The Roseland - Monday,Ruan High Lanes Layby,Ruan High Lanes Layby,"Ruan High Lanes Layby, Ruan High Lanes Layby, Cornwall",,-4.94154,50.22227,community,osm_settlement,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - The Roseland - Monday,Veryan,The Green,"The Green, Veryan, Cornwall",,-4.92467,50.21860,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Friday,Rose,Rose,"Rose, Rose, Cornwall",,-5.12693,50.35126,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Friday,Goonhavern,Car Park,"Car Park, Goonhavern, Cornwall",,-5.10923,50.34055,community,settlement_centroid,1000,False
@@ -1014,12 +1014,12 @@ Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Thursday,Carharra
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Thursday,Twelveheads,Chapel,"Chapel, Twelveheads, Cornwall",,-5.14304,50.23835,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Thursday,Chacewater,Car Park,"Car Park, Chacewater, Cornwall",TR4 8PS,-5.15610,50.25632,street,osm_street_approx,300,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Thursday,Blackwater,High View,"High View, Blackwater, Cornwall",,-5.18032,50.27081,community,settlement_centroid,1000,False
-Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Thursday,MountHawke,Highfield Road,"Highfield Road, MountHawke, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Thursday,MountHawke,Highfield Road,"Highfield Road, MountHawke, Cornwall",,-5.20817,50.28299,community,osm_settlement,1500,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Thursday,Porthtowan,Village Hall,"Village Hall, Porthtowan, Cornwall",,-5.23917,50.28494,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Thursday,Illogan,Alexander Road,"Alexander Road, Illogan, Cornwall",,-5.26267,50.24094,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Tuesday,Gweek,The Quay,"The Quay, Gweek, Cornwall",,-5.20808,50.09679,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Tuesday,Constantine,Church,"Church, Constantine, Cornwall",TR11 5AW,-5.17457,50.11827,landmark,osm_poi,35,False
-Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Tuesday,Trebah Cross,Bus Stop,"Bus Stop, Trebah Cross, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Tuesday,Trebah Cross,Bus Stop,"Bus Stop, Trebah Cross, Cornwall",,-5.12488,50.10614,community,osm_settlement,2500,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Tuesday,Mawnan Smith,Castle View,"Castle View, Mawnan Smith, Cornwall",TR11 5HB,-5.10784,50.11859,street,osm_street_approx,300,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Tuesday,Treverva,Bus stop,"Bus stop, Treverva, Cornwall",,-5.14113,50.14179,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Tuesday,Rame,Park Pedrek,"Park Pedrek, Rame, Cornwall",,-5.18424,50.16307,street,osm_street_approx,300,False
@@ -1030,11 +1030,11 @@ Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Tuesday,Frogpool,
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Playing Place,Institute,"Institute, Playing Place, Cornwall",,-5.06724,50.23378,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Carnon Downs,Smithy Lane,"Smithy Lane, Carnon Downs, Cornwall",TR3 6HT,-5.09018,50.22181,street,osm_street_approx,300,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Penpol,Penpol,"Penpol, Penpol, Cornwall",,-5.07090,50.20736,community,settlement_centroid,1000,False
-Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Restronguet Point,Restronguet Point,"Restronguet Point, Restronguet Point, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Restronguet Point,Restronguet Point,"Restronguet Point, Restronguet Point, Cornwall",,-5.05793,50.18978,community,osm_area,2000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Flushing,Luce's Beach,"Luce's Beach, Flushing, Cornwall",,-5.07023,50.16542,street,osm_street_approx,300,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Mylor,Ord Statter,"Ord Statter, Mylor, Cornwall",,-5.07631,50.18598,community,settlement_centroid,1000,False
-Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Cosawes Park,Cosawes Park,"Cosawes Park, Cosawes Park, Cornwall",,,,unlocated,none,0,False
-Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Perranwell Info Kiosk,Perranwell Info Kiosk,"Perranwell Info Kiosk, Perranwell Info Kiosk, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Cosawes Park,Cosawes Park,"Cosawes Park, Cosawes Park, Cornwall",,-5.12816,50.19715,street,osm_street_approx,300,False
+Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 1 - Wednesday,Perranwell Info Kiosk,Perranwell Info Kiosk,"Perranwell Info Kiosk, Perranwell Info Kiosk, Cornwall",,-5.11200,50.21661,community,osm_area,2000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Friday,Lelant,Brewery Hill,"Brewery Hill, Lelant, Cornwall",TR26 3DP,-5.43768,50.18516,street,osm_street_approx,300,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Friday,Cripplesease,Engine Inn,"Engine Inn, Cripplesease, Cornwall",TR20 8NF,-5.50286,50.17877,landmark,osm_poi,35,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Friday,Ludgvan,Church,"Church, Ludgvan, Cornwall",,-5.49588,50.14478,community,settlement_centroid,1000,False
@@ -1061,7 +1061,7 @@ Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Tuesday,Crowan,Ch
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Tuesday,Black Rock,Post Box,"Post Box, Black Rock, Cornwall",TR14 9PQ,-5.30052,50.17538,community,unverified_coordinates,240451,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Tuesday,Bolenowe,Post Box,"Post Box, Bolenowe, Cornwall",,-5.26200,50.19569,community,settlement_centroid,1000,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Tuesday,Carnkie (Redruth),Old Post office,"Old Post office, Carnkie (Redruth), Cornwall",TR16 6RZ,-5.24342,50.21384,postcode,postcode_centroid,25,False
-Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Tuesday,Porthreath,Porthreath Arms,"Porthreath Arms, Porthreath, Cornwall",,,,unlocated,none,0,False
+Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Tuesday,Porthreath,Porthreath Arms,"Porthreath Arms, Porthreath, Cornwall",,-5.28968,50.26087,community,osm_area,4900,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Wednesday,Lizard,Post office,"Post office, Lizard, Cornwall",TR12 7NQ,-5.20482,49.96805,street,osm_street_approx,300,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Wednesday,Ruan Minor,Glebe Place,"Glebe Place, Ruan Minor, Cornwall",TR12 7JW,-5.18248,49.99466,street,osm_street_approx,300,False
 Cornwall,E06000052,West Cornwall Mobile,West Mobile - Week 2 - Wednesday,Ponsongath,Ponsongath,"Ponsongath, Ponsongath, Cornwall",,-5.13441,50.01919,community,settlement_centroid,1000,False
@@ -1097,9 +1097,9 @@ County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Forest in Teesdale
 County Durham,E06000047,Durham Mobile Library,Week 1 Thursday,Langdon Beck,Wrentnall Cottage,"Wrentnall Cottage, Langdon Beck",DL12 0XP,-2.22883,54.67579,postcode,postcode_centroid,191,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Woodland,Middleton Road,"Middleton Road, Woodland",DL13 5RQ,-1.90041,54.63072,street,osm_street_approx,300,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Wham,Hawthorne House,"Hawthorne House, Wham",,,,unlocated,none,0,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Southside,Crowe Howle,"Crowe Howle, Southside",,,,unlocated,none,0,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Southside,Crowe Howle,"Crowe Howle, Southside",,-1.83796,54.63486,community,osm_settlement,1000,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Cockfield,Lipscomb Hall,"Lipscomb Hall, Cockfield",DL13 5DJ,-1.80718,54.61283,landmark,osm_poi,35,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Esperley,Oakwood Hall,"Oakwood Hall, Esperley",,,,unlocated,none,0,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Esperley,Oakwood Hall,"Oakwood Hall, Esperley",,-1.78991,54.61393,community,osm_settlement,1000,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Evenwood,Community Centre,"Community Centre, Evenwood",DL14 9RA,-1.76137,54.62110,postcode,postcode_centroid,53,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Ramshaw,Ramshaw Heugh,"Ramshaw Heugh, Ramshaw",DH8 9UU,-2.07848,54.82104,postcode,postcode_centroid,285,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Tuesday,Witton le Wear,The Green,"The Green, Witton le Wear",DL14 0BG,-1.77226,54.67856,postcode,postcode_centroid,56,False
@@ -1110,7 +1110,7 @@ County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Burnopfield,St Ja
 County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Bournmoor,Arlington Close,"Arlington Close, Bournmoor",DH3 4EA,-1.51805,54.85330,street,osm_street_approx,300,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,South Hetton,Pitwheel Pasteur Road,"Pitwheel Pasteur Road, South Hetton",DH6 2SL,-1.39970,54.79711,postcode,postcode_centroid,25,False
 County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,South Hetton,Hawthorn Cottages,"Hawthorn Cottages, South Hetton",DH6 2SL,-1.39970,54.79711,postcode,postcode_centroid,25,False
-County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Sherburn Village,Community Centre,"Community Centre, Sherburn Village",,,,unlocated,none,0,False
+County Durham,E06000047,Durham Mobile Library,Week 1 Wednesday,Sherburn Village,Community Centre,"Community Centre, Sherburn Village",,-1.50540,54.77424,landmark,osm_poi,35,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Cleatlam,Hallbank,"Hallbank, Cleatlam",DL2 3QS,-1.81775,54.56340,postcode,postcode_centroid,376,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Friday,South Cleatlam,No. 9,"No. 9, South Cleatlam",DL2 3QP,-1.80629,54.55933,postcode,postcode_centroid,279,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Friday,Little Newsham,Brambell Cottage,"Brambell Cottage, Little Newsham",DL2 3QN,-1.81144,54.55476,postcode,postcode_centroid,308,False
@@ -1129,16 +1129,16 @@ County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Staindrop,North Gr
 County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Ovington,Four Alls,"Four Alls, Ovington",DL11 7BN,-1.79836,54.52741,postcode,postcode_centroid,45,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Barningham,The Post Office,"The Post Office, Barningham",DL11 7DW,-1.87069,54.48804,postcode,postcode_centroid,57,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Bowes,Front Street Post Office,"Front Street Post Office, Bowes",DL12 9LE,-2.01305,54.51723,postcode,postcode_centroid,25,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Lunedale,Chapel Cottage,"Chapel Cottage, Lunedale",,,,unlocated,none,0,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Lunedale,Chapel Cottage,"Chapel Cottage, Lunedale",,-2.19085,54.60756,community,osm_area,10700,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Middleton in Teesdale,Car Park,"Car Park, Middleton in Teesdale",DL12 0QA,-2.08300,54.62403,postcode,postcode_centroid,28,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Thursday,Ettersgill,Ettersgill House,"Ettersgill House, Ettersgill",DL12 0EF,-2.17971,54.65913,street,osm_street_approx,300,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Hamsterley Forest,Information Centre,"Information Centre, Hamsterley Forest",,,,unlocated,none,0,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Copley Lane,Glen Crest,"Glen Crest, Copley Lane",,,,unlocated,none,0,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Cockfield Station,Cockfield Station,Cockfield Station,,,,unlocated,none,0,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Hamsterley Forest,Information Centre,"Information Centre, Hamsterley Forest",,-1.85902,54.67629,landmark,osm_poi,35,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Copley Lane,Glen Crest,"Glen Crest, Copley Lane",,-1.85370,54.62266,community,osm_area,2500,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Cockfield Station,Cockfield Station,Cockfield Station,,-1.80770,54.61351,community,osm_settlement,3000,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Cockfield,Lipscomb Hall,"Lipscomb Hall, Cockfield",DL13 5DJ,-1.80718,54.61283,landmark,osm_poi,35,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Evenwood,Community Centre,"Community Centre, Evenwood",DL14 9RA,-1.76137,54.62110,postcode,postcode_centroid,53,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Toft Hill,Willow Court,"Willow Court, Toft Hill",DL14 0GZ,-1.76449,54.64903,postcode,postcode_centroid,82,False
-County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Toft Hill HWF,High Wether Farm,"High Wether Farm, Toft Hill HWF",,,,unlocated,none,0,False
+County Durham,E06000047,Durham Mobile Library,Week 2 Tuesday,Toft Hill HWF,High Wether Farm,"High Wether Farm, Toft Hill HWF",,-1.75807,54.64868,community,osm_settlement,2000,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Cornsay,Post Office Row,"Post Office Row, Cornsay",DH7 9EL,-1.77590,54.78665,postcode,postcode_centroid,451,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,Satley,Glebeside,"Glebeside, Satley",DL13 4HT,-1.81776,54.78517,postcode,postcode_centroid,42,False
 County Durham,E06000047,Durham Mobile Library,Week 2 Wednesday,East Butsfield,Redhouses,"Redhouses, East Butsfield",DL13 4JB,-1.82344,54.80156,postcode,postcode_centroid,648,False
@@ -1201,7 +1201,7 @@ Derbyshire,E10000007,North Mobile (Buxton),Week 1 - Thursday,Castleton,Market Pl
 Derbyshire,E10000007,North Mobile (Buxton),Week 1 - Thursday,Buxton,"Pavilion Care Centre, St John’s Road","Pavilion Care Centre, St John’s Road, Buxton, Derbyshire",SK17 6ET,-1.91517,53.25523,community,settlement_centroid,1000,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 1 - Tuesday,Fritchley,The Green,"The Green, Fritchley, Derbyshire",DE56 2FQ,-1.47023,53.07304,community,settlement_centroid,1000,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 1 - Tuesday,Crich,Culland View,"Culland View, Crich, Derbyshire",DE4 5DA,-1.47651,53.08175,street,osm_street_approx,300,False
-Derbyshire,E10000007,North Mobile (Buxton),Week 1 - Tuesday,Crich Carr,Cliff Inn Car Park,"Cliff Inn Car Park, Crich Carr, Derbyshire",,,,unlocated,none,0,False
+Derbyshire,E10000007,North Mobile (Buxton),Week 1 - Tuesday,Crich Carr,Cliff Inn Car Park,"Cliff Inn Car Park, Crich Carr, Derbyshire",,-1.49638,53.08663,community,osm_settlement,1000,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 1 - Tuesday,South Wingfield,Birches Avenue,"Birches Avenue, South Wingfield, Derbyshire",DE55 7NE,-1.43420,53.10233,street,osm_street_approx,300,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 1 - Tuesday,Wessington,Horse and Jockey Car Park,"Horse and Jockey Car Park, Wessington, Derbyshire",DE55 6DW,-1.44838,53.11653,street,osm_street_approx,300,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 1 - Tuesday,Tansley,"Village Hall, Church Street","Village Hall, Church Street, Tansley, Derbyshire",DE4 5HA,-1.51968,53.13469,community,settlement_centroid,1000,False
@@ -1265,16 +1265,16 @@ Derbyshire,E10000007,North Mobile (Buxton),Week 3 - Wednesday,Barlow,38 Springfi
 Derbyshire,E10000007,North Mobile (Buxton),Week 3 - Wednesday,Barlow,Millcross Lane,"Millcross Lane, Barlow, Derbyshire",S18 7TA,-1.48811,53.27150,street,osm_street_approx,300,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 3 - Wednesday,Loundsley Green,Cheedale Close,"Cheedale Close, Loundsley Green, Derbyshire",S40 4NZ,-1.45337,53.24912,street,osm_street_approx,300,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 3 - Wednesday,Brampton,Brocklehurst Court,"Brocklehurst Court, Brampton, Derbyshire",S40 2QZ,-1.45032,53.23345,community,settlement_centroid,1000,False
-Derbyshire,E10000007,North Mobile (Buxton),Week 3 - Wednesday,Holme Hall,Wardgate Way Supermarket,"Wardgate Way Supermarket, Holme Hall, Derbyshire",,,,unlocated,none,0,False
-Derbyshire,E10000007,North Mobile (Buxton),Week 3 - Wednesday,Holme Hall,Carsington Close (nr school),"Carsington Close (nr school), Holme Hall, Derbyshire",,,,unlocated,none,0,False
+Derbyshire,E10000007,North Mobile (Buxton),Week 3 - Wednesday,Holme Hall,Wardgate Way Supermarket,"Wardgate Way Supermarket, Holme Hall, Derbyshire",,-1.47082,53.24756,community,osm_settlement,1000,False
+Derbyshire,E10000007,North Mobile (Buxton),Week 3 - Wednesday,Holme Hall,Carsington Close (nr school),"Carsington Close (nr school), Holme Hall, Derbyshire",,-1.46459,53.24597,street,osm_street_approx,300,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Friday,Pilsley,Community Centre,"Community Centre, Pilsley, Derbyshire",S42 5JP,-1.39587,53.17965,landmark,osm_poi,35,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Friday,Lower Pilsley,Seanor Lane,"Seanor Lane, Lower Pilsley, Derbyshire",S45 8DN,-1.37619,53.17107,street,osm_street_approx,300,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Friday,Grassmoor,Community Centre,"Community Centre, Grassmoor, Derbyshire",S42 5EQ,-1.39617,53.20034,landmark,osm_poi,35,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Thursday,Ashover,Parish Hall,"Parish Hall, Ashover, Derbyshire",S45 0AD,-1.47659,53.16474,landmark,osm_poi,35,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Thursday,Kelstedge,"Main Road, Bus Stop","Main Road, Bus Stop, Kelstedge, Derbyshire",S45 0DW,-1.49285,53.17024,community,settlement_centroid,1000,False
-Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Thursday,Walton,Walton Back Lane,"Walton Back Lane, Walton, Derbyshire",,,,unlocated,none,0,False
+Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Thursday,Walton,Walton Back Lane,"Walton Back Lane, Walton, Derbyshire",,-1.46904,53.22084,street,osm_street_approx,300,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Thursday,Walton,Elgin Close,"Elgin Close, Walton, Derbyshire",,-1.45617,53.22075,street,osm_street_approx,300,False
-Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Thursday,Walton,Fenland Way,"Fenland Way, Walton, Derbyshire",,,,unlocated,none,0,False
+Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Thursday,Walton,Fenland Way,"Fenland Way, Walton, Derbyshire",,-1.46131,53.22480,community,osm_settlement,2000,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Thursday,Grangewood,Harehill Road,"Harehill Road, Grangewood, Derbyshire",S40 2UN,-1.43912,53.21891,street,osm_street_approx,300,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Tuesday,Mickley,Priestley Avenue/Cedar Street,"Priestley Avenue/Cedar Street, Mickley, Derbyshire",DE55 6GL,-1.41660,53.13720,community,settlement_centroid,1000,False
 Derbyshire,E10000007,North Mobile (Buxton),Week 4 - Tuesday,Stanfree,Appletree Road,"Appletree Road, Stanfree, Derbyshire",S44 6AJ,-1.28459,53.26419,street,osm_street_approx,300,False
@@ -2643,7 +2643,7 @@ Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Fri
 Kent,E10000016,Maidstone Mobile Library,Maidstone Mobile Library Red Route - Wednesday,Aylesford,Teapot Lane,"Teapot Lane, Aylesford, Kent",ME20 7JX,0.46599,51.29722,postcode,postcode_centroid,42,False
 Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Blue Route - Tuesday,Shorne,The Street,"The Street, Shorne, Kent",DA12 3EA,0.43072,51.41418,postcode,postcode_centroid,41,False
 Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Blue Route - Wednesday,Fawkham Green,Rising Sun Pub,"Fawkham Green Road, Fawkham Green, Kent",DA3 8NL,0.27647,51.36714,postcode,postcode_centroid,79,False
-Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Blue Route - Saturday,Bidborough,Village Hall,"Bidborough Ridge, Bidborough, Kent",,,,unlocated,none,0,False
+Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Blue Route - Saturday,Bidborough,Village Hall,"Bidborough Ridge, Bidborough, Kent",,0.23496,51.16975,landmark,osm_poi,35,False
 Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Blue Route - Friday,Matfield,The Star Pub,"The Star Pub, Maidstone Road, Matfield, Kent",TN12 7JR,0.37265,51.15349,postcode,postcode_centroid,35,False
 Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Blue Route - Tuesday,Cobham,The Street,"The Street, Cobham, Kent",DA12 3BN,0.40237,51.39029,postcode,postcode_centroid,51,False
 Kent,E10000016,Northfleet Mobile Library,Northfleet Mobile Library Blue Route - Wednesday,Farningham,"Beesfield, Alban Crescent","Alban Crescent, Farningham, Kent",DA4 0DH,0.22239,51.38051,postcode,postcode_centroid,87,False
@@ -3335,7 +3335,7 @@ Leicestershire,E10000018,Mobile A,Route 8,Seagrave,Village Hall–,"Village Hall
 Leicestershire,E10000018,Mobile A,Route 8,Quorn,Sutton Close–,"Sutton Close–, Quorn, Leicestershire",LE12 8GA,-1.17789,52.74307,street,osm_street_approx,300,False
 Leicestershire,E10000018,Mobile A,Route 8,Woodhouse Eaves,Windmill Rise,"Windmill Rise, Woodhouse Eaves, Leicestershire",LE12 8SF,-1.21717,52.72570,street,osm_street_approx,300,False
 Leicestershire,E10000018,Mobile A,Route 8,Cropston,Station Road (near garage),"Station Road (near garage), Cropston, Leicestershire",LE7 7HU,-1.18256,52.69269,postcode,postcode_centroid,38,False
-Leicestershire,E10000018,Mobile A,Route 8,Thurcaston,Leicester Road,"Leicester Road, Thurcaston, Leicestershire",,,,unlocated,none,0,False
+Leicestershire,E10000018,Mobile A,Route 8,Thurcaston,Leicester Road,"Leicester Road, Thurcaston, Leicestershire",,-1.16062,52.69463,community,osm_settlement,1000,False
 Leicestershire,E10000018,Mobile A,Route 9,Belton,Village Hall,"Village Hall, Belton, Leicestershire",LE12 9TU,-1.33747,52.78183,landmark,osm_poi,35,False
 Leicestershire,E10000018,Mobile A,Route 9,Long Whatton,School,"School, Long Whatton, Leicestershire",LE12 5DB,-1.28596,52.80435,landmark,osm_poi,35,False
 Leicestershire,E10000018,Mobile A,Route 9,Long Whatton,Oakley Drive,"Oakley Drive, Long Whatton, Leicestershire",LE12 5DQ,-1.27902,52.80146,street,osm_street_approx,300,False
@@ -3601,23 +3601,23 @@ LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Wednesday,Upper Ballinderry,North Street,"North Street, Upper Ballinderry, Northern Ireland, BT28 2ER",BT28 2ER,-6.20385,54.54098,postcode,postcode_centroid,42,False
 LibrariesNI,N92000002,Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 4 - Wednesday,Maghaberry,Maghaberry Road,"Maghaberry Road, Maghaberry, Northern Ireland, BT67 0JF",BT67 0JF,-6.18442,54.50665,postcode,postcode_centroid,62,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Friday,Belvoir,Drumart Square,"Drumart Square, Belvoir, Northern Ireland",BT8 7DR,-5.94088,54.55049,community,unverified_coordinates,385740,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Friday,Edenderry Village,Edenderry Village,"Edenderry Village, Edenderry Village, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Monday,Braniel,Glen Road shops,"Glen Road shops, Braniel, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Monday,Castlereagh Road,Orby Parade,"Orby Parade, Castlereagh Road, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Tuesday,Cliftonville Road,Wyndham Avenue,"Wyndham Avenue, Cliftonville Road, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Tuesday,Oldpark Road,Cliftondene Crescent,"Cliftondene Crescent, Oldpark Road, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Wednesday,Ligoniel Road,Wolfhill Centre,"Wolfhill Centre, Ligoniel Road, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Wednesday,Crumlin Road,Ligoniel Road Junction,"Ligoniel Road Junction, Crumlin Road, Northern Ireland",,,,unlocated,none,0,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Friday,Edenderry Village,Edenderry Village,"Edenderry Village, Edenderry Village, Northern Ireland",,-5.96071,54.54094,community,osm_settlement,1000,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Monday,Braniel,Glen Road shops,"Glen Road shops, Braniel, Northern Ireland",,-5.85990,54.57697,community,osm_area,2300,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Monday,Castlereagh Road,Orby Parade,"Orby Parade, Castlereagh Road, Northern Ireland",,-5.88637,54.58594,street,osm_street_approx,300,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Tuesday,Cliftonville Road,Wyndham Avenue,"Wyndham Avenue, Cliftonville Road, Northern Ireland",,-5.94529,54.61694,community,osm_area,3000,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Tuesday,Oldpark Road,Cliftondene Crescent,"Cliftondene Crescent, Oldpark Road, Northern Ireland",,-5.95768,54.62094,street,osm_street_approx,300,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Wednesday,Ligoniel Road,Wolfhill Centre,"Wolfhill Centre, Ligoniel Road, Northern Ireland",,-5.98587,54.62732,landmark,osm_poi,35,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 1 - Wednesday,Crumlin Road,Ligoniel Road Junction,"Ligoniel Road Junction, Crumlin Road, Northern Ireland",,-5.98344,54.62583,community,osm_area,3000,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Monday,Gilnahirk Rise,Gilnahirk Rise,"Gilnahirk Rise, Gilnahirk Rise, Northern Ireland",BT5 7DT,-5.84352,54.58279,postcode,postcode_centroid,51,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Monday,55 Cameronian Drive,Cameronian Drive at Orangefield Primary School,"Cameronian Drive at Orangefield Primary School, 55 Cameronian Drive, Northern Ireland, BT6 6DF",BT5 6DF,-5.87628,54.58542,postcode,postcode_centroid,106,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Monday,Sydenham Avenue,Sycamore Grove,"Sycamore Grove, Sydenham Avenue, Northern Ireland",,,,unlocated,none,0,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Monday,Sydenham Avenue,Sycamore Grove,"Sycamore Grove, Sydenham Avenue, Northern Ireland",,-5.87585,54.60205,street,osm_street_approx,300,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Tuesday,Mount Vernon Park opposite Lowwood Gardens,Mount Vernon Park opposite Lowwood Gardens,"Mount Vernon Park opposite Lowwood Gardens, Mount Vernon Park opposite Lowwood Gardens, Northern Ireland",BT15 4BJ,-5.92467,54.63232,postcode,postcode_centroid,50,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Tuesday,Donegall Park Avenue,Castle Gardens,"Castle Gardens, Donegall Park Avenue, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Tuesday,Shore Road,Greenisland Close,"Greenisland Close, Shore Road, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Wednesday,Ballygomartin Road,Cairnmartin Court,"Cairnmartin Court, Ballygomartin Road, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Wednesday,West Circular Road,Springfield Parade,"Springfield Parade, West Circular Road, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Wednesday,Glencairn,Glencairn Walk,"Glencairn Walk, Glencairn, Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Wednesday,Forthriver Crescent,Corkey House,"Corkey House, Forthriver Crescent, Northern Ireland",,,,unlocated,none,0,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Tuesday,Donegall Park Avenue,Castle Gardens,"Castle Gardens, Donegall Park Avenue, Northern Ireland",,-5.92981,54.63862,street,osm_street_approx,300,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Tuesday,Shore Road,Greenisland Close,"Greenisland Close, Shore Road, Northern Ireland",,-5.91808,54.64592,community,osm_area,8000,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Wednesday,Ballygomartin Road,Cairnmartin Court,"Cairnmartin Court, Ballygomartin Road, Northern Ireland",,-5.97833,54.60576,community,osm_area,5000,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Wednesday,West Circular Road,Springfield Parade,"Springfield Parade, West Circular Road, Northern Ireland",,-5.97209,54.60158,street,osm_street_approx,300,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Wednesday,Glencairn,Glencairn Walk,"Glencairn Walk, Glencairn, Northern Ireland",,-5.98478,54.61767,street,osm_street_approx,300,False
+LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 2 - Wednesday,Forthriver Crescent,Corkey House,"Corkey House, Forthriver Crescent, Northern Ireland",,-5.97806,54.61461,landmark,osm_poi,35,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Friday,Benraw Green / Fruithill Park,Benraw Green / Fruithill Park,"Benraw Green / Fruithill Park, Benraw Green / Fruithill Park, Northern Ireland, BT11 8GD",BT11 8GD,-5.98201,54.57731,postcode,postcode_centroid,75,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Friday,Sliabh Dubh View,Sliabh Dubh View,"Sliabh Dubh View, Sliabh Dubh View, Northern Ireland, BT12 7RR",BT12 7RR,-5.97666,54.59498,postcode,postcode_centroid,26,False
 LibrariesNI,N92000002,Belfast Mobile,Belfast Mobile - Week 3 - Friday,Tate’s Avenue,Tate’s Avenue,"Tate’s Avenue, Tate’s Avenue, Northern Ireland, BT12 7NB",BT12 7NB,-5.96459,54.59309,postcode,postcode_centroid,25,False
@@ -3715,17 +3715,17 @@ LibrariesNI,N92000002,Craigavon Mobile,Craigavon Mobile - Week 1 - Wednesday,Woo
 LibrariesNI,N92000002,Craigavon Mobile,Craigavon Mobile - Week 1 - Wednesday,Gilford,Castleview estate (Opposite Gilford PS),"Castleview estate (Opposite Gilford PS), Gilford, Northern Ireland, BT63 6HH",BT63 6HH,-6.35862,54.37459,postcode,postcode_centroid,48,False
 LibrariesNI,N92000002,Craigavon Mobile,Craigavon Mobile - Week 2 - Thursday,Charlestown Village,Charlestown Village,"Charlestown Village, Charlestown Village, Northern Ireland, BT66 6PR",BT66 6PR,-6.50864,54.50698,postcode,postcode_centroid,108,False
 LibrariesNI,N92000002,Craigavon Mobile,Craigavon Mobile - Week 2 - Thursday,Derryadd,7 Ardmore Road,"7 Ardmore Road, Derryadd, Northern Ireland, BT66 6SB",BT66 6SB,-6.41683,54.48734,postcode,postcode_centroid,96,False
-LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 1 - Thursday,Newtowncunningham Main Street Co Donegal (ROI),Newtowncunningham Main Street Co Donegal (ROI),"Newtowncunningham Main Street Co Donegal (ROI), Newtowncunningham Main Street Co Donegal (ROI), Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 1 - Tuesday,Manorcunningham Main Street (ROI),Manorcunningham Main Street (ROI),"Manorcunningham Main Street (ROI), Manorcunningham Main Street (ROI), Northern Ireland",,,,unlocated,none,0,False
+LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 1 - Thursday,Newtowncunningham Main Street Co Donegal (ROI),Newtowncunningham Main Street Co Donegal (ROI),"Newtowncunningham Main Street Co Donegal (ROI), Newtowncunningham Main Street Co Donegal (ROI), Northern Ireland",,-7.51694,54.99263,community,osm_area,1500,False
+LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 1 - Tuesday,Manorcunningham Main Street (ROI),Manorcunningham Main Street (ROI),"Manorcunningham Main Street (ROI), Manorcunningham Main Street (ROI), Northern Ireland",,-7.62227,54.95464,community,osm_settlement,1000,False
 LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 1 - Wednesday,Bready Co Tyrone,Dunnalong Manor,"Dunnalong Manor, Bready Co Tyrone, Northern Ireland, BT82 0EQ",BT82 0EQ,-7.42282,54.91530,postcode,postcode_centroid,108,False
-LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Thursday,Swilly View Inch Island Co Donegal (ROI),Swilly View Inch Island Co Donegal (ROI),"Swilly View Inch Island Co Donegal (ROI), Swilly View Inch Island Co Donegal (ROI), Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Thursday,Burnfoot Village Co Donegal (ROI),Burnfoot Village Co Donegal (ROI),"Burnfoot Village Co Donegal (ROI), Burnfoot Village Co Donegal (ROI), Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Tuesday,Carrigans Village Main Street Co Donegal (ROI),Carrigans Village Main Street Co Donegal (ROI),"Carrigans Village Main Street Co Donegal (ROI), Carrigans Village Main Street Co Donegal (ROI), Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Tuesday,Killea Village Main Street Co Donegal (ROI),Killea Village Main Street Co Donegal (ROI),"Killea Village Main Street Co Donegal (ROI), Killea Village Main Street Co Donegal (ROI), Northern Ireland",BT48 9XZ,,,unlocated,none,0,False
+LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Thursday,Swilly View Inch Island Co Donegal (ROI),Swilly View Inch Island Co Donegal (ROI),"Swilly View Inch Island Co Donegal (ROI), Swilly View Inch Island Co Donegal (ROI), Northern Ireland",,-7.46656,55.06575,street,osm_street_approx,300,False
+LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Thursday,Burnfoot Village Co Donegal (ROI),Burnfoot Village Co Donegal (ROI),"Burnfoot Village Co Donegal (ROI), Burnfoot Village Co Donegal (ROI), Northern Ireland",,-7.40511,55.05836,community,osm_settlement,1000,False
+LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Tuesday,Carrigans Village Main Street Co Donegal (ROI),Carrigans Village Main Street Co Donegal (ROI),"Carrigans Village Main Street Co Donegal (ROI), Carrigans Village Main Street Co Donegal (ROI), Northern Ireland",,-7.42947,54.95093,community,osm_settlement,1000,False
+LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Tuesday,Killea Village Main Street Co Donegal (ROI),Killea Village Main Street Co Donegal (ROI),"Killea Village Main Street Co Donegal (ROI), Killea Village Main Street Co Donegal (ROI), Northern Ireland",,-7.40939,54.97799,community,osm_area,1500,False
 LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Wednesday,Church Square Sion Mills Co Tyrone (NI),Church Square Sion Mills Co Tyrone (NI),"Church Square Sion Mills Co Tyrone (NI), Church Square Sion Mills Co Tyrone (NI), Northern Ireland, BT82 9HP",BT82 9HP,-7.47395,54.78403,postcode,postcode_centroid,34,False
 LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 2 - Wednesday,Clady village Co Tyrone (NI),Clady village Co Tyrone (NI),"Clady village Co Tyrone (NI), Clady village Co Tyrone (NI), Northern Ireland, BT82 9RJ",BT82 9RJ,-7.53923,54.79447,postcode,postcode_centroid,37,False
-LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 3 - Tuesday,St Baithains Church St Johnston Co Donegal (ROI),St Baithains Church St Johnston Co Donegal (ROI),"St Baithains Church St Johnston Co Donegal (ROI), St Baithains Church St Johnston Co Donegal (ROI), Northern Ireland",,,,unlocated,none,0,False
-LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 3 - Tuesday,Ardbaithain Estate St Jonnston Co Donegal (ROI),Ardbaithain Estate St Jonnston Co Donegal (ROI),"Ardbaithain Estate St Jonnston Co Donegal (ROI), Ardbaithain Estate St Jonnston Co Donegal (ROI), Northern Ireland",,,,unlocated,none,0,False
+LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 3 - Tuesday,St Baithains Church St Johnston Co Donegal (ROI),St Baithains Church St Johnston Co Donegal (ROI),"St Baithains Church St Johnston Co Donegal (ROI), St Baithains Church St Johnston Co Donegal (ROI), Northern Ireland",,-7.45824,54.93452,community,osm_area,1500,False
+LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 3 - Tuesday,Ardbaithain Estate St Jonnston Co Donegal (ROI),Ardbaithain Estate St Jonnston Co Donegal (ROI),"Ardbaithain Estate St Jonnston Co Donegal (ROI), Ardbaithain Estate St Jonnston Co Donegal (ROI), Northern Ireland",,-7.45824,54.93452,community,osm_area,1500,False
 LibrariesNI,N92000002,Cross Border Mobile,Cross Border Mobile - Week 3 - Wednesday,Glenmornan Village Co Tyrone,Glenmornan Village Co Tyrone,"Glenmornan Village Co Tyrone, Glenmornan Village Co Tyrone, Northern Ireland, BT82 0JF",BT82 0JF,-7.35619,54.84232,postcode,postcode_centroid,87,False
 LibrariesNI,N92000002,Down Mobile,Down Mobile - Week 1 - Monday,The Quays Dundrum,The Quays Dundrum,"The Quays Dundrum, The Quays Dundrum, Northern Ireland, BT33 0LS",BT33 0LS,-5.84128,54.25762,postcode,postcode_centroid,73,False
 LibrariesNI,N92000002,Down Mobile,Down Mobile - Week 1 - Monday,Bryansford,Bryansford,"Bryansford, Bryansford, Northern Ireland, BT33 0RE",BT33 0RE,-5.93840,54.22806,postcode,postcode_centroid,64,False
@@ -3808,7 +3808,7 @@ LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Friday,Maguiresbrid
 LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Monday,Teemore Village Lay-by outside Chapel,Teemore Village Lay-by outside Chapel,"Teemore Village Lay-by outside Chapel, Teemore Village Lay-by outside Chapel, Northern Ireland, BT92 2QF",BT92 9QQ,-7.52930,54.15422,postcode,postcode_centroid,116,False
 LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Monday,Derrylin Village (Outside St Aidan’s Secondary School),Derrylin Village (Outside St Aidan’s Secondary School),"Derrylin Village (Outside St Aidan’s Secondary School), Derrylin Village (Outside St Aidan’s Secondary School), Northern Ireland, BT92 9GE",BT92 9LD,-7.56571,54.18981,postcode,postcode_centroid,43,False
 LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Thursday,Gardiners Cross,Gardiners Cross,"Gardiners Cross, Gardiners Cross, Northern Ireland",BT94 3JP,-7.46427,54.36401,postcode,postcode_centroid,352,False
-LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Thursday,Brookeborough Main Street,Brookeborough Main Street,"Brookeborough Main Street, Brookeborough Main Street, Northern Ireland",,,,unlocated,none,0,False
+LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Thursday,Brookeborough Main Street,Brookeborough Main Street,"Brookeborough Main Street, Brookeborough Main Street, Northern Ireland",,-7.40668,54.31518,community,osm_settlement,1000,False
 LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Tuesday,Brockagh Bridge,Brockagh Bridge,"Brockagh Bridge, Brockagh Bridge, Northern Ireland, BT92 1AF",BT92 1AF,-7.76485,54.28358,postcode,postcode_centroid,409,False
 LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Tuesday,Belcoo Public Car Park,Belcoo Public Car Park,"Belcoo Public Car Park, Belcoo Public Car Park, Northern Ireland, BT93 5FB",BT93 5FB,-7.87207,54.29601,postcode,postcode_centroid,55,False
 LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 3 - Wednesday,Tullyhommon outside Methodist Church,Tullyhommon outside Methodist Church,"Tullyhommon outside Methodist Church, Tullyhommon outside Methodist Church, Northern Ireland, BT93 8BD",BT93 8BD,-7.82873,54.54899,postcode,postcode_centroid,200,False
@@ -3823,7 +3823,7 @@ LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Tuesday,Seskinore a
 LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Tuesday,Eskra,Eskra,"Eskra, Eskra, Northern Ireland, BT78 2RJ",BT78 2RJ,-7.20164,54.48455,postcode,postcode_centroid,280,False
 LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Tuesday,Clements Bungalows in lay-by,terraced houses,"terraced houses, Clements Bungalows in lay-by, Northern Ireland, BT79 0YW",BT79 0YW,-7.20744,54.52601,postcode,postcode_centroid,258,False
 LibrariesNI,N92000002,Tyrone Mobile,Tyrone Mobile - Week 4 - Wednesday,Mountjoy on Castletown Road,Church,"Church, Mountjoy on Castletown Road, Northern Ireland, BT78 5NT",BT78 5NT,-7.35088,54.64077,postcode,postcode_centroid,202,False
-Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 3 Route 1,Great Limber,Grasby Road Cottage,"Grasby Road Cottage, Great Limber, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 3 Route 1,Great Limber,Grasby Road Cottage,"Grasby Road Cottage, Great Limber, Lincolnshire",,-0.29006,53.56220,community,osm_area,5700,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 3 Route 1,Tealby,"Kings Head, Kingsway","Kings Head, Kingsway, Tealby, Lincolnshire",LN8 3YA,-0.26282,53.39852,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 3 Route 1,Binbrook,Meadow Drive,"Meadow Drive, Binbrook, Lincolnshire",LN8 6DA,-0.17578,53.42995,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Friday 3 Route 1,Kelstern,The Green,"The Green, Kelstern, Lincolnshire",LN5 0NN,-0.55925,53.07245,community,shared_fallback_point,10000,False
@@ -3851,7 +3851,7 @@ Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 3,Holt
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,East Kirkby,Treehouse Children’s Centre,"Treehouse Children’s Centre, East Kirkby, Lincolnshire",,-0.00685,53.14033,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,East Kirkby,Red Lion,"Red Lion, East Kirkby, Lincolnshire",PE23 4DB,-0.00672,53.14035,postcode,postcode_centroid,200,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,West Keal,Village Hall,"Village Hall, West Keal, Lincolnshire",,0.03197,53.14575,landmark,osm_poi,35,False
-Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,Keal Coates,Layby-Coach House PH,"Layby-Coach House PH, Keal Coates, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,Keal Coates,Layby-Coach House PH,"Layby-Coach House PH, Keal Coates, Lincolnshire",,0.03988,53.12910,community,osm_settlement,2000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,Stickford,Council Houses,"Council Houses, Stickford, Lincolnshire",,0.03711,53.11792,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,East Keal,Old School,"Old School, East Keal, Lincolnshire",,-0.51990,53.45315,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Thursday 4,Toynton Fenside,Council Houses,"Council Houses, Toynton Fenside, Lincolnshire",,-0.59564,53.43722,community,settlement_centroid,1000,False
@@ -3859,7 +3859,7 @@ Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Chapel St Leonards,Village Hall,"Village Hall, Chapel St Leonards, Lincolnshire",,0.33302,53.22470,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Friskney,Mantle Green,"Mantle Green, Friskney, Lincolnshire",PE22 8DZ,0.19923,53.07942,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Little Steeping,Ings Lane,"Ings Lane, Little Steeping, Lincolnshire",,0.14502,53.14306,community,settlement_centroid,1000,False
-Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Toynton St Peters,9 Eastville Road,"9 Eastville Road, Toynton St Peters, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 1,Toynton St Peters,9 Eastville Road,"9 Eastville Road, Toynton St Peters, Lincolnshire",,0.10004,53.14730,community,osm_settlement,1500,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 1 Route 2,Skegness,Butlins Resort,"Butlins Resort, Skegness, Lincolnshire",PE25 1NJ,0.34985,53.17915,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 3,Manby,ELDC Car Park,"ELDC Car Park, Manby, Lincolnshire",,0.09662,53.36285,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library East,Mobile Library East - Tuesday 3,Little Carlton,Legbourne Lane,"Legbourne Lane, Little Carlton, Lincolnshire",,0.10059,53.34726,community,settlement_centroid,1000,False
@@ -3884,18 +3884,18 @@ Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 1,Clay
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 1,Long Bennington,Village Hall,"Village Hall, Long Bennington, Lincolnshire",,-0.75852,52.99444,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 1,Allington,Bus Shelter,"Bus Shelter, Allington, Lincolnshire",,-0.72599,52.95236,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 2&4,Skellingthorpe,Community Centre,"Community Centre, Skellingthorpe, Lincolnshire",LN6 5UT,-0.61439,53.23386,landmark,osm_poi,35,False
-Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 2&4,Brant Road,Library Site,"Library Site, Brant Road, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 2&4,Brant Road,Library Site,"Library Site, Brant Road, Lincolnshire",,-0.55800,53.18762,community,osm_area,3000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,Scotherm,Village Hall,"Village Hall, Scotherm, Lincolnshire",LN4 3QY,-0.32295,53.12472,community,shared_fallback_point,10000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,Sudbrooke,Village Hall,"Village Hall, Sudbrooke, Lincolnshire",LN4 3QY,-0.32295,53.12472,community,shared_fallback_point,10000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,Fiskerton,Village Hall,"Village Hall, Fiskerton, Lincolnshire",LN3 4HP,-0.42475,53.23592,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,North Greetwell,West Field Drive,"West Field Drive, North Greetwell, Lincolnshire",,-0.47945,53.25102,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,Lincoln,Harper's Road,"Harper's Road, Lincoln, Lincolnshire",,-0.53844,53.23484,community,settlement_centroid,1000,False
-Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,Nettleham Fields,Marigold Close,"Marigold Close, Nettleham Fields, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Friday 3,Nettleham Fields,Marigold Close,"Marigold Close, Nettleham Fields, Lincolnshire",,-0.51502,53.25167,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Monday 4,Fulbeck,Hare & Hounds,"Hare & Hounds, Fulbeck, Lincolnshire",,-0.58766,53.04198,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Monday 4,Frieston,The Green,"The Green, Frieston, Lincolnshire",LN5 0NN,-0.55925,53.07245,community,shared_fallback_point,10000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Monday 4,Gelston,The Green,"The Green, Gelston, Lincolnshire",,-0.63988,52.99667,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Monday 4,Barrowby,Coop Car Park Low Road,"Coop Car Park Low Road, Barrowby, Lincolnshire",,-0.69219,52.91734,community,settlement_centroid,1000,False
-Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 1,West Common,Long Leys Road,"Long Leys Road, West Common, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 1,West Common,Long Leys Road,"Long Leys Road, West Common, Lincolnshire",,-0.56161,53.23888,community,osm_settlement,2000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 1&3,Washingborough,Community Centre,"Community Centre, Washingborough, Lincolnshire",,-0.47471,53.22317,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 1&3,Bardney,Village Hall,"Village Hall, Bardney, Lincolnshire",LN3 5TB,-0.29971,53.18650,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 2,Thorpe on the Hill,Lincoln Lane,"Lincoln Lane, Thorpe on the Hill, Lincolnshire",LN6 9BG,-0.64488,53.18007,street,osm_street_approx,300,False
@@ -3908,7 +3908,7 @@ Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 4,Br
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 4,Carlton le Moorland,The Church,"The Church, Carlton le Moorland, Lincolnshire",LN5 9HR,-0.64659,53.11087,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 4,Bassingham,"Five Bells,High Street","Five Bells,High Street, Bassingham, Lincolnshire",LN5 9JZ,-0.63840,53.13050,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 4,Witham St Hughes North,Village Hall,"Village Hall, Witham St Hughes North, Lincolnshire",LN4 3QY,-0.32295,53.12472,community,shared_fallback_point,10000,False
-Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 4,Witham St Hughes South,Academy School,"Academy School, Witham St Hughes South, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Thursday 4,Witham St Hughes South,Academy School,"Academy School, Witham St Hughes South, Lincolnshire",,-0.66709,53.14997,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Tuesday 2,Ingham,School,"School, Ingham, Lincolnshire",LN1 2XT,-0.58055,53.33902,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Tuesday 2,Torksey,The Elms (Front),"The Elms (Front), Torksey, Lincolnshire",,-0.73189,53.29917,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Tuesday 2,Torksey,The Elms(Rear),"The Elms(Rear), Torksey, Lincolnshire",,-0.73189,53.29917,community,settlement_centroid,1000,False
@@ -3935,7 +3935,7 @@ Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 2 R
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 2 Route 2,Faldingworth,Pre School,"Pre School, Faldingworth, Lincolnshire",,-0.40016,53.34758,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 3,Lea,Lansdall Avenue,"Lansdall Avenue, Lea, Lincolnshire",DN21 5JL,-0.76164,53.37427,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 3,Knaith Park,Stags Head,"Stags Head, Knaith Park, Lincolnshire",DN21 5ET,-0.73578,53.36163,street,osm_street_approx,300,False
-Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 3,Upton,Rose & Crown,"Rose & Crown, Upton, Lincolnshire",,,,unlocated,none,0,False
+Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 3,Upton,Rose & Crown,"Rose & Crown, Upton, Lincolnshire",,-0.69625,53.37009,landmark,osm_poi,35,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 3,Kexby,Post Box,"Post Box, Kexby, Lincolnshire",,-0.69254,53.36228,community,settlement_centroid,1000,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 4,Burton Waters,Main Car Park,"Main Car Park, Burton Waters, Lincolnshire",LN1 2RE,-0.56913,53.25914,street,osm_street_approx,300,False
 Lincolnshire,E10000019,Mobile Library North,Mobile Library North - Wednesday 4,Sturton by Stow,"The Close, Opposite Village Hall","The Close, Opposite Village Hall, Sturton by Stow, Lincolnshire",,-0.66542,53.31569,community,settlement_centroid,1000,False
@@ -4079,24 +4079,24 @@ Midlothian,S12000019,Mabel,Week 1 Thursday,North Middleton,Moorfoot Primary Scho
 Midlothian,S12000019,Mabel,Week 1 Thursday,North Middleton,North Middleton Village Hall,"North Middleton Village Hall, North Middleton",EH23 4QU,-3.02733,55.81892,landmark,osm_poi,35,False
 Midlothian,S12000019,Mabel,Week 1 Thursday,Howgate,Howgate,Howgate,EH26 8QP,-3.20221,55.81080,postcode,postcode_centroid,163,False
 Midlothian,S12000019,Mabel,Week 2 Thursday,Auchendinny,Glencorse Centre,"Glencorse Centre, Auchendinny",EH26 0GJ,-3.19094,55.84865,landmark,osm_poi,35,False
-Midlothian,S12000019,Mabel,Week 2 Thursday,Penicuik,Aaron House,"Aaron House, Penicuik",,,,unlocated,none,0,False
+Midlothian,S12000019,Mabel,Week 2 Thursday,Penicuik,Aaron House,"Aaron House, Penicuik",,-3.20665,55.83983,community,council_map_estimate,3000,False
 Midlothian,S12000019,Mabel,Week 2 Thursday,Penicuik,Broomhill Day Centre,"Broomhill Day Centre, Penicuik",,-3.22917,55.83156,exact,council_gis,10,False
-Midlothian,S12000019,Mabel,Week 2 Thursday,Auchendinny,Glencorse Care Home Area,"Glencorse Care Home Area, Auchendinny",,,,unlocated,none,0,False
+Midlothian,S12000019,Mabel,Week 2 Thursday,Auchendinny,Glencorse Care Home Area,"Glencorse Care Home Area, Auchendinny",,-3.21942,55.84528,community,council_map_estimate,2000,False
 Midlothian,S12000019,Mabel,Week 2 Thursday,Penicuik,Scots Corner,"Scots Corner, Penicuik",EH26 0EW,-3.20761,55.84950,street,osm_street_approx,300,False
-Midlothian,S12000019,Mabel,Week 2 Thursday,Roslin,St Clair Mews,"St Clair Mews, Roslin",,,,unlocated,none,0,False
-Midlothian,S12000019,Mabel,Week 2 Thursday,Roslin,Sinclair Gardens,"Sinclair Gardens, Roslin",,,,unlocated,none,0,False
-Midlothian,S12000019,Mabel,Week 1 Friday,Pathhead,Pathhead - Roman Camp Way,"Pathhead - Roman Camp Way, Pathhead",,,,unlocated,none,0,False
-Midlothian,S12000019,Mabel,Week 1 Friday,Pathhead,Pathhead - Crichton Terrace,"Pathhead - Crichton Terrace, Pathhead",,,,unlocated,none,0,False
+Midlothian,S12000019,Mabel,Week 2 Thursday,Roslin,St Clair Mews,"St Clair Mews, Roslin",,-3.16920,55.86041,exact,council_gis,10,False
+Midlothian,S12000019,Mabel,Week 2 Thursday,Roslin,Sinclair Gardens,"Sinclair Gardens, Roslin",,-3.16670,55.86180,street,osm_street_approx,300,False
+Midlothian,S12000019,Mabel,Week 1 Friday,Pathhead,Pathhead - Roman Camp Way,"Pathhead - Roman Camp Way, Pathhead",,-2.96601,55.86492,community,council_map_estimate,1000,False
+Midlothian,S12000019,Mabel,Week 1 Friday,Pathhead,Pathhead - Crichton Terrace,"Pathhead - Crichton Terrace, Pathhead",,-2.97046,55.86637,community,council_map_estimate,1000,False
 Midlothian,S12000019,Mabel,Week 1 Friday,Fala,Fala,Fala,,-2.89915,55.83860,community,osm_settlement,1000,False
-Midlothian,S12000019,Mabel,Week 1 Friday,Rosewell,Whitehill,"Whitehill, Rosewell",,,,unlocated,none,0,False
+Midlothian,S12000019,Mabel,Week 1 Friday,Rosewell,Whitehill,"Whitehill, Rosewell",,-3.03435,55.88768,community,council_map_estimate,8000,False
 Midlothian,S12000019,Mabel,Week 1 Friday,Cousland,Cousland Village Hall,"Cousland Village Hall, Cousland",,-3.00116,55.90449,exact,council_gis,10,False
 Midlothian,S12000019,Mabel,Week 1 Friday,Dalkeith,Southfield Road,"Southfield Road, Dalkeith",EH22 1JA,-3.07004,55.89434,postcode,postcode_centroid,25,False
-Midlothian,S12000019,Mabel,Week 2 Friday,Pathhead,Pathhead - Roman Camp Way,"Pathhead - Roman Camp Way, Pathhead",,,,unlocated,none,0,False
-Midlothian,S12000019,Mabel,Week 2 Friday,Pathhead,Pathhead - Crichton Terrace,"Pathhead - Crichton Terrace, Pathhead",,,,unlocated,none,0,False
+Midlothian,S12000019,Mabel,Week 2 Friday,Pathhead,Pathhead - Roman Camp Way,"Pathhead - Roman Camp Way, Pathhead",,-2.96601,55.86492,community,council_map_estimate,1000,False
+Midlothian,S12000019,Mabel,Week 2 Friday,Pathhead,Pathhead - Crichton Terrace,"Pathhead - Crichton Terrace, Pathhead",,-2.97046,55.86637,community,council_map_estimate,1000,False
 Midlothian,S12000019,Mabel,Week 2 Friday,Fala,Fala,Fala,,-2.89915,55.83860,community,osm_settlement,1000,False
 Midlothian,S12000019,Mabel,Week 2 Friday,Dalkeith,The Country Park Nursery,"The Country Park Nursery, Dalkeith",EH22 1JA,-3.07004,55.89434,postcode,postcode_centroid,25,False
-Midlothian,S12000019,Mabel,Week 2 Friday,Dalkeith,Woodburn Community Hub,"Woodburn Community Hub, Dalkeith",,,,unlocated,none,0,False
-Midlothian,S12000019,Mabel,Week 2 Friday,Shawfair,Chapter One Nursery Shawfair,"Chapter One Nursery Shawfair, Shawfair",,,,unlocated,none,0,False
+Midlothian,S12000019,Mabel,Week 2 Friday,Dalkeith,Woodburn Community Hub,"Woodburn Community Hub, Dalkeith",,-3.05817,55.89203,community,council_map_estimate,3000,False
+Midlothian,S12000019,Mabel,Week 2 Friday,Shawfair,Chapter One Nursery Shawfair,"Chapter One Nursery Shawfair, Shawfair",,-3.09022,55.91770,community,osm_area,2500,False
 Neath Port Talbot,W06000012,Neath Port Talbot Mobile Library,Week 1 Friday,Tonna,Tonna Primary School (school visit only),"Tonna Primary School (school visit only), Tonna, Neath Port Talbot",SA11 3JE,-3.77314,51.67639,postcode,postcode_centroid,52,False
 Neath Port Talbot,W06000012,Neath Port Talbot Mobile Library,Week 1 Monday,Rhydyfro,Rhydyfro Primary School (school visit only),"Rhydyfro Primary School (school visit only), Rhydyfro, Neath Port Talbot",SA11 1DT,-3.80350,51.66310,postcode,postcode_centroid,27,False
 Neath Port Talbot,W06000012,Neath Port Talbot Mobile Library,Week 1 Monday,Alltwen,Alltwen Primary School (school visit only),"Alltwen Primary School (school visit only), Alltwen, Neath Port Talbot",SA8 3AJ,-3.84489,51.71431,postcode,postcode_centroid,72,False
@@ -5301,7 +5301,7 @@ North Yorkshire,E06000065,Supermobile Library,Week 1 Thursday,Staithes,car and c
 North Yorkshire,E06000065,Supermobile Library,Week 1 Tuesday,Brotherton,near United Reformed Church,"near United Reformed Church, Brotherton, North Yorkshire",WF11 9EP,-1.27061,53.72791,street,osm_street_approx,300,False
 North Yorkshire,E06000065,Supermobile Library,Week 1 Tuesday,Kellington,The Red Lion,"The Red Lion, Kellington, North Yorkshire",DN14 0NT,-1.16732,53.71897,street,osm_street_approx,300,False
 North Yorkshire,E06000065,Supermobile Library,Week 1 Tuesday,Fairburn,next to the community centre,"next to the community centre, Fairburn, North Yorkshire",WF11 9JT,-1.28624,53.74496,community,settlement_centroid,1000,False
-North Yorkshire,E06000065,Supermobile Library,Week 1 Wednesday,RAF Leeming,next to the RAFAKidz Nursery,"next to the RAFAKidz Nursery, RAF Leeming, North Yorkshire",,,,unlocated,none,0,False
+North Yorkshire,E06000065,Supermobile Library,Week 1 Wednesday,RAF Leeming,next to the RAFAKidz Nursery,"next to the RAFAKidz Nursery, RAF Leeming, North Yorkshire",,-1.52856,54.29332,community,osm_area,2100,False
 North Yorkshire,E06000065,Supermobile Library,Week 1 Wednesday,West Burton,village green,"village green, West Burton, North Yorkshire",DL8 4JL,-1.97523,54.27611,community,settlement_centroid,1000,False
 North Yorkshire,E06000065,Supermobile Library,Week 2 Friday,Hunmanby,outside Bayley Gardens,"outside Bayley Gardens, Hunmanby, North Yorkshire",YO14 0JT,-0.32203,54.18086,street,osm_street_approx,300,False
 North Yorkshire,E06000065,Supermobile Library,Week 2 Friday,Rosedale,"next to the green, by the telephone kiosk","next to the green, by the telephone kiosk, Rosedale, North Yorkshire",YO18 8RA,-0.88658,54.35401,community,settlement_centroid,1000,False
@@ -5321,7 +5321,7 @@ North Yorkshire,E06000065,Supermobile Library,Week 3 Thursday,Danby,"village hal
 North Yorkshire,E06000065,Supermobile Library,Week 3 Thursday,Glaisdale,The Robinson Institute,"The Robinson Institute, Glaisdale, North Yorkshire",,-0.80780,54.44081,landmark,osm_poi,35,False
 North Yorkshire,E06000065,Supermobile Library,Week 3 Tuesday,Balne,crossroads on Thorntree Lane,"crossroads on Thorntree Lane, Balne, North Yorkshire",DN14 0EW,-1.11290,53.66456,community,settlement_centroid,1000,False
 North Yorkshire,E06000065,Supermobile Library,Week 3 Tuesday,Yorkshire Gateway,Yorkshire Gateway,"Yorkshire Gateway, Yorkshire Gateway, North Yorkshire",,,,unlocated,none,0,False
-North Yorkshire,E06000065,Supermobile Library,Week 3 Tuesday,Alanbrooke Barracks,garages off Elm Road,"garages off Elm Road, Alanbrooke Barracks, North Yorkshire",,,,unlocated,none,0,False
+North Yorkshire,E06000065,Supermobile Library,Week 3 Tuesday,Alanbrooke Barracks,garages off Elm Road,"garages off Elm Road, Alanbrooke Barracks, North Yorkshire",,-1.39724,54.20570,community,osm_area,2200,False
 North Yorkshire,E06000065,Supermobile Library,Week 3 Wednesday,Buckden,National Parks coach and car park,"National Parks coach and car park, Buckden, North Yorkshire",BD23 5JA,-2.08975,54.19220,postcode,postcode_centroid,179,False
 North Yorkshire,E06000065,Supermobile Library,Week 3 Wednesday,Kettlewell,National Parks coach and car park,"National Parks coach and car park, Kettlewell, North Yorkshire",BD23 5QZ,-2.05071,54.14644,postcode,postcode_centroid,87,False
 North Yorkshire,E06000065,Supermobile Library,Week 3 Wednesday,Long Preston,layby near the Maypole Inn,"layby near the Maypole Inn, Long Preston, North Yorkshire",BD23 4NE,-2.25481,54.01940,community,settlement_centroid,1000,False
@@ -5805,7 +5805,7 @@ Nottinghamshire,E10000024,North Mobile,North Mobile Route 6,Mattersey,School,"Sc
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 6,Mattersey Thorpe,Keyes Rise,"Keyes Rise, Mattersey Thorpe, Nottinghamshire",DN10 5EL,-0.97936,53.40163,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 6,Scrooby,Station Road / Low Road,"Station Road / Low Road, Scrooby, Nottinghamshire",DN10 6AW,-1.02002,53.40979,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Worksop,"Busy Bees, Celtic Point","Busy Bees, Celtic Point, Worksop, Nottinghamshire",S80 1DX,-1.12282,53.30715,community,settlement_centroid,1000,False
-Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Welbeck,The Winnings,"The Winnings, Welbeck, Nottinghamshire",,,,unlocated,none,0,False
+Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Welbeck,The Winnings,"The Winnings, Welbeck, Nottinghamshire",,-1.15578,53.26234,community,osm_area,5000,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Norton,Village notice board / Play Park,"Village notice board / Play Park, Norton, Nottinghamshire",NG20 9JY,-1.14551,53.24009,community,unverified_coordinates,117835,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Cuckney,Riverside Close,"Riverside Close, Cuckney, Nottinghamshire",NG20 9NT,-1.16066,53.23467,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,North Mobile,North Mobile Route 7,Rhodesia,Tylden Road / Marjorie Street,"Tylden Road / Marjorie Street, Rhodesia, Nottinghamshire",S80 3HH,-1.15488,53.31442,community,settlement_centroid,1000,False
@@ -5884,7 +5884,7 @@ Nottinghamshire,E10000024,West Mobile,West Mobile Route 2,Attenborough,"Haddon C
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 2,Chilwell,The Crescent,"The Crescent, Chilwell, Nottinghamshire",NG9 5JX,-1.23786,52.91268,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 2,Beeston,Abel Collins Home,"Abel Collins Home, Beeston, Nottinghamshire",NG9 2NJ,-1.21591,52.92738,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 2,Beeston,"Central Avenue, Bexhill Court","Central Avenue, Bexhill Court, Beeston, Nottinghamshire",NG9 2NJ,-1.21591,52.92738,community,settlement_centroid,1000,False
-Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,New Nuthall,Ayscough Avenue,"Ayscough Avenue, New Nuthall, Nottinghamshire",,,,unlocated,none,0,False
+Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,New Nuthall,Ayscough Avenue,"Ayscough Avenue, New Nuthall, Nottinghamshire",,-1.23671,52.99883,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Nuthall,Temple Drive – Drummond Drive end opp No. 8,"Temple Drive – Drummond Drive end opp No. 8, Nuthall, Nottinghamshire",NG16 1BU,-1.23353,52.99523,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Nuthall,"Gloucester Avenue, No. 14","Gloucester Avenue, No. 14, Nuthall, Nottinghamshire",NG16 1AL,-1.21334,52.98611,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 3,Nuthall,"Vernon Drive, No. 32","Vernon Drive, No. 32, Nuthall, Nottinghamshire",NG16 1AR,-1.21795,52.98590,street,osm_street_approx,300,False
@@ -5898,7 +5898,7 @@ Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Bestwood,Killarney Par
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Ravenshead,Longdale Nursery,"Longdale Nursery, Ravenshead, Nottinghamshire",NG15 9AH,-1.15286,53.07444,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Ravenshead,Ravenshead Lodge Main Road,"Ravenshead Lodge Main Road, Ravenshead, Nottinghamshire",NG15 9GS,-1.14557,53.09218,postcode,postcode_centroid,227,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Papplewick,The Playgroup Village Hall,"The Playgroup Village Hall, Papplewick, Nottinghamshire",NG15 8FZ,-1.18291,53.05421,community,settlement_centroid,1000,False
-Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Lindy,"Church Lane, No. 11","Church Lane, No. 11, Lindy, Nottinghamshire",,,,unlocated,none,0,False
+Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Lindy,"Church Lane, No. 11","Church Lane, No. 11, Lindy, Nottinghamshire",,-1.20493,53.05337,community,osm_area,2300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Hucknall,"Walkmill Drive, No. 99","Walkmill Drive, No. 99, Hucknall, Nottinghamshire",NG15 8DB,-1.19531,53.04599,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Hucknall,Church Lane near Victoria Grove,"Church Lane near Victoria Grove, Hucknall, Nottinghamshire",NG15 7LB,-1.20247,53.03793,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 4,Hucknall,"Buckingham Avenue, No. 55","Buckingham Avenue, No. 55, Hucknall, Nottinghamshire",NG15 8ES,-1.19616,53.04218,street,osm_street_approx,300,False
@@ -5929,7 +5929,7 @@ Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Westwood,Main Road Nea
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Brinsley,"High Street, No 3 -next to Durham Ox Pub","High Street, No 3 -next to Durham Ox Pub, Brinsley, Nottinghamshire",NG16 5BN,-1.31539,53.04769,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Brinsley,Bus Stop opposite No 51 Cordy Lane,"Bus Stop opposite No 51 Cordy Lane, Brinsley, Nottinghamshire",NG16 5BN,-1.31539,53.04769,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Brinsley,Church Walk No 40,"Church Walk No 40, Brinsley, Nottinghamshire",NG16 5AT,-1.31435,53.03595,landmark,osm_poi,35,False
-Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Old Brinsley,"Church Walk, No. 1","Church Walk, No. 1, Old Brinsley, Nottinghamshire",,,,unlocated,none,0,False
+Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Old Brinsley,"Church Walk, No. 1","Church Walk, No. 1, Old Brinsley, Nottinghamshire",,-1.31435,53.03595,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Brinsley,School,"School, Brinsley, Nottinghamshire",,-1.31471,53.04101,landmark,osm_poi,35,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Brinsley,"Windsmoor Road, No. 42","Windsmoor Road, No. 42, Brinsley, Nottinghamshire",NG16 5DA,-1.31631,53.04498,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Brinsley,Windsmoor Road/St.James Drive,"Windsmoor Road/St.James Drive, Brinsley, Nottinghamshire",NG16 5BN,-1.31539,53.04769,community,settlement_centroid,1000,False
@@ -5937,7 +5937,7 @@ Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Brinsley,Brynsmoor Roa
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 7,Brinsley,"Queens Drive, No. 6","Queens Drive, No. 6, Brinsley, Nottinghamshire",NG16 5DG,-1.31397,53.03981,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 8,Pinxton,"Guildhall Drive, No. 11","Guildhall Drive, No. 11, Pinxton, Nottinghamshire",NG16 6NH,-1.31889,53.09441,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 8,Selston,"Church Lane, No. 106","Church Lane, No. 106, Selston, Nottinghamshire",NG16 6EU,-1.31551,53.07569,landmark,osm_poi,35,False
-Nottinghamshire,E10000024,West Mobile,West Mobile Route 8,Underwood (Westwood),Palmerston Street Opposite No.1,"Palmerston Street Opposite No.1, Underwood (Westwood), Nottinghamshire",,,,unlocated,none,0,False
+Nottinghamshire,E10000024,West Mobile,West Mobile Route 8,Underwood (Westwood),Palmerston Street Opposite No.1,"Palmerston Street Opposite No.1, Underwood (Westwood), Nottinghamshire",,-1.32634,53.06224,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 8,Underwood,Wilcox Drive No.41,"Wilcox Drive No.41, Underwood, Nottinghamshire",NG16 5GW,-1.29701,53.04872,street,osm_street_approx,300,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 8,Underwood,"Smeath Road, Near No. 62","Smeath Road, Near No. 62, Underwood, Nottinghamshire",NG16 5GF,-1.29748,53.04948,community,settlement_centroid,1000,False
 Nottinghamshire,E10000024,West Mobile,West Mobile Route 8,Underwood,"Allsorts Playgroup, Community Centre, Church Lane","Allsorts Playgroup, Community Centre, Church Lane, Underwood, Nottinghamshire",NG16 5GF,-1.29748,53.04948,community,settlement_centroid,1000,False
@@ -6065,6 +6065,12 @@ Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Bro
 Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Broad Haven,Marloes,Toilets,"Toilets, Marloes, Pembrokeshire",SA62 3AZ,-5.19609,51.73067,postcode,postcode_centroid,52,False
 Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Broad Haven,Little Haven,car park,"car park, Little Haven, Pembrokeshire",SA62 3UG,-5.10686,51.77376,postcode,postcode_centroid,40,False
 Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Broad Haven,Broad Haven,Millmoor Way opp. bus shelter,"Millmoor Way opp. bus shelter, Broad Haven, Pembrokeshire",SA62 3JR,-5.10277,51.77994,postcode,postcode_centroid,57,False
+Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Broad Haven (moved 2026-12-21),Herbrandston,Village Hall,"Village Hall, Herbrandston, Pembrokeshire",SA73 3TB,-5.08561,51.72691,postcode,postcode_centroid,60,False
+Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Broad Haven (moved 2026-12-21),St.Ishmaels,Burgage Green Road Layby,"Burgage Green Road Layby, St.Ishmaels, Pembrokeshire",SA62 3SZ,-5.13823,51.72379,street,osm_street_approx,300,False
+Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Broad Haven (moved 2026-12-21),Dale,Blue Anchor Way,"Blue Anchor Way, Dale, Pembrokeshire",SA62 3RJ,-5.17442,51.70699,street,osm_street_approx,300,False
+Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Broad Haven (moved 2026-12-21),Marloes,Toilets,"Toilets, Marloes, Pembrokeshire",SA62 3AZ,-5.19609,51.73067,postcode,postcode_centroid,52,False
+Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Broad Haven (moved 2026-12-21),Little Haven,car park,"car park, Little Haven, Pembrokeshire",SA62 3UG,-5.10686,51.77376,postcode,postcode_centroid,40,False
+Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route F: Herbrandston - Broad Haven (moved 2026-12-21),Broad Haven,Millmoor Way opp. bus shelter,"Millmoor Way opp. bus shelter, Broad Haven, Pembrokeshire",SA62 3JR,-5.10277,51.77994,postcode,postcode_centroid,57,False
 Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route G: Freystrop - Johnston,Freystrop,Heathfield Terrace,"Heathfield Terrace, Freystrop, Pembrokeshire",SA62 4EU,-4.96203,51.76274,postcode,postcode_centroid,68,False
 Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route G: Freystrop - Johnston,Hook,Hook Sports Club,"Hook Sports Club, Hook, Pembrokeshire",SA62 4LT,-4.93066,51.76311,postcode,postcode_centroid,83,False
 Pembrokeshire,W06000009,Pembrokeshire Mobile Library,Route G: Freystrop - Johnston,Llangwm,The Green,"The Green, Llangwm, Pembrokeshire",SA62 4HR,-4.91305,51.74780,postcode,postcode_centroid,30,False
@@ -6116,7 +6122,7 @@ Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Huntingtowerfield,Bl
 Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Lochty,Honeypot Nursery,"Honeypot Nursery, Lochty",PH1 3XZ,-3.51598,56.40989,postcode,postcode_centroid,44,False
 Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Almondbank,Main Rd,"Main Rd, Almondbank",PH1 3LE,-3.51288,56.41962,postcode,postcode_centroid,38,False
 Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Almondbank,Gellyburn Rd,"Gellyburn Rd, Almondbank",PH1 3LE,-3.51288,56.41962,postcode,postcode_centroid,38,False
-Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Pitcairngreen Primary School,Pitcairngreen Primary School,Pitcairngreen Primary School,,,,unlocated,none,0,False
+Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Pitcairngreen Primary School,Pitcairngreen Primary School,Pitcairngreen Primary School,,-3.51790,56.42652,community,osm_settlement,1000,False
 Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Pitcairngreen,on the road to Dalcrue,"on the road to Dalcrue, Pitcairngreen",PH1 3EA,-3.52141,56.42770,postcode,postcode_centroid,81,False
 Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Methven,Main St,"Main St, Methven",PH1 3PU,-3.57812,56.41588,postcode,postcode_centroid,42,False
 Perth and Kinross,S12000048,Mobile One,Week Three Wednesday,Methven,Skelton Rd,"Skelton Rd, Methven",PH1 3PJ,-3.57780,56.41738,postcode,postcode_centroid,54,False
@@ -6125,7 +6131,7 @@ Perth and Kinross,S12000048,Mobile One,Week Two Saturday,Kintillo,Kintillo Rd,"K
 Perth and Kinross,S12000048,Mobile One,Week Two Saturday,Bridge of Earn,Main Rd,"Main Rd, Bridge of Earn",PH2 9PN,-3.40561,56.34802,postcode,postcode_centroid,49,False
 Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Strathearn Court,Strathearn Court,Strathearn Court,PH7 3DS,-3.83651,56.37463,postcode,postcode_centroid,49,False
 Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Duchlage Court,Duchlage Court,Duchlage Court,PH7 3PZ,-3.84008,56.36880,postcode,postcode_centroid,55,False
-Perth and Kinross,S12000048,Mobile One,Week Two Thursday,St Fillans,village shop,"village shop, St Fillans",,,,unlocated,none,0,False
+Perth and Kinross,S12000048,Mobile One,Week Two Thursday,St Fillans,village shop,"village shop, St Fillans",,-4.11921,56.39270,community,osm_settlement,1000,False
 Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Cameron Court,Cameron Court,Cameron Court,PH6 2BB,-3.97817,56.37107,postcode,postcode_centroid,40,False
 Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Fowlis Wester,Fowlis Wester,Fowlis Wester,PH7 3NL,-3.73794,56.39750,postcode,postcode_centroid,516,False
 Perth and Kinross,S12000048,Mobile One,Week Two Thursday,Harrietfield,Harrietfield,Harrietfield,PH1 3TD,-3.65220,56.44940,postcode,postcode_centroid,483,False
@@ -6196,12 +6202,12 @@ Perth and Kinross,S12000048,Mobile Two,Week Two Thursday,Longforgan,near Station
 Perth and Kinross,S12000048,Mobile Two,Week Two Thursday,Errol Primary (School pupils only),Errol Primary (School pupils only),Errol Primary (School pupils only),PH2 7PU,-3.21259,56.39237,postcode,postcode_centroid,25,False
 Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday,Ardler,Ardler,Ardler,PH12 8SR,-3.19894,56.56412,postcode,postcode_centroid,54,False
 Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday,Meigle,The Square (near Community Garden),"The Square (near Community Garden), Meigle",PH12 8RN,-3.16268,56.58829,postcode,postcode_centroid,52,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday,Coupar Angus,Outside Town Hall,"Outside Town Hall, Coupar Angus",,,,unlocated,none,0,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday,Coupar Angus,Outside Town Hall,"Outside Town Hall, Coupar Angus",,-3.26743,56.54542,community,osm_settlement,1500,False
 Perth and Kinross,S12000048,Mobile Two,Week Two Tuesday,Errol (near school),Errol (near school),Errol (near school),PH2 7PU,-3.21259,56.39237,postcode,postcode_centroid,25,False
 Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Wolfhill,Bus stop,"Bus stop, Wolfhill",PH2 6TJ,-3.37045,56.48357,postcode,postcode_centroid,139,False
 Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Guildtown,Phone box,"Phone box, Guildtown",PH2 6BZ,-3.40929,56.46867,postcode,postcode_centroid,129,False
 Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Carsie,Whiteloch Avenue,"Whiteloch Avenue, Carsie",PH10 6QD,-3.34969,56.56804,street,osm_street_approx,300,False
-Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Meiklour,Monument,"Monument, Meiklour",,,,unlocated,none,0,False
+Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Meiklour,Monument,"Monument, Meiklour",,-3.37109,56.54012,community,osm_settlement,2000,False
 Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Marlee,Palace Rd,"Palace Rd, Marlee",PH10 6SB,-3.37914,56.58233,postcode,postcode_centroid,428,False
 Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Forneth,Forneth,Forneth,PH10 6SW,-3.47321,56.59438,postcode,postcode_centroid,283,False
 Perth and Kinross,S12000048,Mobile Two,Week Two Wednesday,Spittalfield,near shop,"near shop, Spittalfield",PH1 4JT,-3.45268,56.55197,postcode,postcode_centroid,72,False
@@ -6606,7 +6612,7 @@ Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Brompton Regis,Geor
 Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Brompton Regis,Combeshead,"Combeshead, Brompton Regis, Somerset, TA22 9LE",TA22 9LE,-3.51497,51.08688,postcode,postcode_centroid,468,False
 Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Bridgetown (Exe Valley),Week Lane,"Week Lane, Bridgetown (Exe Valley), Somerset, TA22 9JN",TA22 9JN,-3.54004,51.08737,postcode,postcode_centroid,117,False
 Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Winsford,Winsford Centre,"Winsford Centre, Winsford, Somerset, TA24 7JQ",TA24 7JQ,-3.56524,51.10372,postcode,postcode_centroid,99,False
-Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Withypool,Hawthorn Bungalows,"Hawthorn Bungalows, Withypool, Somerset, TA24 7QY",TA24 7QY,,,unlocated,none,0,False
+Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Withypool,Hawthorn Bungalows,"Hawthorn Bungalows, Withypool, Somerset, TA24 7QY",TA24 7QY,-3.65240,51.10562,postcode,postcode_centroid,200,False
 Somerset,E06000066,Somerset Mobile Library,Route A - Tuesday,Exford,Centre,"Centre, Exford, Somerset, TA24 7PU",TA24 7PU,-3.64087,51.13265,postcode,postcode_centroid,54,False
 Somerset,E06000066,Somerset Mobile Library,Route B - Wednesday,Templecombe,Sticky Fingers Playgroup,"Sticky Fingers Playgroup, Templecombe, Somerset, BA8 0HP",BA8 0HP,-2.41608,51.00247,postcode,postcode_centroid,46,False
 Somerset,E06000066,Somerset Mobile Library,Route B - Wednesday,Horsington,The Half Moon Inn,"The Half Moon Inn, Horsington, Somerset, BA8 0EF",BA8 0EF,-2.42681,51.01291,postcode,postcode_centroid,63,False
@@ -6663,7 +6669,7 @@ Somerset,E06000066,Somerset Mobile Library,Route H - Friday,Bagley,Snake Lane,"S
 Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Greenham,Greenham Bridge,"Greenham Bridge, Greenham, Somerset, TA21 0JN",TA21 0JN,-3.31267,50.97336,postcode,postcode_centroid,171,False
 Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Lydeard St Lawrence,Old Post Office,"Old Post Office, Lydeard St Lawrence, Somerset, TA4 3SB",TA4 3SB,-3.24606,51.08428,postcode,postcode_centroid,39,False
 Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Cotford St Luke,Graham Way,"Graham Way, Cotford St Luke, Somerset, TA4 1GQ",TA4 1GQ,-3.18693,51.03788,postcode,postcode_centroid,25,False
-Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Cotford St Luke,Fledglings,"Fledglings, Cotford St Luke, Somerset",,,,unlocated,none,0,False
+Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Cotford St Luke,Fledglings,"Fledglings, Cotford St Luke, Somerset",,-3.18601,51.03928,community,osm_area,1600,False
 Somerset,E06000066,Somerset Mobile Library,Route I - Tuesday,Hillfarance,Hillfarance Church,"Hillfarance Church, Hillfarance, Somerset, TA4 1AW",TA4 1AW,-3.18975,51.01550,postcode,postcode_centroid,289,False
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Benter,Fire Engine,"Fire Engine, Benter, Somerset, BA3 5BJ",BA3 5BJ,-2.51100,51.24250,postcode,postcode_centroid,207,False
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Stratton-on-the-Fosse,Red House Farm,"Red House Farm, Stratton-on-the-Fosse, Somerset, BA3 4QE",BA3 4QE,-2.46887,51.27017,postcode,postcode_centroid,319,False
@@ -6671,7 +6677,7 @@ Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Coleford,British 
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Stoke St Michael,St Michael’s Close,"St Michael’s Close, Stoke St Michael, Somerset, BA3 5LG",BA3 5LG,-2.48323,51.22242,postcode,postcode_centroid,43,False
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Leigh upon Mendip,Vicky’s Place,"Vicky’s Place, Leigh upon Mendip, Somerset, BA3 5QQ",BA3 5QQ,-2.44352,51.22347,postcode,postcode_centroid,58,False
 Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Chantry,Bullen Mead,"Bullen Mead, Chantry, Somerset, BA11 3LG",BA11 3LG,-2.40820,51.21985,postcode,postcode_centroid,91,False
-Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Wanstrow,Village Hall,"Village Hall, Wanstrow, Somerset",,,,unlocated,none,0,False
+Somerset,E06000066,Somerset Mobile Library,Route J - Wednesday,Wanstrow,Village Hall,"Village Hall, Wanstrow, Somerset",,-2.41440,51.17413,landmark,osm_poi,35,False
 Somerset,E06000066,Somerset Mobile Library,Route K - Thursday,Prestleigh,Next Steps Children’s Centre,"Next Steps Children’s Centre, Prestleigh, Somerset, BA4 6QL",BA4 6QL,-2.52350,51.15580,postcode,postcode_centroid,137,False
 Somerset,E06000066,Somerset Mobile Library,Route K - Thursday,North Wootton,Church Hall,"Church Hall, North Wootton, Somerset, BA4 4HA",BA4 4HA,-2.62601,51.17382,postcode,postcode_centroid,57,False
 Somerset,E06000066,Somerset Mobile Library,Route K - Thursday,Doulting,Doulting School Car Park,"Doulting School Car Park, Doulting, Somerset, BA4 4PL",BA4 4PL,-2.50548,51.18846,postcode,postcode_centroid,42,False
@@ -6692,7 +6698,7 @@ Somerset,E06000066,Somerset Mobile Library,Route M - Tuesday,Edington,Lower Holy
 Somerset,E06000066,Somerset Mobile Library,Route M - Tuesday,Chilton Polden,Old Vicarage Close,"Old Vicarage Close, Chilton Polden, Somerset, TA7 9DY",TA7 9DY,-2.89382,51.15438,postcode,postcode_centroid,49,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Monkton Heathfield,Village Hall,"Village Hall, Monkton Heathfield, Somerset, TA2 8QZ",TA2 8QZ,-3.05465,51.05249,postcode,postcode_centroid,166,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Kingston St Mary,Leach’s Field,"Leach’s Field, Kingston St Mary, Somerset, TA2 8JL",TA2 8JL,-3.11546,51.06027,postcode,postcode_centroid,51,False
-Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Kingston St Mary,Little Wildings Nursery,"Little Wildings Nursery, Kingston St Mary, Somerset",,,,unlocated,none,0,False
+Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Kingston St Mary,Little Wildings Nursery,"Little Wildings Nursery, Kingston St Mary, Somerset",,-3.11130,51.06030,community,osm_area,4900,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Spaxton,Village Hall,"Village Hall, Spaxton, Somerset, TA5 1BS",TA5 1BS,-3.10667,51.12561,postcode,postcode_centroid,81,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Goathurst,Entrance to Halswell House,"Entrance to Halswell House, Goathurst, Somerset, TA5 2DE",TA5 2DE,-3.06306,51.10437,postcode,postcode_centroid,110,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Durston,Durston Village Hall,"Durston Village Hall, Durston, Somerset, TA3 5AG",TA3 5AG,-3.01543,51.04763,postcode,postcode_centroid,149,False
@@ -6700,7 +6706,7 @@ Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Durston,"Outwood 
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,North Curry,Queens Square,"Queens Square, North Curry, Somerset, TA3 6JS",TA3 6JS,-2.97271,51.02334,postcode,postcode_centroid,27,False
 Somerset,E06000066,Somerset Mobile Library,Route N - Wednesday,Stoke St Gregory,Church,"Church, Stoke St Gregory, Somerset, TA3 6EG",TA3 6EG,-2.93336,51.03925,postcode,postcode_centroid,95,False
 Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Creech St Michael,Village Hall,"Village Hall, Creech St Michael, Somerset, TA3 5QQ",TA3 5QQ,-3.03889,51.02544,postcode,postcode_centroid,34,False
-Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Creech St Michael,Karebears Nursery,"Karebears Nursery, Creech St Michael, Somerset",,,,unlocated,none,0,False
+Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Creech St Michael,Karebears Nursery,"Karebears Nursery, Creech St Michael, Somerset",,-3.03784,51.02406,community,osm_area,5500,False
 Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Hatch Beauchamp,Village Hall,"Village Hall, Hatch Beauchamp, Somerset, TA3 6SQ",TA3 6SQ,-2.99260,50.97886,postcode,postcode_centroid,46,False
 Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Broadway,Bus Stop,"Bus Stop, Broadway, Somerset, TA19 9RG",TA19 9RG,-2.96554,50.93447,postcode,postcode_centroid,35,False
 Somerset,E06000066,Somerset Mobile Library,Route O - Thursday,Ilton,Merrifields,"Merrifields, Ilton, Somerset, TA19 9HA",TA19 9HA,-2.93122,50.95088,postcode,postcode_centroid,81,False
@@ -6843,7 +6849,7 @@ Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Monday,Salt,The Holly Bush,
 Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Monday,Kingstone,Whitehall Close,"Whitehall Close, Kingstone, Staffordshire",ST14 8RN,-1.90976,52.86350,landmark,osm_poi,35,False
 Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Monday,Stowe,Church,"Church, Stowe, Staffordshire",,-1.81831,52.68316,landmark,osm_poi,35,False
 Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Monday,Hixon,Village Hall,"Village Hall, Hixon, Staffordshire",WS15 4TZ,-1.87364,52.73883,postcode,postcode_centroid,49,False
-Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Monday,Hopton Heights,Battle Ridge,"Battle Ridge, Hopton Heights, Staffordshire",,,,unlocated,none,0,False
+Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Monday,Hopton Heights,Battle Ridge,"Battle Ridge, Hopton Heights, Staffordshire",,-2.07997,52.83099,community,osm_area,1500,False
 Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Thursday,Bradwell,Bradwell Methodist Church,"Bradwell Methodist Church, Bradwell, Staffordshire",ST5 8NW,-2.23261,53.04106,landmark,osm_poi,35,False
 Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Thursday,Bradwell,Bradwell Methodist Church,"Bradwell Methodist Church, Bradwell, Staffordshire",ST5 8NW,-2.23261,53.04106,landmark,osm_poi,35,False
 Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Thursday,Wolstanton,Bus stop opposite Moreton Parade,"Bus stop opposite Moreton Parade, Wolstanton, Staffordshire",,-2.22017,53.03089,community,settlement_centroid,1000,False
@@ -6852,50 +6858,50 @@ Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Tuesday,Featherstone,Commun
 Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Tuesday,Pattingham,St. Chad's school,"St. Chad's school, Pattingham, Staffordshire",WV6 7AQ,-2.26230,52.59083,landmark,osm_poi,35,False
 Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Tuesday,Essington,"Hill Street, by the path to Hawthorne Road","Hill Street, by the path to Hawthorne Road, Essington, Staffordshire",,-2.05914,52.62749,community,settlement_centroid,1000,False
 Staffordshire,E10000028,Mobile 1,Mobile 1 - Week 2 - Tuesday,Coven,Memorial Hall,"Memorial Hall, Coven, Staffordshire",WV9 5DL,-2.13802,52.66068,landmark,osm_poi,35,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Anslow,School (term time) / Village Hall,"School (term time) / Village Hall, Anslow, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Branston,Clays Lane Pavillion,"Clays Lane Pavillion, Branston, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Stretton,Fountains High School,"Fountains High School, Stretton, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Shobnall,Grange School,"Grange School, Shobnall, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Burton,Riverside Park,"Riverside Park, Burton, Staffordshire",,,,unlocated,none,0,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Anslow,School (term time) / Village Hall,"School (term time) / Village Hall, Anslow, Staffordshire",,-1.68819,52.82548,community,osm_area,4400,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Branston,Clays Lane Pavillion,"Clays Lane Pavillion, Branston, Staffordshire",,-1.66830,52.79346,community,osm_area,3300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Stretton,Fountains High School,"Fountains High School, Stretton, Staffordshire",,-1.63737,52.83163,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Shobnall,Grange School,"Grange School, Shobnall, Staffordshire",,-1.64747,52.81106,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Friday,Burton,Riverside Park,"Riverside Park, Burton, Staffordshire",,-1.62071,52.81930,street,osm_street_approx,300,False
 Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Monday,Tutbury,Duke Street Car Park,"Duke Street Car Park, Tutbury, Staffordshire",DE13 9NE,-1.68705,52.85701,landmark,osm_poi,35,False
 Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Monday,Tutbury,Duke Street Car Park,"Duke Street Car Park, Tutbury, Staffordshire",DE13 9NE,-1.68705,52.85701,landmark,osm_poi,35,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Yoxall,The Golden Cup,"The Golden Cup, Yoxall, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Yoxall,Ferrers Road,"Ferrers Road, Yoxall, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Colton,School,"School, Colton, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Hanbury,"Martin’s Lane, near Hall Drive","Martin’s Lane, near Hall Drive, Hanbury, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Draycott in the Clay,Woodlands Rise,"Woodlands Rise, Draycott in the Clay, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Draycott in the Clay,School,"School, Draycott in the Clay, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Marchington,Village Hall,"Village Hall, Marchington, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Rocester,Village Hall,"Village Hall, Rocester, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Denstone,Village Hall,"Village Hall, Denstone, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Mayfield,Mayfield Avenue,"Mayfield Avenue, Mayfield, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Ilam,School,"School, Ilam, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Alstonefield,The Green,"The Green, Alstonefield, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Grindon,Pinfold,"Pinfold, Grindon, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Oakamoor,The Square,"The Square, Oakamoor, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Upper Tean,The White Hart,"The White Hart, Upper Tean, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Elford,Village Hall,"Village Hall, Elford, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Clifton Campville,The Green Man,"The Green Man, Clifton Campville, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Clifton Campville,School,"School, Clifton Campville, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Edingale,School,"School, Edingale, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Alrewas,Post Office Road,"Post Office Road, Alrewas, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Monday,Stretton,St Mary’s Church Hall,"St Mary’s Church Hall, Stretton, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Monday,Stretton,St Mary’s Church Hall,"St Mary’s Church Hall, Stretton, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Thursday,Rolleston,Rolleston Club,"Rolleston Club, Rolleston, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Thursday,Rolleston,Rolleston Club,"Rolleston Club, Rolleston, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Stonnall,The Swan,"The Swan, Stonnall, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Drayton Bassett,Church,"Church, Drayton Bassett, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Mile Oak,George Avenue,"George Avenue, Mile Oak, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Hopwas,The Tame Otter,"The Tame Otter, Hopwas, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Whittington Barracks,Nursery,"Nursery, Whittington Barracks, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Whittington Village,Village Hall,"Village Hall, Whittington Village, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Swinfen,The Drive,"The Drive, Swinfen, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Dilhorne,School Close,"School Close, Dilhorne, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Consall,Postbox,"Postbox, Consall, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Cheddleton,"Grange Road, by the postbox","Grange Road, by the postbox, Cheddleton, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Ipstones,Memorial Hall,"Memorial Hall, Ipstones, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Cotton,School,"School, Cotton, Staffordshire",,,,unlocated,none,0,False
-Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Alton,School,"School, Alton, Staffordshire",,,,unlocated,none,0,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Yoxall,The Golden Cup,"The Golden Cup, Yoxall, Staffordshire",,-1.79064,52.76905,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Yoxall,Ferrers Road,"Ferrers Road, Yoxall, Staffordshire",,-1.79287,52.76643,street,osm_street_approx,300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Colton,School,"School, Colton, Staffordshire",,-1.92967,52.78241,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Hanbury,"Martin’s Lane, near Hall Drive","Martin’s Lane, near Hall Drive, Hanbury, Staffordshire",,-1.74478,52.84785,community,osm_area,4300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Draycott in the Clay,Woodlands Rise,"Woodlands Rise, Draycott in the Clay, Staffordshire",,-1.79027,52.85992,street,osm_street_approx,300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Draycott in the Clay,School,"School, Draycott in the Clay, Staffordshire",,-1.76848,52.85221,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Thursday,Marchington,Village Hall,"Village Hall, Marchington, Staffordshire",,-1.80170,52.87557,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Rocester,Village Hall,"Village Hall, Rocester, Staffordshire",,-1.84147,52.95169,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Denstone,Village Hall,"Village Hall, Denstone, Staffordshire",,-1.85278,52.96304,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Mayfield,Mayfield Avenue,"Mayfield Avenue, Mayfield, Staffordshire",,-1.76987,53.00343,street,osm_street_approx,300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Ilam,School,"School, Ilam, Staffordshire",,-1.80155,53.05605,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Alstonefield,The Green,"The Green, Alstonefield, Staffordshire",,-1.80608,53.09737,street,osm_street_approx,300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Grindon,Pinfold,"Pinfold, Grindon, Staffordshire",,-1.87001,53.08639,community,osm_area,4400,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Oakamoor,The Square,"The Square, Oakamoor, Staffordshire",,-1.92064,53.00186,street,osm_street_approx,300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 1 - Tuesday,Upper Tean,The White Hart,"The White Hart, Upper Tean, Staffordshire",,-1.98816,52.95666,community,osm_settlement,1000,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Elford,Village Hall,"Village Hall, Elford, Staffordshire",,-1.72123,52.69173,community,osm_area,3400,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Clifton Campville,The Green Man,"The Green Man, Clifton Campville, Staffordshire",,-1.62118,52.69613,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Clifton Campville,School,"School, Clifton Campville, Staffordshire",,-1.62681,52.69563,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Edingale,School,"School, Edingale, Staffordshire",,-1.68939,52.70697,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Friday,Alrewas,Post Office Road,"Post Office Road, Alrewas, Staffordshire",,-1.74906,52.73386,street,osm_street_approx,300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Monday,Stretton,St Mary’s Church Hall,"St Mary’s Church Hall, Stretton, Staffordshire",,-1.62718,52.83195,community,osm_settlement,1500,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Monday,Stretton,St Mary’s Church Hall,"St Mary’s Church Hall, Stretton, Staffordshire",,-1.62718,52.83195,community,osm_settlement,1500,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Thursday,Rolleston,Rolleston Club,"Rolleston Club, Rolleston, Staffordshire",,-1.65033,52.84574,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Thursday,Rolleston,Rolleston Club,"Rolleston Club, Rolleston, Staffordshire",,-1.65033,52.84574,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Stonnall,The Swan,"The Swan, Stonnall, Staffordshire",,-1.89886,52.63104,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Drayton Bassett,Church,"Church, Drayton Bassett, Staffordshire",,-1.71662,52.59932,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Mile Oak,George Avenue,"George Avenue, Mile Oak, Staffordshire",,-1.73074,52.61747,street,osm_street_approx,300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Hopwas,The Tame Otter,"The Tame Otter, Hopwas, Staffordshire",,-1.73673,52.64293,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Whittington Barracks,Nursery,"Nursery, Whittington Barracks, Staffordshire",,-1.77236,52.65876,community,osm_area,2000,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Whittington Village,Village Hall,"Village Hall, Whittington Village, Staffordshire",,-1.76115,52.67411,community,osm_settlement,1500,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Tuesday,Swinfen,The Drive,"The Drive, Swinfen, Staffordshire",,-1.80664,52.65027,street,osm_street_approx,300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Dilhorne,School Close,"School Close, Dilhorne, Staffordshire",,-2.03609,52.99321,street,osm_street_approx,300,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Consall,Postbox,"Postbox, Consall, Staffordshire",,-2.03236,53.03461,community,osm_area,3100,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Cheddleton,"Grange Road, by the postbox","Grange Road, by the postbox, Cheddleton, Staffordshire",,-2.04009,53.06777,community,osm_settlement,2000,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Ipstones,Memorial Hall,"Memorial Hall, Ipstones, Staffordshire",,-1.97201,53.04713,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Cotton,School,"School, Cotton, Staffordshire",,-1.90563,53.00973,landmark,osm_poi,35,False
+Staffordshire,E10000028,Mobile 2,Mobile 2 - Week 2 - Wednesday,Alton,School,"School, Alton, Staffordshire",,-1.89305,52.97684,community,osm_area,4000,False
 Stirling,S12000030,Mobile Library Van 1,Week 1 Monday,Lochearnhead,Village Hall,"Village Hall, Lochearnhead",FK19 8PR,-4.28629,56.38600,postcode,postcode_centroid,68,False
 Stirling,S12000030,Mobile Library Van 1,Week 1 Monday,Strathyre,Car Park,"Car Park, Strathyre",FK18 8NA,-4.32787,56.32492,postcode,postcode_centroid,156,False
 Stirling,S12000030,Mobile Library Van 1,Week 1 Monday,Strathyre,School (Schools only),"School (Schools only), Strathyre",FK18 8NA,-4.32787,56.32492,postcode,postcode_centroid,156,False
@@ -6927,7 +6933,7 @@ Stirling,S12000030,Mobile Library Van 1,Week 1 Friday,Port of Menteith,School,"S
 Stirling,S12000030,Mobile Library Van 1,Week 1 Friday,Dykehead,Dykehead,Dykehead,FK8 3JY,-4.25821,56.15286,postcode,postcode_centroid,787,False
 Stirling,S12000030,Mobile Library Van 1,Week 1 Friday,Gartmore,Black Bull,"Black Bull, Gartmore",FK8 3RW,-4.37953,56.14516,postcode,postcode_centroid,53,False
 Stirling,S12000030,Mobile Library Van 1,Week 2 Monday,Camphill,Camphill,Camphill,FK16 6HG,-4.07436,56.21066,postcode,postcode_centroid,495,False
-Stirling,S12000030,Mobile Library Van 1,Week 2 Monday,Brig O'Turk,Duncraggon Road,"Duncraggon Road, Brig O'Turk",,,,unlocated,none,0,False
+Stirling,S12000030,Mobile Library Van 1,Week 2 Monday,Brig O'Turk,Duncraggon Road,"Duncraggon Road, Brig O'Turk",,-4.36247,56.22967,community,osm_settlement,1000,False
 Stirling,S12000030,Mobile Library Van 1,Week 2 Monday,Balquhidder,Hall,"Hall, Balquhidder",FK19 8NY,-4.35128,56.35674,postcode,postcode_centroid,679,False
 Stirling,S12000030,Mobile Library Van 1,Week 2 Tuesday,Fintry,Menzies Avenue,"Menzies Avenue, Fintry",G63 0YB,-4.22407,56.05574,postcode,postcode_centroid,74,False
 Stirling,S12000030,Mobile Library Van 1,Week 2 Tuesday,Fintry,Public Hall,"Public Hall, Fintry",G63 0YB,-4.22407,56.05574,postcode,postcode_centroid,74,False

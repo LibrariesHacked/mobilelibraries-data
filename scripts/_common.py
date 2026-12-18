@@ -94,7 +94,8 @@ def cached_reviewed_location(references, authority, community, stop):
                     for text in (authority, community, stop))
     entry = references.get(key)
     if (isinstance(entry, dict)
-            and entry.get('source') in ('osm_search', 'osm_settlement', 'council_gis')
+            and entry.get('source') in ('osm_search', 'osm_settlement', 'osm_area',
+                                        'council_gis', 'council_map_estimate')
             and entry.get('source_url')
             and entry.get('geox') is not None and entry.get('geoy') is not None):
         return entry

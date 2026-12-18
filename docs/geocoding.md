@@ -14,7 +14,7 @@ label does not prove exactly where the vehicle stops. See the
 | `landmark` | A matched named place. |
 | `postcode` | A postcode centre. |
 | `street` | An approximate street location. |
-| `community` | A settlement centre, shared fallback or conflicting postcode location. |
+| `community` | An approximate area or settlement, shared fallback, or conflicting location. |
 | `unlocated` | No coordinates available. |
 
 Coordinates use 5 decimal places; numeric precision does not imply location accuracy.
@@ -25,6 +25,8 @@ Tiers are assigned per stop by [`scripts/combine.py`](../scripts/combine.py), no
 
 * **`exact` / `council_gis`:** the stop's coordinates appear in an archived council map. Some points are matched by stop name and visit time; others are matched by coordinate using [`scripts/verify_gis_provenance.py`](../scripts/verify_gis_provenance.py). A coordinate match alone does not prove that the point is the right stop.
 * **Reviewed override:** A person can record a stop-specific override with their name and the evidence they checked. An override takes precedence over council data until it is changed or removed. Old manual pins were cleared; they are not treated as verified overrides.
+* **`osm_area` / `osm_settlement`:** an OpenStreetMap area, settlement or nearby mapped feature gives an approximate location when the stop itself cannot be identified. The reference notes explain what was used. Some areas are several kilometres across.
+* **`council_map_estimate`:** a council map has a likely point, but differences in the timetable or place name mean the match needs checking. The distance shown reflects the uncertainty.
 * **`shared_fallback_point`:** five or more different stops in one council with identical coordinates cannot all be precise, so they are graded `community` (2,000 m if they are in one settlement, 10,000 m if they span several places). This catches Kirkwall's postcode being used for outer-island stops.
 * **Postcode centre check:** a stop is only `postcode` if its coordinate is within 2 km of the centroid of its published postcode ([`geocache/postcode_centroids.json`](../geocache/postcode_centroids.json), refreshed by [`scripts/cache_postcode_centroids.py`](../scripts/cache_postcode_centroids.py)). Otherwise it is graded `community` with a radius at least as large as the mismatch.
 * **`unlocated`:** stops without coordinates, including locations still to be checked.
@@ -61,3 +63,9 @@ scraper refresh, run `python scripts/manual_geocode.py --apply-overrides`, then
 rebuild affected routes and national files. The build stops if an override
 has not been applied to an authority file. If applying an override fails after
 it is saved, fix the reported problem and run `--apply-overrides` again.
+
+The review queue puts locations with plausibility flags or an omitted
+travel-time problem first, followed by less precise locations. Within each
+priority it puts larger estimated distances first. An omitted-route note
+appears against every stop in that route: it does not mean each stop is wrong.
+There were no reviewed overrides in use on 18 December 2026.

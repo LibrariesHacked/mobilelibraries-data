@@ -144,12 +144,16 @@ class Geocoder:
                     and entry.get('geox') is not None
                     and self.is_in_bbox(entry['geoy'], entry['geox'], bbox)):
                 src = entry.get('source', 'known')
+                accuracy = entry.get('accuracy') or (
+                    'community' if src in ('osm_settlement', 'osm_area', 'council_map_estimate', 'place_api')
+                    else 'postcode' if src == 'postcode_api' else 'landmark'
+                )
                 return {
                     'geox': entry['geox'],
                     'geoy': entry['geoy'],
                     'postcode': entry.get('postcode') or postcode,
                     'source': f"ref_cache:{src}",
-                    'accuracy': 'landmark'
+                    'accuracy': 'community' if accuracy in ('settlement', 'area') else accuracy
                 }
 
         # 2. Postcode lookup if valid full UK postcode (highest spatial precision for specific address)

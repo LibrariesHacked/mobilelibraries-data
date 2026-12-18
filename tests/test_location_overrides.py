@@ -156,6 +156,38 @@ class ReviewedOverridesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'no matching stop'):
                 combine.combine_datasets()
 
+    def test_review_queue_includes_omitted_travel_issues_and_prioritises_radius(self):
+        def write_csv(name, fields, rows):
+            with (self.root / name).open('w', encoding='utf-8', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(rows)
+
+        rows = [dict(self.row, mobile_name='Van', route='Route', stop=stop)
+                for stop in ('Small', 'Large')]
+        write_csv('uk_mobile_library_stops.csv', list(rows[0]), rows)
+        accuracy = [dict(local_authority='Test Council', mobile_name='Van', route='Route',
+                         stop=name, accuracy_tier='community', geocoding_source='settlement',
+                         estimated_radius_m=radius)
+                    for name, radius in (('Small', 1000), ('Large', 10000))]
+        write_csv('uk_mobile_library_stops_accuracy.csv', list(accuracy[0]), accuracy)
+        write_csv('services.csv', ['dataset_slug', 'local_authority', 'status'], [
+            {'dataset_slug': 'test_council', 'local_authority': 'Test Council', 'status': 'Active Verified'},
+            {'dataset_slug': 'test_council', 'local_authority': 'Old Council', 'status': 'Dissolved Historic Council'},
+        ])
+        reason = 'Estimated travel from Small to Large takes 60 minutes; timetable allows 5 minutes.'
+        write_csv('uk_mobile_library_route_omissions.csv', ['dataset_slug', 'mobile', 'route', 'reason'], [
+            {'dataset_slug': 'test_council', 'mobile': 'Van', 'route': 'Route', 'reason': reason},
+        ])
+        output = self.root / 'queue.csv'
+        with patch.object(manual_geocode, 'ROOT', self.root):
+            manual_geocode.export_review_queue(output)
+        with output.open(encoding='utf-8', newline='') as stream:
+            result = list(csv.DictReader(stream))
+        self.assertEqual([r['stop'] for r in result], ['Large', 'Small'])
+        self.assertTrue(all(r['review_priority'] == 'Critical' for r in result))
+        self.assertTrue(all(f'Route omitted: {reason}' in r['notes'] for r in result))
+
 
 if __name__ == '__main__':
     unittest.main()

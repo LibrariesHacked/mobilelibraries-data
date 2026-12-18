@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 import pdfplumber
 
-from _common import create_mobile_library_file
+from _common import cached_reviewed_location, create_mobile_library_file, load_geocache
 from start_dates import first_visit_date
 
 RAW_DIR = Path(__file__).resolve().parent.parent / 'raw' / 'leicestershire'
@@ -58,6 +58,7 @@ def run():
     geocode_dict = {}
     if GEOCODE_CACHE.exists():
         geocode_dict = json.loads(GEOCODE_CACHE.read_text(encoding='utf-8'))
+    references = load_geocache()
 
     stops_list = []
 
@@ -117,8 +118,11 @@ def run():
                             geo = geocode_dict.get(village)
                             geox = round(geo['longitude'], 6) if geo else ''
                             geoy = round(geo['latitude'], 6) if geo else ''
+                            reference = cached_reviewed_location(references, LOCAL_AUTHORITY, village, stop_loc)
+                            if reference:
+                                geox, geoy = reference['geox'], reference['geoy']
                             # Outcodes (e.g. LE14) do not match full UK postcode regex required by schema, so leave blank if not full postcode
-                            raw_postcode = geo.get('postcode', '') if geo else ''
+                            raw_postcode = (reference or geo or {}).get('postcode', '')
                             postcode = raw_postcode if len(raw_postcode.split()) == 2 else ''
 
                             address = f"{stop_loc}, {village}, Leicestershire"

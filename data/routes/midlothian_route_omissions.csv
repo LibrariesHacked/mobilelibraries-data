@@ -1,7 +1,4 @@
 mobile,route,reason
-Mabel,Week 1 Friday,At least one stop has no coordinates.
 Mabel,Week 1 Monday,Stop times overlap; a single vehicle cannot be established.
 Mabel,Week 1 Thursday,Stop times overlap; a single vehicle cannot be established.
-Mabel,Week 2 Friday,At least one stop has no coordinates.
 Mabel,Week 2 Monday,Stop times overlap; a single vehicle cannot be established.
-Mabel,Week 2 Thursday,At least one stop has no coordinates.

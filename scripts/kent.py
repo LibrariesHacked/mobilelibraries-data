@@ -9,7 +9,7 @@ and the real visit dates ("Session Information"), so start and exceptions come f
 a "mobile library service calendar" PDF on kent.gov.uk, which is behind a bot check and was not machine-readable.
 """
 
-from _common import batch_lookup_postcodes
+from _common import batch_lookup_postcodes, cached_reviewed_location
 import os
 import re
 import ssl
@@ -251,6 +251,9 @@ def build_records(parsed_records, geocache):
         coords = geocache.get(pc) or geocache.get(norm_pc)
         lat = round(coords[0], 6) if coords and coords[0] else ""
         lng = round(coords[1], 6) if coords and coords[1] else ""
+        reference = cached_reviewed_location(geocache, AUTHORITY_NAME, rec["community"], rec["stop"])
+        if reference and (reference["source"] == "council_gis" or not (lat and lng)):
+            lat, lng = reference["geoy"], reference["geox"]
         frequency = f"FREQ=WEEKLY;INTERVAL={rec['frequency']}"
         row = {
             "Local authority": AUTHORITY_NAME,

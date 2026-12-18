@@ -2,9 +2,24 @@
 
 ## 1. Automated check suite
 
+After refreshing a council or changing its locations, rebuild its routes first,
+then run the national build and validation:
+
 ```bash
+python scripts/manual_geocode.py --apply-overrides
+python scripts/routing.py --authority <council_slug> --engine osrm --osrm-url http://127.0.0.1:5099/route/v1/driving
+python scripts/combine.py
 python scripts/validate.py
 ```
+
+The routing command expects a running local OSRM service; see
+[routing setup](routing.md#using-local-osrm). Repeat it for each changed
+council. The combine step rebuilds accuracy estimates and the plausibility
+report, combines routes and omissions, and generates the briefing. It stops
+if those steps or its schema check fail. The final validation runs the wider
+checks below. Resolve errors and review the reported discrepancies before
+publishing; automated checks do not replace the
+[council-by-council audit](council-audit.md).
 
 Checks the resources in [`datapackage.json`](../datapackage.json) and the authority stop files:
 

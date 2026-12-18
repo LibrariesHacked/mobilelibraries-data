@@ -53,6 +53,10 @@ def visit_cycle(day, dates):
     replaces the regular slot; it is not a regular date so can't start the cycle.
     """
     regular = [d for d, named in dates if not named or named == day]
+    if not regular:
+        raise ValueError(f'{day} route has no regular visit dates')
+    if any(named and d.strftime('%A') != named for d, named in dates):
+        raise ValueError(f'Named weekday does not match visit date: {dates}')
     if any(d.strftime('%A') != day for d in regular):
         raise ValueError(f'{day} route has dates on another weekday: {regular}')
     if any((d - regular[0]).days % 28 for d in regular):
@@ -72,6 +76,7 @@ def parse_page(html):
         raise ValueError('Timetable year not found on page')
     route = day = ''
     start = regular = last = None
+    moved = []
     stops = []
     for line in filter(None, lines):
         if m := ROUTE_HEADER.match(line):
@@ -79,10 +84,15 @@ def parse_page(html):
         elif route and DAY_HEADER.match(line):
             day, dates = parse_dates(line, year)
             start, regular, last = visit_cycle(day, dates)
+            moved = [(d, named) for d, named in dates if named and named != day]
         elif route and day and (m := STOP_LINE.match(line)):
             place = m.group(1).strip()
             community, stop = [p.strip() for p in place.split(',', 1)] if ',' in place else (place, place)
             stops.append((route, day, community, stop, c.to_24h(m.group(2)), c.to_24h(m.group(3)), start, regular, last))
+            for moved_date, moved_day in moved:
+                stops.append((f'{route} (moved {moved_date.isoformat()})', moved_day, community, stop,
+                              c.to_24h(m.group(2)), c.to_24h(m.group(3)),
+                              moved_date, [moved_date], moved_date))
     return stops
 
 
@@ -92,8 +102,7 @@ def main():
     cache, session, pc_cache, rows = c.load_geocache(), {}, {}, []
 
     parsed = parse_page(html)
-    end = max(p[8] for p in parsed)
-    for route, day, community, stop, arrival, departure, start, regular, _ in parsed:
+    for route, day, community, stop, arrival, departure, start, regular, end in parsed:
         # a 4-weekly slot before the end that the page doesn't list is not visited
         slots = [start + timedelta(weeks=4 * k) for k in range((end - start).days // 28 + 1)]
         exceptions = ','.join(d.isoformat() for d in slots if d not in regular)

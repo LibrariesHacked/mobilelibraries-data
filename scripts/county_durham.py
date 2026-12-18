@@ -5,7 +5,7 @@ HTML pages (https://libraryonline.durham.gov.uk/pgLibMobile.aspx) and writes dat
 Geocodes via postcodes.io, validates schema compliance, and updates services.csv and geocache.
 """
 
-from _common import clean_time, create_mobile_library_file, reverse_geocode_postcode
+from _common import cached_reviewed_location, clean_time, create_mobile_library_file, reverse_geocode_postcode
 import os
 import re
 import csv
@@ -204,8 +204,10 @@ def main():
         lat, lng = None, None
         postcode = ""
 
-        if cache_key in geocache:
-            entry = geocache[cache_key]
+        entry = cached_reviewed_location(geocache, AUTHORITY_NAME, comm, stop)
+        if entry is None:
+            entry = geocache.get(cache_key)
+        if isinstance(entry, dict):
             lat = entry.get("geoy")
             lng = entry.get("geox")
             postcode = entry.get("postcode", "")

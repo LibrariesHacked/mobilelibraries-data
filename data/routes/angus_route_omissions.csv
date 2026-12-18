@@ -1,9 +1,4 @@
 mobile,route,reason
 Van 1 - Isla,Van 1 - Isla - Week 1 - Thursday,Stop times overlap; a single vehicle cannot be established.
 Van 1 - Isla,Van 1 - Isla - Week 1 - Tuesday,At least one stop has no coordinates.
-Van 1 - Isla,Van 1 - Isla - Week 2 - Tuesday,At least one stop has no coordinates.
-Van 2 - Glen,Van 2 - Glen - Week 1 - Thursday,At least one stop has no coordinates.
-Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,At least one stop has no coordinates.
-Van 2 - Glen,Van 2 - Glen - Week 1 - Wednesday,At least one stop has no coordinates.
-Van 2 - Glen,Van 2 - Glen - Week 2 - Tuesday,At least one stop has no coordinates.
-Van 2 - Glen,Van 2 - Glen - Week 2 - Wednesday,At least one stop has no coordinates.
+Van 2 - Glen,Van 2 - Glen - Week 1 - Tuesday,Stop times overlap; a single vehicle cannot be established.
