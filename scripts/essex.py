@@ -22,6 +22,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from _common import write_mobile_library_file
 
 DATASET_SLUG = "essex"
 AUTHORITY_NAME = "Essex"
@@ -112,15 +113,6 @@ DATES_FROM_CARD = {
 LABEL_RE = re.compile(r"(Postcode|Time|Route|\d{4} Dates)$")
 DATE_RE = re.compile(r"(\d{1,2})\s*-\s*([A-Za-z]{3})(?:-(\d{2}))?")
 TIME_RE = re.compile(r"(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm|noon)?")
-
-FIELDS = [
-    ("local_authority", "Local authority"), ("local_authority_code", "Local authority code"),
-    ("mobile_name", "Mobile name"), ("route", "Route"), ("community", "Community"), ("stop", "Stop"),
-    ("address", "Address"), ("postcode", "Postcode"), ("geox", "GeoX"), ("geoy", "GeoY"), ("day", "Day"),
-    ("type", "Type"), ("arrival", "Arrival"), ("departure", "Departure"), ("frequency", "Frequency"),
-    ("start", "Start"), ("end", "End"), ("exceptions", "Exceptions"), ("timetable", "Timetable"),
-]
-
 
 def clean_text(text):
     return re.sub(r"\s+", " ", text).strip()
@@ -351,11 +343,7 @@ def build_records(placemarks, cards, postcode_lookup):
 
 
 def write_csv(path, records):
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f, lineterminator="\n")
-        writer.writerow([column for column, _ in FIELDS])
-        for rec in records:
-            writer.writerow([rec[key] for _, key in FIELDS])
+    write_mobile_library_file(path, records)
 
 
 def main():
@@ -441,7 +429,8 @@ def main():
             for row in reader:
                 if row.get("dataset_slug") == DATASET_SLUG or row.get("local_authority_code") == GSS_CODE:
                     row["has_mobile_service"] = "Yes"
-                    row["status"] = "Active"
+                    if row["status"] != "Active Verified":
+                        row["status"] = "Active"
                     row["source_url"] = BASE_URL
                     row["source_format"] = "Google My Maps / KML"
                     row["last_checked"] = date_stamp

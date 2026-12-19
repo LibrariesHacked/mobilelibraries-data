@@ -1,0 +1,14 @@
+source_issue
+Route 12: Burton upon Stather - Norfolk Avenue has multiple map points; using arrival time to distinguish Norfolk Avenue (11:10)
+Route 12: Burton upon Stather - Norfolk Avenue has multiple map points; using arrival time to distinguish Norfolk Avenue (14:20)
+Route 13: Roxby cum Risby - South Street has multiple map points; using arrival time to distinguish South Street (11:40)
+Route 13: Roxby cum Risby - South Street has multiple map points; using arrival time to distinguish South Street (11:10)
+"Route 15: popup dates are not chronological: 2026-11-20, 2026-12-11, 2027-01-22, 2027-02-12, 2027-03-05, 2026-04-16, 2027-05-07, 2027-05-28, 2027-06-18, 2027-07-09, 2027-07-30, 2027-08-20, 2027-09-10, 2027-10-01, 2027-10-22, 2027-11-12, 2027-12-03"
+Route 15: popup date 2026-04-16 is not a Friday
+Route 31: popup date 2026-12-21 conflicts with the published closure; excluded
+Route 31: Barrow upon Humber - Market Place has multiple map points; using arrival time to distinguish Market Place (13:40)
+Route 31: Barrow upon Humber - Market Place has multiple map points; using arrival time to distinguish Market Place (15:30)
+Route 33: popup date 2026-12-23 conflicts with the published closure; excluded
+"Route 34: popup dates are not chronological: 2026-12-03, 2026-12-24, 2027-01-14, 2026-02-04, 2027-02-25, 2027-03-18, 2027-04-08, 2027-04-29, 2027-05-20, 2027-06-10, 2027-07-01, 2027-07-22, 2027-08-12, 2027-09-02, 2027-09-23, 2027-10-14, 2027-11-04, 2027-11-25, 2027-12-16"
+Route 34: popup date 2026-12-24 conflicts with the published closure; excluded
+Route 34: popup date 2026-02-04 is not a Thursday

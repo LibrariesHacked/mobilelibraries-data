@@ -1,0 +1,464 @@
+{
+  "displayFieldName": "ADDRESS",
+  "fieldAliases": {
+    "OBJECTID": "OBJECTID",
+    "TYPE": "Type",
+    "ADDRESS": "Location",
+    "WEBSITE": "Website link",
+    "EXPLORE_YORK_URL": "explore york website"
+  },
+  "geometryType": "esriGeometryPoint",
+  "spatialReference": {
+    "wkid": 4326,
+    "latestWkid": 4326
+  },
+  "fields": [
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID"
+    },
+    {
+      "name": "TYPE",
+      "type": "esriFieldTypeString",
+      "alias": "Type",
+      "length": 20
+    },
+    {
+      "name": "ADDRESS",
+      "type": "esriFieldTypeString",
+      "alias": "Location",
+      "length": 250
+    },
+    {
+      "name": "WEBSITE",
+      "type": "esriFieldTypeString",
+      "alias": "Website link",
+      "length": 80
+    },
+    {
+      "name": "EXPLORE_YORK_URL",
+      "type": "esriFieldTypeString",
+      "alias": "explore york website",
+      "length": 100
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "OBJECTID": 737,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Heworth: Mistral Court",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.070528115102285,
+        "y": 53.97375382332599
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 739,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Heworth: Charles Moor",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0593238826580547,
+        "y": 53.970287213614675
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 742,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Naburn: School",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0894472045597863,
+        "y": 53.90235396121625
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 745,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Rufforth: The Tankard Inn",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.1940853053056686,
+        "y": 53.95536617290971
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 748,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Skelton: Brecksfield",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.1302940283674496,
+        "y": 53.99931303902257
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 752,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Stockton on the Forest: Village Hall",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -0.9949481367633322,
+        "y": 53.999920961238956
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 753,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Stockton on the Forest: Westfield House",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -0.9898212175907981,
+        "y": 54.003113653643595
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 754,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Stockton on the Forest: Stone Riggs",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0007565603400823,
+        "y": 53.993075657286994
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 756,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Wheldrake: Valley View",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -0.9742946598360972,
+        "y": 53.89473091639389
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 757,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Wheldrake: White Rose House",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -0.962961168742058,
+        "y": 53.89643134487494
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 758,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Wheldrake: Back Lane South",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -0.9651647301434038,
+        "y": 53.89470661677197
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 759,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Wheldrake: Courtneys",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -0.9635293195614021,
+        "y": 53.89807210061122
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 762,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Woodthorpe: Acorn Way",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.1227908468269703,
+        "y": 53.93838815023676
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 763,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Woodthorpe: Ryecroft Avenue",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.12921733606208,
+        "y": 53.93753127695647
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 766,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Osbaldwick: The Village",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0334615690276316,
+        "y": 53.959368474137136
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 767,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Osbaldwick: The Leyes",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0357816562127464,
+        "y": 53.95657386399162
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 773,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Hopgrove area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0252384117305549,
+        "y": 53.987349936883476
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 779,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Badger Hill area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.03596788531863,
+        "y": 53.95351898028363
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 780,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Appletree Village area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.041621915935807,
+        "y": 53.96398066947367
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 781,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Stockton Lane: Beansway",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0402474314791197,
+        "y": 53.97404642052353
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 782,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Holtby area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -0.9727092735216071,
+        "y": 53.979593319075704
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 783,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Murton area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0114959370062042,
+        "y": 53.96698798163395
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 785,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Deighton area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0470646048640746,
+        "y": 53.88992291325846
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 786,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Acaster Malbis area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.1039164848044614,
+        "y": 53.89629582594936
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 787,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Askham Bryan area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.15878731455196,
+        "y": 53.929115853295336
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 788,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Askham Richard area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.1838472964335498,
+        "y": 53.924594808213065
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 789,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Hessay area",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.204738063423523,
+        "y": 53.973461658479124
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 808,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Elvington: Surgery",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -0.9402553960459853,
+        "y": 53.923521302643486
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 812,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Elvington: Grey Horse",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -0.9353216645748753,
+        "y": 53.92052054521894
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 813,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Heslington: Main Street",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.045950546830619,
+        "y": 53.945707584446176
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 818,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Heworth: Field Court",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0541000590413951,
+        "y": 53.96803519919669
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 1063,
+        "TYPE": "Mobile Library",
+        "ADDRESS": "Heworth Without Community Centre",
+        "WEBSITE": "",
+        "EXPLORE_YORK_URL": "https://www.exploreyork.org.uk/mobile-library/"
+      },
+      "geometry": {
+        "x": -1.0457380845381623,
+        "y": 53.96836846974332
+      }
+    }
+  ]
+}

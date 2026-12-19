@@ -10,7 +10,8 @@ import re
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import date, datetime, timedelta
+from math import gcd
 from pathlib import Path
 from location_overrides import load_overrides, override_row
 
@@ -109,8 +110,13 @@ def create_mobile_library_file(filename, stops):
     Stops can be either a list of dicts (keyed by column name) or list of tuples/lists
     matching SCHEMA_COLUMNS order.
     """
-    output_path = DATA_OUTPUT / filename
-    DATA_OUTPUT.mkdir(parents=True, exist_ok=True)
+    write_mobile_library_file(DATA_OUTPUT / filename, stops)
+
+
+def write_mobile_library_file(output_path, stops):
+    """Write schema-compliant stops to the given path."""
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     overrides = load_overrides()
 
     normalized_stops = []
@@ -462,6 +468,25 @@ def describe_frequency(rrule: str) -> str:
             parts.append(f"{ord_map.get(ord_num, ord_num)} {days_map.get(day_code, day_code)}")
         return f"Monthly ({', '.join(parts)})"
     return rrule
+
+
+def exact_weekly_schedule(visits):
+    """Encode listed same-weekday dates without adding unlisted visits."""
+    if not visits or any(not isinstance(value, date) for value in visits):
+        raise ValueError('Expected unique visit dates on one weekday')
+    dates = sorted(visits)
+    if len(set(dates)) != len(dates) or any(value.weekday() != dates[0].weekday() for value in dates):
+        raise ValueError('Expected unique visit dates on one weekday')
+    interval = 0
+    for previous, current in zip(dates, dates[1:]):
+        interval = gcd(interval, (current - previous).days // 7)
+    interval = interval or 1
+    listed = set(dates)
+    exceptions = [dates[0] + timedelta(weeks=interval * index)
+                  for index in range((dates[-1] - dates[0]).days // (interval * 7) + 1)
+                  if dates[0] + timedelta(weeks=interval * index) not in listed]
+    return {'frequency': f'FREQ=WEEKLY;INTERVAL={interval}', 'start': dates[0].isoformat(),
+            'end': dates[-1].isoformat(), 'exceptions': ','.join(value.isoformat() for value in exceptions)}
 
 
 def validate_dataset(csv_path):

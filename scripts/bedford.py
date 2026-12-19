@@ -18,6 +18,7 @@ import urllib.parse
 import pdfplumber
 from frictionless import Resource, Schema
 from start_dates import WEEKDAYS
+from _common import write_mobile_library_file
 
 DATASET_SLUG = "bedford"
 AUTHORITY_NAME = "Bedford"
@@ -186,16 +187,7 @@ def main():
 
     # Write output CSV
     output_path = os.path.join("data", f"{DATASET_SLUG}.csv")
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
-
-    with open(output_path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stops_records)
+    write_mobile_library_file(output_path, stops_records)
 
     print(f"[{DATASET_SLUG}] Saved dataset to {output_path}")
 
@@ -223,19 +215,13 @@ def main():
             for row in reader:
                 if row.get("dataset_slug") == DATASET_SLUG or row.get("local_authority_code") == GSS_CODE:
                     row["has_mobile_service"] = "Yes"
-                    row["status"] = "Active"
+                    if row["status"] != "Active Verified":
+                        row["status"] = "Active"
                     row["source_url"] = PDF_URL
                     row["source_format"] = "PDF"
                     row["last_checked"] = date_stamp
                     row["last_updated"] = date_stamp
                     row["notes"] = f"Harvested {len(stops_records)} stops across Week 1 and Week 2 from Bedford Borough Council 2026 timetable."
-                # Also update Central Bedfordshire
-                if row.get("dataset_slug") == "central_bedfordshire" or row.get("local_authority_code") == "E06000056":
-                    row["has_mobile_service"] = "No"
-                    row["status"] = "Discontinued / Never Operated"
-                    row["last_checked"] = date_stamp
-                    row["last_updated"] = date_stamp
-                    row["notes"] = "Does not operate a mobile library service; select border areas served by Bedford Borough; static libraries and Home Delivery."
                 rows.append(row)
         with open(services_path, "w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=fn)

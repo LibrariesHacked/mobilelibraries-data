@@ -1,13 +1,27 @@
 mobile,route,reason
-East Mobile,East South Mobile Route 11,Estimated travel from Holmefield to School Lane takes 18.2 minutes; timetable allows 5.0 minutes.
-East Mobile,East South Mobile Route 4,"Estimated travel from Church gate Corner to Main St, opp. Wooden garage takes 54.5 minutes; timetable allows 15.0 minutes."
+East Mobile,East South Mobile Route 1,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 11,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 12,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 13,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 14,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 16,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 2,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 4,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 7,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 8,At least one stop has no coordinates.
+East Mobile,East South Mobile Route 9,At least one stop has no coordinates.
 North Mobile,North Mobile Route 10,Stop times overlap; a single vehicle cannot be established.
-North Mobile,North Mobile Route 11,"Estimated travel from South Street, Church to School takes 27.6 minutes; timetable allows 5.0 minutes."
 North Mobile,North Mobile Route 12,Stop times overlap; a single vehicle cannot be established.
-North Mobile,North Mobile Route 14,Stop times overlap; a single vehicle cannot be established.
+North Mobile,North Mobile Route 13,At least one stop has no coordinates.
+North Mobile,North Mobile Route 14,At least one stop has no coordinates.
+North Mobile,North Mobile Route 15,At least one stop has no coordinates.
 North Mobile,North Mobile Route 2,Stop times overlap; a single vehicle cannot be established.
-North Mobile,North Mobile Route 3,Estimated travel from Blue Bell Inn to Honeywood Bungalow Lay-by takes 26.8 minutes; timetable allows 5.0 minutes.
+North Mobile,North Mobile Route 3,At least one stop has no coordinates.
 North Mobile,North Mobile Route 4,Stop times overlap; a single vehicle cannot be established.
-North Mobile,North Mobile Route 5,Estimated travel from High Street / Blue Bell Inn to Windy Ridge / Roe Lane takes 23.7 minutes; timetable allows 10.0 minutes.
+North Mobile,North Mobile Route 5,At least one stop has no coordinates.
 North Mobile,North Mobile Route 6,Stop times overlap; a single vehicle cannot be established.
-West Mobile,West Mobile Route 11,Estimated travel from Village to Church takes 28.4 minutes; timetable allows 5.0 minutes.
+North Mobile,North Mobile Route 9,At least one stop has no coordinates.
+West Mobile,West Mobile Route 10,At least one stop has no coordinates.
+West Mobile,West Mobile Route 11,At least one stop has no coordinates.
+West Mobile,West Mobile Route 4,Estimated travel from Forest Cottage to Killarney Park(Sandy Oaks Village) takes 79.8 minutes; timetable allows 15.0 minutes.
+West Mobile,West Mobile Route 5,At least one stop has no coordinates.

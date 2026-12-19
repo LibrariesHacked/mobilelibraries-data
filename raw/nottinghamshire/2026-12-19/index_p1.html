@@ -1,0 +1,2173 @@
+
+<!DOCTYPE html>
+<!--[if lt IE 7]><html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if (IE 7)&!(IEMobile)]><html class="no-js lt-ie9 lt-ie8" lang="en"><![endif]-->
+<!--[if (IE 8)&!(IEMobile)]><html class="no-js lt-ie9" lang="en"><![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+    <!--<![endif]-->
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            Mobile Libraries
+        | Inspire - Culture, Learning, Libraries</title>
+        <meta name="description"
+              content="" />
+        <meta name="google-site-verification" content="BEFRHPnNmN3EM7N1-fx2tyyHSWIJ8Ys-dvZKovicjko" />
+        <!-- Consent Mode defaults must be set before GTM loads, so they live here
+             rather than in the container. -->
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments)}
+        gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+            functionality_storage: 'granted',
+            security_storage: 'granted'
+        });
+        </script>
+        <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-WDX5468');
+        </script>
+        <!-- End Google Tag Manager -->
+        <!-- Cookie Control loads first-party, not as a GTM tag: tracker blockers drop
+             googletagmanager.com and took the consent banner down with it. -->
+        <script defer
+                src="https://cc.cdn.civiccomputing.com/9/cookieControl-9.x.min.js"></script>
+        <script>
+        // Deferred scripts have run by DOMContentLoaded, so CookieControl is defined by now.
+        document.addEventListener('DOMContentLoaded', function () {
+            var cookieTitle = 'This website uses cookies';
+            var cookieIntro = 'Some of these are essential for the website to function, while others simply help us to improve your experience.';
+
+            // #ccc means the old GTM tag got there first; don't initialise twice.
+            if (!window.CookieControl || document.getElementById('ccc')) {
+                return;
+            }
+
+            window.CookieControl.load({
+                apiKey: 'c073786e6d97187d89e7ccb0e5b7bf85c3d2e575',
+                product: 'PRO',
+                necessaryCookies: ['csrftoken', 'sessionid', 'JSESSIONID'],
+                optionalCookies: [
+                    {
+                        name: 'analytics',
+                        label: 'Analytical cookies',
+                        description: 'These help us to improve our website by collecting and reporting usage information.',
+                        cookies: ['_ga', '_gid', '_gat', '_ga*', '_gat*', '_clsk', '_clck'],
+                        initialConsentState: 'off',
+                        onAccept: function () {
+                            gtag('consent', 'update', {analytics_storage: 'granted'});
+                        },
+                        onRevoke: function () {
+                            gtag('consent', 'update', {analytics_storage: 'denied'});
+                        }
+                    },
+                    {
+                        name: 'marketing',
+                        label: 'Marketing cookies',
+                        description: 'We use marketing cookies to help us improve the relevancy of advertising campaigns you receive.',
+                        cookies: ['_fbp', '_gcl_au', 'ln_or'],
+                        initialConsentState: 'off',
+                        onAccept: function () {
+                            gtag('consent', 'update', {
+                                ad_storage: 'granted',
+                                ad_personalization: 'granted',
+                                ad_user_data: 'granted'
+                            });
+                        },
+                        onRevoke: function () {
+                            gtag('consent', 'update', {
+                                ad_storage: 'denied',
+                                ad_personalization: 'denied',
+                                ad_user_data: 'denied'
+                            });
+                        }
+                    }
+                ],
+                text: {
+                    title: cookieTitle,
+                    intro: cookieIntro,
+                    necessaryTitle: 'Essential cookies',
+                    necessaryDescription: 'These enable core functionality - without these the website cannot function properly. These can only be disabled by changing your browser preferences.',
+                    notifyTitle: cookieTitle,
+                    notifyDescription: cookieIntro,
+                    on: 'On',
+                    off: 'Off',
+                    accept: 'Accept',
+                    acceptRecommended: 'Use recommended settings',
+                    settings: 'Cookie preferences'
+                },
+                statement: {
+                    description: 'For more information, read our',
+                    name: 'Privacy Policy',
+                    url: '/privacy-statement/'
+                },
+                initialState: 'OPEN',
+                position: 'LEFT',
+                theme: 'DARK'
+            });
+
+            // Reveals the footer control; see .cookie-preferences-item.
+            document.documentElement.className += ' has-cookie-control';
+        });
+        </script>
+        <script type="text/javascript">
+          WebFontConfig = {
+            google: { families: [ 'Raleway:400,800:latin' ] }
+          };
+          (function() {
+            var wf = document.createElement('script');
+            wf.src = 'https://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
+            wf.type = 'text/javascript';
+            wf.async = 'true';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(wf, s);
+          })();
+        </script>
+        <link rel="stylesheet" href="/static/CACHE/css/output.5046cb7ccc74.css" type="text/css">
+        
+    
+    <link rel="stylesheet" href="/static/CACHE/css/output.9929d4ddf2b1.css" type="text/css">
+
+        <script src="/static/js/libs/modernizr.js"></script>
+        <!--[if lt IE 9]>
+            <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+            <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+        <![endif]-->
+        
+        <link rel="canonical" href="https://www.inspireculture.org.uk/reading-information/libraries/mobile-libraries/" />
+        <link rel="apple-touch-icon"
+              sizes="180x180"
+              href="/static/favicons/apple-touch-icon.png">
+        <link rel="icon"
+              type="image/png"
+              href="/static/favicons/favicon-32x32.png%22%20sizes%3D%2232x32">
+        <link rel="icon"
+              type="image/png"
+              href="/static/favicons/favicon-16x16.png%22%20sizes%3D%2216x16">
+        <link rel="manifest" href="/static/favicons/manifest.json">
+        <link rel="mask-icon"
+              href="/static/favicons/safari-pinned-tab.svg%22%20color%3D%22%235bbad5">
+        <link rel="shortcut icon" href="/static/favicons/favicon.ico">
+        <meta name="msapplication-config"
+              content="/static/favicons/browserconfig.xml">
+        <meta name="theme-color" content="#ffffff">
+    </head>
+    <body class="orange">
+        
+            <!-- Google Tag Manager (noscript) -->
+            <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WDX5468"
+        height="0"
+        width="0"
+        style="display:none;
+               visibility:hidden"></iframe></noscript>
+            <!-- End Google Tag Manager (noscript) -->
+        
+        <a id="top" name="top" tab-index="-1"></a>
+        <a href="#i-main" class="skip-to-content-link">Skip to content</a>
+        <a href="#main-nav" class="skip-to-content-link">Skip to main menu</a>
+        
+        
+            <div class="phase">
+                <div class="container"><p><a href="/arts-culture/aodonate/"><b>Help Keep Able Orchestra Playing. Donate Today! </b></a></p></div>
+            </div>
+        
+        <noscript>
+            <div class="phase phasejs">
+                <div class="container">
+                    <p>
+                        Our website requires JavaScript to function properly. Please enable JavaScript in your browser settings. If you need assistance, here's <a href="https://www.enable-javascript.com/"
+    target="_blank"
+    rel="noopener noreferrer">how to enable JavaScript</a>.
+                    </p>
+                </div>
+            </div>
+        </noscript>
+        
+        <header role="banner">
+            <div class="container">
+                <a class="logo" href="/" title="Go to home page">
+                    <img src="/static/img/inspire-logo%402x.png"
+                         alt="Inspire - Culture, Learning, Libraries" />
+                </a>
+                <button type="button"
+                        class="navbar-toggle collapsed"
+                        data-toggle="collapse"
+                        data-target="#navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="halflings halflings-menu-hamburger"></span>
+                </button>
+            </div>
+        </header>
+        <nav role="navigation" class="navbar-default nav-main">
+            <div class="container">
+                <div class="collapse navbar-collapse navbar" id="navbar">
+                    
+
+
+<ul class="nav navbar-nav navbar-right mini-nav">
+    
+    <li class="">
+        <a href="/reading-information/information/ask-inspire/">Contact Us</a>
+    </li>
+    
+    <li class="">
+        <a href="https://nottslibraries.inspireculture.org.uk">Library Sign in</a>
+    </li>
+    
+    <li class="">
+        <a href="/about-us/">About Us</a>
+    </li>
+    
+    <li class="">
+        <a href="/get-involved/">Get Involved</a>
+    </li>
+    
+    <li class="">
+        <a href="/work-for-us/">Work For Us</a>
+    </li>
+    
+    <li class="">
+        <a href="/be-inspired/donate/">Donate</a>
+    </li>
+    
+    <li class="search">
+        <button type="button" style="display: flex; padding: 8px" class="btn btn-default btn-md" onclick="window.location.href='/unified_search_page/'" aria-label="Search">
+            <span class="halflings halflings-search" aria-hidden="true" aria-hidden-text="Search icon"></span>
+
+            <span class="sr-only">Search</span>
+        </button>
+    </li>
+</ul>
+
+
+                    
+<ul id="main-nav" class="nav navbar-nav navbar-left">
+
+    <li class="whats-on indigo dropdown">
+        <a href="/whats-on/" class="dropdown-toggle" id="ddtoggle_23" data-toggle="dropdown" data-delay="400" data-close-others="true" aria-haspopup="true" aria-expanded="false">What&#x27;s On</a>
+        
+            
+
+	<ul class="dropdown-menu" aria-labelledby="ddtoggle_23">
+	
+	    <li class="">
+	        <a href="/whats-on/events/">Events</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/whats-on/courses/">Courses</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/whats-on/regular-events-in-libraries/">Regular Events in Libraries</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/whats-on/whats-on-from-dec-march27/">What&#x27;s On from December 2026 - March 2027</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+        
+    </li>
+
+    <li class="be-inspired turquoise dropdown">
+        <a href="/be-inspired/" class="dropdown-toggle" id="ddtoggle_17548" data-toggle="dropdown" data-delay="400" data-close-others="true" aria-haspopup="true" aria-expanded="false">Be Inspired</a>
+        
+            
+
+	<ul class="dropdown-menu" aria-labelledby="ddtoggle_17548">
+	
+	    <li class="">
+	        <a href="/be-inspired/news/">News</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/be-inspired/donate/">Donate</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/be-inspired/online/">Inspire Online</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/be-inspired/inspires-10th-birthday/">Inspire&#x27;s 10th Birthday</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/be-inspired/live-well-with-inspire/">Living Well</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/be-inspired/volunteer/">Volunteer</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+        
+    </li>
+
+    <li class="arts-culture sky dropdown">
+        <a href="/arts-culture/" class="dropdown-toggle" id="ddtoggle_5" data-toggle="dropdown" data-delay="400" data-close-others="true" aria-haspopup="true" aria-expanded="false">Arts &amp; Culture</a>
+        
+            
+
+	<ul class="dropdown-menu" aria-labelledby="ddtoggle_5">
+	
+	    <li class="">
+	        <a href="/arts-culture/community/">Arts in the Community</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/arts-culture/children-and-young-peoples/">Children and Young People</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/arts-culture/inspire-youth-arts/">Inspire Youth Arts</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/arts-culture/national-portfolio-organisation-npo/">National Portfolio Organisation (NPO)</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/arts-culture/nottinghamshires-cultural-education-partnership/">Nottinghamshire&#x27;s Cultural Education Partnership</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/arts-culture/exhibitions/">Exhibitions</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/arts-culture/cinema-and-film/">Films at the Library</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/arts-culture/able-orchestra-ao/">Able Orchestra (AO)</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+        
+    </li>
+
+    <li class="adult-learning green dropdown">
+        <a href="/skills-learning/" class="dropdown-toggle" id="ddtoggle_6" data-toggle="dropdown" data-delay="400" data-close-others="true" aria-haspopup="true" aria-expanded="false">Adult Learning</a>
+        
+            
+
+	<ul class="dropdown-menu" aria-labelledby="ddtoggle_6">
+	
+	    <li class="">
+	        <a href="/skills-learning/new-brochures/">Spring 2027 Course Guide</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/courses/">Courses</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/courses-by-category/">Courses by category</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/our-new-course-booking-system/">Learner Hub</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/accredited-courses/">Accredited Courses</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/access-to-higher-education/">Access to Higher Education</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/functional-skills-in-maths-and-english/">Maths and English Functional Skills Courses</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/our-learning-centres/">Our Learning Centres</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/funding-your-courses/">Funding Your Course</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/help-into-training-and-employment/">Information, advice and guidance - help with your next steps</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/adult-learning-gallery/">Adult Learning Gallery</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/policies-and-provider-information/">Policies and documents</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/adult-reading-scheme/">Adult Reading Scheme</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/skills-learning/distance-learning-courses/">Distance Learning Courses</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+        
+    </li>
+
+    <li class="college mint dropdown">
+        <a href="/college-16-24/" class="dropdown-toggle" id="ddtoggle_14711" data-toggle="dropdown" data-delay="400" data-close-others="true" aria-haspopup="true" aria-expanded="false">College</a>
+        
+            
+
+	<ul class="dropdown-menu" aria-labelledby="ddtoggle_14711">
+	
+	    <li class="">
+	        <a href="/college-16-24/StudyProgrammes/">About Inspire College</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/enrol-now/">Enrol now!</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/courses/">Our Courses &amp; GCSE Resits</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/bases/">Our Bases</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/testimonials/">Testimonials</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/college-prospectus/">Our Prospectus</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/inspire-college-open-days/">Inspire College Open Days</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/information-advice-and-guidance/">Information, Advice and Guidance</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/parents-guide-to-information-advice-and-guidance-iag/">Parents&#x27; Guide to Information, Advice and Guidance (IAG)</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/referrers-guide/">Information for Referrers</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/college-16-24/contact-us/">Contact Us</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+        
+    </li>
+
+    <li class="heritage pink dropdown">
+        <a href="/heritage/" class="dropdown-toggle" id="ddtoggle_7" data-toggle="dropdown" data-delay="400" data-close-others="true" aria-haspopup="true" aria-expanded="false">Heritage</a>
+        
+            
+
+	<ul class="dropdown-menu" aria-labelledby="ddtoggle_7">
+	
+	    <li class="">
+	        <a href="/heritage/archives/">Nottinghamshire Archives</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/our-collections/">Our Collections</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/explore-the-archives-catalogue/">Explore the Archives Catalogue</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/nottinghamshire-parish-registers/">Nottinghamshire Parish Registers</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/local-studies/">Local Heritage &amp; Libraries</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/heritage/">Heritage Events This Season</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/conservation/">Conservation</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/research-and-copying-services/">Research and Copying Services</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/our-impact/">Our Impact</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/projects-past-and-present/">Projects - Past and Present</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/inspire-picture-archive/">Inspire Picture Archive</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/heritage/nottinghamshires-digital-heritage-online/">Nottinghamshire&#x27;s Digital Heritage Online</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+        
+    </li>
+
+    <li class="ancestor reading-libraries orange dropdown">
+        <a href="/reading-information/" class="dropdown-toggle" id="ddtoggle_8" data-toggle="dropdown" data-delay="400" data-close-others="true" aria-haspopup="true" aria-expanded="false">Reading &amp; Libraries</a>
+        
+            
+
+	<ul class="dropdown-menu" aria-labelledby="ddtoggle_8">
+	
+	    <li class="">
+	        <a href="/reading-information/find-a-library/">Our Libraries</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/search-reserve-and-renew/">Library Catalogue-Search, Reserve and Renew</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/national-year-of-reading/">National Year of Reading 2026</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading/">Latest news and events: Love Reading</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/digital/">eLibrary</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/information/">Information, research, computers and printing</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading-recommendations/">Reading Recommendations</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/childrens-library/">Children and Families</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/health-and-wellbeing/">Health and Wellbeing</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/roomhire/">Room Hire</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/libraries-and-languages/">Libraries &amp; Languages</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+        
+    </li>
+
+    <li class="services-for-schools purple dropdown">
+        <a href="/services-schools/" class="dropdown-toggle" id="ddtoggle_9" data-toggle="dropdown" data-delay="400" data-close-others="true" aria-haspopup="true" aria-expanded="false">Services for Schools</a>
+        
+            
+
+	<ul class="dropdown-menu" aria-labelledby="ddtoggle_9">
+	
+	    <li class="">
+	        <a href="/services-schools/els/">Education Library Service</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/services-schools/nottinghamshire-cultural-education-partnership/">Nottinghamshire&#x27;s Cultural Education Partnership - Captivate</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/services-schools/nottingham-and-nottinghamshire-music-hub/">Nottingham and Nottinghamshire Music Hub</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/services-schools/services-schools-privacy-policy/">Services for Schools Privacy Policy</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/services-schools/services-for-schools-newsletter/">Services for Schools Newsletter</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/services-schools/contact-us/">Contact Services for Schools</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/services-schools/school-services-at-inspire-libraries/">School Services at Inspire Libraries</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/services-schools/music-teaching/">Inspire Music Teaching</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+        
+    </li>
+
+</ul>
+
+                </div>
+            </div>
+        </nav>
+        <main id="i-main" role="main">
+            
+    <header>
+        <div class="container">
+            
+                
+
+
+    <ol class="breadcrumb">
+        
+            
+        
+            
+                <li>
+                    <a href="/">Home</a>
+                </li>
+            
+        
+            
+                <li>
+                    <a href="/reading-information/">Reading &amp; Libraries</a>
+                </li>
+            
+        
+            
+                <li>
+                    <a href="/reading-information/libraries/">Libraries</a>
+                </li>
+            
+        
+    </ol>
+
+
+                <h1>Mobile Libraries</h1>
+                
+            
+            
+                <div class="share-options" style="padding: 5px; border-radius: 5px; background: white;">
+                    <!-- AddToAny BEGIN -->
+                    <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+                        <a class="a2a a2a_dd" href="https://www.addtoany.com/share"></a>
+                        <a class="a2a a2a_button_facebook"></a>
+                        <a class="a2a a2a_button_x"></a>
+                        <a class="a2a a2a_button_pinterest"></a>
+                        <a class="a2a a2a_button_email"></a>
+                        <a class="a2a a2a_button_sms"></a>
+                    </div>
+                    <script>
+                        var a2a_config = a2a_config || {};
+                        a2a_config.onclick = 1;
+                        a2a_config.num_services = 6;
+                    </script>
+                    <script async src="https://static.addtoany.com/menu/page.js"></script>
+                    <!-- AddToAny END -->
+                </div>
+            
+        </div>
+    </header>
+
+    
+        
+    
+
+            <div class="container content">
+                
+    
+
+    <div class="row">
+
+        
+
+        
+            <div class="content-main">
+        
+
+        
+
+    <h2>Mobile Libraries around Nottinghamshire </h2><hr/><p>Our mobile libraries cover the majority of Nottinghamshire’s villages and
+are a great alternative if you don’t have a local library nearby. They provide
+books for loan for both adults and children and also carry many titles of large
+print and talking books.<br/></p><p><b>Joining and using</b></p><p>Joining a mobile library is no
+different from joining any other library in Nottinghamshire. Once you&#x27;ve joined
+you can use any library and mobile library in the county or in Nottingham City. Join <a href="/reading-information/libraries/joining-and-using-libraries/">online</a> or via <a href="/reading-information/information/ask-inspire/">Ask Inspire</a>. </p><p>You can request items from a mobile
+library just as you would with a local library or via<a href="/reading-information/libraries/home-library-service/"> Click &amp; Collect</a>. Any items that you request will
+be available for you to collect from the mobile library on a later visit to
+your area.</p><p>If you miss a mobile library visit and
+you need to return borrowed items, simply return them to the mobile library on
+its next visit. Alternatively, you can also return any items borrowed from a
+mobile library to any local library. You can also renew books and other items,
+<a href="/reading-information/search-reserve-and-renew/">online</a> or call<a href="/reading-information/information/ask-inspire/"> Ask Inspire</a> on 01623 677 200.</p><p><b>Cancellations</b></p><p><b></b></p><p>Occasionally we have to take our mobile
+libraries off the road for repair or routine maintenance. We try to do this at
+times which cause minimum inconvenience to you and we will announce the dates
+as early as possible.</p><p>If the service is cancelled because of
+breakdown or weather conditions we will try to get in touch with a contact in
+your community to let you know the mobile library will not be calling. In these
+circumstances your items will not be overdue if you return them on the next
+scheduled visit. <b>Please also check the <a href="/service-disruptions/">Service Disruption page</a> where we post the latest service information.</b></p><p><b>Disabled access </b><br/></p><p><b></b></p><p>Mobile libraries have a lift that can accommodate wheelchair users or people who find steps difficult.</p><p><b>Contact</b></p><p><b></b></p><p>Telephone: 01623 677 200</p><p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</p><p>Email: ask@inspireculture.org.uk</p>
+
+    <div class="search">
+        <h2>Filter results</h2>
+        
+
+<form  method="GET" > <div id="div_id_keywords" class="form-group"> <label for="id_keywords" class="control-label ">
+                Keywords
+            </label> <div class="controls "> <input type="text" name="keywords" placeholder="Route name, village or district" class="textinput textInput form-control" id="id_keywords"> </div> </div> <div class="form-group"> <div class="controls "> <input type="submit"
+    name=""
+    value="Search"
+    
+        class="btn btn-primary"
+        id="submit-id-"
+    
+    
+    /> </div>
+</div> </form>
+
+    </div>
+
+    
+    <div class="block-table">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Route name</th>
+                    <th scope="col">Villages covered</th>
+                    <th scope="col">Timetable</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East Mobile Route 3</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Southwell:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Bilsthorpe</li>
+                            
+                        
+                            
+                            <li>Edingley</li>
+                            
+                        
+                            
+                            <li>Halam</li>
+                            
+                        
+                            
+                            <li>Haywood Oaks</li>
+                            
+                        
+                            
+                            <li>Oxton</li>
+                            
+                        
+                            
+                            <li>Southwell</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_3._2026.docx">Download the East Mobile Route 3 timetable<br>
+                        <span class="meta">(PDF, 53.9 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East Mobile Route 5</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Bingham:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Hickling</li>
+                            
+                        
+                            
+                            <li>Kinoulton</li>
+                            
+                        
+                            
+                                </ul>
+                                <h3 class="h5">West Bridgford:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Upper Broughton</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_5._2026.docx">Download the East Mobile Route 5 timetable<br>
+                        <span class="meta">(PDF, 46.9 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East Mobile Route 6</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Nottingham:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Colwick</li>
+                            
+                        
+                            
+                            <li>Gedling</li>
+                            
+                        
+                            
+                            <li>Lambley</li>
+                            
+                        
+                            
+                            <li>Netherfield</li>
+                            
+                        
+                            
+                            <li>Stoke Bardolph</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_6._2026.docx">Download the East Mobile Route 6 timetable<br>
+                        <span class="meta">(PDF, 47.2 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 1</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Averham</li>
+                            
+                        
+                            
+                            <li>Bathley</li>
+                            
+                        
+                            
+                            <li>Caunton</li>
+                            
+                        
+                            
+                            <li>Little Carlton</li>
+                            
+                        
+                            
+                            <li>North Muskham</li>
+                            
+                        
+                            
+                            <li>South Muskham</li>
+                            
+                        
+                            
+                            <li>Upton (nr. Averham)</li>
+                            
+                        
+                            
+                            <li>Winkburn</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_1._2026.docx">Download the East South Mobile Route 1 timetable<br>
+                        <span class="meta">(PDF, 54.3 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 2</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Orston</li>
+                            
+                        
+                            
+                            <li>Screveton</li>
+                            
+                        
+                            
+                                </ul>
+                                <h3 class="h5">Bingham:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Aslockton</li>
+                            
+                        
+                            
+                            <li>Car Colston</li>
+                            
+                        
+                            
+                            <li>Whatton</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_2._2026.docx">Download the East South Mobile Route 2 timetable<br>
+                        <span class="meta">(PDF, 53.6 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 4</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Alverton</li>
+                            
+                        
+                            
+                            <li>Flawborough</li>
+                            
+                        
+                            
+                                </ul>
+                                <h3 class="h5">Bingham:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Colston Bassett</li>
+                            
+                        
+                            
+                            <li>Cropwell Bishop</li>
+                            
+                        
+                            
+                            <li>Elton</li>
+                            
+                        
+                            
+                            <li>Langar</li>
+                            
+                        
+                            
+                            <li>Sutton (nr. Granby)</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_4._2026.docx">Download the East South Mobile Route 4 timetable<br>
+                        <span class="meta">(PDF, 54.1 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 7</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Stagglethorpe</li>
+                            
+                        
+                            
+                                </ul>
+                                <h3 class="h5">Bingham:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Cropwell Bishop</li>
+                            
+                        
+                            
+                            <li>Cropwell Butler</li>
+                            
+                        
+                            
+                            <li>Newton Village</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_7._2026_WziT88L.docx">Download the East South Mobile Route 7 timetable<br>
+                        <span class="meta">(PDF, 47.2 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 8</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Balderton</li>
+                            
+                        
+                            
+                            <li>Cotham</li>
+                            
+                        
+                            
+                            <li>Newark</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_8._2026.docx">Download the East South Mobile Route 8 timetable<br>
+                        <span class="meta">(PDF, 47.0 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 9</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Brough</li>
+                            
+                        
+                            
+                            <li>Holme</li>
+                            
+                        
+                            
+                            <li>Newark</li>
+                            
+                        
+                            
+                            <li>South Scarle</li>
+                            
+                        
+                            
+                            <li>Winthorpe</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_9._2026.docx">Download the East South Mobile Route 9 timetable<br>
+                        <span class="meta">(PDF, 47.1 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 10</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Kneeton</li>
+                            
+                        
+                            
+                                </ul>
+                                <h3 class="h5">Bingham:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>East Bridgford</li>
+                            
+                        
+                            
+                            <li>Shelford</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_10._2026.docx">Download the East South Mobile Route 10 timetable<br>
+                        <span class="meta">(PDF, 46.9 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 11</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Farndon</li>
+                            
+                        
+                            
+                            <li>Newark</li>
+                            
+                        
+                            
+                                </ul>
+                                <h3 class="h5">Retford:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Upton</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_11._2026.docx">Download the East South Mobile Route 11 timetable<br>
+                        <span class="meta">(PDF, 47.5 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 12</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">West Bridgford:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Bassingfield</li>
+                            
+                        
+                            
+                            <li>Normanton-on-the-Wolds</li>
+                            
+                        
+                            
+                            <li>Plumtree</li>
+                            
+                        
+                            
+                            <li>Stanton-on-the-Wolds</li>
+                            
+                        
+                            
+                            <li>Tollerton</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_12._2026.docx">Download the East South Mobile Route 12 timetable<br>
+                        <span class="meta">(PDF, 47.5 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 13</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Barnby</li>
+                            
+                        
+                            
+                            <li>Coddington</li>
+                            
+                        
+                            
+                            <li>Newark</li>
+                            
+                        
+                            
+                                </ul>
+                                <h3 class="h5">Stapleford:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Stapleford</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_13._2026.docx">Download the East South Mobile Route 13 timetable<br>
+                        <span class="meta">(PDF, 54.1 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 14</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Newark and Sherwood:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>East Stoke</li>
+                            
+                        
+                            
+                            <li>Elston</li>
+                            
+                        
+                            
+                            <li>Flintham</li>
+                            
+                        
+                            
+                            <li>Thorpe</li>
+                            
+                        
+                            
+                                </ul>
+                                <h3 class="h5">Bingham:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Sibthorpe</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_14._2026.docx">Download the East South Mobile Route 14 timetable<br>
+                        <span class="meta">(PDF, 47.3 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 15</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Bingham:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Hickling</li>
+                            
+                        
+                            
+                                </ul>
+                                <h3 class="h5">West Bridgford:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Bradmore</li>
+                            
+                        
+                            
+                            <li>Bunny</li>
+                            
+                        
+                            
+                            <li>Costock</li>
+                            
+                        
+                            
+                            <li>Rempstone</li>
+                            
+                        
+                            
+                            <li>Wysall</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_15._2026.docx">Download the East South Mobile Route 15 timetable<br>
+                        <span class="meta">(PDF, 47.2 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">East South Mobile Route 16</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Southwell:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Bleasby</li>
+                            
+                        
+                            
+                            <li>Caythorpe</li>
+                            
+                        
+                            
+                            <li>Gibsmere</li>
+                            
+                        
+                            
+                            <li>Gunthorpe</li>
+                            
+                        
+                            
+                            <li>Morton (nr. Fiskerton)</li>
+                            
+                        
+                            
+                            <li>Rolleston</li>
+                            
+                        
+                            
+                            <li>Thurgarton</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/East_Mob._Route_16._2026_AhOv1kA.docx">Download the East South Mobile Route 16 timetable<br>
+                        <span class="meta">(PDF, 47.3 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">Gotham</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Gotham:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Gotham</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/West_Mobile_Monday_Gotham.docx">Download the Gotham timetable<br>
+                        <span class="meta">(PDF, 311.1 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">North Mobile Route 1</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Retford:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Lound</li>
+                            
+                        
+                            
+                            <li>Ordsall</li>
+                            
+                        
+                            
+                            <li>Retford</li>
+                            
+                        
+                            
+                            <li>Sutton cum Lound</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/North_Mobile_Route_1_Lound_Ordsall_2026.docx">Download the North Mobile Route 1 timetable<br>
+                        <span class="meta">(PDF, 31.0 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">North Mobile Route 2</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Worksop:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Bothamsall</li>
+                            
+                        
+                            
+                            <li>Budby</li>
+                            
+                        
+                            
+                            <li>East Markham</li>
+                            
+                        
+                            
+                            <li>Elkesley</li>
+                            
+                        
+                            
+                            <li>Perlethorpe</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/North_Mobile_Route_2_East_Markham-_Budby_2026.docx">Download the North Mobile Route 2 timetable<br>
+                        <span class="meta">(PDF, 31.2 KB)</span></a></td>
+                </tr>
+                
+                <tr>
+                    <th class="col-name" data-title="Route name">North Mobile Route 3</th>
+                    <td class="col-villages" data-title="Villages covered">
+                        
+                            
+                                
+                                <h3 class="h5">Retford:</h3>
+                                <ul class="list-inline">
+                            
+                            <li>Dunham</li>
+                            
+                        
+                            
+                            <li>East Drayton</li>
+                            
+                        
+                            
+                            <li>Headon</li>
+                            
+                        
+                            
+                            <li>Laneham</li>
+                            
+                        
+                            
+                            <li>Ragnall</li>
+                            
+                        
+                            
+                            <li>Rampton</li>
+                            
+                        
+                            
+                            <li>Stokeham</li>
+                            
+                        
+                            
+                            <li>Treswell</li>
+                            
+                        
+                            
+                            <li>Upton</li>
+                            
+                                </ul>
+                            
+                        
+                    </td>
+                    <td class="col-timetable" data-title="Timetable"><a href="/uploads/mobilelibries/timetables/North_Mobile_Route_3_Grove_-_Rampton_-_Headon_2026_Updated_June_26.pdf">Download the North Mobile Route 3 timetable<br>
+                        <span class="meta">(PDF, 53.8 KB)</span></a></td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+    
+
+    
+
+<nav>
+	<ul class="pagination"><li class="disabled"><span><span aria-hidden="true">&laquo;</span><span class="sr-only">Previous</span></span></li><li class="active"><span>1 <span class="sr-only">(current)</span></span></li><li><a href="?p=2">2</a></li><li><a href="?p=3">3</a></li><li><a href="?p=2"><span class="sr-only">Next</span><span aria-hidden="true">&raquo;</span></a></li></ul>
+</nav>
+
+
+
+
+        </div>
+        <div class="content-secondary">
+            
+                
+                    
+                
+
+                
+
+
+
+    <nav class="nav-section" role="navigation">
+        <ul>
+            
+            <li class="ancestor section_root">
+                <a href="/reading-information/" class="ancestor">Reading &amp; Libraries</a>
+                <ul>
+            
+            
+                    <li class="">
+                        <a href="/reading-information/find-a-library/">Our Libraries</a>
+                        
+                    </li>
+            
+                    <li class="">
+                        <a href="/reading-information/search-reserve-and-renew/">Library Catalogue-Search, Reserve and Renew</a>
+                        
+                    </li>
+            
+                    <li class="">
+                        <a href="/reading-information/national-year-of-reading/">National Year of Reading 2026</a>
+                        
+                    </li>
+            
+                    <li class=" has-children">
+                        <a href="/reading-information/reading/">Latest news and events: Love Reading</a>
+                        
+                             
+
+	<ul>
+	
+	    <li class="">
+	        <a href="/reading-information/reading/love-reading-your-reading-enewsletter-inspire/">Love Reading - Your Reading eNewsletter from Inspire</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading/i-am-a-reader/">I Am A Reader</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading/ereading/">e-Reading</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading/author-visits/">Author Visits in a Library Near You</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading/reading-groups/">Reading Groups</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading/i-am-a-creator/">I Am A Creator</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+                        
+                    </li>
+            
+                    <li class=" has-children">
+                        <a href="/reading-information/digital/">eLibrary</a>
+                        
+                             
+
+	<ul>
+	
+	    <li class="">
+	        <a href="/reading-information/digital/ereading/">eReading</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/digital/information/">Information, research and historical resources</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/digital/learning/">Learning</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/digital/children-and-families/">Children and Families</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/digital/inspire-heritage/">Heritage</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+                        
+                    </li>
+            
+                    <li class=" has-children">
+                        <a href="/reading-information/information/">Information, research, computers and printing</a>
+                        
+                             
+
+	<ul>
+	
+	    <li class="">
+	        <a href="/reading-information/information/booking-and-using-computers/">Booking and Using Computers</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/information/notts-help-yourself/">Your Notts Directory</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/information/research/">Research</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/information/Printing-scanning-and-photocopying-services/">Printing, Scanning and Photocopying Services</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/information/ask-inspire/">Ask Inspire</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+                        
+                    </li>
+            
+                    <li class=" has-children">
+                        <a href="/reading-information/reading-recommendations/">Reading Recommendations</a>
+                        
+                             
+
+	<ul>
+	
+	    <li class="">
+	        <a href="/reading-information/reading-recommendations/childrens-books/">Children&#x27;s Books</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading-recommendations/events-activities/">Events &amp; Activities</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading-recommendations/digital-recommendations/">Digital Recommendations</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading-recommendations/books-browse/">Books to Browse</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading-recommendations/health-wellbeing-books/">Health &amp; Wellbeing</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading-recommendations/equality-diversity/">Equality &amp; Diversity</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading-recommendations/prize-winners/">Prize Winners</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/reading-recommendations/new-recommended/">New &amp; Recommended</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+                        
+                    </li>
+            
+                    <li class=" has-children">
+                        <a href="/reading-information/childrens-library/">Children and Families</a>
+                        
+                             
+
+	<ul>
+	
+	    <li class="">
+	        <a href="/reading-information/childrens-library/rattle-rhyme-and-roll/">Rattle, Rhyme and Roll</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/childrens-library/storyhullaballoo/">Story Hullaballoo</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/childrens-library/bookstart/">Bookstart in Nottinghamshire</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/childrens-library/braille-and-large-print-books/">Braille and Large Print Books</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/childrens-library/summer-reading-challenge/">Summer Reading Challenge</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/childrens-library/code-club/">Code Club</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/childrens-library/reading-well-children/">Reading Well for children</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+                        
+                    </li>
+            
+                    <li class=" has-children">
+                        <a href="/reading-information/health-and-wellbeing/">Health and Wellbeing</a>
+                        
+                             
+
+	<ul>
+	
+	    <li class="">
+	        <a href="/reading-information/health-and-wellbeing/reading-well/">Reading Well</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/health-and-wellbeing/further-information/">Health Information</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/health-and-wellbeing/reminiscence-resources-inspire-libraries/">Reminiscence Resources from Inspire Libraries</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/health-and-wellbeing/public-library-universal-health-offer/">Public Library Universal Health Offer</a>
+	        
+	    </li>
+	
+	    <li class="">
+	        <a href="/reading-information/health-and-wellbeing/health-wellbeing-books/">Health &amp; Wellbeing Books</a>
+	        
+	    </li>
+	
+	</ul>
+
+
+                        
+                    </li>
+            
+                    <li class="">
+                        <a href="/reading-information/roomhire/">Room Hire</a>
+                        
+                    </li>
+            
+                    <li class="">
+                        <a href="/reading-information/libraries-and-languages/">Libraries &amp; Languages</a>
+                        
+                    </li>
+            
+            
+                </ul>
+            </li>
+            
+        </ul>
+    </nav>
+
+
+
+                
+                    
+                
+
+            
+        </div>
+    </div>
+
+            </div>
+        </main>
+        
+            
+                <div class="related">
+                    <div class="container">
+                        <h2 class="h3" style="text-align: center">You might also be interested in:</h2>
+                        <div class="row fullwidth">
+                            
+                                
+
+<article class="card regular event orange">
+    
+        
+    
+    
+    <a href="/whats-on/events/Book-Babies-at-Kirkby-East-Family-Hub-Feb-2027/" aria-label="Book Babies at Kirkby East Family Hub - Feb 2027" class="img-bg" style="background-image: url(/uploads/images/Comp_Sutton_Ashfield_library_activ.2e16d0ba.fill-430x322_bvEBRbr.jpg);">
+        <div class="image">
+            <img src="/uploads/images/Comp_Sutton_Ashfield_library_activ.2e16d0ba.fill-430x322_bvEBRbr.jpg" alt="Comp Sutton Ashfield library activities children baby babies parent reading kiosk book check out 2025 (5).jpg" class="img-responsive" />
+        </div>
+    
+        <div class="text">
+            
+                <p class="category">Reading &amp; Libraries</p>
+            
+
+            
+                <h2 class="h4">Book Babies at Kirkby East Family Hub - Feb 2027</h2>
+            
+
+            
+                <p class="summary">Open a book. Explore a new world.</p>
+            
+
+        </div>
+    </a>
+</article>
+
+                            
+                                
+
+<article class="card regular event orange">
+    
+        
+    
+    
+    <a href="/whats-on/events/author-martin-fitzgerald-at-mansfield-library/" aria-label="Author Event: Martin Fitzgerald: the Umbrella Man and other stories - Mansfield Central Library" class="img-bg" style="background-image: url(/uploads/images/Martin_Fitzgerald_Book_image.2e16d0ba.fill-430x322.jpg);">
+        <div class="image">
+            <img src="/uploads/images/Martin_Fitzgerald_Book_image.2e16d0ba.fill-430x322.jpg" alt="Martin Fitzgerald Book image.jpg" class="img-responsive" />
+        </div>
+    
+        <div class="text">
+            
+                <p class="category">Reading &amp; Libraries</p>
+            
+
+            
+                <h2 class="h4">Author Event: Martin Fitzgerald: the Umbrella Man and other stories - Mansfield Central Library</h2>
+            
+
+            
+                <p class="summary">Join author and screenwriter Martin Fitzgerald to discuss his new book, The Umbrella Man and Other …</p>
+            
+
+        </div>
+    </a>
+</article>
+
+                            
+                                
+
+<article class="card regular article orange">
+    
+        
+    
+    
+    <a href="/be-inspired/news/2026/12/16/family-fun-comes-to-libraries-within-greater-carlton-thanks-to-pride-in-place-funding/" aria-label="Family fun comes to libraries within Greater Carlton, thanks to Pride in Place Funding" class="img-bg" style="background-image: url(/uploads/images/pride_in_place_photo.f3843fb0.fill-430x322.png);">
+        <div class="image">
+            <img src="/uploads/images/pride_in_place_photo.f3843fb0.fill-430x322.png" alt="A group of children taking part in crafts" class="img-responsive" />
+        </div>
+    
+        <div class="text">
+            
+                <p class="category">Reading &amp; Libraries</p>
+            
+
+            
+                <h2 class="h4">Family fun comes to libraries within Greater Carlton, thanks to Pride in Place Funding</h2>
+            
+
+            
+                <p class="summary">Inspire are bringing family fun to libraries within Greater Carlton, made possible with funding fro…</p>
+            
+
+        </div>
+    </a>
+</article>
+
+                            
+                        </div>
+                    </div>
+                </div>
+            
+        
+        
+            <div class="cta-bar">
+                <div class="container">
+                    <img alt="" class="img-responsive" height="237" role="presentation" src="/uploads/images/DSC_6147.2e16d0ba.fill-356x237.jpg" width="356">
+                    <h2 class="h5">Join Nottinghamshire libraries – FREE</h2>
+                    <p>By becoming a library member you will be able to borrow
+books and items for FREE in libraries across the county, including mobiles. You
+can also access eResources, Ancestry and more! </p><p></p>
+                    <p class="sign-up">
+                        Not a member yet?
+                        
+                            <a class="btn btn-primary"
+                               
+                               aria-label="find out more about our memberships"
+                               href="/reading-information/libraries/joining-and-using-libraries/">
+                                Join us - become a library member
+                            </a>
+                        
+                    </p>
+                </div>
+            </div>
+        
+        <footer role="contentinfo">
+            <div class="footer-main">
+                <div class="container">
+                    <a class="logo" href="/" title="Go to home page">
+                        <img src="/static/img/inspire-logo-reverse%402x.png"
+                             alt="Inspire - Culture, Learning, Libraries" />
+                    </a>
+                    
+
+
+<div class="flat-menu footer_links no_heading">
+    <ul>
+        
+        <li class="">
+            <a href="/about-us/inspire-culture-accessibility-statement/">Accessibility Statement</a>
+        </li>
+        
+        <li class="">
+            <a href="/policies-legal-info/cookies/">Cookies Policy</a>
+        </li>
+        
+        <li class="">
+            <a href="/about-us/inspire-privacy-policy/">Inspire Privacy Statement</a>
+        </li>
+        
+        <li class="">
+            <a href="/contact-us/">Contact Us</a>
+        </li>
+        
+        <li class="cookie-preferences-item">
+            <button type="button" class="cookie-preferences js-cookie-preferences">Cookie preferences</button>
+        </li>
+    </ul>
+</div>
+
+
+                    
+                        <ul class="social-links">
+                            
+                                <li>
+                                    <a href="https://www.facebook.com/nottslibraries/"
+                                       class="rm-external"><span class="social social-facebook" aria-hidden="true"></span><span class="sr-only">Facebook</span></a>
+                                </li>
+                            
+                            
+                                <li>
+                                    <a href="https://www.instagram.com/inspireculturenotts/"
+                                       class="rm-external"><span class="social social-instagram" aria-hidden="true"></span><span class="sr-only">Instagram</span></a>
+                                </li>
+                            
+                            
+                            
+                            
+                            
+                        </ul>
+                    
+                    <p class="smallprint">Copyright 2026 &copy; Inspire. All rights reserved.</p>
+                    <p class="rkh">
+                        <a href="http://www.rkh.co.uk/"
+                           target="_blank"
+                           title="Web design and development, Leicester"
+                           rel="nofollow">Website by Rock Kitchen Harris</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-logos">
+                <div class="container">
+                    <div class="inner">
+                        <img src="/static/img/logos/footer.jpg"
+                             alt="Footer logos"
+                             class="footer-logo" />
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <script type="text/javascript">
+            var MEDIA_URL = "/uploads/",
+                DOCUMENT_URL = "/documents/";
+        </script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.1/jquery.min.js"></script>
+        <script>
+            if (typeof jQuery === 'undefined') { document.write(unescape('%3Cscript%20src%3D%22/static/js/libs/jquery.min.js%22%3E%3C/script%3E')); }
+        </script>
+        <script>
+            
+            var websiteBaseUrl = "https://www.inspireculture.org.uk";
+        </script>
+        <script src="/static/CACHE/js/output.2fe7efa3a8c4.js"></script>
+        <!--[if IE]>
+            <script src="/static/js/libs/placeholders.js"></script>
+<![endif]-->
+        
+        
+    </body>
+</html>

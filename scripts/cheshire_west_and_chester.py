@@ -16,6 +16,7 @@ import urllib.request
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
 from start_dates import WEEKDAYS, start_issue
+from _common import write_mobile_library_file
 
 DATASET_SLUG = "cheshire_west_and_chester"
 AUTHORITY_NAME = "Cheshire West and Chester"
@@ -67,24 +68,31 @@ def parse_range(r_str: str) -> tuple:
 MONTHS = {m: i for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august",
      "september", "october", "november", "december"], 1)}
-DAY_MONTH_RE = re.compile(r"(\d{1,2})\s+(" + "|".join(MONTHS) + r")\b", re.IGNORECASE)
+DAY_MONTH_RE = re.compile(r"(\d{1,2})\s+(" + "|".join(MONTHS) + r")\b(?:\s+(20\d{2}))?", re.IGNORECASE)
 NOTICE_RE = re.compile(
     r"\b(" + "|".join(WEEKDAYS) + r")\s+(\d{1,2})\s+(" + "|".join(MONTHS) + r")\b", re.IGNORECASE)
 
 
-def infer_year(day_months):
-    """The page gives no year: pick the one (last, this or next) where every week-beginning date is a Monday."""
-    this_year = datetime.now().year
-    for year in (this_year, this_year - 1, this_year + 1):
-        if all(date(year, m, d).weekday() == 0 for d, m in day_months):
-            return year
-    raise ValueError("No year makes every 'weeks beginning' date a Monday")
-
-
 def parse_weeks_beginning(text):
-    """Dates listed after 'in the weeks beginning:' as (day, month) pairs."""
+    """Resolve the explicitly dated three-week cycle, including year boundaries."""
     tail = text.split("beginning", 1)[1]
-    return [(int(d), MONTHS[mn.lower()]) for d, mn in DAY_MONTH_RE.findall(tail)]
+    parts = [(int(d), MONTHS[mn.lower()], int(year) if year else None)
+             for d, mn, year in DAY_MONTH_RE.findall(tail)]
+    if not parts or not any(year for _, _, year in parts):
+        raise ValueError("Week dates need an explicit source year")
+    offsets = [0]
+    for previous, current in zip(parts, parts[1:]):
+        offsets.append(offsets[-1] + (current[1] < previous[1]))
+    bases = {year - offsets[index] for index, (_, _, year) in enumerate(parts) if year}
+    if len(bases) != 1:
+        raise ValueError("Inconsistent source years in week dates")
+    base = bases.pop()
+    dates = [date(base + offsets[index], month, day)
+             for index, (day, month, _) in enumerate(parts)]
+    if any(d.weekday() != 0 for d in dates) or any(
+            b - a != timedelta(days=21) for a, b in zip(dates, dates[1:])):
+        raise ValueError("Published week dates do not form a three-week Monday cycle")
+    return dates
 
 
 def parse_page(html_content):
@@ -111,19 +119,22 @@ def parse_page(html_content):
                 notices.setdefault(title, []).extend(NOTICE_RE.findall(text))
     if not weeks or any(not v for v in weeks.values()):
         raise ValueError(f"Could not read 'weeks beginning' dates for every week: {weeks}")
-    year = infer_year([dm for v in weeks.values() for dm in v])
-    week_dates = {w: sorted(date(year, m, d) for d, m in v) for w, v in weeks.items()}
+    week_dates = weeks
     firsts = [v[0] for v in week_dates.values()]
-    if any(b - a != timedelta(days=7) for a, b in zip(firsts, firsts[1:])):
-        raise ValueError(f"Weeks do not begin on consecutive Mondays: {firsts}")
+    if any((value - firsts[0]).days % 21 != index * 7
+           for index, value in enumerate(firsts)):
+        raise ValueError(f"Week dates do not match the three-week rota: {firsts}")
 
     exceptions = {}
     for week, found in notices.items():
         for wd, d, mn in found:
-            exc = date(year, MONTHS[mn.lower()], int(d))
-            if WEEKDAYS[exc.weekday()].lower() != wd.lower():
-                raise ValueError(f"{wd} {d} {mn} is not a {wd} in {year}")
-            exceptions.setdefault((week, WEEKDAYS[exc.weekday()]), []).append(exc.isoformat())
+            weekday = next(day for day in WEEKDAYS if day.lower() == wd.lower())
+            candidates = [monday + timedelta(days=WEEKDAYS.index(weekday))
+                          for monday in week_dates[week]]
+            matches = [day for day in candidates if day.day == int(d) and day.month == MONTHS[mn.lower()]]
+            if len(matches) != 1:
+                raise ValueError(f"Cannot match {wd} {d} {mn} to the published {week} dates")
+            exceptions.setdefault((week, weekday), []).append(matches[0].isoformat())
 
     raw_records = []
     for t in tables:
@@ -136,7 +147,12 @@ def parse_page(html_content):
         week_txt = prev_week.get_text(strip=True) if prev_week else ""
         if week_txt not in week_dates:
             raise ValueError(f"Table is not under a week heading: {week_txt!r}")
-        start = week_dates[week_txt][0] + timedelta(days=WEEKDAYS.index(day_txt))
+        visits = [monday + timedelta(days=WEEKDAYS.index(day_txt)) for monday in week_dates[week_txt]]
+        excluded = set(exceptions.get((week_txt, day_txt), []))
+        scheduled = [visit for visit in visits if visit.isoformat() not in excluded]
+        if not scheduled:
+            raise ValueError(f"No scheduled visits for {week_txt} {day_txt}")
+        start, end = scheduled[0], scheduled[-1]
 
         for tr in t.find_all("tr"):
             tds = tr.find_all("td")
@@ -149,10 +165,10 @@ def parse_page(html_content):
                 # Multiple stops/times in one cell use <p> tags; pair them, falling back to last entry
                 p_stops = [p.get_text(strip=True) for p in tds[1].find_all("p")] or [tds[1].get_text(strip=True)]
                 p_times = [p.get_text(strip=True) for p in tds[2].find_all("p")] or [tds[2].get_text(strip=True)]
+                if len(p_stops) != len(p_times):
+                    raise ValueError(f"Unequal stop and time counts for {comm}")
 
-                for i in range(max(len(p_stops), len(p_times))):
-                    st_text = p_stops[i] if i < len(p_stops) else p_stops[-1]
-                    tm_text = p_times[i] if i < len(p_times) else p_times[-1]
+                for st_text, tm_text in zip(p_stops, p_times):
 
                     # Match UK postcode embedded in stop text
                     m_pc = re.search(r"([A-Z]{1,2}\d[A-Z0-9]?\s*\d[A-Z]{2})", st_text)
@@ -174,7 +190,9 @@ def parse_page(html_content):
                         "arrival": arr,
                         "departure": dep,
                         "start": start.isoformat(),
-                        "exceptions": ",".join(sorted(exceptions.get((week_txt, day_txt), [])))
+                        "end": end.isoformat(),
+                        "exceptions": ",".join(sorted(value for value in excluded
+                                                       if start.isoformat() <= value <= end.isoformat()))
                     })
     return raw_records
 
@@ -208,7 +226,7 @@ def build_stop_records(raw_records, geocoder):
             "Departure": r["departure"],
             "Frequency": FREQUENCY,
             "Start": r["start"],
-            "End": "",
+            "End": r["end"],
             "Exceptions": r["exceptions"],
             "Timetable": BASE_URL
         })
@@ -225,14 +243,18 @@ def main():
     os.makedirs(raw_dir, exist_ok=True)
     raw_html_path = os.path.join(raw_dir, "mobile_library_service.html")
 
-    print(f"[{DATASET_SLUG}] Fetching timetable from {BASE_URL}")
-    req = urllib.request.Request(BASE_URL, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        html_content = resp.read().decode("utf-8")
-
-    with open(raw_html_path, "w", encoding="utf-8") as f:
-        f.write(html_content)
-    print(f"[{DATASET_SLUG}] Saved raw HTML to {raw_html_path}")
+    if os.path.exists(raw_html_path):
+        with open(raw_html_path, encoding="utf-8") as f:
+            html_content = f.read()
+        print(f"[{DATASET_SLUG}] Using archived timetable {raw_html_path}")
+    else:
+        print(f"[{DATASET_SLUG}] Fetching timetable from {BASE_URL}")
+        req = urllib.request.Request(BASE_URL, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            html_content = resp.read().decode("utf-8")
+        with open(raw_html_path, "w", encoding="utf-8") as f:
+            f.write(html_content)
+        print(f"[{DATASET_SLUG}] Saved raw HTML to {raw_html_path}")
 
     raw_records = parse_page(html_content)
     pcs_to_lookup = [r["postcode"] for r in raw_records if r["postcode"]]
@@ -247,16 +269,7 @@ def main():
 
     # Write output CSV
     output_path = os.path.join("data", f"{DATASET_SLUG}.csv")
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
-
-    with open(output_path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stops_records)
+    write_mobile_library_file(output_path, stops_records)
 
     print(f"[{DATASET_SLUG}] Saved dataset to {output_path}")
 
@@ -284,7 +297,8 @@ def main():
             for row in reader:
                 if row.get("dataset_slug") == DATASET_SLUG or row.get("local_authority_code") == GSS_CODE:
                     row["has_mobile_service"] = "Yes"
-                    row["status"] = "Active"
+                    if row["status"] != "Active Verified":
+                        row["status"] = "Active"
                     row["source_url"] = BASE_URL
                     row["source_format"] = "HTML"
                     row["last_checked"] = date_stamp

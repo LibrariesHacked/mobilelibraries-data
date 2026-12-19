@@ -22,6 +22,26 @@ class LocationAccuracyTests(unittest.TestCase):
         }
         self.key = 'testcouncil::example::villagehall'
 
+    def test_cambridgeshire_live_refresh_requires_environment_token(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with (patch.object(cambridgeshire, 'RAW_DIR', Path(directory)),
+                  patch.dict(os.environ, {}, clear=True),
+                  patch.object(cambridgeshire.requests, 'get') as request):
+                with self.assertRaisesRegex(RuntimeError, 'CAMBRIDGESHIRE_ACCESS_TOKEN'):
+                    cambridgeshire.download_raw_entries()
+                request.assert_not_called()
+
+            response = MagicMock()
+            response.json.return_value = {
+                'totalCount': 1,
+                'items': [{'sys': {'id': '1', 'versionStatus': 'published'}}],
+            }
+            with (patch.object(cambridgeshire, 'RAW_DIR', Path(directory)),
+                  patch.dict(os.environ, {'CAMBRIDGESHIRE_ACCESS_TOKEN': 'test-token'}),
+                  patch.object(cambridgeshire.requests, 'get', return_value=response) as request):
+                self.assertEqual(len(cambridgeshire.download_raw_entries()), 1)
+                self.assertEqual(request.call_args.kwargs['headers']['accessToken'], 'test-token')
+
     def test_manual_pin_only_applies_to_its_own_coordinates(self):
         pin = {'geox': -2.12345, 'geoy': 55.12345, 'accuracy': 'street', 'estimated_radius_m': 300}
         self.assertEqual(determine_accuracy(self.row, {self.key: pin})[:2],
@@ -203,6 +223,29 @@ class LocationAccuracyTests(unittest.TestCase):
         geocoder.manual_pins = {}
         self.assertEqual(wiltshire.locate_stop(geocoder, stop, {}, {}), (51.2, -2.2, ''))
 
+    def test_wiltshire_rejects_out_of_bounds_council_point_and_cache(self):
+        stop = {'stop_id': '199', 'community': 'Example', 'stop': 'Hall', 'address': 'Hall'}
+        geocoder = MagicMock()
+        geocoder.resolve.return_value = {}
+        with self.assertLogs(level='WARNING'):
+            self.assertEqual(wiltshire.locate_stop(geocoder, stop, {'199': (61.86716, -1.74399)}, {}),
+                             ('', '', ''))
+        geocoder.remember_stop.assert_not_called()
+        entry = {'geox': -1.74399, 'geoy': 61.86716, 'source': 'council_gis',
+                 'source_url': 'https://council.example/stop'}
+        self.assertFalse(Geocoder.__new__(Geocoder)._documented(entry, None))
+
+    def test_shropshire_rejects_incomplete_feature_response(self):
+        count, data = MagicMock(), MagicMock()
+        count.json.return_value = {'count': 2}
+        data.json.return_value = {'features': [{'attributes': {'OBJECTID': 1}}]}
+        with tempfile.TemporaryDirectory() as temp:
+            with (patch.object(shropshire, 'RAW_DIR', Path(temp)),
+                  patch.object(shropshire.requests, 'get', side_effect=[count, data])):
+                with self.assertRaisesRegex(ValueError, 'incomplete feature set'):
+                    shropshire.download_raw_arcgis_data()
+            self.assertFalse((Path(temp) / 'stops.json').exists())
+
     def test_banes_map_matches_stop_name_and_rejects_ambiguous_points(self):
         kml = '''<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
         <Placemark><name>Hall</name><description>9.00-9.30am Monday</description>
@@ -245,7 +288,8 @@ class LocationAccuracyTests(unittest.TestCase):
         geocoder.resolve.return_value = {'geox': -2.3, 'geoy': 52.3, 'postcode': ''}
         cambs = {'addressCity': 'Example', 'addressLine1': 'Hall',
                  'arrivalTime': '09:00', 'departureTime': '09:30',
-                 'dayOfTheWeek': 'Monday', 'location': {'lon': -0.1, 'lat': 52.1}}
+                 'dayOfTheWeek': 'Monday', 'weekOfTheMonth': ['1st'], 'frequency': 'Monthly',
+                 'location': {'lon': -0.1, 'lat': 52.1}}
         shrops = {'features': [{'attributes': {'Place': 'Example; Hall', 'Date1': 1767600000000,
                                              'From_': '09:00', 'To': '09:30'},
                                 'geometry': {'x': -2.1, 'y': 52.1}}]}
@@ -256,6 +300,25 @@ class LocationAccuracyTests(unittest.TestCase):
         for row in (cambridge_row, shropshire_row):
             self.assertEqual((row['GeoX'], row['GeoY']), (-2.3, 52.3))
         self.assertEqual(geocoder.remember_stop.call_count, 2)
+
+    def test_cambridgeshire_keeps_conflicting_council_points_distinct(self):
+        stops = [
+            {'addressCity': 'Example', 'addressLine1': 'Hall', 'route': 'A',
+             'arrivalTime': '09:00', 'departureTime': '09:30', 'dayOfTheWeek': ['Monday'],
+             'weekOfTheMonth': ['1st'], 'frequency': 'Monthly', 'location': {'lon': -0.1, 'lat': 52.1}},
+            {'addressCity': 'Example', 'addressLine1': 'Hall', 'route': 'B',
+             'arrivalTime': '10:00', 'departureTime': '10:30', 'dayOfTheWeek': ['Monday'],
+             'weekOfTheMonth': ['1st'], 'frequency': 'Monthly', 'location': {'lon': -0.2, 'lat': 52.1}},
+        ]
+        geocoder = MagicMock()
+        geocoder.resolve.return_value = {'geox': -0.1, 'geoy': 52.1}
+        issues = []
+        with patch.object(cambridgeshire, 'Geocoder', return_value=geocoder):
+            rows = cambridgeshire.parse_cambridgeshire_items(stops, issues=issues)
+        self.assertEqual([row['Stop'] for row in rows], ['Hall (Route A, 09:00)', 'Hall (Route B, 10:00)'])
+        self.assertEqual(len(issues), 2)
+        self.assertNotEqual(geocoder.remember_stop.call_args_list[0].kwargs['stop'],
+                            geocoder.remember_stop.call_args_list[1].kwargs['stop'])
 
     def test_only_matching_documented_council_reference_gets_council_credit(self):
         ref = {'geox': -2.12345, 'geoy': 55.12345,
@@ -365,6 +428,10 @@ class LocationAccuracyTests(unittest.TestCase):
                 Path('geocache').mkdir()
                 Path('data').mkdir()
                 Path('geocache/stops_reference.json').write_text(json.dumps(references))
+                Path('services.csv').write_text(
+                    'dataset_slug,local_authority_code,has_mobile_service,status,source_url,source_format,last_checked,last_updated,notes\n'
+                    'midlothian,S12000019,Yes,Active Verified,,,,,\n'
+                )
                 report = MagicMock(valid=True)
                 report.flatten.return_value = []
                 geocoder = Geocoder.__new__(Geocoder)
@@ -382,9 +449,11 @@ class LocationAccuracyTests(unittest.TestCase):
                     midlothian.main()
                 with Path('data/midlothian.csv').open(newline='') as stream:
                     rows = list(csv.DictReader(stream))
-                self.assertEqual([(r['Stop'], r['GeoX'], r['GeoY']) for r in rows],
-                                 [('St Clair Mews', '-3.1', '55.8'),
-                                  ('Whitehill', '-3.03', '55.88')])
+                self.assertCountEqual([(r['stop'], r['geox'], r['geoy']) for r in rows],
+                                      [('St Clair Mews', '-3.10000', '55.80000'),
+                                       ('Whitehill', '-3.03000', '55.88000')])
+                with Path('services.csv').open(newline='') as stream:
+                    self.assertEqual(next(csv.DictReader(stream))['status'], 'Active Verified')
             finally:
                 os.chdir(previous)
 

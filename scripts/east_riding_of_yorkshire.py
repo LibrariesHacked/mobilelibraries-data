@@ -17,6 +17,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 import urllib.request
 from frictionless import Resource, Schema
+from _common import write_mobile_library_file
 
 DATASET_SLUG = "east_riding_of_yorkshire"
 AUTHORITY_NAME = "East Riding of Yorkshire"
@@ -245,16 +246,7 @@ def main():
 
     # Write output CSV
     output_path = os.path.join("data", f"{DATASET_SLUG}.csv")
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
-
-    with open(output_path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(stops_records)
+    write_mobile_library_file(output_path, stops_records)
 
     print(f"[{DATASET_SLUG}] Saved dataset to {output_path}")
 
@@ -284,7 +276,8 @@ def main():
             for row in reader:
                 if row.get("dataset_slug") == DATASET_SLUG or row.get("local_authority_code") == GSS_CODE:
                     row["has_mobile_service"] = "Yes"
-                    row["status"] = "Active"
+                    if row["status"] != "Active Verified":
+                        row["status"] = "Active"
                     row["source_url"] = SOURCE_PAGE
                     row["source_format"] = "JSON API / DirectoryJS"
                     row["last_checked"] = date_stamp

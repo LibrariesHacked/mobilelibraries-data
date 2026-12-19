@@ -32,6 +32,10 @@ def normalise_key(text):
     return re.sub(r'[^a-z0-9]', '', str(text).lower())
 
 
+def valid_uk_coordinates(lon, lat):
+    return math.isfinite(lon) and math.isfinite(lat) and -9 <= lon <= 2.5 and 49 <= lat <= 61.5
+
+
 class Geocoder:
     _next_nominatim_request = 0.0
 
@@ -108,8 +112,7 @@ class Geocoder:
             lon, lat = float(entry['geox']), float(entry['geoy'])
         except (KeyError, TypeError, ValueError):
             return False
-        return (math.isfinite(lon) and math.isfinite(lat) and -180 <= lon <= 180
-                and -90 <= lat <= 90
+        return (valid_uk_coordinates(lon, lat)
                 and (entry['source'] == 'council_gis' or self.is_in_bbox(lat, lon, bbox)))
 
     @staticmethod

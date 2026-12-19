@@ -6,7 +6,7 @@ Harvests live timetables from Northumberland Libraries Spydus portal:
 Resolves postcodes, validates schema compliance, and updates services.csv, geocache, and historical vehicle registries.
 """
 
-from _common import SCHEMA_COLUMNS, TITLE_CASE_MAP, clean_time_24h, normalise_postcode
+from _common import clean_time_24h, normalise_postcode
 from geocoder import Geocoder
 import os
 import re
@@ -18,6 +18,7 @@ from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
 from start_dates import WEEKDAYS
+from _common import write_mobile_library_file
 
 AUTHORITY_NAME = "Northumberland"
 AUTHORITY_CODE = "E06000057"
@@ -247,11 +248,7 @@ def run():
     stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Community"], r["Stop"]))
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
-    with open(out_csv, "w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(SCHEMA_COLUMNS)
-        for rec in stops_records:
-            writer.writerow([rec[TITLE_CASE_MAP[col]] for col in SCHEMA_COLUMNS])
+    write_mobile_library_file(out_csv, stops_records)
 
     print(f"[{SLUG}] Saved {len(stops_records)} stops to {out_csv}")
 

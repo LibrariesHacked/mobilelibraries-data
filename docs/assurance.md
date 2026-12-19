@@ -18,7 +18,7 @@ stop list, see the [council audit checklist](council-audit.md).
 * **December 2026 audit:** AI assistants helped audit and change stop records and scrapers. Changes are recorded in version control but still require independent source review; some recurrence phases remain uncertain.
 * **Scripted extraction since 2016:** Data collection started in 2016 using council-specific Python scripts (`scripts/<council>.py`). AI has only assisted in writing and maintaining those extraction scripts.
 * **Source traceability:** Records can include a `timetable` link and council source material is archived under `raw/`, but completeness and record-level traceability have not yet been independently verified.
-* **Automated validation:** [`scripts/validate.py`](../scripts/validate.py) enforces Frictionless Table Schema types, 5-decimal coordinate precision, RFC 5545 repeat rules, chronological `arrival <= departure`, clean single-line text, and route-trip integrity on every push ([`monitor.yml`](../.github/workflows/monitor.yml)).
+* **Automated validation:** [`scripts/validate.py`](../scripts/validate.py) checks Frictionless Table Schema types, 5-decimal coordinate precision, RFC 5545 repeat rules, clean single-line text, and route-trip integrity on every push ([`monitor.yml`](../.github/workflows/monitor.yml)). It warns about arrival after departure rather than rejecting those source records.
 
 ## 2. Coordinate margin of error
 
@@ -36,7 +36,7 @@ Rather than assuming every map pin is exact, [`data/uk_mobile_library_stops_accu
 
 [`scripts/audit_plausibility.py`](../scripts/audit_plausibility.py) runs automatically during `combine.py` and writes [`data/uk_mobile_library_plausibility.csv`](../data/uk_mobile_library_plausibility.csv):
 
-* **Travel-time mismatch (`travel_time_mismatch`):** Flags legs where OSRM road driving time exceeds the timetable gap (`next arrival - previous departure`) by more than `10 minutes` and more than `1.8x`.
+* **Travel-time mismatch (`travel_time_mismatch`):** Flags legs where OSRM road driving time exceeds the timetable gap (`next arrival - previous departure`) by more than `20 minutes` and more than `1.8x`. The gap includes any scheduled breaks between the stops.
 * **Route doubling-back (`route_detour_reversal`):** Flags intermediate stops `B` in `(A -> B -> C)` that jump out `>3 km` and double back (`>6 km` excess and `>3.0x` direct `A -> C` distance).
 
 * **Postcode conflict (`postcode_coordinate_mismatch`):** Flags stops whose coordinate is `>5 km` from the centroid of their own postcode (one of the two is wrong).
@@ -115,4 +115,4 @@ had varying levels of checks, not a complete audit.
 * **Start dates re-derived from the council's own dated source, but other fields not yet independently reconciled:** Angus, Bedford, Derbyshire, Fife, Highland (also 82 corrected days), Shropshire, Stirling, The Scottish Borders. Other councils whose scripts already read real visit dates: Bath and North East Somerset, Carmarthenshire, East Ayrshire, Lancashire, Leicestershire, Orkney Islands, Perth and Kinross, South Ayrshire, Walsall, Warwickshire.
 * **Repeat dates still need checking:** Several services originally had an assumed starting week. Some have since been updated using dated council sources, but Norfolk's and Lincolnshire's repeat weeks still need confirmation. See the [audit checkpoint](accuracy-audit-checkpoint.md) and individual working reports rather than assuming that a weekday match proves a real visit date.
 * **Somerset:** Start and end dates come from the timetable's listed visits. The current council PDF was checked against the archive on 18 December and was identical. The dataset uses the current four-week cycle, or the next one after it ends.
-* **Known gaps:** Some location estimates still need confirmation; Angus term-time and holiday alternatives are not fully represented; Flintshire's May 2023 snapshot has a fortnightly schedule, but the council now describes a three-week rota and only publishes part of it on its Connects page; Shetland times are council-given for only about 15 stops; Libraries NI has 8 stops in the Republic of Ireland. See the [audit checkpoint](accuracy-audit-checkpoint.md) for the latest unresolved location and route issues.
+* **Known gaps:** Some location estimates still need confirmation; Angus term-time and holiday alternatives are not fully represented; Flintshire includes only the 18 council-listed Connects-supported stops and omits unlisted school visits; Shetland times are council-given for only about 15 stops; Libraries NI has 8 stops in the Republic of Ireland. Flintshire's superseded 2023 dataset is retained historically. See the [audit checkpoint](accuracy-audit-checkpoint.md) for the latest unresolved location and route issues.

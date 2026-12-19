@@ -4,7 +4,6 @@ Harvests all live pre-geocoded mobile library stops via the Contensis Delivery A
 validates against Frictionless Schema, and updates services.csv.
 """
 
-from _common import normalise_postcode
 import os
 import re
 import csv
@@ -15,7 +14,7 @@ from datetime import date
 from pathlib import Path
 
 from _common import create_mobile_library_file, normalise_postcode
-from geocoder import Geocoder
+from geocoder import Geocoder, normalise_key
 from start_dates import first_visit_date
 
 AUTHORITY_NAME = 'Cambridgeshire'
@@ -26,10 +25,8 @@ RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.cambridgeshire.gov.uk/residents/libraries-leisure-culture/libraries/visit-a-library/mobile-libraries/find-a-mobile-library-stop'
 API_URL = 'https://api-cambscc.cloud.contensis.com/api/delivery/projects/cambridgeshire/entries/search'
-ACCESS_TOKEN = '96kYysfMhmRIzxq90aH1Xm1SdgmXPYQUnW9b9frCg6HhUxnF'
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-    'accessToken': ACCESS_TOKEN
 }
 
 
@@ -39,23 +36,25 @@ def download_raw_entries():
     raw_file = RAW_DIR / 'mobile_libraries.json'
     if raw_file.exists():
         raw_items = json.loads(raw_file.read_text(encoding='utf-8'))
-        seen_ids = set()
-        deduped = []
-        for it in raw_items:
-            sid = (it.get('sys') or {}).get('id')
-            if sid and sid in seen_ids:
-                continue
-            if sid:
-                seen_ids.add(sid)
-            deduped.append(it)
-        if len(deduped) != len(raw_items):
-            raw_file.write_text(json.dumps(deduped, indent=2), encoding='utf-8')
-        return deduped
+        if not raw_items or any((it.get('sys') or {}).get('versionStatus') != 'published'
+                                for it in raw_items):
+            raise ValueError('Cambridgeshire archive is empty or includes unpublished entries')
+        ids = [(it.get('sys') or {}).get('id') for it in raw_items]
+        if any(not sid for sid in ids) or len(set(ids)) != len(ids):
+            raise ValueError('Cambridgeshire archive has missing or duplicate entry IDs')
+        return raw_items
+
+    access_token = os.environ.get('CAMBRIDGESHIRE_ACCESS_TOKEN')
+    if not access_token:
+        raise RuntimeError('Set CAMBRIDGESHIRE_ACCESS_TOKEN to refresh from the Cambridgeshire API')
+    headers = {**HEADERS, 'accessToken': access_token}
 
     all_items = []
     seen_ids = set()
     page_index = 0
     page_size = 400
+    expected_count = None
+    fetched_count = 0
 
     while True:
         params = {
@@ -64,25 +63,35 @@ def download_raw_entries():
             'where': json.dumps([{'field': 'sys.contentTypeId', 'equalTo': 'mobileLibrary'}])
         }
         print(f'Fetching page {page_index} from Contensis Delivery API...')
-        r = requests.get(API_URL, params=params, headers=HEADERS, timeout=20)
+        r = requests.get(API_URL, params=params, headers=headers, timeout=20)
         r.raise_for_status()
         data = r.json()
-        items = data.get('items', [])
-        if not items:
-            break
-        new_count = 0
+        items = data.get('items')
+        total = data.get('totalCount')
+        if not isinstance(total, int) or total <= 0 or not isinstance(items, list):
+            raise ValueError('Cambridgeshire API returned an invalid result count or page')
+        if expected_count is None:
+            expected_count = total
+        if total != expected_count or not items:
+            raise ValueError('Cambridgeshire API returned an incomplete or changing result set')
+        fetched_count += len(items)
         for it in items:
-            sid = (it.get('sys') or {}).get('id')
-            if sid and sid in seen_ids:
+            sys = it.get('sys') or {}
+            if sys.get('versionStatus') != 'published':
                 continue
-            if sid:
-                seen_ids.add(sid)
+            sid = sys.get('id')
+            if not sid or sid in seen_ids:
+                raise ValueError('Cambridgeshire API has missing or duplicated published entry IDs')
+            seen_ids.add(sid)
             all_items.append(it)
-            new_count += 1
-        if len(items) < page_size or new_count == 0:
+        if fetched_count == expected_count:
             break
+        if fetched_count > expected_count:
+            raise ValueError('Cambridgeshire API returned more entries than its reported count')
         page_index += 1
 
+    if not all_items:
+        raise ValueError('Cambridgeshire API returned no published stops')
     print(f'Fetched {len(all_items)} total entries from Contensis.')
     raw_file.write_text(json.dumps(all_items, indent=2), encoding='utf-8')
     print(f'Saved raw JSON to {raw_file}')
@@ -103,13 +112,26 @@ def parse_time_str(t_str):
     return ''
 
 
-def parse_cambridgeshire_items(items):
+def parse_cambridgeshire_items(items, today=None, issues=None):
     """Convert raw Contensis entries into schema-ready stop dicts and update the geocoder cache.
 
-    Skips entries missing both times, and defaults missing or inverted times to a 30-minute window.
+    Uses the council's published monthly weekday rules and distinguishes same-named map points.
     """
     stops = []
     geocoder = Geocoder()
+    today = today or date.today()
+    issues = issues if issues is not None else []
+    point_groups = {}
+    for it in items:
+        city = (it.get('addressCity') or '').strip() or 'Cambridgeshire'
+        stop = (it.get('addressLine1') or it.get('title') or city).strip()
+        loc = it.get('location') or {}
+        if loc.get('lon') is not None and loc.get('lat') is not None:
+            key = (normalise_key(city), normalise_key(stop))
+            point_groups.setdefault(key, set()).add((round(float(loc['lon']), 5),
+                                                     round(float(loc['lat']), 5)))
+    ambiguous = {key for key, points in point_groups.items() if len(points) > 1}
+    seen_ambiguous = {}
 
     for it in items:
         city = (it.get('addressCity') or '').strip()
@@ -128,40 +150,17 @@ def parse_cambridgeshire_items(items):
 
         arr = parse_time_str(it.get('arrivalTime') or '')
         dep = parse_time_str(it.get('departureTime') or '')
-
-        if not arr and not dep:
-            continue
-        # Assume a 30-minute stop when one bound is missing or departure precedes arrival
-        if arr and not dep:
-            h, m = map(int, arr.split(':'))
-            m += 30
-            if m >= 60:
-                h = (h + 1) % 24
-                m -= 60
-            dep = f"{h:02d}:{m:02d}"
-        elif dep and not arr:
-            h, m = map(int, dep.split(':'))
-            m -= 30
-            if m < 0:
-                h = (h - 1) % 24
-                m += 60
-            arr = f"{h:02d}:{m:02d}"
-        elif arr and dep and dep <= arr:
-            h, m = map(int, arr.split(':'))
-            m += 30
-            if m >= 60:
-                h = (h + 1) % 24
-                m -= 60
-            dep = f"{h:02d}:{m:02d}"
+        if not arr or not dep or dep <= arr:
+            raise ValueError(f'Cambridgeshire {comm} / {stop_name}: missing or invalid source times')
 
         # Day of week
         d_val = it.get('dayOfTheWeek')
-        if isinstance(d_val, list) and d_val:
+        if isinstance(d_val, list) and len(d_val) == 1:
             day = d_val[0].capitalize()
         elif isinstance(d_val, str) and d_val:
             day = d_val.capitalize()
         else:
-            day = 'Monday'
+            raise ValueError(f'Cambridgeshire {comm} / {stop_name}: missing source weekday')
 
         route_id = it.get('route') or ''
         route_name = f"Route {route_id}" if route_id else "Cambridgeshire Mobile Route"
@@ -170,7 +169,9 @@ def parse_cambridgeshire_items(items):
             'Monday': 'MO', 'Tuesday': 'TU', 'Wednesday': 'WE',
             'Thursday': 'TH', 'Friday': 'FR', 'Saturday': 'SA', 'Sunday': 'SU'
         }
-        day_abbr = day_abbr_map.get(day, 'MO')
+        day_abbr = day_abbr_map.get(day)
+        if not day_abbr:
+            raise ValueError(f'Cambridgeshire {comm} / {stop_name}: invalid weekday {day!r}')
         weeks_raw = it.get('weekOfTheMonth') or []
         if isinstance(weeks_raw, str):
             weeks_raw = [weeks_raw]
@@ -184,12 +185,25 @@ def parse_cambridgeshire_items(items):
         if week_nums:
             bydays = ','.join(f"{wn}{day_abbr}" for wn in sorted(set(week_nums)))
             frequency = f"FREQ=MONTHLY;BYDAY={bydays}"
+        elif 'fortnight' in freq_str or '2' in freq_str:
+            raise ValueError(f'Cambridgeshire {comm} / {stop_name}: no dated fortnightly rota phase')
         elif 'week' in freq_str:
             frequency = 'FREQ=WEEKLY;INTERVAL=1'
-        elif 'fortnight' in freq_str or '2' in freq_str:
-            frequency = 'FREQ=WEEKLY;INTERVAL=2'
         else:
-            frequency = 'FREQ=WEEKLY;INTERVAL=4'
+            raise ValueError(f'Cambridgeshire {comm} / {stop_name}: missing supported recurrence')
+
+        key = (normalise_key(comm), normalise_key(stop_name))
+        if key in ambiguous:
+            original = stop_name
+            stop_name = f'{stop_name} ({route_name}, {arr})'
+            identity = (normalise_key(comm), normalise_key(stop_name))
+            if lon is not None and lat is not None:
+                point = (round(float(lon), 5), round(float(lat), 5))
+                if identity in seen_ambiguous and seen_ambiguous[identity] != point:
+                    raise ValueError(f'Cambridgeshire {comm} / {stop_name}: source points remain ambiguous')
+                seen_ambiguous[identity] = point
+            issues.append(f'{comm} / {original}: distinct source coordinates; '
+                          f'using {route_name} and {arr} to distinguish records')
 
         address = f"{stop_name}, {comm}, Cambridgeshire"
         if pc:
@@ -227,7 +241,7 @@ def parse_cambridgeshire_items(items):
             'Arrival': arr,
             'Departure': dep,
             'Frequency': frequency,
-            'Start': first_visit_date('2026-01-01', day, frequency, route_name),
+            'Start': first_visit_date(today.isoformat(), day, frequency, route_name),
             'End': '',
             'Exceptions': '',
             'Timetable': BASE_URL
@@ -241,8 +255,14 @@ def run():
     """Fetch, parse, and write Cambridgeshire stop data to data/cambridgeshire.csv and update services.csv."""
     print('=== Starting Cambridgeshire Mobile Library Ingestion ===')
     items = download_raw_entries()
-    stops = parse_cambridgeshire_items(items)
+    issues = []
+    stops = parse_cambridgeshire_items(items, issues=issues)
     print(f'Processed {len(stops)} stops from Cambridgeshire Delivery API.')
+    issue_file = RAW_DIR / 'source_issues.csv'
+    with issue_file.open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['source_issue'])
+        writer.writerows((issue,) for issue in issues)
 
     print(f'Writing {len(stops)} stops to {DATA_FILE}...')
     create_mobile_library_file('cambridgeshire.csv', stops)
@@ -260,9 +280,9 @@ def run():
                     row['status'] = 'Active Verified'
                     row['source_url'] = BASE_URL
                     row['source_format'] = 'Contensis API'
-                    row['last_checked'] = '2026-11-19'
-                    row['last_updated'] = '2026-11-19'
-                    row['notes'] = f'Verified 2026 routes: {len(stops)} pre-geocoded stops across 49 routes via Contensis Delivery API.'
+                    row['last_checked'] = date.today().isoformat()
+                    row['last_updated'] = date.today().isoformat()
+                    row['notes'] = f'Published Contensis API: {len(stops)} schedule records; source coordinate conflicts are reported.'
                 rows.append(row)
         with open(services_path, mode='w', encoding='utf-8', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)

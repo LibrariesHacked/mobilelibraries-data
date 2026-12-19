@@ -185,6 +185,14 @@ def undated_schedules(csv_files: list[Path]) -> dict[str, int]:
     return undated
 
 
+def partial_service_coverage(services_file: Path) -> list[str]:
+    """Surface explicitly recorded partial coverage without inferring completeness."""
+    with services_file.open(encoding='utf-8', newline='') as stream:
+        return [f"{row['local_authority']}: {row['notes']}" for row in csv.DictReader(stream)
+                if row.get('has_mobile_service', '').strip().lower() == 'yes'
+                and 'partial coverage:' in row.get('notes', '').lower()]
+
+
 def workflow_warning(message: str) -> None:
     if os.environ.get('GITHUB_ACTIONS') == 'true':
         print(f'::warning::{message}')
@@ -333,6 +341,12 @@ def main() -> int:
         print(f"⚠️ Authority statuses with uncertain or unreferenced registry evidence ({len(review)}):")
         for name in sorted(review):
             print(f"   - {name}")
+    partial = partial_service_coverage(Path('services.csv'))
+    if partial:
+        workflow_warning(f'{len(partial)} services have explicitly incomplete stop coverage.')
+        print("⚠️ Services with explicitly incomplete stop coverage:")
+        for item in partial:
+            print(f"   - {item}")
     print("  Dataset presence and registry confidence do not establish complete or current coverage.")
 
     if coord_issues > 0:

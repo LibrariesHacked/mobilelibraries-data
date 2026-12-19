@@ -2,24 +2,26 @@
 
 Summary of UK mobile library provision, routes, location accuracy, and known data limits (December 2026 snapshot).
 
-> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, so their count is not a count of stops operating today. The source of each coordinate is not yet consistently recorded; locations and derived routes are not source-assured. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.
+> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, and Eilean Siar records represent broad areas rather than individual stops. Their count is not a count of stops operating today. The source of each coordinate is not yet consistently recorded; locations and derived routes are not source-assured. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.
+
+> **Incomplete coverage:** Eilean Siar: Partial coverage: area visits are not individual stops. Locations are unknown; 09:00-17:00 hours and split-day order are assumed. Calendars end in 2026.; Highland: Partial coverage: Dingwall has no published stop list. Some hours are assumed 09:00-17:00 and conflicting Skye dates are inferred; see source issues. Schedules end at their last published 2026 dates.; Flintshire: Partial coverage: 18 Connects-supported stops; school visits omitted. Three-week cycle anchored to council-published resumption dates. National totals do not represent complete provision.
 
 ## Headline figures
 
-* **Active services:** **59** of **210** UK library authorities run a mobile library (**54** with published timetables, **4** active without public timetables, **1** on-demand).
+* **Active services:** **59** of **210** UK library authorities run a mobile library (**55** with stop or area datasets, **4** active without stop datasets, **0** on-demand).
 * **Closed & non-mobile authorities:** **48** have closed a mobile service since 2011; **103** run static branches and/or home delivery only.
-* **Stops & fleet (54 published services):** **8,346** distinct stop locations (**8,559** scheduled route stops), **1,305** routes, and **106** vehicles (~**115** active vans UK-wide including the 5 non-public services).
-* **Road travel:** **31,250.9 km (19,418.4 miles)** across **6,232** road legs (**684.8** driving hours; avg **5.01 km / 6.6 min** per leg).
+* **Stops & fleet (55 published services):** **8,306** distinct stop locations (**8,581** scheduled route stops), **1,314** routes, and **107** vehicles (~**114** active vans UK-wide including the 4 non-public services).
+* **Road travel:** **23,950.7 km (14,882.3 miles)** across **5,079** road legs (**528.7** driving hours; avg **4.72 km / 6.2 min** per leg).
 
 ## Breakdown by nation
 
 | Nation | Authorities | Active (Published) | Active (Other) | Closed | No Mobile | Vans | Distinct stops | Route stops | Road km |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 155 | 35 | 2 | 36 | 82 | 66 | 6,368 | 6,505 | 23,187.6 |
-| Scotland | 32 | 13 | 1 | 8 | 10 | 22 | 1,432 | 1,494 | 5,537.9 |
-| Wales | 22 | 5 | 2 | 4 | 11 | 5 | 246 | 256 | 1,259.6 |
-| Northern Ireland | 1 | 1 | 0 | 0 | 0 | 13 | 300 | 304 | 1,265.5 |
-| **UK total** | **210** | **54** | **5** | **48** | **103** | **106** | **8,346** | **8,559** | **31,250.9** |
+| England | 155 | 35 | 2 | 36 | 82 | 64 | 6,260 | 6,452 | 19,050.3 |
+| Scotland | 32 | 14 | 0 | 8 | 10 | 25 | 1,529 | 1,596 | 3,572.1 |
+| Wales | 22 | 5 | 2 | 4 | 11 | 5 | 217 | 229 | 421.4 |
+| Northern Ireland | 1 | 1 | 0 | 0 | 0 | 13 | 300 | 304 | 906.7 |
+| **UK total** | **210** | **55** | **4** | **48** | **103** | **107** | **8,306** | **8,581** | **23,950.7** |
 
 ## Service provision over time (2010–2026)
 
@@ -61,14 +63,14 @@ xychart-beta
 
 | Authority | Distinct stops | Route stops | Vans | Road km |
 | :--- | :--- | :--- | :--- | :--- |
-| Norfolk | 950 | 952 | 3 | 2,147.5 |
-| Suffolk | 487 | 487 | 3 | 1,916.9 |
-| Lancashire | 481 | 498 | 5 | 1,086.2 |
-| Highland | 453 | 469 | 5 | 1,206.4 |
-| Nottinghamshire | 408 | 408 | 3 | 667.6 |
-| Cambridgeshire | 375 | 387 | 1 | 1,240.5 |
-| Wiltshire | 307 | 360 | 3 | 1,875.4 |
-| LibrariesNI | 300 | 304 | 13 | 1,265.5 |
+| Norfolk | 937 | 939 | 3 | 2,136.8 |
+| Highland | 524 | 543 | 6 | 1,454.9 |
+| Suffolk | 487 | 487 | 3 | 1,093.2 |
+| Nottinghamshire | 408 | 408 | 3 | 370.0 |
+| Lancashire | 402 | 402 | 4 | 875.2 |
+| Cambridgeshire | 379 | 387 | 1 | 1,240.5 |
+| Wiltshire | 307 | 360 | 3 | 1,743.8 |
+| LibrariesNI | 300 | 304 | 13 | 906.7 |
 
 ## Coordinate sources
 
@@ -76,31 +78,32 @@ This is an **incomplete provenance audit**, not a final source breakdown. Counts
 
 | Recorded method | Stop records |
 | :--- | ---: |
-| Council map | 50 |
-| No coordinate | 10 |
-| OpenStreetMap | 166 |
+| Council map | 3,009 |
+| No coordinate | 492 |
+| OpenStreetMap | 1,274 |
 | Other recorded source (community_reference) | 1 |
-| Postcode lookup | 152 |
-| Source documentation pending | 8,180 |
+| Other recorded source (place_api) | 2,152 |
+| Postcode lookup | 1,191 |
+| Source documentation pending | 462 |
 
 ## Location accuracy
 
 Every stop has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). These grades do not establish coordinate provenance, are not a completed stop-by-stop audit, and the distances are not guaranteed limits. Coordinates without documented sources must be refreshed or removed while retaining the stop:
 
-* **Higher-detail locations (`0.9%`, `77` stop records):** **41** council map coordinates or reviewed overrides (`5–10 m`) and **36** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.
-* **Postcode-labelled (`1.8%`, `152` records):** Estimated distance `25–845 m`, median `49 m`. The label alone does not prove the coordinate was derived from a postcode.
-* **Low confidence (`97.2%`, `8,320` stops):** **43** street estimates (`300–400 m`) + **8,277** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).
-* **Not located (`0.1%`, `10` stops):** these stops are listed without coordinates, including locations still to be checked.
+* **Higher-detail locations (`35.4%`, `3,035` stop records):** **3,000** council map coordinates or reviewed overrides (`5–10 m`) and **35** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.
+* **Postcode-labelled (`13.9%`, `1,191` records):** Estimated distance `25–1,500 m`, median `58 m`. The label alone does not prove the coordinate was derived from a postcode.
+* **Low confidence (`45.0%`, `3,863` stops):** **1,136** street estimates (`300–400 m`) + **2,727** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).
+* **Not located (`5.7%`, `492` stops):** these stops are listed without coordinates, including locations still to be checked.
 
 ### Location accuracy by nation
 
 | Nation | Stops | Exact | Landmark | High total | Moderate (Postcode) | Street | Community | Low total |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 6,505 | 0 (0.0%) | 28 (0.4%) | **0.4%** (28) | 2.3% (150) | 28 | 6,296 | 97.2% (6,324) |
-| Scotland | 1,494 | 41 (2.7%) | 6 (0.4%) | **3.1%** (47) | 0.1% (2) | 8 | 1,430 | 96.3% (1,438) |
-| Wales | 256 | 0 (0.0%) | 0 (0.0%) | **0.0%** (0) | 0.0% (0) | 0 | 256 | 100.0% (256) |
-| Northern Ireland | 304 | 0 (0.0%) | 2 (0.7%) | **0.7%** (2) | 0.0% (0) | 7 | 295 | 99.3% (302) |
-| **UK total** | **8,559** | **41 (0.5%)** | **36 (0.4%)** | **0.9% (77)** | **1.8% (152)** | **43** | **8,277** | **97.2% (8,320)** |
+| England | 6,452 | 2,921 (45.3%) | 28 (0.4%) | **45.7%** (2,949) | 14.3% (920) | 796 | 1,607 | 37.2% (2,403) |
+| Scotland | 1,596 | 79 (4.9%) | 5 (0.3%) | **5.3%** (84) | 0.2% (3) | 297 | 959 | 78.7% (1,256) |
+| Wales | 229 | 0 (0.0%) | 0 (0.0%) | **0.0%** (0) | 0.0% (0) | 36 | 147 | 79.9% (183) |
+| Northern Ireland | 304 | 0 (0.0%) | 2 (0.7%) | **0.7%** (2) | 88.2% (268) | 7 | 14 | 6.9% (21) |
+| **UK total** | **8,581** | **3,000 (35.0%)** | **35 (0.4%)** | **35.4% (3,035)** | **13.9% (1,191)** | **1,136** | **2,727** | **45.0% (3,863)** |
 
 ### Routing & timetable plausibility by nation
 
@@ -108,18 +111,18 @@ These are review flags, not confirmed errors. Gaps can include breaks, refuellin
 
 | Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flags | Flags per 100 stops |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 146 | 0 | 136 | 4 | 6 | 146 | 2.2% |
-| Scotland | 98 | 0 | 75 | 18 | 5 | 97 | 6.5% |
-| Wales | 4 | 0 | 3 | 0 | 1 | 4 | 1.6% |
-| Northern Ireland | 9 | 0 | 5 | 0 | 4 | 9 | 3.0% |
-| **UK total** | **257** | **0** | **219** | **22** | **16** | **256** | **3.0%** |
+| England | 120 | 0 | 113 | 4 | 3 | 94 | 1.5% |
+| Scotland | 46 | 0 | 36 | 4 | 6 | 46 | 2.9% |
+| Wales | 3 | 0 | 3 | 0 | 0 | 3 | 1.3% |
+| Northern Ireland | 4 | 0 | 4 | 0 | 0 | 4 | 1.3% |
+| **UK total** | **173** | **0** | **156** | **8** | **9** | **147** | **1.7%** |
 
-**Routes left out:** 143 route groups, including 4 with missing locations and 50 where estimated travel time is much longer than the timetable allows. Another 89 have other issues. See the [route omission report](../data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.
+**Routes left out:** 326 route groups, including 229 with missing locations and 16 where estimated travel time is much longer than the timetable allows. Another 81 have other issues. See the [route omission report](../data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.
 
-**Partial routes:** 0 route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.
+**Partial routes:** 10 route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.
 
 ## Data gaps & limits
 
-* **5 active services without public stop lists:** Ceredigion (`3` vans), Isle of Anglesey (`1` van), Sandwell (`1` van), Wakefield (`1` van), and Eilean Siar (`2` vans, on-demand) are confirmed running but do not publish stop-by-stop timetables.
+* **4 active services without stop datasets:** Ceredigion (`3` vans), Isle of Anglesey (`1` van), Sandwell (`1` van), and Wakefield (`1` van) have no stop dataset. Eilean Siar (`2` vans) has approximate area schedules, not individual stops.
 * **Partial pre-2020 fleet & stop history:** [`history/`](../history/) holds pre-closure stops/vans for `11` of the `48` closed services and snapshots for `24` active ones; pre-2019 national van totals require CIPFA or DCMS returns.
 * **Cross-check vs Arts Council England (2024):** Differences are verified in [`services.csv`](../services.csv) — **4** closed since ACE 2024 (`Barnet`, `Devon`, `North Tyneside`, `West Berkshire`), **1** marked closed in error (`Cornwall`, active with `144` stops), and **2** home-delivery services tagged as mobile (`Hackney`, `Windsor and Maidenhead`).

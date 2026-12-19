@@ -80,5 +80,17 @@ class SomersetTimetableTests(unittest.TestCase):
             somerset.download_raw_pdf()
         self.assertEqual(get.call_count, 1)
 
+    def test_download_uses_pdf_url_after_checking_council_link(self):
+        page = Mock(content=f'<a href="{somerset.PDF_URL.split("?")[0]}?e=preview">'
+                            'Mobile library routes</a>'.encode())
+        pdf = Mock(content=b'approved timetable')
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'mobile_library_routes_2026_2027.pdf').write_bytes(pdf.content)
+            with (patch.object(somerset, 'RAW_DIR', root),
+                  patch.object(somerset.requests, 'get', side_effect=[page, pdf]) as get):
+                somerset.download_raw_pdf()
+            self.assertEqual(get.call_args_list[1].args[0], somerset.PDF_URL)
+
 if __name__ == '__main__':
     unittest.main()

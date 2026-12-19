@@ -1,5 +1,6 @@
 """Ingest North Lincolnshire's council map and popup visit dates."""
 
+import argparse
 import csv
 import json
 import logging
@@ -74,7 +75,11 @@ def parse_calendar(script):
 
 def parse_closure(html):
     """Extract the dated Christmas closure when the council publishes one."""
-    text = BeautifulSoup(html, 'html.parser').get_text(' ', strip=True)
+    soup = BeautifulSoup(html, 'html.parser')
+    heading = soup.find('h1')
+    if not heading or 'north lincolnshire mobile library service' not in heading.get_text(' ', strip=True).lower():
+        raise ValueError('North Lincolnshire service page is missing its expected heading')
+    text = soup.get_text(' ', strip=True)
     if not re.search(r'no\s+Mobile Library visits between', text, re.IGNORECASE):
         return None
     pattern = (r'Christmas and New Year opening times\s+(\d{4})\s*/\s*(\d{4}).*?'
@@ -164,19 +169,26 @@ def make_schedules(features, calendar, closure, today):
     return schedules, issues
 
 
-def run():
-    directory = RAW_DIR / date.today().isoformat()
-    directory.mkdir(parents=True, exist_ok=True)
-    sources = {}
-    for filename, url in [('mobile_libraryosm.js', MAP_URL), ('index1.js', CALENDAR_URL),
-                          ('service.html', BASE_TIMETABLE_URL)]:
-        response = requests.get(url, timeout=30)
-        response.raise_for_status()
-        (directory / filename).write_bytes(response.content)
-        sources[filename] = response.content.decode('utf-8-sig')
+def run(archive=None):
+    directory = Path(archive) if archive else RAW_DIR / date.today().isoformat()
+    files = [('mobile_libraryosm.js', MAP_URL), ('index1.js', CALENDAR_URL),
+             ('service.html', BASE_TIMETABLE_URL)]
+    contents = {}
+    for filename, url in files:
+        if archive:
+            contents[filename] = (directory / filename).read_bytes()
+        else:
+            response = requests.get(url, timeout=30)
+            response.raise_for_status()
+            contents[filename] = response.content
+    sources = {name: content.decode('utf-8-sig') for name, content in contents.items()}
     features = parse_features(sources['mobile_libraryosm.js'])
     schedules, issues = make_schedules(features, parse_calendar(sources['index1.js']),
                                        parse_closure(sources['service.html']), date.today())
+    directory.mkdir(parents=True, exist_ok=True)
+    if not archive:
+        for filename, content in contents.items():
+            (directory / filename).write_bytes(content)
     report = directory / 'source_issues.csv'
     with report.open('w', encoding='utf-8', newline='') as stream:
         writer = csv.writer(stream)
@@ -198,4 +210,6 @@ def run():
 
 
 if __name__ == '__main__':
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--archive', type=Path, help='Use previously reviewed council sources')
+    run(parser.parse_args().archive)
