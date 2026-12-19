@@ -16,9 +16,10 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
-from _common import create_mobile_library_file, parse_time_range
-from geocoder import Geocoder
+from _common import parse_time_range, update_service
+from geocoder import Geocoder, normalise_key, valid_uk_coordinates
 from start_dates import WEEKDAYS, first_visit_date
+import _common as c
 
 AUTHORITY_NAME = 'Highland'
 AUTHORITY_CODE = 'S12000017'
@@ -30,13 +31,13 @@ BASE_URL = 'https://www.highlifehighland.com/libraries/mobile-libraries/'
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
 # Home visits are private and a "Comm Box" has no published location: publish the slot, not a made-up place
-HOME_VISIT_RE = re.compile(r'house call|^hc\s*\d', re.IGNORECASE)
+HOME_VISIT_RE = re.compile(r'house call|housebound|^hc\s*\d', re.IGNORECASE)
 NO_LOCATION_RE = re.compile(r'^comm box$', re.IGNORECASE)
 
 FREQUENCY = 'FREQ=WEEKLY;INTERVAL=3'
 MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 # Each timetable is preceded by its visit dates, e.g. "Mondays: 12th Jan; 2nd Feb; ..." or "Week Beginning: 05 Jan, 26 Jan, ..."
-DATE_RE = re.compile(r'\b(\d{1,2})(?:st|nd|rd|th)?[\s\u00a0\u00c2]*(' + '|'.join(MONTHS) + r')[a-z]*', re.IGNORECASE)
+DATE_RE = re.compile(r'\b(\d{1,2})\s*(?:st|nd|rd|th)?[\s\u00a0\u00c2]*(' + '|'.join(MONTHS) + r')[a-z]*', re.IGNORECASE)
 DAY_RE = re.compile(r'(mon|tues|wednes|thur?s?|fri|satur|sun)day', re.IGNORECASE)
 YEAR_RE = re.compile(r'\b(20\d\d)\b')
 WEEK_BEGINNING_RE = re.compile(r'weeks?\s+(?:beginning|commencing)', re.IGNORECASE)
@@ -63,7 +64,7 @@ def download_raw_pages():
             print(f'Downloading {filename}...')
             r = requests.get(url, headers=HEADERS, timeout=20)
             r.raise_for_status()
-            filepath.write_text(r.text, encoding='utf-8')
+            filepath.write_bytes(r.content)
             time.sleep(0.3)
         downloaded.append((mobile_name, url, filepath))
     return downloaded
@@ -104,37 +105,43 @@ def parse_visit_dates(text):
     return dates
 
 
-def first_listed_visit(prev_elements, day):
-    """First visit date (ISO) from the nearest preceding visit date list, for a table visited on day."""
-    lists = []
+def listed_schedule(prev_elements, day):
+    """Return the published three-week schedule and any date discrepancies."""
     for el in prev_elements:
         txt = el.get_text(' ', strip=True)
         dates = parse_visit_dates(txt)
         if len(dates) >= 3:
-            lists.append((txt, dates))
-            if len(lists) == 2:
-                break
-    if not lists:
+            break
+    else:
         raise ValueError(f'No visit dates found for {day} table')
-    txt, dates = lists[0]
+    issues = []
     if WEEK_BEGINNING_RE.search(txt):
-        return first_visit_date(dates[0].isoformat(), day, FREQUENCY)
-    for d in dates:
-        if WEEKDAYS[d.weekday()] == day:
-            return d.isoformat()
-    # A list dated on the wrong weekday (a typo on the page): use the week of the list before it
-    if len(lists) == 2:
-        previous = lists[1][1][0]
-        return first_visit_date((previous - timedelta(days=previous.weekday())).isoformat(), day, FREQUENCY)
-    raise ValueError(f'No {day} in visit dates: {txt}')
+        dates = [date.fromisoformat(first_visit_date(value.isoformat(), day, FREQUENCY)) for value in dates]
+    elif all(WEEKDAYS[value.weekday()] != day for value in dates):
+        if day != 'Thursday' or any(value.weekday() != 0 for value in dates):
+            raise ValueError(f'Conflicting {day} visit dates: {txt}')
+        dates = [value + timedelta(days=(WEEKDAYS.index(day) - value.weekday()) % 7) for value in dates]
+        issues.append(f'{day}: visit dates inferred from the source-listed week: {txt}')
+    else:
+        invalid = [value for value in dates if WEEKDAYS[value.weekday()] != day]
+        if invalid:
+            issues.append(f'{day}: excluded source dates on a different weekday: {invalid}')
+        dates = [value for value in dates if WEEKDAYS[value.weekday()] == day]
+    dates = sorted(set(dates))
+    if not dates or any((value - dates[0]).days % 21 for value in dates):
+        raise ValueError(f'Inconsistent three-week Highland schedule: {txt}')
+    missing = [dates[0] + timedelta(days=21 * n) for n in range((dates[-1] - dates[0]).days // 21 + 1)
+               if dates[0] + timedelta(days=21 * n) not in dates]
+    return dates[0].isoformat(), dates[-1].isoformat(), ','.join(d.isoformat() for d in missing), issues
 
 
-def parse_page(mobile_name, url, filepath):
+def parse_page(mobile_name, url, filepath, issues=None):
     """Parse timetable HTML tables in filepath into a list of stop dictionaries for mobile_name."""
     html = filepath.read_text(encoding='utf-8')
     soup = BeautifulSoup(html, 'html.parser')
 
     stops = []
+    issues = issues if issues is not None else []
     tables = soup.find_all('table')
 
     for t_idx, tbl in enumerate(tables):
@@ -176,17 +183,24 @@ def parse_page(mobile_name, url, filepath):
                 continue
 
             stop_raw = cols[0]
-            time_raw = cols[1]
+            time_raw = cols[1].replace('â\x80\x93', '–').replace('â\x80\x94', '—')
 
             # Filter out header rows and calling at / notes rows
-            if 'stop' in stop_raw.lower() or 'calling at' in stop_raw.lower() or 'route includes' in stop_raw.lower():
+            if (not stop_raw.strip() and not time_raw.strip()) or (stop_raw.strip().lower() == 'stop'
+                    or 'calling at' in stop_raw.lower()
+                    or 'route includes' in stop_raw.lower()):
                 continue
+            if not stop_raw.strip():
+                raise ValueError(f'Highland source has a time without a stop: {url}')
 
             arr, dep = parse_time_range(time_raw)
-            if not arr and not dep:
-                continue
+            if not arr or not dep:
+                issues.append(f'{mobile_name} / {stop_raw}: assumed 09:00-17:00; source time {time_raw!r}')
+                arr, dep = '09:00', '17:00'
 
             comm, stop_name = extract_community_and_stop(stop_raw)
+            start, end, exceptions, schedule_issues = listed_schedule(prev_elements, day)
+            issues.extend(f'{mobile_name} / {route_title}: {issue}' for issue in schedule_issues)
 
             stops.append({
                 'mobile': mobile_name,
@@ -197,11 +211,74 @@ def parse_page(mobile_name, url, filepath):
                 'arrival': arr,
                 'departure': dep,
                 'day': day,
-                'start': first_listed_visit(prev_elements, day),
+                'start': start, 'end': end, 'exceptions': exceptions,
                 'url': url
             })
 
     return stops
+
+
+def parse_untimed_invergordon(url, filepath, issues):
+    """Retain the operator's named stops as dynamic visits with assumed hours."""
+    soup = BeautifulSoup(filepath.read_text(encoding='utf-8'), 'html.parser')
+    stops = []
+    for index, table in enumerate(soup.find_all('table'), 1):
+        rows = table.find_all('tr')
+        if not rows or [cell.get_text(' ', strip=True) for cell in rows[0].find_all(['th', 'td'])] != ['Stop']:
+            raise ValueError('Unexpected Invergordon stop table')
+        dates = []
+        for el in table.find_all_previous(['h2', 'h3', 'h4', 'p']):
+            text = el.get_text(' ', strip=True)
+            dates = parse_visit_dates(text)
+            if len(dates) >= 3:
+                break
+        if not dates:
+            raise ValueError(f'No Invergordon visit dates for route {index}')
+        invalid = [d for d in dates if d.weekday() != 1]
+        if invalid:
+            issues.append(f'Invergordon route {index}: excluded non-Tuesday source dates {invalid}')
+        dates = sorted(set(d for d in dates if d.weekday() == 1))
+        if not dates:
+            raise ValueError(f'No Tuesday dates for Invergordon route {index}')
+        names = []
+        for row in rows[1:]:
+            cells = [cell.get_text(' ', strip=True) for cell in row.find_all(['td', 'th'])]
+            if len(cells) != 1 or not cells[0]:
+                raise ValueError(f'Invalid Invergordon stop on route {index}')
+            if cells[0].lower().startswith('calling at:'):
+                match = re.search(r'Including (.+?) primary schools\.', cells[0], re.I)
+                if match:
+                    places = re.split(r',\s*|\s+and\s+', match.group(1))
+                    names.extend(f'{place.strip()} Primary School' for place in places if place.strip())
+                continue
+            names.append(cells[0])
+        for name in names:
+            community, stop = extract_community_and_stop(name)
+            stops.append({'mobile': 'Invergordon & Black Isle Mobile', 'route': f'Route {index}',
+                          'community': community, 'stop': stop, 'address': '',
+                          'arrival': '09:00', 'departure': '17:00', 'day': 'Tuesday',
+                          **c.exact_weekly_schedule(dates), 'dynamic': True,
+                          'private': 'school' in stop.lower(), 'url': url})
+    if len(soup.find_all('table')) != 4 or not stops:
+        raise ValueError('Invergordon stop tables missing or changed')
+    issues.append('Invergordon: all stop hours assumed 09:00-17:00; precise locations are not published.')
+    return stops
+
+
+def previous_locations(path):
+    """Keep only unambiguous exact-name matches from the previous snapshot."""
+    locations = {}
+    with path.open(encoding='utf-8', newline='') as stream:
+        for row in csv.DictReader(stream):
+            key = tuple(normalise_key(row.get(field, '')) for field in ('mobile_name', 'community', 'stop'))
+            try:
+                lon, lat = float(row['geox']), float(row['geoy'])
+            except ValueError:
+                continue
+            if not valid_uk_coordinates(lon, lat):
+                continue
+            locations.setdefault(key, set()).add((lon, lat, row.get('postcode', '')))
+    return {key: next(iter(values)) for key, values in locations.items() if len(values) == 1}
 
 
 def run():
@@ -210,16 +287,32 @@ def run():
     pages = download_raw_pages()
     print(f'Downloaded/verified {len(pages)} Highland timetable pages.')
 
-    raw_stops = []
+    raw_stops, issues = [], []
     for mobile_name, url, filepath in pages:
-        f_stops = parse_page(mobile_name, url, filepath)
+        if mobile_name == 'Dingwall & Moray Firth Mobile':
+            html = filepath.read_text(encoding='utf-8')
+            soup = BeautifulSoup(html, 'html.parser')
+            headers = [[cell.get_text(' ', strip=True) for cell in table.find('tr').find_all(['th', 'td'])]
+                       for table in soup.find_all('table') if table.find('tr')]
+            if len(headers) != 4 or any(header != ['Day', 'Route'] for header in headers):
+                raise ValueError('Dingwall timetable format changed; review its stop coverage')
+            issues.append('Dingwall & Moray Firth: source lists areas but not individual stops or times.')
+            continue
+        if mobile_name == 'Invergordon & Black Isle Mobile':
+            f_stops = parse_untimed_invergordon(url, filepath, issues)
+        else:
+            f_stops = parse_page(mobile_name, url, filepath, issues)
         print(f'{mobile_name}: extracted {len(f_stops)} stops.')
+        if not f_stops:
+            raise ValueError(f'Highland timetable contains no readable stops: {url}')
         raw_stops.extend(f_stops)
 
     print(f'Extracted {len(raw_stops)} total stops from Highland timetables.')
 
     geocoder = Geocoder()
+    previous = previous_locations(DATA_FILE) if DATA_FILE.exists() else {}
     processed_stops = []
+    reused_locations = 0
 
     for s in raw_stops:
         comm = s['community']
@@ -227,10 +320,18 @@ def run():
         addr = s['address']
 
         is_home_visit = bool(HOME_VISIT_RE.search(stop_name))
-        if is_home_visit or NO_LOCATION_RE.match(stop_name):
+        if is_home_visit or NO_LOCATION_RE.match(stop_name) or s.get('dynamic'):
             geo = {}
         else:
-            geo = geocoder.resolve(AUTHORITY_NAME, comm, stop_name, address=addr)
+            key = tuple(normalise_key(value) for value in (s['mobile'], comm, stop_name))
+            reference = geocoder.reference_stops.get('::'.join(normalise_key(value)
+                                                               for value in (AUTHORITY_NAME, comm, stop_name)))
+            if key in previous and reference is None:
+                lon, lat, postcode = previous[key]
+                geo = {'geox': lon, 'geoy': lat, 'postcode': postcode}
+                reused_locations += 1
+            else:
+                geo = geocoder.resolve(AUTHORITY_NAME, comm, stop_name, address=addr)
         geox = geo.get('geox', '')
         geoy = geo.get('geoy', '')
         pc = geo.get('postcode', '')
@@ -247,41 +348,37 @@ def run():
             'GeoX': geox,
             'GeoY': geoy,
             'Day': s['day'],
-            'Type': 'Private' if is_home_visit else 'Public',
+            'Type': 'Private' if is_home_visit or s.get('private') else ('Dynamic' if s.get('dynamic') else 'Public'),
             'Arrival': s['arrival'],
             'Departure': s['departure'],
-            'Frequency': FREQUENCY,
+            'Frequency': s.get('frequency', FREQUENCY),
             'Start': s['start'],
-            'End': '',
-            'Exceptions': '',
+            'End': s['end'],
+            'Exceptions': s['exceptions'],
             'Timetable': s['url']
         })
 
+    if reused_locations:
+        issues.append(f'{reused_locations} exact-name matches retain previous coordinates pending source review.')
     geocoder.save_caches()
+    with (RAW_DIR / 'source_issues.csv').open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['source_issue'])
+        writer.writerows([[issue] for issue in dict.fromkeys(issues)])
     print(f'Writing {len(processed_stops)} stops to {DATA_FILE}...')
-    create_mobile_library_file('highland.csv', processed_stops)
-
-    # Update services.csv
-    services_path = Path('services.csv')
-    if services_path.exists():
-        rows = []
-        with open(services_path, mode='r', encoding='utf-8') as f:
-            reader = csv.DictReader(f)
-            fieldnames = reader.fieldnames
-            for row in reader:
-                if row['dataset_slug'] == SLUG:
-                    row['has_mobile_service'] = 'Yes'
-                    row['status'] = 'Active Verified'
-                    row['source_url'] = BASE_URL
-                    row['source_format'] = 'HTML'
-                    row['last_checked'] = '2026-11-18'
-                    row['last_updated'] = '2026-11-18'
-                    row['notes'] = f'Verified 2026 routes: {len(processed_stops)} stops across 7 mobile library vehicles.'
-                rows.append(row)
-        with open(services_path, mode='w', encoding='utf-8', newline='') as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames)
-            writer.writeheader()
-            writer.writerows(rows)
+    candidate = c.DATA_OUTPUT / '.highland.candidate.csv'
+    try:
+        c.write_mobile_library_file(candidate, processed_stops)
+        if not c.validate_dataset(candidate):
+            raise ValueError('Highland dataset failed schema validation')
+        candidate.replace(c.DATA_OUTPUT / 'highland.csv')
+    finally:
+        candidate.unlink(missing_ok=True)
+    update_service(AUTHORITY_CODE, has_mobile_service='Yes', status='Active Verified',
+                   source_url=BASE_URL, source_format='HTML',
+                   notes='Partial coverage: Dingwall has no published stop list. Some hours are assumed '
+                         '09:00-17:00 and conflicting Skye dates are inferred; see source issues. '
+                         'Schedules end at their last published 2026 dates.')
 
     print('Highland ingestion completed successfully.')
 

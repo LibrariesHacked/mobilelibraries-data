@@ -5,11 +5,47 @@
 
 Open data on UK mobile library stops, timetables, driving routes, location accuracy, and council service status across all 210 active UK library authorities (plus 6 abolished historic councils). Part of [Libraries Hacked](https://www.librarieshacked.org); background at [Mobile Library Data Project](https://blog.librarydata.uk/mobile-library-data-project).
 
-> **Audit checkpoint:** The December 2026 reconciliation is incomplete. National files have been rebuilt, but timetable phases, locations, route omissions and service statuses still need source review. See the [audit handoff](docs/accuracy-audit-checkpoint.md) before relying on or publishing this version.
+> **Use with care:** This is an independently compiled, incomplete dataset, not an official census or a definitive list of stops operating today. Read the limitations below and the [audit checkpoint](docs/accuracy-audit-checkpoint.md) before using it.
 
 ## National summary
 
 See [the generated briefing](docs/briefing.md) and [`data/summary.json`](data/summary.json) for the latest snapshot. Counts and accuracy tiers are derived from the dataset, not independent verification. Route totals omit groups that need review, and estimated road routes are not observed vehicle paths.
+
+## What this snapshot tells you
+
+The 19 December 2026 refresh brings together council and library-service
+timetables, maps and other open geographic data. It contains **8,581 schedule
+records** for 55 services; these are not 8,581 distinct stops or a count of
+current provision. Eilean Siar contributes 24 schedules for broad service
+areas rather than individual stops. Source pages and timetables are archived
+under [`raw/`](raw/); superseded stop datasets are retained historically.
+Some archived web pages have embedded credentials redacted.
+
+Council-specific scripts extract stops and dated visit patterns. Council
+coordinates and documented open-data locations are used where available;
+uncertain locations remain unlocated or flagged for review. Road routes are
+estimates calculated from OpenStreetMap roads, not observed journeys. Automated
+checks test file structure, dates and route consistency; they cannot establish
+that a source is complete or that a stop is actually operating.
+
+### Main limitations
+
+* Four active services have no stop dataset: Ceredigion, Isle of Anglesey,
+  Sandwell and Wakefield. Missing data does not mean no service.
+* Flintshire omits unlisted school visits; Highland omits Dingwall stops not
+  published by the operator. Highland uses some assumed hours and inferred
+  dates. Eilean Siar's hours and split-day order are assumed.
+* **577 records have expired end dates**, and **4,543 have no end date** to
+  check. In particular, many Highland and Eilean Siar schedules end in 2026.
+* **492 records have no coordinates** and **462 more** have coordinates
+  awaiting source review. GeoJSON omits records without coordinates.
+* **326 route groups are omitted** where routing or stop data needs review.
+  Published routes are estimates; discrepancies may reflect the road model,
+  the timetable or the stop locations.
+
+The [briefing](docs/briefing.md) explains the national picture, while the
+[audit checkpoint](docs/accuracy-audit-checkpoint.md) records detailed findings
+and remaining release steps. Figures above are a snapshot, not live counts.
 
 ## How the data is built
 
@@ -31,7 +67,7 @@ flowchart LR
 * **`data/uk_mobile_library_route_omissions.csv`**: Route groups omitted and reasons.
 * **`data/uk_mobile_library_stops_accuracy.csv`**: Location accuracy tier, source, and error radius per stop.
 * **`data/summary.json`**: National and per-council totals, coverage, and accuracy stats.
-* **`data/<council>.csv`**: Individual council stop tables (54 active services).
+* **`data/<council>.csv`**: Individual council stop or area tables (55 services).
 * **`services.csv`**: Master list of all 216 UK library authorities, statuses, closure dates, and confidence.
 
 ## Quick start

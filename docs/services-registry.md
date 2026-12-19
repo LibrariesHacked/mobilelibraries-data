@@ -28,9 +28,9 @@
 
 | Status | Count | Meaning |
 | :--- | :--- | :--- |
-| `Active Verified` | 54 | Active service with public timetable in `data/<slug>.csv` |
-| `Active (No Public Timetable)` | 4 | Active service without public stop list (Ceredigion, Isle of Anglesey, Sandwell, Wakefield) |
-| `Active - On Demand` | 1 | Active on-demand / door-to-door service (Eilean Siar) |
+| `Active Verified` | 55 | Active service with a stop or area dataset in `data/<slug>.csv`; Eilean Siar contains area schedules, not individual stops |
+| `Active (No Public Timetable)` | 4 | Active service without a public stop dataset (Ceredigion, Isle of Anglesey, Sandwell, Wakefield) |
+| `Active - On Demand` | 0 | Active on-demand / door-to-door service |
 | `Discontinued` | 48 | Closed mobile service; all 48 record verified closure dates/years |
 | `No Mobile (Urban/Home Delivery)` | 103 | Static libraries and/or home delivery only |
 | `Dissolved Historic Council` | 6 | Replaced by newer unitary councils (excluded from active count) |

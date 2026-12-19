@@ -1,26 +1,33 @@
 mobile,route,reason
-Brora Mobile,Brora Mobile - East Coast Route,Stops do not share one known weekday.
-Brora Mobile,Brora Mobile - North & Caithness Route,At least one stop has no coordinates.
-Brora Mobile,Brora Mobile - West Coast Route,Stops do not share one known weekday.
-Brora Mobile,Brora Mobile Route 11,Estimated travel from Harveston Cottage to Forsinard RSPB takes 27.7 minutes; timetable allows 15.0 minutes.
-Brora Mobile,Brora Mobile Route 4,Estimated travel from Colaboll to Overscaig takes 17.7 minutes; timetable allows 7.0 minutes.
-Far North Mobile,"Far North Mobile - Route 1: Greenland, Dunnet and Scarfskerry",Stop times overlap; a single vehicle cannot be established.
-Far North Mobile,Far North Mobile - Route 2: Tongue and Melness,Stops do not share one known weekday.
-Far North Mobile,Far North Mobile - Route 4: Kinlochbervie and Rhiconich,Stops do not share one known weekday.
-Far North Mobile,Far North Mobile - West Coast Route,Stops do not share one known weekday.
-Far North Mobile,Far North Mobile Route 1,At least one stop has no coordinates.
-Far North Mobile,Far North Mobile Route 7,Estimated travel from Armadale 2 to Laidnagullen takes 60.6 minutes; timetable allows 10.0 minutes.
+Brora Mobile,Brora Mobile - Clashmore - Spinningdale - Invershin - Shin Falls - Lairg - Golspie,Stop times overlap; a single vehicle cannot be established.
+Brora Mobile,Brora Mobile - Dunbeath - Berriedale,At least one stop has no coordinates.
+Brora Mobile,Brora Mobile - Golspie - Balvraid - Skelbo - Embo - Dornoch - Astle,At least one stop has no coordinates.
+Brora Mobile,Brora Mobile - Lochinver schools - Achmelvich - Clachtoll - Stoer - Balcladich - Clashnessie - Drumbeg - Nedd,Stop times overlap; a single vehicle cannot be established.
+Brora Mobile,Brora Mobile - Lybster - Newlands of Fose - Latheronwheel,Estimated travel from The Cross to school takes 71.6 minutes; timetable allows 4.0 minutes.
+Brora Mobile,Brora Mobile - Rosehall - Oykel - Benmore - Elphin - Lochinver - Inverkirkaig,Stop times overlap; a single vehicle cannot be established.
+Far North Mobile,"Far North Mobile - Greenland, Dunnet and Scarfskerry",At least one stop has no coordinates.
+Far North Mobile,Far North Mobile - Kinlochbervie,Estimated travel from Droman to Sheilig takes 46.3 minutes; timetable allows 10.0 minutes.
+Far North Mobile,"Far North Mobile - Skerray, Borgie and Armadale",Estimated travel from Armadale 2 to Laidnagullen takes 60.6 minutes; timetable allows 10.0 minutes.
+Far North Mobile,Far North Mobile - Tongue,Stop times overlap; a single vehicle cannot be established.
 Fort William Mobile,"Fort William Mobile - Route 2: Laggan, Dalwhinnie and Roy Bridge",Estimated travel from Ardverikie Estate Office to Gergask Surgery takes 48.8 minutes; timetable allows 15.0 minutes.
 Fort William Mobile,"Fort William Mobile - Route 3: Kincraig, Insh and Newtonmore",Stop times overlap; a single vehicle cannot be established.
-Fort William Mobile,"Fort William Mobile - Route 4: Onich, Glencoe and Ballachulish",Estimated travel from Little Learners to Inverlochy Nursery takes 19.7 minutes; timetable allows 5.0 minutes.
 Fort William Mobile,Fort William Mobile - Route 6: Kilchoan - Lochailort,Estimated travel from House before Kinlochmoidart Lodge to Glenuig Shop takes 145.9 minutes; timetable allows 15.0 minutes.
-Fort William Mobile,"Fort William Mobile - Route 7: Duror, Kentallen and Ballachulish",Estimated travel from Park Road to Abbeyfield takes 21.8 minutes; timetable allows 5.0 minutes.
-Skye & Lochalsh Mobile,Skye & Lochalsh Mobile Route 1,Estimated travel from Harrapool to Committee Road Junction takes 146.1 minutes; timetable allows 10.0 minutes.
-Skye & Lochalsh Mobile,Skye & Lochalsh Mobile Route 6,Stop times overlap; a single vehicle cannot be established.
-West Ross Mobile,West Ross Mobile Route 1,Stop times overlap; a single vehicle cannot be established.
-West Ross Mobile,West Ross Mobile Route 11,A stop is more than 1 km from its snapped road position; location needs review.
-West Ross Mobile,West Ross Mobile Route 12,Stop times overlap; a single vehicle cannot be established.
-West Ross Mobile,West Ross Mobile Route 3,Estimated travel from Opinan Road End to Opinan takes 38.2 minutes; timetable allows 5.0 minutes.
-West Ross Mobile,West Ross Mobile Route 5,Estimated travel from Port Henderson to Seacrest takes 21.6 minutes; timetable allows 5.0 minutes.
-West Ross Mobile,West Ross Mobile Route 6,Estimated travel from SNH Field Centre to Aultroy Cottage takes 116.8 minutes; timetable allows 5.0 minutes.
-West Ross Mobile,West Ross Mobile Route 7,Estimated travel from Barnfield to Annat takes 16.2 minutes; timetable allows 5.0 minutes.
+Fort William Mobile,"Fort William Mobile - Route 9: Invergarry, Laggan, Clunes and Spean Bridge",At least one stop has no coordinates.
+Invergordon & Black Isle Mobile,Route 1,At least one stop has no coordinates.
+Invergordon & Black Isle Mobile,Route 2,At least one stop has no coordinates.
+Invergordon & Black Isle Mobile,Route 3,At least one stop has no coordinates.
+Invergordon & Black Isle Mobile,Route 4,At least one stop has no coordinates.
+Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Mondays: Carr Brae, Ardelve",At least one stop has no coordinates.
+Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Mondays: Kyleakin and Breakish,At least one stop has no coordinates.
+Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Thursdays: Glenelg and Arnisdale,At least one stop has no coordinates.
+Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Tuesdays: Isle Ornsay, Sleat and Aird",At least one stop has no coordinates.
+Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Tuesdays: Kyle, Baicaul and Kirkton",At least one stop has no coordinates.
+Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Tuesdays: Tote, Edinbane, Geary and Dunvegan",At least one stop has no coordinates.
+Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Wednesdays: Carbost, MacDiarmid, Peinachorran and Balmeanach",At least one stop has no coordinates.
+Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Wednesdays: Inverinate and Letterfearn,At least one stop has no coordinates.
+West Ross Mobile,West Ross Mobile - Mondays: Loch Broom to Dundonnell,Stop times overlap; a single vehicle cannot be established.
+West Ross Mobile,West Ross Mobile - Mondays: South Erradale to Melvaig,Estimated travel from Badachro to Shieldaig Farm takes 50.4 minutes; timetable allows 15.0 minutes.
+West Ross Mobile,West Ross Mobile - Thursdays: Shieldaig to Lochcarron,Stop times overlap; a single vehicle cannot be established.
+West Ross Mobile,West Ross Mobile - Tuesdays: Achnasheen to Gairloch,Estimated travel from SNH Field Centre to Aultroy Cottage takes 116.8 minutes; timetable allows 5.0 minutes.
+West Ross Mobile,West Ross Mobile - Wednesdays: Applecross,A stop is more than 1 km from its snapped road position; location needs review.
+West Ross Mobile,West Ross Mobile - Wednesdays: Aultbea to Laide,Estimated travel from Opinan Road End to Opinan takes 38.2 minutes; timetable allows 5.0 minutes.

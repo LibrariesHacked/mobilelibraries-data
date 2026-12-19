@@ -1,0 +1,3237 @@
+{
+  "operationalLayers": [
+    {
+      "id": "18a281d1e8a-layer-4",
+      "disablePopup": true,
+      "title": "Parish boundaries",
+      "url": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/Parish_boundaries/FeatureServer/0",
+      "visibility": true,
+      "itemId": "d4e766e981e04a2fb13661864d758eef",
+      "layerType": "ArcGISFeatureLayer",
+      "layerDefinition": {
+        "minScale": 81524.786743,
+        "fieldConfigurations": [
+          {
+            "name": "NUMBER_",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 6,
+              "minimumFractionDigits": 6,
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "NUMBER0",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 6,
+              "minimumFractionDigits": 6,
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "POLYGON_ID",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 6,
+              "minimumFractionDigits": 6,
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "UNIT_ID",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 6,
+              "minimumFractionDigits": 6,
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "HECTARES",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 6,
+              "minimumFractionDigits": 6,
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "AREA",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 6,
+              "minimumFractionDigits": 6,
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "Shape__Area",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 6,
+              "minimumFractionDigits": 6,
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "Shape__Length",
+            "fieldFormat": {
+              "type": "number",
+              "maximumFractionDigits": 6,
+              "minimumFractionDigits": 6,
+              "useGrouping": "never"
+            }
+          }
+        ],
+        "drawingInfo": {
+          "labelingInfo": [
+            {
+              "labelExpressionInfo": {
+                "expression": "Left($feature[\"NAME\"],Count($feature.NAME)-3)",
+                "title": "ShortName"
+              },
+              "labelPlacement": "esriServerPolygonPlacementAlwaysHorizontal",
+              "maxScale": 0,
+              "minScale": 109534.258722,
+              "repeatLabel": true,
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  240,
+                  146,
+                  14,
+                  255
+                ],
+                "font": {
+                  "family": "Ubuntu Medium",
+                  "size": 15,
+                  "style": "italic"
+                },
+                "horizontalAlignment": "center",
+                "kerning": true,
+                "haloColor": [
+                  211,
+                  211,
+                  211,
+                  255
+                ],
+                "haloSize": 2.25,
+                "rotated": false,
+                "text": "",
+                "verticalAlignment": "baseline",
+                "xoffset": 0,
+                "yoffset": 0,
+                "angle": 0
+              }
+            }
+          ],
+          "renderer": {
+            "type": "simple",
+            "visualVariables": [
+              {
+                "type": "sizeInfo",
+                "valueExpression": "$view.scale",
+                "stops": [
+                  {
+                    "size": 2,
+                    "value": 72295
+                  },
+                  {
+                    "size": 1,
+                    "value": 225921
+                  },
+                  {
+                    "size": 0.5,
+                    "value": 903685
+                  },
+                  {
+                    "size": 0,
+                    "value": 1807369
+                  }
+                ],
+                "target": "outline"
+              }
+            ],
+            "symbol": {
+              "type": "esriSFS",
+              "color": [
+                209,
+                252,
+                220,
+                0
+              ],
+              "outline": {
+                "type": "esriSLS",
+                "color": [
+                  255,
+                  170,
+                  0,
+                  87
+                ],
+                "width": 1.27,
+                "style": "esriSLSSolid"
+              },
+              "style": "esriSFSSolid"
+            }
+          }
+        }
+      },
+      "showLabels": true,
+      "popupInfo": {
+        "popupElements": [
+          {
+            "type": "fields",
+            "description": "",
+            "fieldInfos": [
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 0,
+                  "useGrouping": "never"
+                },
+                "fieldName": "OBJECTID",
+                "format": {
+                  "digitSeparator": false,
+                  "places": 0
+                },
+                "isEditable": false,
+                "label": "OBJECTID",
+                "visible": true
+              },
+              {
+                "fieldName": "NAME",
+                "isEditable": true,
+                "label": "NAME",
+                "visible": true
+              },
+              {
+                "fieldName": "AREA_CODE",
+                "isEditable": true,
+                "label": "AREA_CODE",
+                "visible": true
+              },
+              {
+                "fieldName": "DESCRIPTIO",
+                "isEditable": true,
+                "label": "DESCRIPTIO",
+                "visible": true
+              },
+              {
+                "fieldName": "FILE_NAME",
+                "isEditable": true,
+                "label": "FILE_NAME",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 6,
+                  "minimumFractionDigits": 6,
+                  "useGrouping": "never"
+                },
+                "fieldName": "NUMBER_",
+                "format": {
+                  "digitSeparator": false,
+                  "places": 6
+                },
+                "isEditable": true,
+                "label": "NUMBER",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 6,
+                  "minimumFractionDigits": 6,
+                  "useGrouping": "never"
+                },
+                "fieldName": "NUMBER0",
+                "format": {
+                  "digitSeparator": false,
+                  "places": 6
+                },
+                "isEditable": true,
+                "label": "NUMBER0",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 6,
+                  "minimumFractionDigits": 6,
+                  "useGrouping": "never"
+                },
+                "fieldName": "POLYGON_ID",
+                "format": {
+                  "digitSeparator": false,
+                  "places": 6
+                },
+                "isEditable": true,
+                "label": "POLYGON_ID",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 6,
+                  "minimumFractionDigits": 6,
+                  "useGrouping": "never"
+                },
+                "fieldName": "UNIT_ID",
+                "format": {
+                  "digitSeparator": false,
+                  "places": 6
+                },
+                "isEditable": true,
+                "label": "UNIT_ID",
+                "visible": true
+              },
+              {
+                "fieldName": "CODE",
+                "isEditable": true,
+                "label": "CODE",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 6,
+                  "minimumFractionDigits": 6,
+                  "useGrouping": "never"
+                },
+                "fieldName": "HECTARES",
+                "format": {
+                  "digitSeparator": false,
+                  "places": 6
+                },
+                "isEditable": true,
+                "label": "HECTARES",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 6,
+                  "minimumFractionDigits": 6,
+                  "useGrouping": "never"
+                },
+                "fieldName": "AREA",
+                "format": {
+                  "digitSeparator": false,
+                  "places": 6
+                },
+                "isEditable": true,
+                "label": "GISMaster.DATAOWNER.Parishes.AREA",
+                "visible": true
+              },
+              {
+                "fieldName": "TYPE_CODE",
+                "isEditable": true,
+                "label": "TYPE_CODE",
+                "visible": true
+              },
+              {
+                "fieldName": "DESCRIPT0",
+                "isEditable": true,
+                "label": "DESCRIPT0",
+                "visible": true
+              },
+              {
+                "fieldName": "TYPE_COD0",
+                "isEditable": true,
+                "label": "TYPE_COD0",
+                "visible": true
+              },
+              {
+                "fieldName": "DESCRIPT1",
+                "isEditable": true,
+                "label": "DESCRIPT1",
+                "visible": true
+              },
+              {
+                "fieldName": "OLD_CODE",
+                "isEditable": true,
+                "label": "OLD_CODE",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 6,
+                  "minimumFractionDigits": 6,
+                  "useGrouping": "never"
+                },
+                "fieldName": "Shape__Area",
+                "format": {
+                  "digitSeparator": false,
+                  "places": 6
+                },
+                "isEditable": false,
+                "label": "Shape__Area",
+                "visible": true
+              },
+              {
+                "fieldFormat": {
+                  "type": "number",
+                  "maximumFractionDigits": 6,
+                  "minimumFractionDigits": 6,
+                  "useGrouping": "never"
+                },
+                "fieldName": "Shape__Length",
+                "format": {
+                  "digitSeparator": false,
+                  "places": 6
+                },
+                "isEditable": false,
+                "label": "Shape__Length",
+                "visible": true
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "expressionInfos": [],
+        "fieldInfos": [
+          {
+            "fieldName": "OBJECTID",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": false,
+            "label": "OBJECTID",
+            "visible": true
+          },
+          {
+            "fieldName": "NAME",
+            "isEditable": true,
+            "label": "NAME",
+            "visible": true
+          },
+          {
+            "fieldName": "AREA_CODE",
+            "isEditable": true,
+            "label": "AREA_CODE",
+            "visible": true
+          },
+          {
+            "fieldName": "DESCRIPTIO",
+            "isEditable": true,
+            "label": "DESCRIPTIO",
+            "visible": true
+          },
+          {
+            "fieldName": "FILE_NAME",
+            "isEditable": true,
+            "label": "FILE_NAME",
+            "visible": true
+          },
+          {
+            "fieldName": "NUMBER_",
+            "format": {
+              "digitSeparator": false,
+              "places": 6
+            },
+            "isEditable": true,
+            "label": "NUMBER",
+            "visible": true
+          },
+          {
+            "fieldName": "NUMBER0",
+            "format": {
+              "digitSeparator": false,
+              "places": 6
+            },
+            "isEditable": true,
+            "label": "NUMBER0",
+            "visible": true
+          },
+          {
+            "fieldName": "POLYGON_ID",
+            "format": {
+              "digitSeparator": false,
+              "places": 6
+            },
+            "isEditable": true,
+            "label": "POLYGON_ID",
+            "visible": true
+          },
+          {
+            "fieldName": "UNIT_ID",
+            "format": {
+              "digitSeparator": false,
+              "places": 6
+            },
+            "isEditable": true,
+            "label": "UNIT_ID",
+            "visible": true
+          },
+          {
+            "fieldName": "CODE",
+            "isEditable": true,
+            "label": "CODE",
+            "visible": true
+          },
+          {
+            "fieldName": "HECTARES",
+            "format": {
+              "digitSeparator": false,
+              "places": 6
+            },
+            "isEditable": true,
+            "label": "HECTARES",
+            "visible": true
+          },
+          {
+            "fieldName": "AREA",
+            "format": {
+              "digitSeparator": false,
+              "places": 6
+            },
+            "isEditable": true,
+            "label": "GISMaster.DATAOWNER.Parishes.AREA",
+            "visible": true
+          },
+          {
+            "fieldName": "TYPE_CODE",
+            "isEditable": true,
+            "label": "TYPE_CODE",
+            "visible": true
+          },
+          {
+            "fieldName": "DESCRIPT0",
+            "isEditable": true,
+            "label": "DESCRIPT0",
+            "visible": true
+          },
+          {
+            "fieldName": "TYPE_COD0",
+            "isEditable": true,
+            "label": "TYPE_COD0",
+            "visible": true
+          },
+          {
+            "fieldName": "DESCRIPT1",
+            "isEditable": true,
+            "label": "DESCRIPT1",
+            "visible": true
+          },
+          {
+            "fieldName": "OLD_CODE",
+            "isEditable": true,
+            "label": "OLD_CODE",
+            "visible": true
+          },
+          {
+            "fieldName": "Shape__Area",
+            "format": {
+              "digitSeparator": false,
+              "places": 6
+            },
+            "isEditable": false,
+            "label": "Shape__Area",
+            "visible": true
+          },
+          {
+            "fieldName": "Shape__Length",
+            "format": {
+              "digitSeparator": false,
+              "places": 6
+            },
+            "isEditable": false,
+            "label": "Shape__Length",
+            "visible": true
+          }
+        ],
+        "title": "{NAME}"
+      }
+    },
+    {
+      "id": "186a36f529a-layer-3",
+      "opacity": 0.75,
+      "title": "Libraries",
+      "url": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/Libraries/FeatureServer/0",
+      "visibility": true,
+      "itemId": "2be6a86bba864723ba73cf77f727297c",
+      "layerType": "ArcGISFeatureLayer",
+      "layerDefinition": {
+        "minScale": 219636.38026,
+        "definitionExpression": null,
+        "fieldConfigurations": [
+          {
+            "alias": "Library",
+            "name": "NAME"
+          },
+          {
+            "alias": "Address",
+            "name": "ADDRESS1"
+          },
+          {
+            "alias": "Locality",
+            "name": "ADDRESS2"
+          },
+          {
+            "alias": "Town",
+            "name": "TOWN"
+          },
+          {
+            "alias": "Postcode",
+            "name": "POSTCODE"
+          },
+          {
+            "alias": "District",
+            "name": "DISTNAME"
+          },
+          {
+            "alias": "Status",
+            "name": "STATUS"
+          },
+          {
+            "alias": "Library Website",
+            "name": "URL"
+          }
+        ],
+        "drawingInfo": {
+          "labelingInfo": [
+            {
+              "labelExpression": "[NAME]",
+              "labelExpressionInfo": {
+                "expression": "$feature[\"NAME\"]"
+              },
+              "labelPlacement": "esriServerPointLabelPlacementAboveCenter",
+              "maxScale": 0,
+              "minScale": 53616.677582,
+              "repeatLabel": true,
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  138,
+                  17,
+                  140,
+                  255
+                ],
+                "font": {
+                  "family": "Arial",
+                  "size": 10.5
+                },
+                "horizontalAlignment": "center",
+                "kerning": true,
+                "haloColor": [
+                  222,
+                  220,
+                  211,
+                  255
+                ],
+                "haloSize": 1.5,
+                "rotated": false,
+                "text": "",
+                "verticalAlignment": "baseline",
+                "xoffset": 0,
+                "yoffset": 0,
+                "angle": 0
+              }
+            }
+          ],
+          "renderer": {
+            "type": "uniqueValue",
+            "valueExpression": "// Write a script that returns a value that will be used to draw features.\r\n// For example, find the percentage of oak trees:\r\n// Round(($feature.oak_count / $feature.all_trees_count) * 100, 2)\r\n\r\nDecode($feature.NAME,'HEYSHAM LIBRARY','B','GARSTANG NEIGHBOURHOOD CENTRE','B','BRIERFIELD BRANCH LIBRARY','B','CLAYTON GREEN NEIGHBOURHOOD CENTRE','B','ORMSKIRK NEIGHBOURHOOD CENTRE','B','S')",
+            "valueExpressionTitle": "MobileLibraryBaseLibrary",
+            "uniqueValueGroups": [
+              {
+                "classes": [
+                  {
+                    "label": "Mobile Library Base",
+                    "symbol": {
+                      "type": "CIMSymbolReference",
+                      "symbol": {
+                        "type": "CIMPointSymbol",
+                        "symbolLayers": [
+                          {
+                            "type": "CIMVectorMarker",
+                            "enable": true,
+                            "anchorPoint": {
+                              "x": 0,
+                              "y": 0
+                            },
+                            "anchorPointUnits": "Relative",
+                            "dominantSizeAxis3D": "Y",
+                            "size": 16.124594594594594,
+                            "billboardMode3D": "FaceNearPlane",
+                            "frame": {
+                              "xmin": 0,
+                              "ymin": 0,
+                              "xmax": 21,
+                              "ymax": 21
+                            },
+                            "markerGraphics": [
+                              {
+                                "type": "CIMMarkerGraphic",
+                                "geometry": {
+                                  "rings": [
+                                    [
+                                      [
+                                        10,
+                                        14.49
+                                      ],
+                                      [
+                                        10,
+                                        4
+                                      ],
+                                      [
+                                        9.14,
+                                        4.59
+                                      ],
+                                      [
+                                        8.23,
+                                        5.03
+                                      ],
+                                      [
+                                        7.26,
+                                        5.32
+                                      ],
+                                      [
+                                        6.25,
+                                        5.46
+                                      ],
+                                      [
+                                        5.19,
+                                        5.45
+                                      ],
+                                      [
+                                        4.1,
+                                        5.29
+                                      ],
+                                      [
+                                        2.99,
+                                        4.97
+                                      ],
+                                      [
+                                        2,
+                                        4.53
+                                      ],
+                                      [
+                                        2,
+                                        15.02
+                                      ],
+                                      [
+                                        2.99,
+                                        15.46
+                                      ],
+                                      [
+                                        4.1,
+                                        15.78
+                                      ],
+                                      [
+                                        5.19,
+                                        15.94
+                                      ],
+                                      [
+                                        6.25,
+                                        15.95
+                                      ],
+                                      [
+                                        7.26,
+                                        15.81
+                                      ],
+                                      [
+                                        8.23,
+                                        15.52
+                                      ],
+                                      [
+                                        9.14,
+                                        15.08
+                                      ],
+                                      [
+                                        10,
+                                        14.49
+                                      ]
+                                    ],
+                                    [
+                                      [
+                                        19,
+                                        15.02
+                                      ],
+                                      [
+                                        19,
+                                        4.53
+                                      ],
+                                      [
+                                        18.01,
+                                        4.97
+                                      ],
+                                      [
+                                        16.9,
+                                        5.29
+                                      ],
+                                      [
+                                        15.81,
+                                        5.45
+                                      ],
+                                      [
+                                        14.75,
+                                        5.47
+                                      ],
+                                      [
+                                        13.74,
+                                        5.33
+                                      ],
+                                      [
+                                        12.77,
+                                        5.04
+                                      ],
+                                      [
+                                        11.86,
+                                        4.61
+                                      ],
+                                      [
+                                        11,
+                                        4.03
+                                      ],
+                                      [
+                                        11,
+                                        14.52
+                                      ],
+                                      [
+                                        11.86,
+                                        15.1
+                                      ],
+                                      [
+                                        12.77,
+                                        15.53
+                                      ],
+                                      [
+                                        13.74,
+                                        15.82
+                                      ],
+                                      [
+                                        14.75,
+                                        15.96
+                                      ],
+                                      [
+                                        15.81,
+                                        15.94
+                                      ],
+                                      [
+                                        16.9,
+                                        15.78
+                                      ],
+                                      [
+                                        18.01,
+                                        15.46
+                                      ],
+                                      [
+                                        19,
+                                        15.02
+                                      ]
+                                    ]
+                                  ]
+                                },
+                                "symbol": {
+                                  "type": "CIMPolygonSymbol",
+                                  "symbolLayers": [
+                                    {
+                                      "type": "CIMSolidStroke",
+                                      "enable": true,
+                                      "capStyle": "Round",
+                                      "joinStyle": "Round",
+                                      "lineStyle3D": "Strip",
+                                      "miterLimit": 10,
+                                      "width": 0,
+                                      "color": [
+                                        0,
+                                        0,
+                                        0,
+                                        255
+                                      ]
+                                    },
+                                    {
+                                      "type": "CIMSolidFill",
+                                      "enable": true,
+                                      "color": [
+                                        131,
+                                        53,
+                                        168,
+                                        255
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "scaleSymbolsProportionally": true,
+                            "respectFrame": true,
+                            "rotation": 0
+                          },
+                          {
+                            "type": "CIMVectorMarker",
+                            "enable": true,
+                            "colorLocked": true,
+                            "anchorPointUnits": "Relative",
+                            "dominantSizeAxis3D": "Y",
+                            "size": 18.94,
+                            "billboardMode3D": "FaceNearPlane",
+                            "frame": {
+                              "xmin": -5,
+                              "ymin": -5,
+                              "xmax": 5,
+                              "ymax": 5
+                            },
+                            "markerGraphics": [
+                              {
+                                "type": "CIMMarkerGraphic",
+                                "geometry": {
+                                  "rings": [
+                                    [
+                                      [
+                                        0,
+                                        5
+                                      ],
+                                      [
+                                        0.87,
+                                        4.92
+                                      ],
+                                      [
+                                        1.71,
+                                        4.7
+                                      ],
+                                      [
+                                        2.5,
+                                        4.33
+                                      ],
+                                      [
+                                        3.21,
+                                        3.83
+                                      ],
+                                      [
+                                        3.83,
+                                        3.21
+                                      ],
+                                      [
+                                        4.33,
+                                        2.5
+                                      ],
+                                      [
+                                        4.7,
+                                        1.71
+                                      ],
+                                      [
+                                        4.92,
+                                        0.87
+                                      ],
+                                      [
+                                        5,
+                                        0
+                                      ],
+                                      [
+                                        4.92,
+                                        -0.87
+                                      ],
+                                      [
+                                        4.7,
+                                        -1.71
+                                      ],
+                                      [
+                                        4.33,
+                                        -2.5
+                                      ],
+                                      [
+                                        3.83,
+                                        -3.21
+                                      ],
+                                      [
+                                        3.21,
+                                        -3.83
+                                      ],
+                                      [
+                                        2.5,
+                                        -4.33
+                                      ],
+                                      [
+                                        1.71,
+                                        -4.7
+                                      ],
+                                      [
+                                        0.87,
+                                        -4.92
+                                      ],
+                                      [
+                                        0,
+                                        -5
+                                      ],
+                                      [
+                                        -0.87,
+                                        -4.92
+                                      ],
+                                      [
+                                        -1.71,
+                                        -4.7
+                                      ],
+                                      [
+                                        -2.5,
+                                        -4.33
+                                      ],
+                                      [
+                                        -3.21,
+                                        -3.83
+                                      ],
+                                      [
+                                        -3.83,
+                                        -3.21
+                                      ],
+                                      [
+                                        -4.33,
+                                        -2.5
+                                      ],
+                                      [
+                                        -4.7,
+                                        -1.71
+                                      ],
+                                      [
+                                        -4.92,
+                                        -0.87
+                                      ],
+                                      [
+                                        -5,
+                                        0
+                                      ],
+                                      [
+                                        -4.92,
+                                        0.87
+                                      ],
+                                      [
+                                        -4.7,
+                                        1.71
+                                      ],
+                                      [
+                                        -4.33,
+                                        2.5
+                                      ],
+                                      [
+                                        -3.83,
+                                        3.21
+                                      ],
+                                      [
+                                        -3.21,
+                                        3.83
+                                      ],
+                                      [
+                                        -2.5,
+                                        4.33
+                                      ],
+                                      [
+                                        -1.71,
+                                        4.7
+                                      ],
+                                      [
+                                        -0.87,
+                                        4.92
+                                      ],
+                                      [
+                                        0,
+                                        5
+                                      ]
+                                    ]
+                                  ]
+                                },
+                                "symbol": {
+                                  "type": "CIMPolygonSymbol",
+                                  "symbolLayers": [
+                                    {
+                                      "type": "CIMSolidStroke",
+                                      "enable": true,
+                                      "capStyle": "Round",
+                                      "joinStyle": "Round",
+                                      "lineStyle3D": "Strip",
+                                      "miterLimit": 10,
+                                      "width": 0.5118918918918919,
+                                      "color": [
+                                        167,
+                                        169,
+                                        172,
+                                        255
+                                      ]
+                                    },
+                                    {
+                                      "type": "CIMSolidFill",
+                                      "enable": true,
+                                      "color": [
+                                        255,
+                                        255,
+                                        255,
+                                        255
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "respectFrame": true,
+                            "rotation": 0
+                          }
+                        ],
+                        "haloSize": 1,
+                        "scaleX": 1,
+                        "angleAlignment": "Display",
+                        "angle": 0
+                      }
+                    },
+                    "values": [
+                      [
+                        "B"
+                      ]
+                    ]
+                  },
+                  {
+                    "label": "Library",
+                    "symbol": {
+                      "type": "CIMSymbolReference",
+                      "symbol": {
+                        "type": "CIMPointSymbol",
+                        "symbolLayers": [
+                          {
+                            "type": "CIMVectorMarker",
+                            "enable": true,
+                            "anchorPoint": {
+                              "x": 0,
+                              "y": 0
+                            },
+                            "anchorPointUnits": "Relative",
+                            "dominantSizeAxis3D": "Y",
+                            "size": 10.701486486486488,
+                            "billboardMode3D": "FaceNearPlane",
+                            "frame": {
+                              "xmin": 0,
+                              "ymin": 0,
+                              "xmax": 21,
+                              "ymax": 21
+                            },
+                            "markerGraphics": [
+                              {
+                                "type": "CIMMarkerGraphic",
+                                "geometry": {
+                                  "rings": [
+                                    [
+                                      [
+                                        10,
+                                        14.49
+                                      ],
+                                      [
+                                        10,
+                                        4
+                                      ],
+                                      [
+                                        9.14,
+                                        4.59
+                                      ],
+                                      [
+                                        8.23,
+                                        5.03
+                                      ],
+                                      [
+                                        7.26,
+                                        5.32
+                                      ],
+                                      [
+                                        6.25,
+                                        5.46
+                                      ],
+                                      [
+                                        5.19,
+                                        5.45
+                                      ],
+                                      [
+                                        4.1,
+                                        5.29
+                                      ],
+                                      [
+                                        2.99,
+                                        4.97
+                                      ],
+                                      [
+                                        2,
+                                        4.53
+                                      ],
+                                      [
+                                        2,
+                                        15.02
+                                      ],
+                                      [
+                                        2.99,
+                                        15.46
+                                      ],
+                                      [
+                                        4.1,
+                                        15.78
+                                      ],
+                                      [
+                                        5.19,
+                                        15.94
+                                      ],
+                                      [
+                                        6.25,
+                                        15.95
+                                      ],
+                                      [
+                                        7.26,
+                                        15.81
+                                      ],
+                                      [
+                                        8.23,
+                                        15.52
+                                      ],
+                                      [
+                                        9.14,
+                                        15.08
+                                      ],
+                                      [
+                                        10,
+                                        14.49
+                                      ]
+                                    ],
+                                    [
+                                      [
+                                        19,
+                                        15.02
+                                      ],
+                                      [
+                                        19,
+                                        4.53
+                                      ],
+                                      [
+                                        18.01,
+                                        4.97
+                                      ],
+                                      [
+                                        16.9,
+                                        5.29
+                                      ],
+                                      [
+                                        15.81,
+                                        5.45
+                                      ],
+                                      [
+                                        14.75,
+                                        5.47
+                                      ],
+                                      [
+                                        13.74,
+                                        5.33
+                                      ],
+                                      [
+                                        12.77,
+                                        5.04
+                                      ],
+                                      [
+                                        11.86,
+                                        4.61
+                                      ],
+                                      [
+                                        11,
+                                        4.03
+                                      ],
+                                      [
+                                        11,
+                                        14.52
+                                      ],
+                                      [
+                                        11.86,
+                                        15.1
+                                      ],
+                                      [
+                                        12.77,
+                                        15.53
+                                      ],
+                                      [
+                                        13.74,
+                                        15.82
+                                      ],
+                                      [
+                                        14.75,
+                                        15.96
+                                      ],
+                                      [
+                                        15.81,
+                                        15.94
+                                      ],
+                                      [
+                                        16.9,
+                                        15.78
+                                      ],
+                                      [
+                                        18.01,
+                                        15.46
+                                      ],
+                                      [
+                                        19,
+                                        15.02
+                                      ]
+                                    ]
+                                  ]
+                                },
+                                "symbol": {
+                                  "type": "CIMPolygonSymbol",
+                                  "symbolLayers": [
+                                    {
+                                      "type": "CIMSolidStroke",
+                                      "enable": true,
+                                      "capStyle": "Round",
+                                      "joinStyle": "Round",
+                                      "lineStyle3D": "Strip",
+                                      "miterLimit": 10,
+                                      "width": 0,
+                                      "color": [
+                                        0,
+                                        0,
+                                        0,
+                                        255
+                                      ]
+                                    },
+                                    {
+                                      "type": "CIMSolidFill",
+                                      "enable": true,
+                                      "color": [
+                                        69,
+                                        69,
+                                        176,
+                                        255
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "scaleSymbolsProportionally": true,
+                            "respectFrame": true,
+                            "rotation": 0
+                          },
+                          {
+                            "type": "CIMVectorMarker",
+                            "enable": true,
+                            "colorLocked": true,
+                            "anchorPointUnits": "Relative",
+                            "dominantSizeAxis3D": "Y",
+                            "size": 12.57,
+                            "billboardMode3D": "FaceNearPlane",
+                            "frame": {
+                              "xmin": -5,
+                              "ymin": -5,
+                              "xmax": 5,
+                              "ymax": 5
+                            },
+                            "markerGraphics": [
+                              {
+                                "type": "CIMMarkerGraphic",
+                                "geometry": {
+                                  "rings": [
+                                    [
+                                      [
+                                        0,
+                                        5
+                                      ],
+                                      [
+                                        0.87,
+                                        4.92
+                                      ],
+                                      [
+                                        1.71,
+                                        4.7
+                                      ],
+                                      [
+                                        2.5,
+                                        4.33
+                                      ],
+                                      [
+                                        3.21,
+                                        3.83
+                                      ],
+                                      [
+                                        3.83,
+                                        3.21
+                                      ],
+                                      [
+                                        4.33,
+                                        2.5
+                                      ],
+                                      [
+                                        4.7,
+                                        1.71
+                                      ],
+                                      [
+                                        4.92,
+                                        0.87
+                                      ],
+                                      [
+                                        5,
+                                        0
+                                      ],
+                                      [
+                                        4.92,
+                                        -0.87
+                                      ],
+                                      [
+                                        4.7,
+                                        -1.71
+                                      ],
+                                      [
+                                        4.33,
+                                        -2.5
+                                      ],
+                                      [
+                                        3.83,
+                                        -3.21
+                                      ],
+                                      [
+                                        3.21,
+                                        -3.83
+                                      ],
+                                      [
+                                        2.5,
+                                        -4.33
+                                      ],
+                                      [
+                                        1.71,
+                                        -4.7
+                                      ],
+                                      [
+                                        0.87,
+                                        -4.92
+                                      ],
+                                      [
+                                        0,
+                                        -5
+                                      ],
+                                      [
+                                        -0.87,
+                                        -4.92
+                                      ],
+                                      [
+                                        -1.71,
+                                        -4.7
+                                      ],
+                                      [
+                                        -2.5,
+                                        -4.33
+                                      ],
+                                      [
+                                        -3.21,
+                                        -3.83
+                                      ],
+                                      [
+                                        -3.83,
+                                        -3.21
+                                      ],
+                                      [
+                                        -4.33,
+                                        -2.5
+                                      ],
+                                      [
+                                        -4.7,
+                                        -1.71
+                                      ],
+                                      [
+                                        -4.92,
+                                        -0.87
+                                      ],
+                                      [
+                                        -5,
+                                        0
+                                      ],
+                                      [
+                                        -4.92,
+                                        0.87
+                                      ],
+                                      [
+                                        -4.7,
+                                        1.71
+                                      ],
+                                      [
+                                        -4.33,
+                                        2.5
+                                      ],
+                                      [
+                                        -3.83,
+                                        3.21
+                                      ],
+                                      [
+                                        -3.21,
+                                        3.83
+                                      ],
+                                      [
+                                        -2.5,
+                                        4.33
+                                      ],
+                                      [
+                                        -1.71,
+                                        4.7
+                                      ],
+                                      [
+                                        -0.87,
+                                        4.92
+                                      ],
+                                      [
+                                        0,
+                                        5
+                                      ]
+                                    ]
+                                  ]
+                                },
+                                "symbol": {
+                                  "type": "CIMPolygonSymbol",
+                                  "symbolLayers": [
+                                    {
+                                      "type": "CIMSolidStroke",
+                                      "enable": true,
+                                      "capStyle": "Round",
+                                      "joinStyle": "Round",
+                                      "lineStyle3D": "Strip",
+                                      "miterLimit": 10,
+                                      "width": 0.33972972972972976,
+                                      "color": [
+                                        167,
+                                        169,
+                                        172,
+                                        255
+                                      ]
+                                    },
+                                    {
+                                      "type": "CIMSolidFill",
+                                      "enable": true,
+                                      "color": [
+                                        255,
+                                        255,
+                                        255,
+                                        255
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "respectFrame": true,
+                            "rotation": 0
+                          }
+                        ],
+                        "haloSize": 1,
+                        "scaleX": 1,
+                        "angleAlignment": "Display",
+                        "angle": 0
+                      }
+                    },
+                    "values": [
+                      [
+                        "S"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ],
+            "uniqueValueInfos": [
+              {
+                "label": "Mobile Library Base",
+                "symbol": {
+                  "type": "CIMSymbolReference",
+                  "symbol": {
+                    "type": "CIMPointSymbol",
+                    "symbolLayers": [
+                      {
+                        "type": "CIMVectorMarker",
+                        "enable": true,
+                        "anchorPoint": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "anchorPointUnits": "Relative",
+                        "dominantSizeAxis3D": "Y",
+                        "size": 16.124594594594594,
+                        "billboardMode3D": "FaceNearPlane",
+                        "frame": {
+                          "xmin": 0,
+                          "ymin": 0,
+                          "xmax": 21,
+                          "ymax": 21
+                        },
+                        "markerGraphics": [
+                          {
+                            "type": "CIMMarkerGraphic",
+                            "geometry": {
+                              "rings": [
+                                [
+                                  [
+                                    10,
+                                    14.49
+                                  ],
+                                  [
+                                    10,
+                                    4
+                                  ],
+                                  [
+                                    9.14,
+                                    4.59
+                                  ],
+                                  [
+                                    8.23,
+                                    5.03
+                                  ],
+                                  [
+                                    7.26,
+                                    5.32
+                                  ],
+                                  [
+                                    6.25,
+                                    5.46
+                                  ],
+                                  [
+                                    5.19,
+                                    5.45
+                                  ],
+                                  [
+                                    4.1,
+                                    5.29
+                                  ],
+                                  [
+                                    2.99,
+                                    4.97
+                                  ],
+                                  [
+                                    2,
+                                    4.53
+                                  ],
+                                  [
+                                    2,
+                                    15.02
+                                  ],
+                                  [
+                                    2.99,
+                                    15.46
+                                  ],
+                                  [
+                                    4.1,
+                                    15.78
+                                  ],
+                                  [
+                                    5.19,
+                                    15.94
+                                  ],
+                                  [
+                                    6.25,
+                                    15.95
+                                  ],
+                                  [
+                                    7.26,
+                                    15.81
+                                  ],
+                                  [
+                                    8.23,
+                                    15.52
+                                  ],
+                                  [
+                                    9.14,
+                                    15.08
+                                  ],
+                                  [
+                                    10,
+                                    14.49
+                                  ]
+                                ],
+                                [
+                                  [
+                                    19,
+                                    15.02
+                                  ],
+                                  [
+                                    19,
+                                    4.53
+                                  ],
+                                  [
+                                    18.01,
+                                    4.97
+                                  ],
+                                  [
+                                    16.9,
+                                    5.29
+                                  ],
+                                  [
+                                    15.81,
+                                    5.45
+                                  ],
+                                  [
+                                    14.75,
+                                    5.47
+                                  ],
+                                  [
+                                    13.74,
+                                    5.33
+                                  ],
+                                  [
+                                    12.77,
+                                    5.04
+                                  ],
+                                  [
+                                    11.86,
+                                    4.61
+                                  ],
+                                  [
+                                    11,
+                                    4.03
+                                  ],
+                                  [
+                                    11,
+                                    14.52
+                                  ],
+                                  [
+                                    11.86,
+                                    15.1
+                                  ],
+                                  [
+                                    12.77,
+                                    15.53
+                                  ],
+                                  [
+                                    13.74,
+                                    15.82
+                                  ],
+                                  [
+                                    14.75,
+                                    15.96
+                                  ],
+                                  [
+                                    15.81,
+                                    15.94
+                                  ],
+                                  [
+                                    16.9,
+                                    15.78
+                                  ],
+                                  [
+                                    18.01,
+                                    15.46
+                                  ],
+                                  [
+                                    19,
+                                    15.02
+                                  ]
+                                ]
+                              ]
+                            },
+                            "symbol": {
+                              "type": "CIMPolygonSymbol",
+                              "symbolLayers": [
+                                {
+                                  "type": "CIMSolidStroke",
+                                  "enable": true,
+                                  "capStyle": "Round",
+                                  "joinStyle": "Round",
+                                  "lineStyle3D": "Strip",
+                                  "miterLimit": 10,
+                                  "width": 0,
+                                  "color": [
+                                    0,
+                                    0,
+                                    0,
+                                    255
+                                  ]
+                                },
+                                {
+                                  "type": "CIMSolidFill",
+                                  "enable": true,
+                                  "color": [
+                                    131,
+                                    53,
+                                    168,
+                                    255
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "scaleSymbolsProportionally": true,
+                        "respectFrame": true,
+                        "rotation": 0
+                      },
+                      {
+                        "type": "CIMVectorMarker",
+                        "enable": true,
+                        "colorLocked": true,
+                        "anchorPointUnits": "Relative",
+                        "dominantSizeAxis3D": "Y",
+                        "size": 18.94,
+                        "billboardMode3D": "FaceNearPlane",
+                        "frame": {
+                          "xmin": -5,
+                          "ymin": -5,
+                          "xmax": 5,
+                          "ymax": 5
+                        },
+                        "markerGraphics": [
+                          {
+                            "type": "CIMMarkerGraphic",
+                            "geometry": {
+                              "rings": [
+                                [
+                                  [
+                                    0,
+                                    5
+                                  ],
+                                  [
+                                    0.87,
+                                    4.92
+                                  ],
+                                  [
+                                    1.71,
+                                    4.7
+                                  ],
+                                  [
+                                    2.5,
+                                    4.33
+                                  ],
+                                  [
+                                    3.21,
+                                    3.83
+                                  ],
+                                  [
+                                    3.83,
+                                    3.21
+                                  ],
+                                  [
+                                    4.33,
+                                    2.5
+                                  ],
+                                  [
+                                    4.7,
+                                    1.71
+                                  ],
+                                  [
+                                    4.92,
+                                    0.87
+                                  ],
+                                  [
+                                    5,
+                                    0
+                                  ],
+                                  [
+                                    4.92,
+                                    -0.87
+                                  ],
+                                  [
+                                    4.7,
+                                    -1.71
+                                  ],
+                                  [
+                                    4.33,
+                                    -2.5
+                                  ],
+                                  [
+                                    3.83,
+                                    -3.21
+                                  ],
+                                  [
+                                    3.21,
+                                    -3.83
+                                  ],
+                                  [
+                                    2.5,
+                                    -4.33
+                                  ],
+                                  [
+                                    1.71,
+                                    -4.7
+                                  ],
+                                  [
+                                    0.87,
+                                    -4.92
+                                  ],
+                                  [
+                                    0,
+                                    -5
+                                  ],
+                                  [
+                                    -0.87,
+                                    -4.92
+                                  ],
+                                  [
+                                    -1.71,
+                                    -4.7
+                                  ],
+                                  [
+                                    -2.5,
+                                    -4.33
+                                  ],
+                                  [
+                                    -3.21,
+                                    -3.83
+                                  ],
+                                  [
+                                    -3.83,
+                                    -3.21
+                                  ],
+                                  [
+                                    -4.33,
+                                    -2.5
+                                  ],
+                                  [
+                                    -4.7,
+                                    -1.71
+                                  ],
+                                  [
+                                    -4.92,
+                                    -0.87
+                                  ],
+                                  [
+                                    -5,
+                                    0
+                                  ],
+                                  [
+                                    -4.92,
+                                    0.87
+                                  ],
+                                  [
+                                    -4.7,
+                                    1.71
+                                  ],
+                                  [
+                                    -4.33,
+                                    2.5
+                                  ],
+                                  [
+                                    -3.83,
+                                    3.21
+                                  ],
+                                  [
+                                    -3.21,
+                                    3.83
+                                  ],
+                                  [
+                                    -2.5,
+                                    4.33
+                                  ],
+                                  [
+                                    -1.71,
+                                    4.7
+                                  ],
+                                  [
+                                    -0.87,
+                                    4.92
+                                  ],
+                                  [
+                                    0,
+                                    5
+                                  ]
+                                ]
+                              ]
+                            },
+                            "symbol": {
+                              "type": "CIMPolygonSymbol",
+                              "symbolLayers": [
+                                {
+                                  "type": "CIMSolidStroke",
+                                  "enable": true,
+                                  "capStyle": "Round",
+                                  "joinStyle": "Round",
+                                  "lineStyle3D": "Strip",
+                                  "miterLimit": 10,
+                                  "width": 0.5118918918918919,
+                                  "color": [
+                                    167,
+                                    169,
+                                    172,
+                                    255
+                                  ]
+                                },
+                                {
+                                  "type": "CIMSolidFill",
+                                  "enable": true,
+                                  "color": [
+                                    255,
+                                    255,
+                                    255,
+                                    255
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "respectFrame": true,
+                        "rotation": 0
+                      }
+                    ],
+                    "haloSize": 1,
+                    "scaleX": 1,
+                    "angleAlignment": "Display",
+                    "angle": 0
+                  }
+                },
+                "value": "B"
+              },
+              {
+                "label": "Library",
+                "symbol": {
+                  "type": "CIMSymbolReference",
+                  "symbol": {
+                    "type": "CIMPointSymbol",
+                    "symbolLayers": [
+                      {
+                        "type": "CIMVectorMarker",
+                        "enable": true,
+                        "anchorPoint": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "anchorPointUnits": "Relative",
+                        "dominantSizeAxis3D": "Y",
+                        "size": 10.701486486486488,
+                        "billboardMode3D": "FaceNearPlane",
+                        "frame": {
+                          "xmin": 0,
+                          "ymin": 0,
+                          "xmax": 21,
+                          "ymax": 21
+                        },
+                        "markerGraphics": [
+                          {
+                            "type": "CIMMarkerGraphic",
+                            "geometry": {
+                              "rings": [
+                                [
+                                  [
+                                    10,
+                                    14.49
+                                  ],
+                                  [
+                                    10,
+                                    4
+                                  ],
+                                  [
+                                    9.14,
+                                    4.59
+                                  ],
+                                  [
+                                    8.23,
+                                    5.03
+                                  ],
+                                  [
+                                    7.26,
+                                    5.32
+                                  ],
+                                  [
+                                    6.25,
+                                    5.46
+                                  ],
+                                  [
+                                    5.19,
+                                    5.45
+                                  ],
+                                  [
+                                    4.1,
+                                    5.29
+                                  ],
+                                  [
+                                    2.99,
+                                    4.97
+                                  ],
+                                  [
+                                    2,
+                                    4.53
+                                  ],
+                                  [
+                                    2,
+                                    15.02
+                                  ],
+                                  [
+                                    2.99,
+                                    15.46
+                                  ],
+                                  [
+                                    4.1,
+                                    15.78
+                                  ],
+                                  [
+                                    5.19,
+                                    15.94
+                                  ],
+                                  [
+                                    6.25,
+                                    15.95
+                                  ],
+                                  [
+                                    7.26,
+                                    15.81
+                                  ],
+                                  [
+                                    8.23,
+                                    15.52
+                                  ],
+                                  [
+                                    9.14,
+                                    15.08
+                                  ],
+                                  [
+                                    10,
+                                    14.49
+                                  ]
+                                ],
+                                [
+                                  [
+                                    19,
+                                    15.02
+                                  ],
+                                  [
+                                    19,
+                                    4.53
+                                  ],
+                                  [
+                                    18.01,
+                                    4.97
+                                  ],
+                                  [
+                                    16.9,
+                                    5.29
+                                  ],
+                                  [
+                                    15.81,
+                                    5.45
+                                  ],
+                                  [
+                                    14.75,
+                                    5.47
+                                  ],
+                                  [
+                                    13.74,
+                                    5.33
+                                  ],
+                                  [
+                                    12.77,
+                                    5.04
+                                  ],
+                                  [
+                                    11.86,
+                                    4.61
+                                  ],
+                                  [
+                                    11,
+                                    4.03
+                                  ],
+                                  [
+                                    11,
+                                    14.52
+                                  ],
+                                  [
+                                    11.86,
+                                    15.1
+                                  ],
+                                  [
+                                    12.77,
+                                    15.53
+                                  ],
+                                  [
+                                    13.74,
+                                    15.82
+                                  ],
+                                  [
+                                    14.75,
+                                    15.96
+                                  ],
+                                  [
+                                    15.81,
+                                    15.94
+                                  ],
+                                  [
+                                    16.9,
+                                    15.78
+                                  ],
+                                  [
+                                    18.01,
+                                    15.46
+                                  ],
+                                  [
+                                    19,
+                                    15.02
+                                  ]
+                                ]
+                              ]
+                            },
+                            "symbol": {
+                              "type": "CIMPolygonSymbol",
+                              "symbolLayers": [
+                                {
+                                  "type": "CIMSolidStroke",
+                                  "enable": true,
+                                  "capStyle": "Round",
+                                  "joinStyle": "Round",
+                                  "lineStyle3D": "Strip",
+                                  "miterLimit": 10,
+                                  "width": 0,
+                                  "color": [
+                                    0,
+                                    0,
+                                    0,
+                                    255
+                                  ]
+                                },
+                                {
+                                  "type": "CIMSolidFill",
+                                  "enable": true,
+                                  "color": [
+                                    69,
+                                    69,
+                                    176,
+                                    255
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "scaleSymbolsProportionally": true,
+                        "respectFrame": true,
+                        "rotation": 0
+                      },
+                      {
+                        "type": "CIMVectorMarker",
+                        "enable": true,
+                        "colorLocked": true,
+                        "anchorPointUnits": "Relative",
+                        "dominantSizeAxis3D": "Y",
+                        "size": 12.57,
+                        "billboardMode3D": "FaceNearPlane",
+                        "frame": {
+                          "xmin": -5,
+                          "ymin": -5,
+                          "xmax": 5,
+                          "ymax": 5
+                        },
+                        "markerGraphics": [
+                          {
+                            "type": "CIMMarkerGraphic",
+                            "geometry": {
+                              "rings": [
+                                [
+                                  [
+                                    0,
+                                    5
+                                  ],
+                                  [
+                                    0.87,
+                                    4.92
+                                  ],
+                                  [
+                                    1.71,
+                                    4.7
+                                  ],
+                                  [
+                                    2.5,
+                                    4.33
+                                  ],
+                                  [
+                                    3.21,
+                                    3.83
+                                  ],
+                                  [
+                                    3.83,
+                                    3.21
+                                  ],
+                                  [
+                                    4.33,
+                                    2.5
+                                  ],
+                                  [
+                                    4.7,
+                                    1.71
+                                  ],
+                                  [
+                                    4.92,
+                                    0.87
+                                  ],
+                                  [
+                                    5,
+                                    0
+                                  ],
+                                  [
+                                    4.92,
+                                    -0.87
+                                  ],
+                                  [
+                                    4.7,
+                                    -1.71
+                                  ],
+                                  [
+                                    4.33,
+                                    -2.5
+                                  ],
+                                  [
+                                    3.83,
+                                    -3.21
+                                  ],
+                                  [
+                                    3.21,
+                                    -3.83
+                                  ],
+                                  [
+                                    2.5,
+                                    -4.33
+                                  ],
+                                  [
+                                    1.71,
+                                    -4.7
+                                  ],
+                                  [
+                                    0.87,
+                                    -4.92
+                                  ],
+                                  [
+                                    0,
+                                    -5
+                                  ],
+                                  [
+                                    -0.87,
+                                    -4.92
+                                  ],
+                                  [
+                                    -1.71,
+                                    -4.7
+                                  ],
+                                  [
+                                    -2.5,
+                                    -4.33
+                                  ],
+                                  [
+                                    -3.21,
+                                    -3.83
+                                  ],
+                                  [
+                                    -3.83,
+                                    -3.21
+                                  ],
+                                  [
+                                    -4.33,
+                                    -2.5
+                                  ],
+                                  [
+                                    -4.7,
+                                    -1.71
+                                  ],
+                                  [
+                                    -4.92,
+                                    -0.87
+                                  ],
+                                  [
+                                    -5,
+                                    0
+                                  ],
+                                  [
+                                    -4.92,
+                                    0.87
+                                  ],
+                                  [
+                                    -4.7,
+                                    1.71
+                                  ],
+                                  [
+                                    -4.33,
+                                    2.5
+                                  ],
+                                  [
+                                    -3.83,
+                                    3.21
+                                  ],
+                                  [
+                                    -3.21,
+                                    3.83
+                                  ],
+                                  [
+                                    -2.5,
+                                    4.33
+                                  ],
+                                  [
+                                    -1.71,
+                                    4.7
+                                  ],
+                                  [
+                                    -0.87,
+                                    4.92
+                                  ],
+                                  [
+                                    0,
+                                    5
+                                  ]
+                                ]
+                              ]
+                            },
+                            "symbol": {
+                              "type": "CIMPolygonSymbol",
+                              "symbolLayers": [
+                                {
+                                  "type": "CIMSolidStroke",
+                                  "enable": true,
+                                  "capStyle": "Round",
+                                  "joinStyle": "Round",
+                                  "lineStyle3D": "Strip",
+                                  "miterLimit": 10,
+                                  "width": 0.33972972972972976,
+                                  "color": [
+                                    167,
+                                    169,
+                                    172,
+                                    255
+                                  ]
+                                },
+                                {
+                                  "type": "CIMSolidFill",
+                                  "enable": true,
+                                  "color": [
+                                    255,
+                                    255,
+                                    255,
+                                    255
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "respectFrame": true,
+                        "rotation": 0
+                      }
+                    ],
+                    "haloSize": 1,
+                    "scaleX": 1,
+                    "angleAlignment": "Display",
+                    "angle": 0
+                  }
+                },
+                "value": "S"
+              }
+            ]
+          }
+        }
+      },
+      "featureEffect": null,
+      "showLabels": true,
+      "popupInfo": {
+        "popupElements": [
+          {
+            "type": "fields",
+            "description": "",
+            "fieldInfos": [],
+            "title": ""
+          },
+          {
+            "type": "text",
+            "text": "<p>{ADDRESS1} {ADDRESS2} {TOWN}</p><p>{POSTCODE}&nbsp;</p><p><a href='{URL}' rel='nofollow ugc'>Library website</a></p>"
+          }
+        ],
+        "description": "<p>{ADDRESS1} {ADDRESS2} {TOWN}</p><p>{POSTCODE}&nbsp;</p><p><a href='{URL}' rel='nofollow ugc'>Library website</a></p>",
+        "expressionInfos": [],
+        "fieldInfos": [
+          {
+            "fieldName": "OBJECTID",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "OBJECTID",
+            "visible": false
+          },
+          {
+            "fieldName": "NAME",
+            "isEditable": true,
+            "label": "Library",
+            "visible": false
+          },
+          {
+            "fieldName": "ADDRESS1",
+            "isEditable": true,
+            "label": "Address",
+            "visible": true
+          },
+          {
+            "fieldName": "ADDRESS2",
+            "isEditable": true,
+            "label": "Locality",
+            "visible": true
+          },
+          {
+            "fieldName": "TOWN",
+            "isEditable": true,
+            "label": "Town",
+            "visible": true
+          },
+          {
+            "fieldName": "POSTCODE",
+            "isEditable": true,
+            "label": "Postcode",
+            "visible": true
+          },
+          {
+            "fieldName": "DISTNAME",
+            "isEditable": true,
+            "label": "District",
+            "visible": true
+          },
+          {
+            "fieldName": "STATUS",
+            "isEditable": true,
+            "label": "Status",
+            "visible": false
+          },
+          {
+            "fieldName": "CATEGORY",
+            "isEditable": true,
+            "label": "CATEGORY",
+            "visible": false
+          },
+          {
+            "fieldName": "SUBDIRECTORATE",
+            "isEditable": true,
+            "label": "SUB DIRECTORATE",
+            "visible": false
+          },
+          {
+            "fieldName": "LIBRARY",
+            "isEditable": true,
+            "label": "LIBRARY",
+            "visible": false
+          },
+          {
+            "fieldName": "BUILDING",
+            "isEditable": true,
+            "label": "BUILDING",
+            "visible": false
+          },
+          {
+            "fieldName": "URL",
+            "isEditable": true,
+            "label": "Library Website",
+            "visible": true
+          }
+        ],
+        "title": "{NAME}"
+      }
+    },
+    {
+      "id": "18901486357-layer-4",
+      "opacity": 0.3,
+      "disablePopup": true,
+      "title": "Mobile Library Path",
+      "url": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/MobileLibraryRoutePath/FeatureServer/1",
+      "visibility": true,
+      "itemId": "297d174b3735472e9fc68be0b99d947d",
+      "layerType": "ArcGISFeatureLayer",
+      "layerDefinition": {
+        "minScale": 11607010.383033,
+        "featureReduction": null,
+        "fieldConfigurations": [
+          {
+            "name": "Route",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "alias": "Weekday",
+            "name": "WeekDay"
+          },
+          {
+            "name": "Shape__Length",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "always"
+            }
+          }
+        ],
+        "drawingInfo": {
+          "renderer": {
+            "type": "simple",
+            "symbol": {
+              "type": "CIMSymbolReference",
+              "symbol": {
+                "type": "CIMLineSymbol",
+                "symbolLayers": [
+                  {
+                    "type": "CIMVectorMarker",
+                    "enable": true,
+                    "colorLocked": true,
+                    "anchorPoint": {
+                      "x": 0,
+                      "y": 1.0502081744261224e-05,
+                      "z": 0
+                    },
+                    "anchorPointUnits": "Relative",
+                    "dominantSizeAxis3D": "Y",
+                    "size": 6,
+                    "billboardMode3D": "FaceNearPlane",
+                    "markerPlacement": {
+                      "type": "CIMMarkerPlacementAlongLineSameSize",
+                      "placePerPart": true,
+                      "angleToLine": true,
+                      "endings": "WithHalfGap",
+                      "placementTemplate": [
+                        13.714285714285714
+                      ]
+                    },
+                    "frame": {
+                      "xmin": 0,
+                      "ymin": 0,
+                      "xmax": 17,
+                      "ymax": 17
+                    },
+                    "markerGraphics": [
+                      {
+                        "type": "CIMMarkerGraphic",
+                        "geometry": {
+                          "rings": [
+                            [
+                              [
+                                14.16,
+                                8.31
+                              ],
+                              [
+                                2.84,
+                                17
+                              ],
+                              [
+                                5,
+                                8.31
+                              ],
+                              [
+                                2.84,
+                                0
+                              ],
+                              [
+                                14.16,
+                                8.31
+                              ]
+                            ]
+                          ]
+                        },
+                        "symbol": {
+                          "type": "CIMPolygonSymbol",
+                          "symbolLayers": [
+                            {
+                              "type": "CIMSolidFill",
+                              "enable": true,
+                              "color": [
+                                43,
+                                43,
+                                207,
+                                255
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "scaleSymbolsProportionally": true,
+                    "respectFrame": true,
+                    "clippingPath": {
+                      "type": "CIMClippingPath",
+                      "clippingType": "Intersect",
+                      "path": {
+                        "rings": [
+                          [
+                            [
+                              0,
+                              0
+                            ],
+                            [
+                              17,
+                              0
+                            ],
+                            [
+                              17,
+                              17
+                            ],
+                            [
+                              0,
+                              17
+                            ],
+                            [
+                              0,
+                              0
+                            ]
+                          ]
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "CIMSolidStroke",
+                    "enable": true,
+                    "capStyle": "Round",
+                    "joinStyle": "Round",
+                    "lineStyle3D": "Strip",
+                    "miterLimit": 10,
+                    "width": 5.25,
+                    "color": [
+                      159,
+                      216,
+                      245,
+                      255
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "showLabels": true,
+      "popupInfo": {
+        "popupElements": [
+          {
+            "type": "fields",
+            "description": "",
+            "fieldInfos": [
+              {
+                "fieldName": "Mobile",
+                "isEditable": true,
+                "label": "Mobile",
+                "visible": true
+              },
+              {
+                "fieldName": "WeekDay",
+                "isEditable": true,
+                "label": "Weekday",
+                "visible": true
+              }
+            ],
+            "title": ""
+          }
+        ],
+        "expressionInfos": [],
+        "fieldInfos": [
+          {
+            "fieldName": "OBJECTID",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": false,
+            "label": "OBJECTID",
+            "visible": false
+          },
+          {
+            "fieldName": "Route",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Route",
+            "visible": false
+          },
+          {
+            "fieldName": "Mobile",
+            "isEditable": true,
+            "label": "Mobile",
+            "visible": true
+          },
+          {
+            "fieldName": "WeekDay",
+            "isEditable": true,
+            "label": "Weekday",
+            "visible": true
+          },
+          {
+            "fieldName": "DayOfWeekTXT",
+            "isEditable": true,
+            "label": "DayOfWeekTXT",
+            "visible": false
+          },
+          {
+            "fieldName": "Shape__Length",
+            "isEditable": true,
+            "label": "Shape__Length",
+            "visible": false
+          },
+          {
+            "fieldName": "District",
+            "isEditable": true,
+            "label": "District",
+            "visible": false
+          },
+          {
+            "fieldName": "BaseLibrary",
+            "isEditable": true,
+            "label": "BaseLibrary",
+            "visible": false
+          }
+        ],
+        "title": "Route {Route}"
+      }
+    },
+    {
+      "id": "18b2358c107-layer-5",
+      "title": "Mobile Library Timetables",
+      "url": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/Mobile_Library_Timetables/FeatureServer/1",
+      "visibility": true,
+      "itemId": "662104fb5c1e49438754a6e1ce9c950a",
+      "layerType": "ArcGISFeatureLayer",
+      "layerDefinition": {
+        "minScale": 2775147.155902,
+        "definitionExpression": "HomeLibraryService = '' OR HomeLibraryService IS NULL",
+        "fieldConfigurations": [
+          {
+            "name": "RN",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "Route",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "East",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "North",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "RoadAngle",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "VisitStartTime",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "VisitEndTime",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "WeekDayNumber",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "Suspended",
+            "fieldFormat": {
+              "type": "number",
+              "useGrouping": "never"
+            }
+          },
+          {
+            "name": "KnownVisit",
+            "fieldFormat": {
+              "type": "date-time",
+              "dateStyle": "short",
+              "hour12": "always",
+              "timeStyle": "short"
+            }
+          }
+        ],
+        "drawingInfo": {
+          "labelingInfo": [
+            {
+              "labelExpressionInfo": {
+                "expression": "if ($feature.Suspended==0) {\r\nreturn $feature[\"Time_Range\"]}\r\nelse {\r\nreturn 'Temporarily Suspended'  \r\n}",
+                "title": "New expression"
+              },
+              "labelPlacement": "esriServerPointLabelPlacementAboveCenter",
+              "maxScale": 14983.084777,
+              "minScale": 81295.430592,
+              "repeatLabel": true,
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  0,
+                  0,
+                  0,
+                  255
+                ],
+                "font": {
+                  "family": "Arial",
+                  "size": 9.75
+                },
+                "horizontalAlignment": "center",
+                "kerning": true,
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 7.5,
+                "rotated": false,
+                "text": "",
+                "verticalAlignment": "baseline",
+                "xoffset": 0,
+                "yoffset": 0,
+                "angle": 0
+              }
+            },
+            {
+              "labelExpressionInfo": {
+                "expression": "// This is meant to describe where we are in the three week cycle for a route to run\r\n// Paul Adamson 24/07/2023\r\n// If we take how many days there are between today and the known visit date, \r\n// we can use the MOD function (dividing by 21 days) to get a number for the how many days until the next visit\r\n//\r\n// There is a slight issue with that idea though\r\n// This arcade is being written on the 24/07/2023 and some of the known visit dates are less than 21 days before that\r\n// This will cause an issue until all the known dates have been exceeded by 21 days (three weeks)\r\n// So, to get around this for the demo on the 25/07/2023, we will remove 21 days from all the know visit dates (possibly temporarily)\r\n//\r\n// There are special days, today, tomorrow, next week, in a fortnight\r\n// It would also be helpful to specify the actual date of the next visit\r\n//\r\n// Further - or perhaps before all that, if the stop is suspended for any reason, it needs to be labelled as such.\r\n// The \"Suspended\" field is numberic and the codes can be used as a lookup but for now...,\r\n// The label will be simply - \"Temporarily Suspended\"\r\n//\r\n\r\nvar vd = ''\r\nvar dd = 0\r\nvar days = 0\r\nvar retText = ''\r\nvar freq = 21 // days between visits. ie. 3 weeks\r\nvar fkv = today()\r\nConsole('Today is :'+ToLocal(Today()))\r\nfkv = ToUTC($feature.KnownVisit)\r\nConsole('Field value for Known visit :'+fkv)\r\nConsole('KV Month is '+Month(fkv))\r\nConsole('freg: '+freq)\r\nvar knownVisit = DateAdd($feature.KnownVisit,-freq,'days')\r\nConsole('The Known Visit is '+$feature.KnownVisit)\r\nConsole (freq+' days earlier is '+knownVisit)\r\ndd = Round(DateDiff(today(),knownVisit,'days'))\r\nConsole ('Days between now, '+today()+', and the last visit is '+dd)\r\ndays = freq-(dd%freq)\r\nConsole('The calulated days until next visit is '+days)\r\n// if days = 21, then the visit is today.\r\n// if days = 1, then the visit is \"tomorrow\" \r\n// if days = 7, then it's next week, \"Next Monday\"\r\n// otherwise, it's just in \"n days from now\"\r\nvar nvd = DateAdd(Today(), days,'days')\r\nvd = text(nvd,'dddd, D-MMMM-YYYY')\r\nretText = when(days == 21,'Today (check time)',days == 1, 'Tomorrow', days == 7, Concatenate('Next ',Text(nvd,'dddd')), vd)\r\nretText = retText + Concatenate([TextFormatting.NewLine,' ',left($feature.Time_Range,2),':',Mid($feature.Time_Range,2,2),' to ',Mid($feature.Time_Range,5,2),':',Mid($feature.Time_Range,7,2)])\r\nif ($feature.Suspended==0) {\r\nreturn retText}\r\nelse {\r\nreturn 'Temporarily Suspended'  \r\n}",
+                "title": "VisitDetail"
+              },
+              "labelPlacement": "esriServerPointLabelPlacementAboveCenter",
+              "maxScale": 0,
+              "minScale": 11794.020686,
+              "repeatLabel": true,
+              "symbol": {
+                "type": "esriTS",
+                "color": [
+                  0,
+                  0,
+                  0,
+                  255
+                ],
+                "font": {
+                  "family": "Arial",
+                  "size": 9.75,
+                  "weight": "bold"
+                },
+                "horizontalAlignment": "center",
+                "kerning": true,
+                "haloColor": [
+                  255,
+                  255,
+                  255,
+                  255
+                ],
+                "haloSize": 7.5,
+                "rotated": false,
+                "text": "",
+                "verticalAlignment": "baseline",
+                "xoffset": 0,
+                "yoffset": 0,
+                "angle": 0
+              }
+            }
+          ]
+        }
+      },
+      "effect": null,
+      "featureEffect": {
+        "filter": {
+          "where": "Suspended = 0"
+        },
+        "includedEffect": [
+          {
+            "type": "drop-shadow",
+            "xoffset": 1.5,
+            "yoffset": 1.5,
+            "blurRadius": 4.5,
+            "color": [
+              50,
+              50,
+              50,
+              255
+            ]
+          }
+        ],
+        "excludedEffect": [
+          {
+            "type": "opacity",
+            "amount": 0.35
+          }
+        ]
+      },
+      "showLabels": true,
+      "popupInfo": {
+        "popupElements": [
+          {
+            "type": "fields",
+            "description": "",
+            "fieldInfos": [],
+            "title": "Visits are every three weeks."
+          },
+          {
+            "type": "text",
+            "text": "<p><span style='font-size:18px;'>Next visit is {expression/expr0}&nbsp;</span></p><p><span style='font-size:18px;'>Base library is</span><a href='{BaseLibraryLink}' rel='nofollow ugc'><span style='font-size:18px;'> {BaseLibrary}&nbsp;</span></a></p>"
+          }
+        ],
+        "description": "<p><span style='font-size:18px;'>Next visit is {expression/expr0}&nbsp;</span></p><p><span style='font-size:18px;'>Base library is</span><a href='{BaseLibraryLink}' rel='nofollow ugc'><span style='font-size:18px;'> {BaseLibrary}&nbsp;</span></a></p>",
+        "expressionInfos": [
+          {
+            "name": "expr0",
+            "title": "NextVisit",
+            "expression": "// This is meant to describe where we are in the three week cycle for a route to run\n// Paul Adamson 24/07/2023\n// If we take how many days there are between today and the known visit date, \n// we can use the MOD function (dividing by 21 days) to get a number for the how many days until the next visit\n//\n// There is a slight issue with that idea though\n// This arcade is being written on the 24/07/2023 and some of the known visit dates are less than 21 days before that\n// This will cause an issue until all the known dates have been exceeded by 21 days (three weeks)\n// So, to get around this for the demo on the 25/07/2023, we will remove 21 days from all the know visit dates (possibly temporarily)\n//\n// There are special days, today, tomorrow, next week, in a fortnight\n// It would also be helpful to specify the actual date of the next visit\n//\n// Further - or perhaps before all that, if the stop is suspended for any reason, it needs to be labelled as such.\n// The \"Suspended\" field is numeric but 0 indicates not suspeneded.$datastore\n// The label will be simply - \"Temporarily Suspended\"\n//\n\nvar vd = ''\nvar dd = 0\nvar days = 0\nvar retText = ''\nvar freq = 21 // days between visits. ie. 3 weeks\nvar fkv = today()\n//Console('Today is :'+ToLocal(Today()))\nfkv = ToUTC($feature.KnownVisit)\nvar knownVisit = DateAdd($feature.KnownVisit,-freq,'days')\n//Console('The Known Visit is '+$feature.KnownVisit)\n//Console (freq+' days earlier is '+knownVisit)\ndd = Round(DateDiff(today(),knownVisit,'days'))\n//Console ('Days between now, '+today()+', and the last visit is '+dd)\ndays = freq-(dd%freq)\n//Console('The calulated days until next visit is '+days)\n// if days = 21, then the visit is today.\n// if days = 1, then the visit is \"tomorrow\" \nvar nvd = DateAdd(Today(), days,'days')\nvd = text(nvd,'dddd, D-MMMM-YYYY')\nretText = when(days == 21,'Today (check time)',days == 1, 'Tomorrow', vd)\nretText = retText + Concatenate([TextFormatting.NewLine,' ',left($feature.Time_Range,2),':',Mid($feature.Time_Range,2,2),' to ',Mid($feature.Time_Range,5,2),':',Mid($feature.Time_Range,7,2)])\nif ($feature.Suspended==0) {\nreturn retText}\nelse {\nreturn 'Temporarily Suspended'  \n}",
+            "returnType": "string"
+          }
+        ],
+        "fieldInfos": [
+          {
+            "fieldName": "OBJECTID",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": false,
+            "label": "OBJECTID",
+            "visible": true
+          },
+          {
+            "fieldName": "RN",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Record Number",
+            "visible": true
+          },
+          {
+            "fieldName": "Mobile",
+            "isEditable": true,
+            "label": "Mobile",
+            "visible": true
+          },
+          {
+            "fieldName": "Route",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Route",
+            "visible": true
+          },
+          {
+            "fieldName": "WeekDay",
+            "isEditable": true,
+            "label": "WeekDay",
+            "visible": true
+          },
+          {
+            "fieldName": "StopDetails",
+            "isEditable": true,
+            "label": "StopDetails",
+            "visible": true
+          },
+          {
+            "fieldName": "AccCode",
+            "isEditable": true,
+            "label": "Accuracy",
+            "visible": true
+          },
+          {
+            "fieldName": "East",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "East",
+            "visible": true
+          },
+          {
+            "fieldName": "North",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "North",
+            "visible": true
+          },
+          {
+            "fieldName": "Beep",
+            "isEditable": true,
+            "label": "Beep",
+            "visible": true
+          },
+          {
+            "fieldName": "Hazards",
+            "isEditable": true,
+            "label": "Hazards",
+            "visible": true
+          },
+          {
+            "fieldName": "RoadNumber",
+            "isEditable": true,
+            "label": "Road Number",
+            "visible": true
+          },
+          {
+            "fieldName": "Roadname",
+            "isEditable": true,
+            "label": "Road Name",
+            "visible": true
+          },
+          {
+            "fieldName": "RoadDescription",
+            "isEditable": true,
+            "label": "Road Description",
+            "visible": true
+          },
+          {
+            "fieldName": "SpeedLimit",
+            "isEditable": true,
+            "label": "Speed Limit",
+            "visible": true
+          },
+          {
+            "fieldName": "District",
+            "isEditable": true,
+            "label": "District",
+            "visible": true
+          },
+          {
+            "fieldName": "Locality",
+            "isEditable": true,
+            "label": "Locality",
+            "visible": true
+          },
+          {
+            "fieldName": "RoadAngle",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Road Angle",
+            "visible": true
+          },
+          {
+            "fieldName": "Time_Range",
+            "isEditable": true,
+            "label": "Time_Range",
+            "visible": true
+          },
+          {
+            "fieldName": "VisitStartTime",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "VisitStartTime",
+            "visible": true
+          },
+          {
+            "fieldName": "VisitEndTime",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "VisitEndTime",
+            "visible": true
+          },
+          {
+            "fieldName": "WeekDayNumber",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "WeekDayNumber",
+            "visible": true
+          },
+          {
+            "fieldName": "HomeLibraryService",
+            "isEditable": true,
+            "label": "HomeLibraryService",
+            "visible": true
+          },
+          {
+            "fieldName": "Suspended",
+            "format": {
+              "digitSeparator": false,
+              "places": 0
+            },
+            "isEditable": true,
+            "label": "Suspended",
+            "visible": true
+          },
+          {
+            "fieldName": "BaseLibrary",
+            "isEditable": true,
+            "label": "BaseLibrary",
+            "visible": true
+          },
+          {
+            "fieldName": "BaseLibraryLink",
+            "isEditable": true,
+            "label": "BaseLibraryLink",
+            "visible": true
+          },
+          {
+            "fieldName": "DayOfWeekTXT",
+            "isEditable": true,
+            "label": "DayOfWeekTXT",
+            "visible": true
+          },
+          {
+            "fieldName": "KnownVisit",
+            "isEditable": true,
+            "label": "Known Visit",
+            "visible": false
+          },
+          {
+            "fieldName": "expression/expr0",
+            "isEditable": true,
+            "visible": false
+          }
+        ],
+        "title": "{StopDetails}"
+      }
+    }
+  ],
+  "baseMap": {
+    "baseMapLayers": [
+      {
+        "id": "VectorTile_6361",
+        "opacity": 1,
+        "title": "World Navigation Map",
+        "visibility": true,
+        "layerType": "VectorTileLayer",
+        "styleUrl": "https://cdn.arcgis.com/sharing/rest/content/items/63c47b7177f946b49902c24129b87252/resources/styles/root.json"
+      }
+    ],
+    "title": "Navigation"
+  },
+  "authoringApp": "ArcGISMapViewer",
+  "authoringAppVersion": "2026.2",
+  "initialState": {
+    "viewpoint": {
+      "targetGeometry": {
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        },
+        "xmin": -399938.4699185567,
+        "ymin": 7076889.21452646,
+        "xmax": -180105.5765704958,
+        "ymax": 7207596.532894049
+      }
+    }
+  },
+  "spatialReference": {
+    "latestWkid": 3857,
+    "wkid": 102100
+  },
+  "timeZone": "system",
+  "version": "2.37"
+}

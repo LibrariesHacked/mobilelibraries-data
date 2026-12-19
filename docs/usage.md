@@ -13,6 +13,10 @@ python scripts/peterborough.py
 python scripts/highland.py
 ```
 
+For a live Cambridgeshire API refresh, set `CAMBRIDGESHIRE_ACCESS_TOKEN` in
+the environment; the script can read an existing same-day archive without it.
+Do not commit the token.
+
 Leicestershire uses the three archived council 2027 timetable PDFs, including
 both route columns and the dates explicitly listed for each route. Review and
 update the sources when the council publishes newer timetables.
@@ -36,6 +40,21 @@ the council's explicit closure notice takes precedence over conflicting popup
 dates. Review the dated `source_issues.csv` for inconsistent dates and map
 points. Identically named features with different points are distinguished
 by their listed arrival times; they are not verified unique-stop counts.
+If the council's service page blocks automated access, use the reviewed
+archive instead:
+
+```bash
+python scripts/north_lincolnshire.py --archive raw/north_lincolnshire/2026-12-19
+```
+
+Highland reads seven operator pages. Dingwall has no published stop list;
+Invergordon and some other stops use assumed 09:00–17:00 hours. A conflicting
+Skye Thursday date is inferred from the source-listed week. See the dated
+`raw/highland/.../source_issues.csv` before using the records.
+
+Eilean Siar's script reads the archived 2026 area calendars. It creates
+unlocated area schedules, not individual stops, and uses assumed hours and
+split-day order. It refuses to refresh after 2026 without a newer source.
 
 ## 2. Rebuild routes and check the data
 

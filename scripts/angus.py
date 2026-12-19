@@ -10,9 +10,10 @@ import os
 import re
 import csv
 import io
+import logging
 import time
 import requests
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 import pdfplumber
 from bs4 import BeautifulSoup
@@ -56,6 +57,11 @@ def extract_angus_location(loc_raw):
     # Strip footnote symbols (*, ^, ellipsis) and trailing punctuation
     clean = re.sub(r'[\*\^…]+', '', loc_raw).strip()
     clean = re.sub(r'[\.\s]+$', '', clean)
+
+    if clean.count('(') == 1 and ')' not in clean:
+        logging.warning('Angus source has an unclosed parenthesis: %s', clean)
+        clean += ')'
+        return clean, clean
 
     if '(' in clean and ')' in clean:
         parts = clean.split('(', 1)
@@ -123,11 +129,12 @@ def parse_angus_pdf(filepath):
                         continue
                     time_raw = row[1].strip()
                     # Match arrival-departure time range separated by hyphen or en-dash
-                    m = re.search(r'(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})', time_raw)
+                    m = re.search(r'(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})', time_raw)
                     if not m:
-                        continue
+                        raise ValueError(f'Unrecognised Angus stop time: {time_raw!r}')
 
-                    arr, dep = m.group(1), m.group(2)
+                    arr, dep = (datetime.strptime(value.replace('.', ':'), '%H:%M').strftime('%H:%M')
+                                for value in m.groups())
                     loc_raw = row[0].strip()
                     comm, stop_name = extract_angus_location(loc_raw)
 
@@ -211,9 +218,9 @@ def run():
                     row['status'] = 'Active Verified'
                     row['source_url'] = PDF_URL
                     row['source_format'] = 'PDF'
-                    row['last_checked'] = '2026-11-18'
-                    row['last_updated'] = '2026-11-18'
-                    row['notes'] = f'Verified 2026/2027 routes: {len(processed_stops)} stops across Van 1 (Isla) and Van 2 (Glen).'
+                    row['last_checked'] = date.today().isoformat()
+                    row['last_updated'] = date.today().isoformat()
+                    row['notes'] = f'2026/2027 routes: {len(processed_stops)} schedule records across Van 1 (Isla) and Van 2 (Glen).'
                 rows.append(row)
         with open(services_path, mode='w', encoding='utf-8', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)

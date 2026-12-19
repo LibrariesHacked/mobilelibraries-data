@@ -7,6 +7,7 @@ Validates schema compliance and updates services.csv, geocache, and historical v
 """
 
 import os
+import logging
 import re
 import csv
 import json
@@ -19,8 +20,9 @@ import pyproj
 from frictionless import Resource, Schema
 
 from _common import clean_time_24h
-from geocoder import Geocoder
+from geocoder import Geocoder, valid_uk_coordinates
 from start_dates import start_issue
+from _common import write_mobile_library_file
 
 AUTHORITY_NAME = "Wiltshire"
 AUTHORITY_CODE = "E06000054"
@@ -255,11 +257,14 @@ def build_stop_records(raw_stops: list, locate) -> list:
 def locate_stop(geocoder, stop, stop_coords, postcode_lookup):
     """Resolve a stop using its council coordinates or a sourced fallback."""
     coords = stop_coords.get(stop["stop_id"])
-    if coords:
+    if coords and valid_uk_coordinates(coords[1], coords[0]):
         lat, lon = coords
         url = f"{BASE_HOST}/librariesinformation/RouteStop?stopId={stop['stop_id']}&isSearchPage=false"
         geocoder.remember_stop(AUTHORITY_NAME, stop["community"], stop["stop"], lon, lat,
                                source='council_gis', source_url=url)
+    elif coords:
+        logging.warning('Wiltshire stop %s has out-of-bounds council coordinates: %s',
+                        stop['stop_id'], coords)
     location = geocoder.resolve(AUTHORITY_NAME, stop["community"], stop["stop"],
                                 address=stop["address"])
     lat, lon = location.get('geoy', ''), location.get('geox', '')
@@ -337,16 +342,7 @@ def run():
     geocoder.save_caches()
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
-
-    with open(out_csv, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(stops_records)
+    write_mobile_library_file(out_csv, stops_records)
 
     print(f"[{SLUG}] Saved {len(stops_records)} stops to {out_csv}")
 

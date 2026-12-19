@@ -286,6 +286,11 @@ class GenerateRoutesTests(unittest.TestCase):
             with (routes_dir / "sample_routes.csv").open(encoding="utf-8", newline="") as file:
                 self.assertEqual([], list(csv.DictReader(file)))
 
+    def test_travel_time_tolerates_estimates_and_includes_breaks(self):
+        self.assertFalse(routing.travel_time_mismatch(15, 30.5))
+        self.assertFalse(routing.travel_time_mismatch(60, 30.5))
+        self.assertTrue(routing.travel_time_mismatch(15, 36))
+
     def test_unreliable_official_lines_are_omitted(self):
         geometries = [
             ({"type": "MultiLineString", "coordinates": [

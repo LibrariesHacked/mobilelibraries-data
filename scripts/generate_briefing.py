@@ -68,6 +68,8 @@ def generate_briefing():
     closed_total = by_status.get('Discontinued', 0)
     no_mobile_total = by_status.get('No Mobile (Urban/Home Delivery)', 0)
     total_auths = sc['total_active_library_authorities']
+    partial_services = [r for r in svc if r.get('has_mobile_service', '').lower() == 'yes'
+                        and 'partial coverage:' in r.get('notes', '').lower()]
 
     # Extra non-public van estimate from services.csv notes (fallback 0 if absent)
     non_pub_vans = 0
@@ -115,11 +117,13 @@ def generate_briefing():
         '',
         f"Summary of UK mobile library provision, routes, location accuracy, and known data limits ({snapshot_label} snapshot).",
         '',
-        '> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, so their count is not a count of stops operating today. The source of each coordinate is not yet consistently recorded; locations and derived routes are not source-assured. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.',
+        '> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, and Eilean Siar records represent broad areas rather than individual stops. Their count is not a count of stops operating today. The source of each coordinate is not yet consistently recorded; locations and derived routes are not source-assured. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.',
         '',
+        *([f"> **Incomplete coverage:** {'; '.join(r['local_authority'] + ': ' + r['notes'] for r in partial_services)} National totals do not represent complete provision.", '']
+          if partial_services else []),
         '## Headline figures',
         '',
-        f"* **Active services:** **{active_total}** of **{total_auths}** UK library authorities run a mobile library (**{active_pub}** with published timetables, **{active_no_tt}** active without public timetables, **{active_ondemand}** on-demand).",
+        f"* **Active services:** **{active_total}** of **{total_auths}** UK library authorities run a mobile library (**{active_pub}** with stop or area datasets, **{active_no_tt}** active without stop datasets, **{active_ondemand}** on-demand).",
         f"* **Closed & non-mobile authorities:** **{closed_total}** have closed a mobile service since 2011; **{no_mobile_total}** run static branches and/or home delivery only.",
         f"* **Stops & fleet ({active_pub} published services):** **{nt['distinct_stop_locations']:,}** distinct stop locations (**{nt['stops']:,}** scheduled route stops), **{nt['routes']:,}** routes, and **{nt['active_vehicles']}** vehicles (~**{nt['active_vehicles'] + non_pub_vans}** active vans UK-wide including the {active_no_tt + active_ondemand} non-public services).",
         f"* **Road travel:** **{nt['distance_km']:,.1f} km ({nt['distance_miles']:,.1f} miles)** across **{nt['trips']:,}** road legs (**{nt['duration_hours']:,.1f}** driving hours; avg **{nt['average_trip_distance_km']} km / {nt['average_trip_duration_minutes']} min** per leg).",
@@ -310,7 +314,7 @@ def generate_briefing():
         '',
         '## Data gaps & limits',
         '',
-        f"* **{active_no_tt + active_ondemand} active services without public stop lists:** Ceredigion (`3` vans), Isle of Anglesey (`1` van), Sandwell (`1` van), Wakefield (`1` van), and Eilean Siar (`2` vans, on-demand) are confirmed running but do not publish stop-by-stop timetables.",
+        f"* **{active_no_tt + active_ondemand} active services without stop datasets:** Ceredigion (`3` vans), Isle of Anglesey (`1` van), Sandwell (`1` van), and Wakefield (`1` van) have no stop dataset. Eilean Siar (`2` vans) has approximate area schedules, not individual stops.",
         f"* **Partial pre-2020 fleet & stop history:** [`history/`](../history/) holds pre-closure stops/vans for `11` of the `{closed_total}` closed services and snapshots for `24` active ones; pre-2019 national van totals require CIPFA or DCMS returns.",
         '* **Cross-check vs Arts Council England (2024):** Differences are verified in [`services.csv`](../services.csv) — **4** closed since ACE 2024 (`Barnet`, `Devon`, `North Tyneside`, `West Berkshire`), **1** marked closed in error (`Cornwall`, active with `144` stops), and **2** home-delivery services tagged as mobile (`Hackney`, `Windsor and Maidenhead`).',
         '',

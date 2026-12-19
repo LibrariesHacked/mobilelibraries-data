@@ -15,6 +15,7 @@ from datetime import datetime
 import urllib.request
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from _common import write_mobile_library_file
 
 DATASET_SLUG = "warwickshire"
 AUTHORITY_NAME = "Warwickshire"
@@ -230,16 +231,7 @@ def main():
 
     # Write output CSV
     output_path = os.path.join("data", f"{DATASET_SLUG}.csv")
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
-
-    with open(output_path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stops_records)
+    write_mobile_library_file(output_path, stops_records)
 
     print(f"[{DATASET_SLUG}] Saved dataset to {output_path}")
 
@@ -267,7 +259,8 @@ def main():
             for row in reader:
                 if row.get("dataset_slug") == DATASET_SLUG or row.get("local_authority_code") == GSS_CODE:
                     row["has_mobile_service"] = "Yes"
-                    row["status"] = "Active"
+                    if row["status"] != "Active Verified":
+                        row["status"] = "Active"
                     row["source_url"] = ROUTES_URL
                     row["source_format"] = "HTML / Web App"
                     row["last_checked"] = date_stamp

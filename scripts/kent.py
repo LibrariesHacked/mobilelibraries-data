@@ -22,6 +22,7 @@ from datetime import date, datetime, timedelta
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
 from start_dates import start_issue
+from _common import write_mobile_library_file
 
 AUTHORITY_NAME = "Kent"
 AUTHORITY_CODE = "E10000016"
@@ -233,15 +234,6 @@ def parse_service_page(html, sid, ref_year):
     }
 
 
-FIELDS = [
-    ("local_authority", "Local authority"), ("local_authority_code", "Local authority code"),
-    ("mobile_name", "Mobile name"), ("route", "Route"), ("community", "Community"), ("stop", "Stop"),
-    ("address", "Address"), ("postcode", "Postcode"), ("geox", "GeoX"), ("geoy", "GeoY"), ("day", "Day"),
-    ("type", "Type"), ("arrival", "Arrival"), ("departure", "Departure"), ("frequency", "Frequency"),
-    ("start", "Start"), ("end", "End"), ("exceptions", "Exceptions"), ("timetable", "Timetable"),
-]
-
-
 def build_records(parsed_records, geocoder):
     """Schema rows, sorted by mobile, route and arrival. Start is the earliest visit date the page lists."""
     stops_records = []
@@ -282,11 +274,7 @@ def build_records(parsed_records, geocoder):
 
 
 def write_csv(path, records):
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f, lineterminator="\n")
-        writer.writerow([column for column, _ in FIELDS])
-        for row in records:
-            writer.writerow([row[key] for _, key in FIELDS])
+    write_mobile_library_file(path, records)
 
 
 def warn_colour_mismatches(parsed_records):
@@ -331,7 +319,7 @@ def run():
         else:
             html = fetch_url(url)
             if not html:
-                break
+                raise ValueError(f'Kent directory page could not be fetched: {url}')
             with open(raw_list_file, "w", encoding="utf-8") as f:
                 f.write(html)
 
@@ -370,7 +358,7 @@ def run():
             surl = f"{SERVICE_URL}{sid}&communitychannel=8"
             html = fetch_url(surl)
             if not html:
-                continue
+                raise ValueError(f'Kent stop page could not be fetched: {surl}')
             with open(raw_path, "w", encoding="utf-8") as f:
                 f.write(html)
         
@@ -384,6 +372,8 @@ def run():
         if (idx + 1) % 50 == 0:
             print(f"[{SLUG}] Processed {idx + 1}/{len(service_ids)} stops...")
 
+    if not parsed_records or len(parsed_records) != len(service_ids):
+        raise ValueError(f'Kent directory coverage incomplete: {len(parsed_records)} of {len(service_ids)} pages')
     print(f"[{SLUG}] Parsed {len(parsed_records)} stops. Geocoding {len(postcodes_to_lookup)} unique postcodes...")
 
     # Step 3: Batch geocoding
@@ -454,7 +444,8 @@ def run():
         updated = False
         for r in rows:
             if r.get("slug") == SLUG or r.get("gss_code") == AUTHORITY_CODE:
-                r["status"] = "Active"
+                if r["status"] != "Active Verified":
+                    r["status"] = "Active"
                 r["dataset_status"] = "Ingested"
                 r["stop_count"] = str(len(stops_records))
                 r["format"] = "HTML Directory"

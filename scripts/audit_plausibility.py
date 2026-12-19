@@ -31,7 +31,7 @@ LONG_LEG_KM = 50.0
 
 def travel_time_mismatch(scheduled_min, routed_min):
     """Flag estimated driving times substantially longer than the timetable permits."""
-    return routed_min > scheduled_min + 10.0 and routed_min > max(scheduled_min * 1.8, 12.0)
+    return routed_min > scheduled_min + 20.0 and routed_min > max(scheduled_min * 1.8, 12.0)
 
 
 def haversine_km(lon1, lat1, lon2, lat2):

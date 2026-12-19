@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import logging
+import math
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -22,6 +23,7 @@ AUTHORITY_CODE = 'E10000020'
 ARCGIS_LAYER_URL = 'https://maps.norfolk.gov.uk/arcgis/rest/services/layers_ext/where_i_live/MapServer/16/query'
 RAW_DIR = Path('raw/norfolk')
 TIMETABLE_URL = 'https://www.norfolk.gov.uk/mobilelibraries'
+POSTCODE_RE = re.compile(r'^([A-Za-z][A-Ha-hJ-Yj-y]?[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}|[Gg][Ii][Rr] ?0[Aa]{2})$')
 VEHICLE_MAP = {'CEN': 'Central Mobile Library', 'DER': 'Dereham Mobile Library',
                'EDE': 'East Dereham Mobile Library'}
 
@@ -50,6 +52,14 @@ def discover_route_pdfs(html):
     return routes
 
 
+def source_postcode(value, route, stop):
+    value = (value or '').strip()
+    if value and not POSTCODE_RE.fullmatch(value):
+        logging.warning('Norfolk %s / %s has an incomplete postcode: %s', route, stop, value)
+        return ''
+    return value
+
+
 def parse_route_pdf(content, route, url, today):
     """Read stops and actual visit dates from a council route PDF."""
     stops, text_parts = [], []
@@ -71,6 +81,12 @@ def parse_route_pdf(content, route, url, today):
                         continue
                     if len(cells) != 5 or not all(cells[:4]):
                         raise ValueError(f'{route}: incomplete timetable stop: {cells}')
+                    for index in (2, 3):
+                        value = re.sub(r'\s+', '', cells[index])
+                        try:
+                            cells[index] = datetime.strptime(value, '%H:%M').strftime('%H:%M')
+                        except ValueError as exc:
+                            raise ValueError(f'{route}: invalid timetable time: {cells[index]!r}') from exc
                     stops.append(cells)
     text = '\n'.join(text_parts)
     match = re.search(r'Route Number:\s*((?:CEN|DER|EDE)\s*[1-5]\d{2})', text, re.IGNORECASE)
@@ -179,8 +195,16 @@ def build_stops(features, routes, geocoder):
         map_routes.add(route)
         key = (route, normalise_key(attrs.get('Village')), normalise_key(attrs.get('StopName')))
         geometry = feature.get('geometry') or {}
-        if all(key) and geometry.get('x') is not None and geometry.get('y') is not None:
-            locations.setdefault(key, set()).add((geometry['x'], geometry['y']))
+        if all(key) and geometry:
+            try:
+                x, y = float(geometry['x']), float(geometry['y'])
+            except (KeyError, TypeError, ValueError):
+                logging.warning('%s / %s / %s has invalid council map coordinates', route, key[1], key[2])
+                continue
+            if not (math.isfinite(x) and math.isfinite(y) and -180 <= x <= 180 and -90 <= y <= 90):
+                logging.warning('%s / %s / %s has invalid council map coordinates', route, key[1], key[2])
+                continue
+            locations.setdefault(key, set()).add((x, y))
     missing, extra = map_routes - routes.keys(), routes.keys() - map_routes
     if missing or extra:
         logging.warning('Norfolk map and timetable routes differ: map only %s; PDF only %s',
@@ -193,6 +217,7 @@ def build_stops(features, routes, geocoder):
         for visit in timetable['visits']:
             by_day.setdefault(visit.strftime('%A'), []).append(visit)
         for village, stop_name, arrival, departure, postcode in timetable['stops']:
+            postcode = source_postcode(postcode, route, stop_name)
             community, stop = tidy_name(village), tidy_name(stop_name)
             address = f'{stop}, {community}' if stop != community else community
             matches = locations.get((route, normalise_key(village), normalise_key(stop_name)), set())
@@ -213,7 +238,8 @@ def build_stops(features, routes, geocoder):
                     'Local authority': AUTHORITY_NAME, 'Local authority code': AUTHORITY_CODE,
                     'Mobile name': VEHICLE_MAP[centre], 'Route': f'{VEHICLE_MAP[centre]} Route {route_number}',
                     'Community': community, 'Stop': stop, 'Address': address,
-                    'Postcode': location.get('postcode') or postcode, 'GeoX': location.get('geox', ''),
+                    'Postcode': source_postcode(location.get('postcode') or postcode, route, stop_name),
+                    'GeoX': location.get('geox', ''),
                     'GeoY': location.get('geoy', ''), 'Day': day,
                     'Type': 'Private' if any(word in stop.lower() for word in ('school', 'nursery')) else 'Public',
                     'Arrival': arrival, 'Departure': departure, 'Frequency': f'FREQ=WEEKLY;INTERVAL={interval}',

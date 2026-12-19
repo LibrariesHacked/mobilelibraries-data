@@ -47,7 +47,7 @@ def download_raw_pdf():
                == (expected.netloc, expected.path)]
     if len(links) != 1 or len(matches) != 1:
         raise ValueError('Somerset timetable link changed; review and archive the new source before ingesting')
-    response = requests.get(matches[0], headers=HEADERS, timeout=25)
+    response = requests.get(PDF_URL, headers=HEADERS, timeout=25)
     response.raise_for_status()
     if not filepath.exists() or response.content != filepath.read_bytes():
         raise ValueError('Somerset timetable PDF changed or archive is missing; review and archive it before ingesting')

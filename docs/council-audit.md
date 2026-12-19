@@ -94,8 +94,9 @@ See the [checkpoint](accuracy-audit-checkpoint.md) for details.
 | Angus | To review |
 | City of Edinburgh | Earlier schedule review |
 | East Ayrshire | To review |
+| Eilean Siar | Approximate area schedules only; individual stops, locations and hours are not published |
 | Fife | To review |
-| Highland | To review |
+| Highland | 2026 sources refreshed; Dingwall stops not published, some hours assumed and Skye dates inferred. Coordinate sources need review |
 | Midlothian | Earlier schedule review |
 | Orkney Islands | To review |
 | Perth and Kinross | To review |
@@ -106,7 +107,7 @@ See the [checkpoint](accuracy-audit-checkpoint.md) for details.
 | West Dunbartonshire | Earlier schedule review |
 | Carmarthenshire | To review |
 | Conwy | Earlier schedule review |
-| Flintshire | May 2023 snapshot conflicts with the council's three-week rota; complete current timetable needed |
+| Flintshire | 18 Connects-supported stops from the council's three-week rota; school visits are omitted and complete coverage remains unknown |
 | Neath Port Talbot | Earlier schedule review |
 | Pembrokeshire | Working report |
 

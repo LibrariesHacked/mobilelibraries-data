@@ -1,40 +1,40 @@
 {
-  "generated_at": "2026-12-19T13:31:46.833204+00:00",
+  "generated_at": "2026-12-19T21:40:39.350554+00:00",
   "coordinate_sources": {
     "community_reference": 1,
-    "council_gis": 41,
+    "council_gis": 3000,
     "council_map_estimate": 9,
     "osm_area": 45,
-    "osm_search": 79,
-    "osm_settlement": 42,
-    "postcode_api": 152,
-    "source_review_pending": 8180,
-    "unlocated": 10
+    "osm_search": 1188,
+    "osm_settlement": 41,
+    "place_api": 2152,
+    "postcode_api": 1191,
+    "source_review_pending": 462,
+    "unlocated": 492
   },
   "national_totals": {
-    "authorities_with_mobile_service": 54,
-    "active_vehicles": 106,
-    "routes": 1305,
-    "stops": 8559,
-    "distinct_stop_locations": 8346,
-    "trips": 6232,
-    "distance_km": 31250.9,
-    "distance_miles": 19418.4,
-    "duration_hours": 684.8,
-    "legs_over_50km": 16,
-    "distance_km_in_legs_over_50km": 1084.3,
-    "average_trip_distance_km": 5.01,
-    "average_trip_distance_miles": 3.11,
-    "average_trip_duration_minutes": 6.6
+    "authorities_with_mobile_service": 55,
+    "active_vehicles": 107,
+    "routes": 1314,
+    "stops": 8581,
+    "distinct_stop_locations": 8306,
+    "trips": 5079,
+    "distance_km": 23950.7,
+    "distance_miles": 14882.3,
+    "duration_hours": 528.7,
+    "legs_over_50km": 9,
+    "distance_km_in_legs_over_50km": 606.2,
+    "average_trip_distance_km": 4.72,
+    "average_trip_distance_miles": 2.93,
+    "average_trip_duration_minutes": 6.2
   },
   "service_coverage": {
     "total_active_library_authorities": 210,
     "by_status": {
       "No Mobile (Urban/Home Delivery)": 103,
       "Discontinued": 48,
-      "Active Verified": 54,
-      "Active (No Public Timetable)": 4,
-      "Active - On Demand": 1
+      "Active Verified": 55,
+      "Active (No Public Timetable)": 4
     },
     "by_confidence": {
       "Medium": 76,
@@ -43,127 +43,127 @@
   },
   "coordinate_accuracy": {
     "exact": {
-      "count": 41,
-      "percentage": 0.5
+      "count": 3000,
+      "percentage": 35.0
     },
     "landmark": {
-      "count": 36,
+      "count": 35,
       "percentage": 0.4
     },
     "postcode": {
-      "count": 152,
-      "percentage": 1.8
+      "count": 1191,
+      "percentage": 13.9
     },
     "street": {
-      "count": 43,
-      "percentage": 0.5
+      "count": 1136,
+      "percentage": 13.2
     },
     "community": {
-      "count": 8277,
-      "percentage": 96.7
+      "count": 2727,
+      "percentage": 31.8
     },
     "unlocated": {
-      "count": 10,
-      "percentage": 0.1
+      "count": 492,
+      "percentage": 5.7
     },
     "high_confidence_total": {
-      "count": 77,
-      "percentage": 0.9
+      "count": 3035,
+      "percentage": 35.4
     },
     "moderate_confidence_total": {
-      "count": 152,
-      "percentage": 1.8
+      "count": 1191,
+      "percentage": 13.9
     },
     "low_confidence_total": {
-      "count": 8320,
-      "percentage": 97.2
+      "count": 3863,
+      "percentage": 45.0
     },
     "postcode_radius_stats_m": {
-      "median": 49,
+      "median": 58,
       "min": 25,
-      "max": 845
+      "max": 1500
     },
     "by_nation": {
       "England": {
-        "stops": 6505,
+        "stops": 6452,
         "exact": {
-          "count": 0,
-          "percentage": 0.0
+          "count": 2921,
+          "percentage": 45.3
         },
         "landmark": {
           "count": 28,
           "percentage": 0.4
         },
         "postcode": {
-          "count": 150,
-          "percentage": 2.3
+          "count": 920,
+          "percentage": 14.3
         },
         "street": {
-          "count": 28,
-          "percentage": 0.4
+          "count": 796,
+          "percentage": 12.3
         },
         "community": {
-          "count": 6296,
-          "percentage": 96.8
+          "count": 1607,
+          "percentage": 24.9
         },
         "unlocated": {
-          "count": 3,
-          "percentage": 0.0
+          "count": 180,
+          "percentage": 2.8
         },
         "high_confidence_total": {
-          "count": 28,
-          "percentage": 0.4
+          "count": 2949,
+          "percentage": 45.7
         },
         "moderate_confidence_total": {
-          "count": 150,
-          "percentage": 2.3
+          "count": 920,
+          "percentage": 14.3
         },
         "low_confidence_total": {
-          "count": 6324,
-          "percentage": 97.2
+          "count": 2403,
+          "percentage": 37.2
         }
       },
       "Scotland": {
-        "stops": 1494,
+        "stops": 1596,
         "exact": {
-          "count": 41,
-          "percentage": 2.7
+          "count": 79,
+          "percentage": 4.9
         },
         "landmark": {
-          "count": 6,
-          "percentage": 0.4
+          "count": 5,
+          "percentage": 0.3
         },
         "postcode": {
-          "count": 2,
-          "percentage": 0.1
+          "count": 3,
+          "percentage": 0.2
         },
         "street": {
-          "count": 8,
-          "percentage": 0.5
+          "count": 297,
+          "percentage": 18.6
         },
         "community": {
-          "count": 1430,
-          "percentage": 95.7
+          "count": 959,
+          "percentage": 60.1
         },
         "unlocated": {
-          "count": 7,
-          "percentage": 0.5
+          "count": 253,
+          "percentage": 15.9
         },
         "high_confidence_total": {
-          "count": 47,
-          "percentage": 3.1
+          "count": 84,
+          "percentage": 5.3
         },
         "moderate_confidence_total": {
-          "count": 2,
-          "percentage": 0.1
+          "count": 3,
+          "percentage": 0.2
         },
         "low_confidence_total": {
-          "count": 1438,
-          "percentage": 96.3
+          "count": 1256,
+          "percentage": 78.7
         }
       },
       "Wales": {
-        "stops": 256,
+        "stops": 229,
         "exact": {
           "count": 0,
           "percentage": 0.0
@@ -177,16 +177,16 @@
           "percentage": 0.0
         },
         "street": {
-          "count": 0,
-          "percentage": 0.0
+          "count": 36,
+          "percentage": 15.7
         },
         "community": {
-          "count": 256,
-          "percentage": 100.0
+          "count": 147,
+          "percentage": 64.2
         },
         "unlocated": {
-          "count": 0,
-          "percentage": 0.0
+          "count": 46,
+          "percentage": 20.1
         },
         "high_confidence_total": {
           "count": 0,
@@ -197,8 +197,8 @@
           "percentage": 0.0
         },
         "low_confidence_total": {
-          "count": 256,
-          "percentage": 100.0
+          "count": 183,
+          "percentage": 79.9
         }
       },
       "Northern Ireland": {
@@ -212,85 +212,85 @@
           "percentage": 0.7
         },
         "postcode": {
-          "count": 0,
-          "percentage": 0.0
+          "count": 268,
+          "percentage": 88.2
         },
         "street": {
           "count": 7,
           "percentage": 2.3
         },
         "community": {
-          "count": 295,
-          "percentage": 97.0
+          "count": 14,
+          "percentage": 4.6
         },
         "unlocated": {
-          "count": 0,
-          "percentage": 0.0
+          "count": 13,
+          "percentage": 4.3
         },
         "high_confidence_total": {
           "count": 2,
           "percentage": 0.7
         },
         "moderate_confidence_total": {
-          "count": 0,
-          "percentage": 0.0
+          "count": 268,
+          "percentage": 88.2
         },
         "low_confidence_total": {
-          "count": 302,
-          "percentage": 99.3
+          "count": 21,
+          "percentage": 6.9
         }
       }
     }
   },
   "plausibility_audit": {
-    "total_flags": 257,
+    "total_flags": 173,
     "travel_time_mismatch": 0,
-    "route_detour_reversal": 219,
-    "postcode_coordinate_mismatch": 22,
-    "long_leg": 16,
-    "non_exact_flagged": 256,
+    "route_detour_reversal": 156,
+    "postcode_coordinate_mismatch": 8,
+    "long_leg": 9,
+    "non_exact_flagged": 147,
     "by_nation": {
       "England": {
-        "total_flags": 146,
+        "total_flags": 120,
         "travel_time_mismatch": 0,
-        "route_detour_reversal": 136,
+        "route_detour_reversal": 113,
         "postcode_coordinate_mismatch": 4,
-        "long_leg": 6,
-        "non_exact_flagged": 146
+        "long_leg": 3,
+        "non_exact_flagged": 94
       },
       "Scotland": {
-        "total_flags": 98,
+        "total_flags": 46,
         "travel_time_mismatch": 0,
-        "route_detour_reversal": 75,
-        "postcode_coordinate_mismatch": 18,
-        "long_leg": 5,
-        "non_exact_flagged": 97
+        "route_detour_reversal": 36,
+        "postcode_coordinate_mismatch": 4,
+        "long_leg": 6,
+        "non_exact_flagged": 46
       },
       "Wales": {
-        "total_flags": 4,
+        "total_flags": 3,
         "travel_time_mismatch": 0,
         "route_detour_reversal": 3,
         "postcode_coordinate_mismatch": 0,
-        "long_leg": 1,
-        "non_exact_flagged": 4
+        "long_leg": 0,
+        "non_exact_flagged": 3
       },
       "Northern Ireland": {
-        "total_flags": 9,
+        "total_flags": 4,
         "travel_time_mismatch": 0,
-        "route_detour_reversal": 5,
+        "route_detour_reversal": 4,
         "postcode_coordinate_mismatch": 0,
-        "long_leg": 4,
-        "non_exact_flagged": 9
+        "long_leg": 0,
+        "non_exact_flagged": 4
       }
     }
   },
   "route_omissions": {
-    "total": 143,
-    "missing_coordinates": 4,
-    "travel_time": 50,
-    "other": 89
+    "total": 326,
+    "missing_coordinates": 229,
+    "travel_time": 16,
+    "other": 81
   },
-  "partial_route_groups": 0,
+  "partial_route_groups": 10,
   "authorities": [
     {
       "local_authority": "Angus",
@@ -298,19 +298,19 @@
       "dataset_slug": "angus",
       "vehicles": 2,
       "routes": 16,
-      "stops": 122,
-      "distinct_stop_locations": 120,
-      "trips": 93,
-      "distance_km": 727.9,
-      "distance_miles": 452.3,
-      "duration_hours": 14.8,
+      "stops": 126,
+      "distinct_stop_locations": 124,
+      "trips": 0,
+      "distance_km": 0.0,
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
       "accuracy": {
         "exact": 0,
         "landmark": 1,
         "postcode": 0,
-        "street": 3,
-        "community": 118,
-        "unlocated": 0
+        "street": 26,
+        "community": 66,
+        "unlocated": 33
       }
     },
     {
@@ -322,15 +322,15 @@
       "stops": 35,
       "distinct_stop_locations": 34,
       "trips": 4,
-      "distance_km": 10.0,
-      "distance_miles": 6.2,
+      "distance_km": 10.1,
+      "distance_miles": 6.3,
       "duration_hours": 0.4,
       "accuracy": {
-        "exact": 0,
+        "exact": 9,
         "landmark": 0,
-        "postcode": 0,
-        "street": 0,
-        "community": 35,
+        "postcode": 11,
+        "street": 8,
+        "community": 7,
         "unlocated": 0
       }
     },
@@ -342,17 +342,17 @@
       "routes": 11,
       "stops": 114,
       "distinct_stop_locations": 114,
-      "trips": 103,
-      "distance_km": 298.9,
-      "distance_miles": 185.7,
-      "duration_hours": 7.4,
+      "trips": 83,
+      "distance_km": 234.0,
+      "distance_miles": 145.4,
+      "duration_hours": 6.1,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 114,
-        "unlocated": 0
+        "street": 42,
+        "community": 69,
+        "unlocated": 3
       }
     },
     {
@@ -363,17 +363,17 @@
       "routes": 7,
       "stops": 23,
       "distinct_stop_locations": 21,
-      "trips": 16,
-      "distance_km": 136.3,
-      "distance_miles": 84.7,
-      "duration_hours": 3.9,
+      "trips": 14,
+      "distance_km": 120.1,
+      "distance_miles": 74.6,
+      "duration_hours": 3.4,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 23,
-        "unlocated": 0
+        "street": 11,
+        "community": 10,
+        "unlocated": 2
       }
     },
     {
@@ -383,17 +383,17 @@
       "vehicles": 1,
       "routes": 49,
       "stops": 387,
-      "distinct_stop_locations": 375,
+      "distinct_stop_locations": 379,
       "trips": 298,
       "distance_km": 1240.5,
       "distance_miles": 770.8,
       "duration_hours": 29.2,
       "accuracy": {
-        "exact": 0,
+        "exact": 387,
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 387,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -402,20 +402,20 @@
       "local_authority_code": "W06000010",
       "dataset_slug": "carmarthenshire",
       "vehicles": 1,
-      "routes": 24,
+      "routes": 27,
       "stops": 57,
-      "distinct_stop_locations": 57,
-      "trips": 27,
-      "distance_km": 362.4,
-      "distance_miles": 225.2,
-      "duration_hours": 7.5,
+      "distinct_stop_locations": 55,
+      "trips": 15,
+      "distance_km": 129.8,
+      "distance_miles": 80.6,
+      "duration_hours": 2.9,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 57,
-        "unlocated": 0
+        "street": 4,
+        "community": 39,
+        "unlocated": 14
       }
     },
     {
@@ -427,16 +427,16 @@
       "stops": 92,
       "distinct_stop_locations": 92,
       "trips": 66,
-      "distance_km": 304.8,
-      "distance_miles": 189.4,
-      "duration_hours": 7.2,
+      "distance_km": 308.8,
+      "distance_miles": 191.9,
+      "duration_hours": 7.4,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 4,
-        "community": 88,
-        "unlocated": 0
+        "street": 41,
+        "community": 46,
+        "unlocated": 5
       }
     },
     {
@@ -448,15 +448,15 @@
       "stops": 72,
       "distinct_stop_locations": 70,
       "trips": 58,
-      "distance_km": 332.6,
-      "distance_miles": 206.7,
+      "distance_km": 332.3,
+      "distance_miles": 206.5,
       "duration_hours": 7.0,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
-        "postcode": 0,
+        "postcode": 70,
         "street": 0,
-        "community": 72,
+        "community": 2,
         "unlocated": 0
       }
     },
@@ -473,11 +473,11 @@
       "distance_miles": 68.0,
       "duration_hours": 3.6,
       "accuracy": {
-        "exact": 0,
+        "exact": 38,
         "landmark": 0,
-        "postcode": 0,
+        "postcode": 1,
         "street": 0,
-        "community": 39,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -489,17 +489,17 @@
       "routes": 4,
       "stops": 27,
       "distinct_stop_locations": 27,
-      "trips": 23,
-      "distance_km": 180.4,
-      "distance_miles": 112.1,
-      "duration_hours": 4.2,
+      "trips": 10,
+      "distance_km": 99.1,
+      "distance_miles": 61.6,
+      "duration_hours": 1.9,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 27,
-        "unlocated": 0
+        "street": 5,
+        "community": 18,
+        "unlocated": 4
       }
     },
     {
@@ -510,17 +510,17 @@
       "routes": 18,
       "stops": 144,
       "distinct_stop_locations": 144,
-      "trips": 117,
-      "distance_km": 876.3,
-      "distance_miles": 544.5,
-      "duration_hours": 19.7,
+      "trips": 78,
+      "distance_km": 625.1,
+      "distance_miles": 388.4,
+      "duration_hours": 13.6,
       "accuracy": {
         "exact": 0,
         "landmark": 2,
         "postcode": 0,
-        "street": 5,
-        "community": 137,
-        "unlocated": 0
+        "street": 27,
+        "community": 100,
+        "unlocated": 15
       }
     },
     {
@@ -531,38 +531,38 @@
       "routes": 15,
       "stops": 109,
       "distinct_stop_locations": 95,
-      "trips": 69,
-      "distance_km": 475.5,
-      "distance_miles": 295.5,
-      "duration_hours": 9.5,
+      "trips": 65,
+      "distance_km": 445.1,
+      "distance_miles": 276.6,
+      "duration_hours": 9.0,
       "accuracy": {
         "exact": 0,
         "landmark": 2,
         "postcode": 0,
-        "street": 1,
-        "community": 105,
-        "unlocated": 1
+        "street": 33,
+        "community": 70,
+        "unlocated": 4
       }
     },
     {
       "local_authority": "Derbyshire",
       "local_authority_code": "E10000007",
       "dataset_slug": "derbyshire",
-      "vehicles": 3,
-      "routes": 39,
-      "stops": 179,
-      "distinct_stop_locations": 179,
-      "trips": 117,
-      "distance_km": 768.3,
-      "distance_miles": 477.4,
-      "duration_hours": 15.7,
+      "vehicles": 2,
+      "routes": 36,
+      "stops": 186,
+      "distinct_stop_locations": 181,
+      "trips": 79,
+      "distance_km": 369.4,
+      "distance_miles": 229.5,
+      "duration_hours": 8.1,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 3,
-        "community": 176,
-        "unlocated": 0
+        "street": 66,
+        "community": 109,
+        "unlocated": 11
       }
     },
     {
@@ -573,17 +573,17 @@
       "routes": 19,
       "stops": 93,
       "distinct_stop_locations": 83,
-      "trips": 74,
-      "distance_km": 446.7,
-      "distance_miles": 277.5,
-      "duration_hours": 8.8,
+      "trips": 65,
+      "distance_km": 391.2,
+      "distance_miles": 243.1,
+      "duration_hours": 7.8,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 93,
-        "unlocated": 0
+        "street": 45,
+        "community": 46,
+        "unlocated": 2
       }
     },
     {
@@ -601,10 +601,31 @@
       "accuracy": {
         "exact": 0,
         "landmark": 0,
-        "postcode": 149,
+        "postcode": 139,
+        "street": 10,
+        "community": 1,
+        "unlocated": 0
+      }
+    },
+    {
+      "local_authority": "Eilean Siar",
+      "local_authority_code": "S12000013",
+      "dataset_slug": "eilean_siar",
+      "vehicles": 2,
+      "routes": 23,
+      "stops": 24,
+      "distinct_stop_locations": 22,
+      "trips": 0,
+      "distance_km": 0.0,
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
+      "accuracy": {
+        "exact": 0,
+        "landmark": 0,
+        "postcode": 0,
         "street": 0,
         "community": 0,
-        "unlocated": 1
+        "unlocated": 24
       }
     },
     {
@@ -620,11 +641,11 @@
       "distance_miles": 423.0,
       "duration_hours": 13.9,
       "accuracy": {
-        "exact": 0,
+        "exact": 157,
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 157,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -636,17 +657,17 @@
       "routes": 19,
       "stops": 118,
       "distinct_stop_locations": 118,
-      "trips": 66,
-      "distance_km": 326.4,
-      "distance_miles": 202.8,
-      "duration_hours": 6.7,
+      "trips": 53,
+      "distance_km": 242.0,
+      "distance_miles": 150.4,
+      "duration_hours": 5.0,
       "accuracy": {
         "exact": 0,
         "landmark": 1,
         "postcode": 0,
-        "street": 0,
-        "community": 117,
-        "unlocated": 0
+        "street": 64,
+        "community": 48,
+        "unlocated": 5
       }
     },
     {
@@ -654,41 +675,41 @@
       "local_authority_code": "W06000005",
       "dataset_slug": "flintshire",
       "vehicles": 1,
-      "routes": 8,
-      "stops": 45,
-      "distinct_stop_locations": 45,
-      "trips": 30,
-      "distance_km": 195.0,
-      "distance_miles": 121.2,
-      "duration_hours": 4.2,
+      "routes": 3,
+      "stops": 18,
+      "distinct_stop_locations": 18,
+      "trips": 0,
+      "distance_km": 0.0,
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 45,
-        "unlocated": 0
+        "street": 4,
+        "community": 11,
+        "unlocated": 3
       }
     },
     {
       "local_authority": "Highland",
       "local_authority_code": "S12000017",
       "dataset_slug": "highland",
-      "vehicles": 5,
-      "routes": 52,
-      "stops": 469,
-      "distinct_stop_locations": 453,
-      "trips": 184,
-      "distance_km": 1206.4,
-      "distance_miles": 749.6,
-      "duration_hours": 20.8,
+      "vehicles": 6,
+      "routes": 59,
+      "stops": 543,
+      "distinct_stop_locations": 524,
+      "trips": 183,
+      "distance_km": 1454.9,
+      "distance_miles": 904.1,
+      "duration_hours": 24.6,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 462,
-        "unlocated": 7
+        "street": 2,
+        "community": 461,
+        "unlocated": 80
       }
     },
     {
@@ -700,15 +721,15 @@
       "stops": 39,
       "distinct_stop_locations": 39,
       "trips": 9,
-      "distance_km": 47.1,
-      "distance_miles": 29.3,
-      "duration_hours": 1.4,
+      "distance_km": 42.5,
+      "distance_miles": 26.4,
+      "duration_hours": 1.3,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
-        "postcode": 0,
+        "postcode": 38,
         "street": 0,
-        "community": 39,
+        "community": 1,
         "unlocated": 0
       }
     },
@@ -720,16 +741,16 @@
       "routes": 44,
       "stops": 274,
       "distinct_stop_locations": 274,
-      "trips": 223,
-      "distance_km": 1238.4,
-      "distance_miles": 769.5,
-      "duration_hours": 25.8,
+      "trips": 207,
+      "distance_km": 1218.0,
+      "distance_miles": 756.9,
+      "duration_hours": 24.9,
       "accuracy": {
         "exact": 0,
         "landmark": 1,
-        "postcode": 0,
+        "postcode": 272,
         "street": 0,
-        "community": 273,
+        "community": 1,
         "unlocated": 0
       }
     },
@@ -737,20 +758,20 @@
       "local_authority": "Lancashire",
       "local_authority_code": "E10000017",
       "dataset_slug": "lancashire",
-      "vehicles": 5,
-      "routes": 66,
-      "stops": 498,
-      "distinct_stop_locations": 481,
-      "trips": 406,
-      "distance_km": 1086.2,
-      "distance_miles": 674.9,
-      "duration_hours": 30.0,
+      "vehicles": 4,
+      "routes": 53,
+      "stops": 402,
+      "distinct_stop_locations": 402,
+      "trips": 340,
+      "distance_km": 875.2,
+      "distance_miles": 543.9,
+      "duration_hours": 24.5,
       "accuracy": {
-        "exact": 0,
+        "exact": 402,
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 498,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -763,15 +784,15 @@
       "stops": 35,
       "distinct_stop_locations": 35,
       "trips": 31,
-      "distance_km": 64.5,
-      "distance_miles": 40.1,
-      "duration_hours": 2.1,
+      "distance_km": 57.8,
+      "distance_miles": 35.9,
+      "duration_hours": 1.9,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 35,
+        "street": 14,
+        "community": 21,
         "unlocated": 0
       }
     },
@@ -781,19 +802,19 @@
       "dataset_slug": "leicestershire",
       "vehicles": 3,
       "routes": 34,
-      "stops": 242,
-      "distinct_stop_locations": 242,
-      "trips": 198,
-      "distance_km": 804.4,
-      "distance_miles": 499.8,
-      "duration_hours": 20.2,
+      "stops": 329,
+      "distinct_stop_locations": 254,
+      "trips": 66,
+      "distance_km": 250.1,
+      "distance_miles": 155.4,
+      "duration_hours": 6.6,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 242,
-        "unlocated": 0
+        "street": 117,
+        "community": 183,
+        "unlocated": 29
       }
     },
     {
@@ -804,17 +825,17 @@
       "routes": 133,
       "stops": 304,
       "distinct_stop_locations": 300,
-      "trips": 158,
-      "distance_km": 1265.5,
-      "distance_miles": 786.3,
-      "duration_hours": 22.2,
+      "trips": 152,
+      "distance_km": 906.7,
+      "distance_miles": 563.4,
+      "duration_hours": 17.1,
       "accuracy": {
         "exact": 0,
         "landmark": 2,
-        "postcode": 0,
+        "postcode": 268,
         "street": 7,
-        "community": 295,
-        "unlocated": 0
+        "community": 14,
+        "unlocated": 13
       }
     },
     {
@@ -825,17 +846,17 @@
       "routes": 53,
       "stops": 210,
       "distinct_stop_locations": 206,
-      "trips": 121,
-      "distance_km": 1369.5,
-      "distance_miles": 851.0,
-      "duration_hours": 25.1,
+      "trips": 116,
+      "distance_km": 1119.2,
+      "distance_miles": 695.4,
+      "duration_hours": 21.3,
       "accuracy": {
         "exact": 0,
         "landmark": 3,
         "postcode": 0,
-        "street": 2,
-        "community": 205,
-        "unlocated": 0
+        "street": 67,
+        "community": 132,
+        "unlocated": 8
       }
     },
     {
@@ -846,17 +867,17 @@
       "routes": 10,
       "stops": 64,
       "distinct_stop_locations": 47,
-      "trips": 38,
-      "distance_km": 155.6,
-      "distance_miles": 96.7,
-      "duration_hours": 3.9,
+      "trips": 33,
+      "distance_km": 145.7,
+      "distance_miles": 90.5,
+      "duration_hours": 3.4,
       "accuracy": {
         "exact": 34,
         "landmark": 2,
         "postcode": 0,
-        "street": 2,
-        "community": 26,
-        "unlocated": 0
+        "street": 5,
+        "community": 22,
+        "unlocated": 1
       }
     },
     {
@@ -867,17 +888,17 @@
       "routes": 15,
       "stops": 63,
       "distinct_stop_locations": 59,
-      "trips": 31,
-      "distance_km": 172.9,
-      "distance_miles": 107.4,
-      "duration_hours": 3.8,
+      "trips": 24,
+      "distance_km": 116.1,
+      "distance_miles": 72.2,
+      "duration_hours": 2.8,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 63,
-        "unlocated": 0
+        "street": 14,
+        "community": 38,
+        "unlocated": 11
       }
     },
     {
@@ -886,18 +907,18 @@
       "dataset_slug": "norfolk",
       "vehicles": 3,
       "routes": 81,
-      "stops": 952,
-      "distinct_stop_locations": 950,
-      "trips": 864,
-      "distance_km": 2147.5,
-      "distance_miles": 1334.4,
-      "duration_hours": 47.9,
+      "stops": 939,
+      "distinct_stop_locations": 937,
+      "trips": 851,
+      "distance_km": 2136.8,
+      "distance_miles": 1327.7,
+      "duration_hours": 47.6,
       "accuracy": {
-        "exact": 0,
+        "exact": 922,
         "landmark": 0,
-        "postcode": 0,
+        "postcode": 17,
         "street": 0,
-        "community": 952,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -906,19 +927,19 @@
       "local_authority_code": "E06000013",
       "dataset_slug": "north_lincolnshire",
       "vehicles": 1,
-      "routes": 15,
-      "stops": 147,
-      "distinct_stop_locations": 143,
-      "trips": 132,
-      "distance_km": 409.3,
-      "distance_miles": 254.3,
-      "duration_hours": 10.6,
+      "routes": 12,
+      "stops": 110,
+      "distinct_stop_locations": 110,
+      "trips": 98,
+      "distance_km": 289.3,
+      "distance_miles": 179.8,
+      "duration_hours": 7.6,
       "accuracy": {
-        "exact": 0,
+        "exact": 110,
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 147,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -930,17 +951,17 @@
       "routes": 10,
       "stops": 35,
       "distinct_stop_locations": 28,
-      "trips": 25,
-      "distance_km": 150.3,
-      "distance_miles": 93.4,
-      "duration_hours": 4.0,
+      "trips": 13,
+      "distance_km": 87.9,
+      "distance_miles": 54.6,
+      "duration_hours": 2.2,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 35,
-        "unlocated": 0
+        "street": 10,
+        "community": 22,
+        "unlocated": 3
       }
     },
     {
@@ -951,17 +972,17 @@
       "routes": 16,
       "stops": 41,
       "distinct_stop_locations": 41,
-      "trips": 22,
-      "distance_km": 538.2,
-      "distance_miles": 334.4,
-      "duration_hours": 9.1,
+      "trips": 17,
+      "distance_km": 307.7,
+      "distance_miles": 191.2,
+      "duration_hours": 5.4,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 40,
-        "unlocated": 1
+        "street": 1,
+        "community": 36,
+        "unlocated": 4
       }
     },
     {
@@ -972,17 +993,17 @@
       "routes": 24,
       "stops": 215,
       "distinct_stop_locations": 215,
-      "trips": 174,
-      "distance_km": 1167.8,
-      "distance_miles": 725.7,
-      "duration_hours": 24.5,
+      "trips": 155,
+      "distance_km": 1005.0,
+      "distance_miles": 624.5,
+      "duration_hours": 21.1,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
-        "postcode": 0,
+        "postcode": 210,
         "street": 0,
-        "community": 215,
-        "unlocated": 0
+        "community": 2,
+        "unlocated": 3
       }
     },
     {
@@ -993,17 +1014,17 @@
       "routes": 46,
       "stops": 408,
       "distinct_stop_locations": 408,
-      "trips": 261,
-      "distance_km": 667.6,
-      "distance_miles": 414.8,
-      "duration_hours": 17.1,
+      "trips": 156,
+      "distance_km": 370.0,
+      "distance_miles": 229.9,
+      "duration_hours": 8.7,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
-        "postcode": 0,
-        "street": 3,
-        "community": 405,
-        "unlocated": 0
+        "postcode": 4,
+        "street": 71,
+        "community": 298,
+        "unlocated": 35
       }
     },
     {
@@ -1014,17 +1035,17 @@
       "routes": 14,
       "stops": 63,
       "distinct_stop_locations": 63,
-      "trips": 39,
-      "distance_km": 205.8,
-      "distance_miles": 127.9,
-      "duration_hours": 3.9,
+      "trips": 11,
+      "distance_km": 46.5,
+      "distance_miles": 28.9,
+      "duration_hours": 0.9,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 63,
-        "unlocated": 0
+        "street": 6,
+        "community": 26,
+        "unlocated": 31
       }
     },
     {
@@ -1035,17 +1056,17 @@
       "routes": 9,
       "stops": 64,
       "distinct_stop_locations": 58,
-      "trips": 55,
-      "distance_km": 348.9,
-      "distance_miles": 216.8,
-      "duration_hours": 8.1,
+      "trips": 15,
+      "distance_km": 76.4,
+      "distance_miles": 47.5,
+      "duration_hours": 2.1,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 64,
-        "unlocated": 0
+        "street": 9,
+        "community": 41,
+        "unlocated": 14
       }
     },
     {
@@ -1056,17 +1077,17 @@
       "routes": 20,
       "stops": 129,
       "distinct_stop_locations": 122,
-      "trips": 94,
-      "distance_km": 733.6,
-      "distance_miles": 455.9,
-      "duration_hours": 13.6,
+      "trips": 41,
+      "distance_km": 309.0,
+      "distance_miles": 192.0,
+      "duration_hours": 5.4,
       "accuracy": {
         "exact": 0,
-        "landmark": 2,
+        "landmark": 1,
         "postcode": 2,
-        "street": 0,
-        "community": 125,
-        "unlocated": 0
+        "street": 28,
+        "community": 76,
+        "unlocated": 22
       }
     },
     {
@@ -1077,17 +1098,17 @@
       "routes": 11,
       "stops": 89,
       "distinct_stop_locations": 89,
-      "trips": 64,
-      "distance_km": 325.0,
-      "distance_miles": 201.9,
-      "duration_hours": 6.5,
+      "trips": 26,
+      "distance_km": 143.4,
+      "distance_miles": 89.1,
+      "duration_hours": 2.9,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 89,
-        "unlocated": 0
+        "street": 18,
+        "community": 59,
+        "unlocated": 12
       }
     },
     {
@@ -1099,15 +1120,15 @@
       "stops": 9,
       "distinct_stop_locations": 8,
       "trips": 4,
-      "distance_km": 12.8,
-      "distance_miles": 8.0,
-      "duration_hours": 0.3,
+      "distance_km": 14.6,
+      "distance_miles": 9.1,
+      "duration_hours": 0.4,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 9,
+        "street": 2,
+        "community": 7,
         "unlocated": 0
       }
     },
@@ -1119,17 +1140,17 @@
       "routes": 13,
       "stops": 61,
       "distinct_stop_locations": 61,
-      "trips": 44,
-      "distance_km": 389.7,
-      "distance_miles": 242.2,
-      "duration_hours": 7.6,
+      "trips": 14,
+      "distance_km": 133.3,
+      "distance_miles": 82.8,
+      "duration_hours": 2.6,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 61,
-        "unlocated": 0
+        "street": 20,
+        "community": 25,
+        "unlocated": 16
       }
     },
     {
@@ -1138,18 +1159,18 @@
       "dataset_slug": "shropshire",
       "vehicles": 3,
       "routes": 27,
-      "stops": 233,
-      "distinct_stop_locations": 231,
-      "trips": 194,
-      "distance_km": 1058.3,
-      "distance_miles": 657.6,
-      "duration_hours": 26.7,
+      "stops": 232,
+      "distinct_stop_locations": 230,
+      "trips": 198,
+      "distance_km": 1085.1,
+      "distance_miles": 674.2,
+      "duration_hours": 28.0,
       "accuracy": {
-        "exact": 0,
+        "exact": 232,
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 233,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -1162,15 +1183,15 @@
       "stops": 112,
       "distinct_stop_locations": 112,
       "trips": 81,
-      "distance_km": 541.7,
-      "distance_miles": 336.6,
-      "duration_hours": 13.6,
+      "distance_km": 543.4,
+      "distance_miles": 337.7,
+      "duration_hours": 13.8,
       "accuracy": {
         "exact": 0,
         "landmark": 1,
-        "postcode": 1,
-        "street": 0,
-        "community": 110,
+        "postcode": 107,
+        "street": 1,
+        "community": 3,
         "unlocated": 0
       }
     },
@@ -1182,17 +1203,17 @@
       "routes": 16,
       "stops": 86,
       "distinct_stop_locations": 76,
-      "trips": 62,
-      "distance_km": 333.1,
-      "distance_miles": 207.0,
-      "duration_hours": 5.7,
+      "trips": 59,
+      "distance_km": 333.9,
+      "distance_miles": 207.5,
+      "duration_hours": 6.2,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 86,
-        "unlocated": 0
+        "street": 35,
+        "community": 50,
+        "unlocated": 1
       }
     },
     {
@@ -1203,17 +1224,17 @@
       "routes": 18,
       "stops": 98,
       "distinct_stop_locations": 93,
-      "trips": 80,
-      "distance_km": 621.6,
-      "distance_miles": 386.2,
-      "duration_hours": 13.8,
+      "trips": 58,
+      "distance_km": 373.1,
+      "distance_miles": 231.8,
+      "duration_hours": 8.5,
       "accuracy": {
         "exact": 0,
         "landmark": 19,
         "postcode": 0,
-        "street": 10,
-        "community": 69,
-        "unlocated": 0
+        "street": 25,
+        "community": 51,
+        "unlocated": 3
       }
     },
     {
@@ -1224,17 +1245,17 @@
       "routes": 12,
       "stops": 62,
       "distinct_stop_locations": 62,
-      "trips": 50,
-      "distance_km": 240.4,
-      "distance_miles": 149.4,
-      "duration_hours": 4.5,
+      "trips": 35,
+      "distance_km": 125.8,
+      "distance_miles": 78.2,
+      "duration_hours": 2.4,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 62,
-        "unlocated": 0
+        "street": 20,
+        "community": 37,
+        "unlocated": 5
       }
     },
     {
@@ -1246,15 +1267,15 @@
       "stops": 52,
       "distinct_stop_locations": 50,
       "trips": 40,
-      "distance_km": 125.7,
-      "distance_miles": 78.1,
-      "duration_hours": 3.5,
+      "distance_km": 138.6,
+      "distance_miles": 86.1,
+      "duration_hours": 3.8,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
-        "postcode": 0,
+        "postcode": 52,
         "street": 0,
-        "community": 52,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -1266,17 +1287,17 @@
       "routes": 53,
       "stops": 487,
       "distinct_stop_locations": 487,
-      "trips": 418,
-      "distance_km": 1916.9,
-      "distance_miles": 1191.1,
-      "duration_hours": 44.0,
+      "trips": 273,
+      "distance_km": 1093.2,
+      "distance_miles": 679.3,
+      "duration_hours": 25.1,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 487,
-        "unlocated": 0
+        "street": 183,
+        "community": 280,
+        "unlocated": 24
       }
     },
     {
@@ -1287,17 +1308,17 @@
       "routes": 15,
       "stops": 134,
       "distinct_stop_locations": 134,
-      "trips": 103,
-      "distance_km": 631.3,
-      "distance_miles": 392.3,
-      "duration_hours": 12.0,
+      "trips": 54,
+      "distance_km": 273.9,
+      "distance_miles": 170.2,
+      "duration_hours": 5.5,
       "accuracy": {
         "exact": 7,
         "landmark": 0,
         "postcode": 0,
-        "street": 3,
-        "community": 124,
-        "unlocated": 0
+        "street": 43,
+        "community": 70,
+        "unlocated": 14
       }
     },
     {
@@ -1308,17 +1329,17 @@
       "routes": 9,
       "stops": 31,
       "distinct_stop_locations": 29,
-      "trips": 22,
-      "distance_km": 84.0,
-      "distance_miles": 52.2,
-      "duration_hours": 2.2,
+      "trips": 4,
+      "distance_km": 10.6,
+      "distance_miles": 6.6,
+      "duration_hours": 0.2,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 31,
-        "unlocated": 0
+        "community": 22,
+        "unlocated": 9
       }
     },
     {
@@ -1330,15 +1351,15 @@
       "stops": 238,
       "distinct_stop_locations": 232,
       "trips": 206,
-      "distance_km": 1024.9,
-      "distance_miles": 636.9,
+      "distance_km": 1026.6,
+      "distance_miles": 637.9,
       "duration_hours": 24.0,
       "accuracy": {
-        "exact": 0,
+        "exact": 238,
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 238,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -1350,17 +1371,17 @@
       "routes": 5,
       "stops": 54,
       "distinct_stop_locations": 54,
-      "trips": 10,
-      "distance_km": 31.6,
-      "distance_miles": 19.6,
-      "duration_hours": 0.7,
+      "trips": 21,
+      "distance_km": 6.5,
+      "distance_miles": 4.0,
+      "duration_hours": 0.2,
       "accuracy": {
         "exact": 0,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 54,
-        "unlocated": 0
+        "street": 3,
+        "community": 32,
+        "unlocated": 19
       }
     },
     {
@@ -1371,17 +1392,17 @@
       "routes": 62,
       "stops": 360,
       "distinct_stop_locations": 307,
-      "trips": 298,
-      "distance_km": 1875.4,
-      "distance_miles": 1165.3,
-      "duration_hours": 41.9,
+      "trips": 279,
+      "distance_km": 1743.8,
+      "distance_miles": 1083.5,
+      "duration_hours": 37.9,
       "accuracy": {
-        "exact": 0,
+        "exact": 243,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 360,
-        "unlocated": 0
+        "street": 44,
+        "community": 69,
+        "unlocated": 4
       }
     },
     {
@@ -1397,11 +1418,11 @@
       "distance_miles": 424.9,
       "duration_hours": 17.4,
       "accuracy": {
-        "exact": 0,
+        "exact": 205,
         "landmark": 0,
         "postcode": 0,
         "street": 0,
-        "community": 205,
+        "community": 0,
         "unlocated": 0
       }
     },
@@ -1413,17 +1434,17 @@
       "routes": 7,
       "stops": 33,
       "distinct_stop_locations": 32,
-      "trips": 21,
-      "distance_km": 102.7,
-      "distance_miles": 63.8,
-      "duration_hours": 2.3,
+      "trips": 12,
+      "distance_km": 68.4,
+      "distance_miles": 42.5,
+      "duration_hours": 1.4,
       "accuracy": {
-        "exact": 0,
+        "exact": 16,
         "landmark": 0,
         "postcode": 0,
-        "street": 0,
-        "community": 33,
-        "unlocated": 0
+        "street": 5,
+        "community": 6,
+        "unlocated": 6
       }
     }
   ]

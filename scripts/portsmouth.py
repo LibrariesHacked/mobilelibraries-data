@@ -17,6 +17,7 @@ from datetime import datetime
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
 from start_dates import first_visit_date
+from _common import write_mobile_library_file
 
 AUTHORITY_NAME = "Portsmouth"
 AUTHORITY_CODE = "E06000044"
@@ -119,16 +120,7 @@ def run():
 
     # Write CSV
     out_csv = os.path.join("data", f"{SLUG}.csv")
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
-
-    with open(out_csv, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stops_records)
+    write_mobile_library_file(out_csv, stops_records)
 
     print(f"[{SLUG}] Saved {len(stops_records)} stops to {out_csv}")
 

@@ -1,3 +1,9 @@
 mobile,route,reason
-Carmarthenshire Mobile Library,Route 1: Pendine - Llansadurnen - Laugharne - Red Roses,Stop times overlap; a single vehicle cannot be established.
-Carmarthenshire Mobile Library,Route 3: Llangain Hall - Llangain Ger-Y-Capel - Llansteffan Square - Llansteffan Y Wesle - Llanybri Hen Gapel - Llanybri Ger Y Marbell,Stop times overlap; a single vehicle cannot be established.
+Carmarthenshire Mobile Library,Route 1,At least one stop has no coordinates.
+Carmarthenshire Mobile Library,Route 1: Pendine - Llansadurnen - Laugharne - Llanddawror - Red Roses,At least one stop has no coordinates.
+Carmarthenshire Mobile Library,Route 1: Pendine - Llansadurnen - Laugharne - Red Roses,At least one stop has no coordinates.
+Carmarthenshire Mobile Library,Route 1: Trimsaran - Mynyddygarreg - Ferryside,At least one stop has no coordinates.
+Carmarthenshire Mobile Library,Route 1: Tumble - Drefach,At least one stop has no coordinates.
+Carmarthenshire Mobile Library,Route 2: Crosshands,Stops do not share one known weekday.
+Carmarthenshire Mobile Library,Route 3: Blaen Y Coed - Capel Iwan - Drefach Felindre - Cynwyl Elfed,At least one stop has no coordinates.
+Carmarthenshire Mobile Library,Route Mobile Library 1: Blaenwaun - Trelech - Alma - Meidrim,At least one stop has no coordinates.

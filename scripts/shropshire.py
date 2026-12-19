@@ -10,7 +10,7 @@ import csv
 import json
 import time
 import requests
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from _common import create_mobile_library_file
@@ -19,7 +19,7 @@ from geocoder import Geocoder
 AUTHORITY_NAME = 'Shropshire'
 AUTHORITY_CODE = 'E06000051'
 SLUG = 'shropshire'
-DATE_DIR = '2026-11-18'
+DATE_DIR = date.today().isoformat()
 RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://next.shropshire.gov.uk/libraries/mobile-libraries/'
@@ -37,12 +37,29 @@ def download_raw_arcgis_data():
         'outSR': 4326,  # EPSG:4326 (WGS84 lon/lat)
         'f': 'json'
     }
+    count_response = requests.get(ARCGIS_QUERY_URL, params={
+        'where': '1=1', 'returnCountOnly': 'true', 'f': 'json'
+    }, timeout=20)
+    count_response.raise_for_status()
+    count = count_response.json().get('count')
+    if not isinstance(count, int) or isinstance(count, bool) or count <= 0:
+        raise ValueError(f'Invalid Shropshire feature count: {count!r}')
     print(f'Querying Shropshire ArcGIS FeatureServer...')
     r = requests.get(ARCGIS_QUERY_URL, params=params, timeout=20)
     r.raise_for_status()
+    data = r.json()
+    features = data.get('features')
+    if (not isinstance(features, list) or len(features) != count
+            or data.get('exceededTransferLimit')):
+        raise ValueError(f'Shropshire returned an incomplete feature set; expected {count}')
+    ids = [feature.get('attributes', {}).get('OBJECTID') for feature in features]
+    if None in ids or len(set(ids)) != count:
+        raise ValueError('Shropshire feature IDs are missing or duplicated')
+    if raw_file.exists() and raw_file.read_text(encoding='utf-8') != r.text:
+        raise ValueError(f'Shropshire source changed since it was archived: {raw_file}')
     raw_file.write_text(r.text, encoding='utf-8')
     print(f'Saved raw response to {raw_file}')
-    return r.json()
+    return data
 
 
 def parse_shropshire_features(data):
@@ -82,7 +99,7 @@ def parse_shropshire_features(data):
         # Date1 is the council's first scheduled visit to this stop (ArcGIS epoch milliseconds)
         d1 = attrs.get('Date1')
         if not d1:
-            continue
+            raise ValueError(f'Shropshire stop {place_raw!r} has no listed visit date')
         first_visit = datetime.fromtimestamp(d1 / 1000, tz=timezone.utc)
         day = first_visit.strftime('%A')
         start_date = first_visit.strftime('%Y-%m-%d')

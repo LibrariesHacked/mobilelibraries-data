@@ -17,6 +17,7 @@ import urllib.request
 from datetime import datetime
 from frictionless import Resource, Schema
 from geocoder import Geocoder
+from _common import write_mobile_library_file
 
 AUTHORITY_NAME = "Suffolk"
 AUTHORITY_CODE = "E10000029"
@@ -211,16 +212,7 @@ def run():
     geocoder.save_caches()
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
-
-    with open(out_csv, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stops_records)
+    write_mobile_library_file(out_csv, stops_records)
 
     print(f"[{SLUG}] Saved {len(stops_records)} stops to {out_csv}")
 
