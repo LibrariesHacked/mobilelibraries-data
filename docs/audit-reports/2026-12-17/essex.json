@@ -1,0 +1,28 @@
+{
+ "slug": "essex",
+ "rows": 157,
+ "source_files": [
+  "raw/essex/2026-12-17/<district>.html (12 council district pages, stop cards with time, van and real 2026/2027 visit dates)",
+  "raw/essex/2026-12-17/<district>.kml (identical to raw/essex/2026-11-19/*.kml; stop names and map pins)",
+  "https://libraries.essex.gov.uk/digital-content/our-mobile-and-home-library-services/mobile-libraries/<district>"
+ ],
+ "fields_reconciled": ["stop/community names (matched, not changed)", "number of stops", "day", "arrival", "departure", "mobile_name (van)", "route", "frequency (21-day gaps in every card)", "start", "exceptions"],
+ "rows_matched": 146,
+ "rows_mismatched_found": 15,
+ "mismatch_summary": "The KML (the only source the old scraper used) is older than the council's district-page cards. 146 stops agree on van/day/time. 11 stops differed: Canvey Kings Caravan Park (Fri -> Thu), Great Waltham Hatchfields (ML2 Thu 14:10 -> ML1 Fri 14:40), Valley Car Park/Univ of Essex (15:30-16:00 -> 15:00-15:30, van unknown -> ML1), Colchester Bright Lives (10:20-10:50 -> 09:00-09:30), Nazeing Hyde Mead House (departure typo 16:25 -> 14:25), Abbess Roding (Tue -> Mon), Battlesbridge Goose Cottages (Fri 09:40 -> Thu 15:10), Paglesham (Fri 12:15-13:00 -> Thu 14:00-14:30), Little Easton (Fri kept, see unresolved), Takeley and Valley Car Park van name 'Essex Mobile Library' -> 'Mobile Library 1', Clavering (10:20 -> 10:30). 4 KML placemarks are not on the council timetable page at all and were removed: Pebmarsh Kings Head, Messing Village Stores, Great Waltham Scouts Hut (replaced by Hatchfields), and the duplicate Chelmsford copy of Terling School Green (still present under Braintree). The geographic plausibility check (distance/time between consecutive stops of one van) is clean after the fixes. All 157 page cards were independently re-parsed with separate code and matched to KML placemarks by name (40 by an explicit table).",
+ "fixed": "scripts/essex.py rewritten to read the district pages as well as the KML (fetched via save_raw into raw/essex/<date>/<district>.html): day, van, times, start and exceptions now come from the page card; KML supplies only names/pins; page cards with no KML placemark raise; unparseable dates/times/van raise; KML-only stops are logged and left out. Start = earliest listed visit date; exceptions = dates of the 3-weekly sequence the card skips (exactly the bank holidays 25/26 Dec, 1 Jan, 26/29 Mar, 3/31 May, 30 Aug 2027); the 'am' typo for end times past midday (11.45am-12.15am) is corrected in code. Two source errors in cards are handled by a named table DATES_FROM_CARD (White Notley lists Wednesdays after a Monday; Little Easton repeats the Braintree Wednesday dates). Script now writes the repo CSV header (snake_case) with lineterminator='\\n' instead of the old Title Case header that did not match the schema. data/essex.csv rebuilt from the script output; geox/geoy/postcode/address copied unchanged from the old rows; 161 -> 157 rows. Two routes that mix stops from different weeks (Mobile Library 1 Colchester Friday: weeks of 7 and 14 Dec 2026; Mobile Library 2 Braintree Wednesday: weeks of 30 Nov and 14 Dec 2026) now carry a '(week of ...)' suffix.",
+ "start_basis": "source_dates",
+ "start_reference": "Each district page card lists '2026 Dates' and '2027 Dates' (e.g. Basildon Park Lodge '01-Dec-26 22-Dec-26', 2027 '12-Jan 02-Feb ...'); start = earliest listed date for that stop (range 2026-11-27 to 2026-12-18). Every date is on the stop's weekday and a multiple of 21 days from start. File: raw/essex/2026-12-17/<district>.html",
+ "route_labels_changed": true,
+ "scraper_reproduces_csv": true,
+ "unresolved": [
+  "Little Easton, Butchers Pasture: the card lists Wednesday dates copied from the Braintree run (van would be 18 miles away). Kept Friday (map day, and the 12:00 slot follows Lindsell on the Friday Felsted run) and gave it Lindsell's dates (start 2026-12-04) via DATES_FROM_CARD. Inferred, medium confidence; ask Essex to confirm.",
+  "White Notley, Vicarage Avenue: card lists 14-Dec-26 (Mon) then only Wednesdays; given the Monday run's dates (same 14-Dec-26 start). Source typo.",
+  "High Easter, Village Hall: card has 2026 dates (09-Dec, 30-Dec) but no 2027 dates; kept as continuing three-weekly, end left blank.",
+  "Removed rows (not on the timetable page): Pebmarsh Kings Head, Messing Village Stores, Great Waltham Scouts Hut, Chelmsford copy of Terling. If the council confirms they still run they should be re-added.",
+  "Names are still the KML spellings/places (address/geo/postcode untouched as instructed). Page says Peldon 'The Glebe' (KML Little Doves Day Nursery), Clavering 'Christian Centre' (KML Clements Close), Wivenhoe 'Colchester University of Essex' CO4 3WA (KML Valley Car Park, CSV postcode CO7 9HU); KML typos 'Great Sailing', 'Chapple' remain. Page postcodes differ from the reverse-geocoded CSV postcodes for many rows; the lead's location step may prefer the page postcodes.",
+  "Stop type (Public/Private for schools and nurseries) is inferred from the stop name, not stated by the source.",
+  "End date left blank: pages only list dates to Dec 2027."
+ ],
+ "confidence": "high"
+}

@@ -21,10 +21,14 @@ Schema file: [`schemas/mobile-library-stops.json`](../schemas/mobile-library-sto
 | `arrival` | time | Yes | 24-hour arrival (`HH:MM`) | `10:15` |
 | `departure` | time | Yes | 24-hour departure (`HH:MM`) | `11:00` |
 | `frequency` | string | Yes | RFC 5545 repeat rule | `FREQ=WEEKLY;INTERVAL=3` |
-| `start` | date | Yes | Timetable start date (`YYYY-MM-DD`) | `2026-01-05` |
+| `start` | date | Yes | First date the stop is visited (`YYYY-MM-DD`); `frequency` is expanded from it, so it must fall on `day` (or on the stated nth weekday for monthly rules) | `2026-01-05` |
 | `end` | date | No | Timetable end date (`YYYY-MM-DD`). Blank unless the council publishes one | `2026-12-23` |
 | `exceptions` | string | No | Comma-separated dates (`YYYY-MM-DD,YYYY-MM-DD`) | `2026-05-04,2026-05-25` |
 | `timetable` | uri | No | Source timetable link | `https://www.conwy.gov.uk/...` |
+
+**Start dates.** Per the [schema](https://schema.librarydata.uk/mobile-library-stops), `start` is the first date the stop is visited, and `frequency` is expanded from it, so it must fall on `day` (or the stated nth weekday). Scrapers assign it from their source, never fix it afterwards: use the earliest listed visit date where the source gives dates (for example Shropshire's `Date1`), or [`first_visit_date()`](../scripts/start_dates.py) with the date the source says the timetable cycle begins. That returns the first matching weekday, offset by N-1 weeks for a "Week N" route. `validate.py` fails any row that doesn't fit. Where a council publishes only a cycle with no dates, the reference is nominal: weekday and week order are right, but which calendar week is "Week 1" is unverified until the council confirms it.
+
+**Private stops.** Home visits are `Private`, have no coordinates or postcode, and appear in the accuracy data as `unlocated`.
 
 **Unique row key:** `["local_authority_code", "mobile_name", "route", "stop", "day", "arrival"]`.
 

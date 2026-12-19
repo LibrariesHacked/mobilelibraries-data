@@ -108,7 +108,7 @@ class AITimetableExtractor:
                 if date_matches:
                     d, m = date_matches[0]
                     month_num = MONTHS.get(m.lower(), 1)
-                    start_date = f"2026-{month_num:02d}:{int(d):02d}"
+                    start_date = f"2026-{month_num:02d}-{int(d):02d}"
 
                 # Extract tables
                 tables = page.extract_tables()

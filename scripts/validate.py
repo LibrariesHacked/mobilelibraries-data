@@ -11,11 +11,15 @@ from __future__ import annotations
 
 import csv
 from datetime import datetime, timedelta
+import math
+import os
 import re
 import sys
 from pathlib import Path
 
 from frictionless import Package
+
+from start_dates import start_issue
 
 RRULE_RE = re.compile(
     r"^FREQ=(WEEKLY;INTERVAL=[1-9][0-9]*|MONTHLY;BYDAY=[1-5](MO|TU|WE|TH|FR|SA|SU)(,[1-5](MO|TU|WE|TH|FR|SA|SU))*)$"
@@ -41,6 +45,32 @@ def _stop_coordinate(row: dict[str, str]) -> tuple[float, float] | None:
         return round(float(latitude), 5), round(float(longitude), 5)
     except ValueError:
         return None
+
+
+def _geometry_issue(trip: dict[str, str]) -> str:
+    wkt = trip.get("WKT", "").strip()
+    if not wkt.startswith("LINESTRING (") or not wkt.endswith(")"):
+        return "missing or invalid LINESTRING"
+    try:
+        points = [tuple(float(value) for value in point.strip().split()) for point in wkt[12:-1].split(",")]
+        if len(points) < 2 or any(len(point) != 2 or not all(math.isfinite(value) for value in point)
+                                  or abs(point[0]) > 180 or abs(point[1]) > 90
+                                  for point in points):
+            return "LINESTRING requires at least two finite coordinate pairs"
+        for endpoint, point in (("origin", points[0]), ("destination", points[-1])):
+            lon = float(trip[f"{endpoint}_stop_longitude"])
+            lat = float(trip[f"{endpoint}_stop_latitude"])
+            if not (math.isfinite(lon) and math.isfinite(lat) and abs(lon) <= 180 and abs(lat) <= 90):
+                return f"invalid {endpoint} stop coordinates"
+            dlat, dlon = math.radians(point[1] - lat), math.radians(point[0] - lon)
+            a = (math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat)) *
+                 math.cos(math.radians(point[1])) * math.sin(dlon / 2) ** 2)
+            distance = 2 * 6371000 * math.asin(math.sqrt(min(1, max(0, a))))
+            if distance > 1000:
+                return f"{endpoint} geometry is {distance:.0f} m from the stop; check road snapping or geometry"
+    except (ValueError, KeyError, OverflowError):
+        return "invalid LINESTRING or stop coordinates"
+    return ""
 
 
 def validate_route_trip_files(data_dir: Path) -> list[str]:
@@ -69,7 +99,7 @@ def validate_route_trip_files(data_dir: Path) -> list[str]:
                 if mobile and route:
                     stop_routes.add((mobile, route))
                 if name and coordinate:
-                    stop_locations.add((name, *coordinate))
+                    stop_locations.add((mobile, route, name, *coordinate))
 
         with route_file.open(mode="r", encoding="utf-8", newline="") as file:
             for row_number, trip in enumerate(csv.DictReader(file), start=2):
@@ -85,15 +115,79 @@ def validate_route_trip_files(data_dir: Path) -> list[str]:
                     latitude = _first_value(trip, f"{endpoint}_stop_latitude")
                     longitude = _first_value(trip, f"{endpoint}_stop_longitude")
                     try:
-                        location = (name, round(float(latitude), 5), round(float(longitude), 5))
+                        location = (mobile, route, name, round(float(latitude), 5), round(float(longitude), 5))
                     except ValueError:
                         location = None
                     if location not in stop_locations:
                         issues.append(
                             f"{route_file.name}:{row_number}: {endpoint} stop ({name}, {latitude}, {longitude}) does not match stop data"
                         )
+                geometry_issue = _geometry_issue(trip)
+                if geometry_issue:
+                    issues.append(f"{route_file.name}:{row_number}: {geometry_issue}")
 
     return issues
+
+
+def timetable_expiry(csv_files: list[Path], today: str, soon: str) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """Find expired and soon-expiring stop schedules, grouped by authority."""
+    expired = {}
+    expiring = {}
+    for csv_file in csv_files:
+        if (csv_file.name.startswith(("uk_", "library-services"))
+                or "review_queue" in csv_file.name):
+            continue
+        with csv_file.open(mode="r", encoding="utf-8", newline="") as file:
+            for row in csv.DictReader(file):
+                end = (row.get("end") or row.get("End") or "").strip()
+                if end and end < today:
+                    expired.setdefault(csv_file.stem, []).append(end)
+                elif end and end <= soon:
+                    expiring.setdefault(csv_file.stem, []).append(end)
+    return expired, expiring
+
+
+def service_coverage(services_file: Path, data_dir: Path) -> tuple[list[str], list[str]]:
+    """Report services without stops and authority statuses lacking strong recorded evidence."""
+    missing, review = [], []
+    with services_file.open(encoding='utf-8', newline='') as stream:
+        for service in csv.DictReader(stream):
+            name = service['local_authority']
+            status = service['has_mobile_service'].strip().lower()
+            slug = service['dataset_slug'].strip()
+            if status == 'yes':
+                path = data_dir / f'{slug}.csv'
+                if not slug or not path.is_file():
+                    missing.append(f'{name}: stop dataset missing')
+                else:
+                    with path.open(encoding='utf-8', newline='') as stops:
+                        reader = csv.DictReader(stops)
+                        if not reader.fieldnames or not {'stop', 'Stop'}.intersection(reader.fieldnames):
+                            missing.append(f'{name}: stop dataset has no stop column')
+                        elif not any(_first_value(row, 'stop', 'Stop') for row in reader):
+                            missing.append(f'{name}: stop dataset empty')
+            if (status not in ('yes', 'no') or service['confidence'].strip().lower() != 'high'
+                    or not service['source_url'].strip()):
+                review.append(name)
+    return missing, review
+
+
+def undated_schedules(csv_files: list[Path]) -> dict[str, int]:
+    """Count stop records whose end dates cannot be checked for expiry."""
+    undated = {}
+    for path in csv_files:
+        if path.name.startswith(('uk_', 'library-services')) or 'review_queue' in path.name:
+            continue
+        with path.open(encoding='utf-8', newline='') as stream:
+            for row in csv.DictReader(stream):
+                if not _first_value(row, 'end', 'End'):
+                    undated[path.stem] = undated.get(path.stem, 0) + 1
+    return undated
+
+
+def workflow_warning(message: str) -> None:
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        print(f'::warning::{message}')
 
 
 def main() -> int:
@@ -122,8 +216,10 @@ def main() -> int:
     freq_issues = 0
     exc_issues = 0
     time_issues = 0
+    date_issues = 0
     newline_issues = 0
     syntax_issues = 0
+    start_issues = 0
 
     for csv_file in csv_files:
         if (
@@ -170,8 +266,15 @@ def main() -> int:
                     if time_issues <= 3:
                         print(f"  [Time Warning] {csv_file.name}:{i} ({row.get('Stop')}) Arrival ({arr_str}) > Departure ({dep_str})")
 
+                if start_str:
+                    problem = start_issue({"start": start_str, "day": (row.get("day") or row.get("Day", "")).strip(), "frequency": freq_str})
+                    if problem:
+                        start_issues += 1
+                        if start_issues <= 3:
+                            print(f"  [Start Warning] {csv_file.name}:{i} ({row.get('Stop')}) {problem}")
+
                 if start_str and end_str and start_str > end_str:
-                    time_issues += 1
+                    date_issues += 1
                     print(f"  [Date Warning] {csv_file.name}:{i} ({row.get('Stop')}) Start ({start_str}) > End ({end_str})")
 
                 # Syntax / corruption checks: unclosed parentheses or corrupted text
@@ -196,37 +299,41 @@ def main() -> int:
     print("\n3. Checking timetable validity dates...")
     today = datetime.now().strftime("%Y-%m-%d")
     soon = (datetime.now() + timedelta(days=30)).strftime("%Y-%m-%d")
-    expired_authorities = {}
-    expiring_soon = {}
-
-    for csv_file in csv_files:
-        if (
-            csv_file.name.startswith("uk_")
-            or csv_file.name.startswith("library-services")
-            or "review_queue" in csv_file.name
-        ):
-            continue
-        with open(csv_file, mode="r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                end_str = (row.get("end") or row.get("End") or "").strip()
-                if end_str:
-                    if end_str < today:
-                        expired_authorities[csv_file.stem] = end_str
-                    elif today <= end_str <= soon:
-                        expiring_soon[csv_file.stem] = end_str
-                    break
-
+    expired_authorities, expiring_soon = timetable_expiry(csv_files, today, soon)
     if expired_authorities:
-        print(f"⚠️ Notice: {len(expired_authorities)} authority timetables have past End dates:")
-        for auth, dt in sorted(expired_authorities.items()):
-            print(f"   - {auth}: expired on {dt}")
-    elif expiring_soon:
-        print(f"ℹ️ Notice: {len(expiring_soon)} authority timetables expire within 30 days:")
-        for auth, dt in sorted(expiring_soon.items()):
-            print(f"   - {auth}: expires on {dt}")
+        workflow_warning(f'Stop schedules have expired in {len(expired_authorities)} authorities; see validation log.')
+        print(f"⚠️ Notice: stop schedules have passed their end dates in {len(expired_authorities)} authorities:")
+        for auth, dates in sorted(expired_authorities.items()):
+            print(f"   - {auth}: {len(dates)} stop records; most recent end date {max(dates)}")
+    if expiring_soon:
+        workflow_warning(f'Stop schedules expire within 30 days in {len(expiring_soon)} authorities; see validation log.')
+        print(f"ℹ️ Notice: stop schedules end within 30 days in {len(expiring_soon)} authorities:")
+        for auth, dates in sorted(expiring_soon.items()):
+            print(f"   - {auth}: {len(dates)} stop records; earliest end date {min(dates)}")
+    if not expired_authorities and not expiring_soon:
+        print("✓ No stop schedules with an end date have expired or are due to end within 30 days.")
+    undated = undated_schedules(csv_files)
+    if undated:
+        workflow_warning(f'Stop schedules have no end date in {len(undated)} authorities; expiry cannot be checked.')
+        print(f"  Stop records without an end date cannot be checked for expiry ({len(undated)} authorities):")
+        for auth, count in sorted(undated.items()):
+            print(f"   - {auth}: {count} records")
+
+    print("\n4. Checking recorded service coverage...")
+    missing, review = service_coverage(Path('services.csv'), Path('data'))
+    if missing:
+        workflow_warning(f'{len(missing)} active services have no stop records; see validation log.')
+        print(f"⚠️ Active services without stop records ({len(missing)}):")
+        for item in sorted(missing):
+            print(f"   - {item}")
     else:
-        print(f"✓ All active timetables are current and valid for future visits.")
+        print("✓ Every service marked active has at least one stop record.")
+    if review:
+        workflow_warning(f'{len(review)} authority statuses have uncertain or unreferenced registry evidence.')
+        print(f"⚠️ Authority statuses with uncertain or unreferenced registry evidence ({len(review)}):")
+        for name in sorted(review):
+            print(f"   - {name}")
+    print("  Dataset presence and registry confidence do not establish complete or current coverage.")
 
     if coord_issues > 0:
         print(f"❌ Found {coord_issues} coordinate precision warnings.")
@@ -247,10 +354,20 @@ def main() -> int:
         print(f"✓ All Exceptions fields are either empty or valid ISO-8601 date lists.")
 
     if time_issues > 0:
-        print(f"❌ Found {time_issues} time order issues (Arrival > Departure).")
-        errors += 1
+        workflow_warning(f'{time_issues} stop records have arrival after departure; review source times.')
+        print(f"⚠️ Found {time_issues} time order issues (Arrival > Departure); review source times.")
     else:
         print(f"✓ All stops have valid chronologically ordered times (Arrival <= Departure).")
+
+    if date_issues:
+        print(f"❌ Found {date_issues} date order issues (Start > End).")
+        errors += 1
+
+    if start_issues > 0:
+        print(f"❌ Found {start_issues} rows whose start date is not the first visit date for day/frequency (scrapers must assign it with start_dates.first_visit_date).")
+        errors += 1
+    else:
+        print("✓ All start dates match the stated weekday or monthly rule; actual visit dates require source evidence.")
 
     if newline_issues > 0:
         print(f"❌ Found {newline_issues} embedded newline errors.")

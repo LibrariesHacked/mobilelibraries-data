@@ -12,10 +12,13 @@ import json
 import time
 import requests
 from pathlib import Path
+from urllib.parse import urljoin
+from bs4 import BeautifulSoup
 import pdfplumber
 
 from _common import create_mobile_library_file
 from geocoder import Geocoder
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = 'North Somerset'
 AUTHORITY_CODE = 'E06000024'
@@ -27,6 +30,9 @@ BASE_URL = 'https://www.n-somerset.gov.uk/my-services/libraries-leisure-open-spa
 PDF_URL = 'https://n-somerset.gov.uk/sites/default/files/2026-07/Mobile%20library%20timetable%20Aug%202026%20-%20Mar%202027.pdf'
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
+# The PDF's dated list for Week 1 begins Mon 3 Aug 2026 (Week 2 Mon 10 Aug)
+WEEK_ONE_START = '2026-08-03'
+
 # Defined structured schedule from North Somerset PDF
 SCHEDULE_STOPS = [
     # Week 1
@@ -34,28 +40,29 @@ SCHEDULE_STOPS = [
     ('Week 1', 'Monday', 'Claverham', 'Chestnut Drive', '12:05', '12:25'),
     ('Week 1', 'Monday', 'Cleeve', 'Woodview', '12:35', '12:55'),
     ('Week 1', 'Monday', 'Backwell', 'Rodney Road car park', '14:15', '16:15'),
-    ('Week 1', 'Monday', 'Wrington', 'Memorial Hall car park', '14:30', '16:30'),
     ('Week 1', 'Wednesday', 'Winford', 'School', '10:15', '11:15'),
     ('Week 1', 'Wednesday', 'Regil', 'Regil Green', '11:30', '12:00'),
     ('Week 1', 'Wednesday', 'Butcombe', 'The Batch crossroads', '12:20', '12:35'),
     ('Week 1', 'Wednesday', 'Redhill', 'Village Hall car park', '12:50', '13:15'),
-    ('Week 1', 'Wednesday', 'Wrington', 'Eastcroft/Score Lane junction', '15:00', '16:00'),
+    ('Week 1', 'Tuesday', 'Long Ashton', 'Community Centre', '14:30', '16:30'),
+    ('Week 1', 'Wednesday', 'Wrington', 'Memorial Hall car park', '14:30', '16:30'),
     ('Week 1', 'Thursday', 'Long Ashton', 'Community Centre', '09:30', '11:30'),
     ('Week 1', 'Thursday', 'Banwell', 'Car park', '14:45', '16:15'),
-    ('Week 1', 'Thursday', 'Long Ashton', 'Community Centre', '14:30', '16:30'),
     ('Week 1', 'Friday', 'Langford', 'Old Post Office', '10:55', '11:25'),
     ('Week 1', 'Friday', 'Churchill', 'Doctor’s surgery car park (Pudding Pie Lane)', '11:30', '12:00'),
     ('Week 1', 'Friday', 'Rickford', 'Waterfall', '13:20', '13:50'),
     ('Week 1', 'Friday', 'Blagdon', 'Village Club car park', '13:55', '14:55'),
+    # Box with no village heading under Blagdon; Eastcroft/Score Lane is in Wrington
+    ('Week 1', 'Friday', 'Wrington', 'Eastcroft/Score Lane junction', '15:00', '16:00'),
 
     # Week 2
     ('Week 2', 'Monday', 'Wrington', 'Memorial Hall car park', '10:45', '11:45'),
     ('Week 2', 'Monday', 'Felton', 'Stanshalls Lane', '12:05', '12:25'),
     ('Week 2', 'Monday', 'Lulsgate', 'Coombe Dale', '12:35', '12:55'),
-    ('Week 2', 'Monday', 'Wrington', 'Memorial Hall car park', '14:30', '16:30'),
     ('Week 2', 'Monday', 'Backwell', 'Rodney Road car park', '14:15', '16:15'),
     ('Week 2', 'Tuesday', 'Kingston Seymour', 'Village Hall', '11:40', '12:40'),
     ('Week 2', 'Tuesday', 'Long Ashton', 'Community Centre', '14:30', '16:30'),
+    ('Week 2', 'Wednesday', 'Wrington', 'Memorial Hall car park', '14:30', '16:30'),
     ('Week 2', 'Thursday', 'Long Ashton', 'Community Centre', '09:30', '11:30'),
     ('Week 2', 'Thursday', 'Failand', 'Woodland Way', '11:45', '12:15'),
     ('Week 2', 'Thursday', 'Leigh Woods', 'Church Road', '13:30', '14:00'),
@@ -71,15 +78,18 @@ SCHEDULE_STOPS = [
 
 
 def download_raw_pdf():
-    """Download the North Somerset timetable PDF into RAW_DIR if missing, returning its Path."""
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    """Verify the published timetable against the source of the structured schedule."""
     filepath = RAW_DIR / 'mobile_library_timetable_aug26_mar27.pdf'
-    if not filepath.exists():
-        print(f'Downloading North Somerset timetable PDF...')
-        r = requests.get(PDF_URL, headers=HEADERS, timeout=20)
-        r.raise_for_status()
-        filepath.write_bytes(r.content)
-        print(f'Saved raw PDF to {filepath}')
+    page = requests.get(BASE_URL, headers=HEADERS, timeout=20)
+    page.raise_for_status()
+    links = [urljoin(page.url, a['href']) for a in BeautifulSoup(page.content, 'html.parser').select('a[href]')
+             if 'mobile library timetable' in a.get_text(' ', strip=True).lower()]
+    if links != [PDF_URL]:
+        raise ValueError('North Somerset timetable link changed; review the structured schedule')
+    response = requests.get(PDF_URL, headers=HEADERS, timeout=20)
+    response.raise_for_status()
+    if not filepath.exists() or response.content != filepath.read_bytes():
+        raise ValueError('North Somerset timetable changed or source is missing; review the structured schedule')
     return filepath
 
 
@@ -117,7 +127,7 @@ def run():
             'Arrival': arr,
             'Departure': dep,
             'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
-            'Start': '2026-08-01',
+            'Start': first_visit_date(WEEK_ONE_START, day, 'FREQ=WEEKLY;INTERVAL=2', route_name),
             'End': '',
             'Exceptions': '',
             'Timetable': PDF_URL

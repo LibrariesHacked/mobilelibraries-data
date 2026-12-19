@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from _common import create_mobile_library_file
-from geocoder import Geocoder
+from geocoder import Geocoder, normalise_key
 
 RAW_JSON = Path(__file__).resolve().parent.parent / 'raw' / 'bath_and_north_east_somerset' / '2026-11-18' / 'tribe_events.json'
 KML_RAW = Path(__file__).resolve().parent.parent / 'raw' / 'bath_and_north_east_somerset' / '2026-12-09' / 'banes_stops.kml'
@@ -35,7 +35,7 @@ def _norm_kml_time(t_str, ap):
 
 
 def load_official_kml_coords():
-    """Fetch/cache B&NES official Google My Maps KML and index coordinates by (day, arr, dep) and (day, arr)."""
+    """Fetch/cache B&NES map points, keyed by stop name and full visit time."""
     KML_RAW.parent.mkdir(parents=True, exist_ok=True)
     if not KML_RAW.exists():
         req = urllib.request.Request(KML_URL, headers={'User-Agent': 'Mozilla/5.0'})
@@ -46,8 +46,7 @@ def load_official_kml_coords():
 
     root = ET.fromstring(kml_text)
     ns = {'k': 'http://www.opengis.net/kml/2.2'}
-    by_full = {}
-    by_arr = {}
+    matches = {}
     for pm in root.findall('.//k:Placemark', ns):
         desc = pm.findtext('k:description', '', ns).strip()
         coords_raw = pm.findtext('.//k:coordinates', '', ns).strip().split(',')
@@ -68,9 +67,10 @@ def load_official_kml_coords():
         arr = _norm_kml_time(t1, ap1)
         dep = _norm_kml_time(t2, ap2)
         day_n = day_m.group(1).title()
-        by_full[(day_n, arr, dep)] = (lon_s, lat_s)
-        by_arr[(day_n, arr)] = (lon_s, lat_s)
-    return by_full, by_arr
+        name = normalise_key(pm.findtext('k:name', '', ns))
+        if name:
+            matches.setdefault((name, day_n, arr, dep), set()).add((lon_s, lat_s))
+    return {key: next(iter(coords)) for key, coords in matches.items() if len(coords) == 1}
 
 
 def run():
@@ -122,7 +122,7 @@ def run():
                 'start': dt.strftime('%Y-%m-%d')
             }
 
-    kml_full, kml_arr = load_official_kml_coords()
+    kml_full = load_official_kml_coords()
     stops = []
     kml_matched = 0
     print(f"Extracted {len(stops_dict)} distinct stops for B&NES.")
@@ -132,17 +132,16 @@ def run():
         stop_name = item['stop']
         pc = item['postcode']
 
-        kml_coords = kml_full.get((item['day'], item['arrival'], item['departure'])) or kml_arr.get((item['day'], item['arrival']))
+        kml_coords = kml_full.get((normalise_key(stop_name), item['day'], item['arrival'], item['departure']))
         if kml_coords:
             geox, geoy = kml_coords
-            resolved_pc = pc
+            geocoder.remember_stop(LOCAL_AUTHORITY, comm, stop_name, geox, geoy,
+                                   source='council_gis', source_url=KML_URL)
             kml_matched += 1
-        else:
-            # Geocode via reference cache / API
-            geo = geocoder.resolve(LOCAL_AUTHORITY, comm, stop_name, postcode=pc)
-            geox = geo.get('geox', '')
-            geoy = geo.get('geoy', '')
-            resolved_pc = geo.get('postcode') or pc
+        geo = geocoder.resolve(LOCAL_AUTHORITY, comm, stop_name, postcode=pc)
+        geox = geo.get('geox', '')
+        geoy = geo.get('geoy', '')
+        resolved_pc = geo.get('postcode') or pc
 
         stops.append({
             'Local authority': LOCAL_AUTHORITY,

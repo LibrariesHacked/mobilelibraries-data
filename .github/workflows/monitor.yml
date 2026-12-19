@@ -14,8 +14,8 @@ on:
     branches:
       - main
   schedule:
-    # Runs at 00:00 on day 1 of every 6th month (January and July)
-    - cron: '0 0 1 */6 *'
+    # Check source expiry and coverage every Monday.
+    - cron: '0 8 * * 1'
   workflow_dispatch:
 
 jobs:
@@ -41,9 +41,10 @@ jobs:
         run: |
           python scripts/validate.py
 
-      - name: Verify routes and routing engine
+      - name: Run offline tests and verify committed routes
         run: |
-          python scripts/routing.py --all
+          PYTHONPATH=scripts python -m unittest discover -s tests
+          python scripts/routing.py --verify
 
       - name: Build and verify unified UK dataset and summary
         run: |

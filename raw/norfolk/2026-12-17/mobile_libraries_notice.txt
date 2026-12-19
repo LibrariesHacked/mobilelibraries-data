@@ -1,0 +1,18 @@
+Source: https://www.norfolk.gov.uk/mobilelibraries
+Retrieved: 2026-12-17 (excerpt of the page text; the page is behind a Cloudflare challenge so curl is refused)
+
+Mobile libraries
+
+Route cancellations over the Christmas and New Year period:
+
+Thursday 24 December - CEN 412, CEN 421, CEN 423, EDE 408, DER 404
+Friday 25 December - CEN 512, CEN 521, CEN 522, EDE 508, DER 504
+Monday 28 December - Hingham Pop-up Service, CEN 114, DER 101, EDE 105
+Thursday 31 December - CEN 409, CEN 414, CEN 415, EDE 405, DER 401
+Friday 1 January - CEN 509, CEN 514, CEN 515, EDE 505, DER 501
+
+Merry Christmas and a very happy New Year from all of us in the Mobile Library Team.
+
+The Mobile Library Service is currently providing a temporary library service for Hingham. The mobile is located outside Hingham Library every Monday between 10am-12pm, except bank holidays.
+
+Per-route customer timetable PDFs (for example CEN114-route-details, Mobile_Library_Customer_Timetable_-_CEN_114.pdf) are linked from the page's route table but are refused with HTTP 403 by the same Cloudflare challenge, so they could not be archived.

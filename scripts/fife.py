@@ -6,14 +6,14 @@ Validates schema compliance and updates services.csv, geocache, and historical v
 """
 
 from _common import reverse_geocode_postcode
+from geocoder import Geocoder
 import os
 import re
-import ssl
 import json
 import csv
 import time
 import urllib.request
-from datetime import datetime
+from datetime import date, datetime, timedelta
 import pdfplumber
 from frictionless import Resource, Schema
 
@@ -26,20 +26,35 @@ PDF_SOURCES = [
     {
         "vehicle": "West and Central Fife Mobile Library",
         "filename": "west_central.pdf",
-        "url": "https://www.onfife.com/wp-content/uploads/2026/09/W-C-12.10.26-22.12.26.pdf"
+        "url": "https://www.onfife.com/wp-content/uploads/2026/12/W-C-7.1.27-26.3.27.pdf"
     },
     {
         "vehicle": "East Fife Mobile Library",
         "filename": "east.pdf",
-        "url": "https://www.onfife.com/wp-content/uploads/2026/09/East-12.10.26-22.12.26.pdf"
+        "url": "https://www.onfife.com/wp-content/uploads/2026/12/East-6.1.27-26.3.27.pdf"
     }
 ]
 
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) LibrariesHacked/MobileLibrariesMonitor'}
-# Disable SSL certificate verification for OnFife PDF downloads
-ctx = ssl.create_default_context()
-ctx.check_hostname = False
-ctx.verify_mode = ssl.CERT_NONE
+
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+# Timetable validity line on the summary panel, e.g. "12th October – 22nd December 2026"
+YEAR_RE = re.compile(r"\d{1,2}(?:st|nd|rd|th)?\s+[A-Z][a-z]+\s*[–-]\s*\d{1,2}(?:st|nd|rd|th)?\s+[A-Z][a-z]+\s+(\d{4})")
+# Visit dates listed under each Route heading, e.g. "October 12 & 26, Nov 9 & 23, Dec 7 & 21."
+VISIT_LINE_RE = re.compile(r"^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\b[\d\s,&.A-Za-z]*$")
+
+
+def visit_dates_in_line(line: str, year: int) -> list[date]:
+    """Read the dates in a route's visit-date line."""
+    visits = []
+    month = None
+    for m in re.finditer(r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})|\b(\d{1,2})\b", line):
+        if m.group(1):
+            month = MONTHS[m.group(1).lower()]
+        visits.append(date(year, month, int(m.group(2) or m.group(3))))
+    if not visits or sorted(set(visits)) != visits:
+        raise ValueError(f"Invalid visit dates: {line!r}")
+    return visits
 
 
 def format_24h(t_str: str) -> str:
@@ -52,54 +67,19 @@ def format_24h(t_str: str) -> str:
     return ""
 
 
-def geocode_fife_place(community: str, stop: str, geocache: dict, session_cache: dict):
-    """Resolve (lat, lng) for a Fife community and stop using caches, postcodes.io places API, or Fife centroid fallback."""
-    ref_key = f"{AUTHORITY_NAME}:{community}:{stop}".lower()
-    if ref_key in geocache:
-        return geocache[ref_key]
-    comm_key = f"{AUTHORITY_NAME}:{community}".lower()
-    if comm_key in session_cache:
-        return session_cache[comm_key]
-
-    # Query postcodes.io places API within Scotland/Fife bounding area
-    q = urllib.parse.quote(community)
-    url = f"https://api.postcodes.io/places?q={q}&limit=5"
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            for p in data.get("result") or []:
-                # Fife geographic bounding box (56.0-56.5 N, -3.8 to -2.5 E) to disambiguate places
-                if p.get("county_unitary") == "Fife" or (56.0 <= float(p.get("latitude", 0)) <= 56.5 and -3.8 <= float(p.get("longitude", 0)) <= -2.5):
-                    coords = (round(float(p["latitude"]), 6), round(float(p["longitude"]), 6))
-                    session_cache[comm_key] = coords
-                    return coords
-            if data.get("result"):
-                p = data["result"][0]
-                # Wider Fife/East Scotland latitude band fallback when county_unitary is absent
-                if 55.8 <= float(p.get("latitude", 0)) <= 56.6:
-                    coords = (round(float(p["latitude"]), 6), round(float(p["longitude"]), 6))
-                    session_cache[comm_key] = coords
-                    return coords
-    except Exception:
-        pass
-
-    # Fallback default Fife centroid if not matched
-    default_coords = (56.2082, -3.1495)
-    session_cache[comm_key] = default_coords
-    return default_coords
-
-
-
-
 def parse_pdf_timetable(pdf_path: str, vehicle: str, source_url: str):
     """Extract stop dictionaries from a 3-column OnFife PDF timetable."""
     stops = []
     days_order = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"]
     current_day = "Monday"
     current_route = "Route 1"
+    current_dates = []
 
     with pdfplumber.open(pdf_path) as pdf:
+        period = YEAR_RE.search(" ".join(pg.extract_text() or "" for pg in pdf.pages))
+        if not period:
+            raise ValueError(f"No timetable year found in {pdf_path}")
+        year = int(period.group(1))
         for p_idx, page in enumerate(pdf.pages):
             w = page.width
             h = page.height
@@ -117,6 +97,7 @@ def parse_pdf_timetable(pdf_path: str, vehicle: str, source_url: str):
 
                 lines = [l.strip() for l in txt.split("\n") if l.strip()]
                 for line in lines:
+                    line = re.sub(r"^J\s+a\s+nuary", "January", line, flags=re.I)
                     # Check day header
                     for d in days_order:
                         if re.search(rf"\b{d}\b", line):
@@ -127,11 +108,22 @@ def parse_pdf_timetable(pdf_path: str, vehicle: str, source_url: str):
                     m_route = re.search(r"\b(Route\s+[12])\b", line, re.I)
                     if m_route:
                         current_route = m_route.group(1).title()
+                        current_dates = []
+
+                    if VISIT_LINE_RE.match(line):
+                        current_dates = visit_dates_in_line(line, year)
+                        if any(d.strftime("%A") != current_day for d in current_dates):
+                            raise ValueError(f"Visit dates do not match {current_day}: {line}")
+                        if any((d - current_dates[0]).days % 14 for d in current_dates):
+                            raise ValueError(f"Visit dates do not follow a fortnightly cycle: {line}")
+                        continue
 
                     # Check stop line with time span e.g. "Main Street, West Wemyss 1300 - 1320"
                     # Match location text followed by 3- or 4-digit start and end times
                     m_stop = re.match(r"^(.*?)\s+(\d{3,4})\s*[-–]\s*(\d{3,4})$", line)
                     if m_stop:
+                        if not current_dates:
+                            raise ValueError(f"No visit dates for {current_day} {current_route}: {line}")
                         loc_raw = m_stop.group(1).strip()
                         arr = format_24h(m_stop.group(2))
                         dep = format_24h(m_stop.group(3))
@@ -158,6 +150,12 @@ def parse_pdf_timetable(pdf_path: str, vehicle: str, source_url: str):
                             "stop": stop_name,
                             "arr": arr,
                             "dep": dep,
+                            "start": current_dates[0].isoformat(),
+                            "end": current_dates[-1].isoformat(),
+                            "exceptions": ",".join(
+                                (current_dates[0] + timedelta(days=n)).isoformat()
+                                for n in range(0, (current_dates[-1] - current_dates[0]).days + 1, 14)
+                                if current_dates[0] + timedelta(days=n) not in current_dates),
                             "url": source_url
                         })
     return stops
@@ -170,12 +168,7 @@ def run():
     raw_dir = os.path.join("raw", SLUG, date_stamp)
     os.makedirs(raw_dir, exist_ok=True)
 
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    geocoder = Geocoder()
 
     all_raw_stops = []
     vehicles_seen = set()
@@ -184,30 +177,33 @@ def run():
         v_name = src["vehicle"]
         vehicles_seen.add(v_name)
         pdf_path = os.path.join(raw_dir, src["filename"])
-        if not os.path.exists(pdf_path):
-            print(f"[{SLUG}] Downloading {src['url']}...")
-            req = urllib.request.Request(src["url"], headers=HEADERS)
-            with urllib.request.urlopen(req, context=ctx, timeout=20) as resp:
-                with open(pdf_path, "wb") as f:
-                    f.write(resp.read())
+        print(f"[{SLUG}] Downloading {src['url']}...")
+        req = urllib.request.Request(src["url"], headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            content = resp.read()
+        if os.path.exists(pdf_path):
+            with open(pdf_path, "rb") as f:
+                if f.read() != content:
+                    raise ValueError(f"Published PDF differs from archived file {pdf_path}; review it before ingesting")
+        else:
+            with open(pdf_path, "xb") as f:
+                f.write(content)
 
         parsed = parse_pdf_timetable(pdf_path, v_name, src["url"])
+        if not parsed or max(date.fromisoformat(s["end"]) for s in parsed) < date.today():
+            raise ValueError(f"No current or future timetable dates in {src['url']}; find the latest timetable")
         print(f"[{SLUG}] Extracted {len(parsed)} stops for {v_name}")
         all_raw_stops.extend(parsed)
 
-    session_cache = {}
     pc_cache = {}
     stops_records = []
 
     for s in all_raw_stops:
         comm = s["community"]
         stop_name = s["stop"]
-        lat, lng = geocode_fife_place(comm, stop_name, geocache, session_cache)
-        postcode = reverse_geocode_postcode(lat, lng, pc_cache)
-
-        geocache[f"{AUTHORITY_NAME}:{comm}:{stop_name}".lower()] = (lat, lng)
-        if postcode:
-            geocache[postcode] = (lat, lng)
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop_name)
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        postcode = location.get("postcode") or reverse_geocode_postcode(lat, lng, pc_cache)
 
         address = f"{stop_name}, {comm}, Fife" if stop_name != comm else f"{comm}, Fife"
         stype = "Private" if any(w in stop_name.lower() for w in ["school", "nursery", "kindergarten", "p.s"]) else "Public"
@@ -228,16 +224,15 @@ def run():
             "Arrival": s["arr"],
             "Departure": s["dep"],
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-            "Start": "2026-10-12",
-            "End": "2026-12-22",
-            "Exceptions": '',
+            "Start": s["start"],
+            "End": s["end"],
+            "Exceptions": s["exceptions"],
             "Timetable": s["url"]
         })
 
     stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Community"], r["Stop"]))
 
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
+    geocoder.save_caches()
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
     fieldnames = [

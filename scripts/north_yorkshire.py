@@ -5,23 +5,24 @@ parses community stops across the 4-week rotating schedule,
 resolves coordinates, validates against Frictionless Schema, and updates services.csv.
 """
 
-from _common import parse_time_range
 import os
 import re
 import csv
 import json
 import time
 import requests
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from bs4 import BeautifulSoup
 
-from _common import create_mobile_library_file, parse_time_range
+from _common import clean_time_24h, create_mobile_library_file
 from geocoder import Geocoder
+from start_dates import WEEKDAYS
 
 AUTHORITY_NAME = 'North Yorkshire'
 AUTHORITY_CODE = 'E06000065'
 SLUG = 'north_yorkshire'
-DATE_DIR = '2026-11-19'
+DATE_DIR = datetime.now().strftime('%Y-%m-%d')
 RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.northyorks.gov.uk/leisure-tourism-and-culture/libraries/local-libraries/mobile-library'
@@ -39,25 +40,17 @@ def download_raw_page():
     return filepath
 
 
-def parse_ampm(t_str):
-    """Convert a 12-hour or midday/noon time string to 24-hour HH:MM, or '' if invalid."""
-    t = t_str.strip().lower()
-    if 'midday' in t or 'noon' in t:
-        return '12:00'
-    # Match hour, optional :MM or .MM minutes, and optional am/pm
-    m = re.search(r'(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm)?', t)
-    if not m:
-        return ''
-    h = int(m.group(1))
-    mins = int(m.group(2)) if m.group(2) else 0
-    mer = m.group(3)
-    if mer == 'pm' and h != 12:
-        h += 12
-    elif mer == 'am' and h == 12:
-        h = 0
-    return f"{h:02d}:{mins:02d}"
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+          'September', 'October', 'November', 'December']
+TIME_RE = re.compile(r'midday|noon|\d{1,2}(?:[.:]\d{2})?\s*[ap]m', re.I)
+# Each stop is visited once per 4-week cycle (the listed dates of any stop are 4 weeks apart)
+CYCLE_WEEKS = 4
 
 
+def parse_times(time_col):
+    """Parse '10am to midday' or '1:45pm 2:15pm' into ('HH:MM', 'HH:MM'), or ('', '') if not a time range."""
+    found = [clean_time_24h(t) for t in TIME_RE.findall(time_col)]
+    return (found[0], found[1]) if len(found) == 2 else ('', '')
 
 
 def extract_location(loc_raw):
@@ -77,58 +70,66 @@ def extract_location(loc_raw):
     return comm, stop
 
 
-def parse_schedule(filepath):
-    """Extract deduplicated stop dictionaries from HTML tables in filepath, skipping cancelled/closed rows."""
-    html = filepath.read_text(encoding='utf-8')
-    soup = BeautifulSoup(html, 'html.parser')
+def parse_visits(filepath):
+    """Dated visits from the monthly tables ('December 2026' heading, then Date/Location/Time rows).
 
-    stops = []
-    seen = set()
-
-    tables = soup.find_all('table')
-    for table in tables:
-        rows = table.find_all('tr')
-        for tr in rows[1:]:
+    Cancelled, closed and 'No route' rows are skipped.
+    """
+    soup = BeautifulSoup(filepath.read_text(encoding='utf-8'), 'html.parser')
+    visits = []
+    for table in soup.find_all('table'):
+        heading = table.find_previous(['h2', 'h3'])
+        month_year = re.search(r'(' + '|'.join(MONTHS) + r')\s+(\d{4})', heading.get_text(' ', strip=True)) if heading else None
+        if not month_year:
+            continue
+        month, year = MONTHS.index(month_year.group(1)) + 1, int(month_year.group(2))
+        for tr in table.find_all('tr')[1:]:
             cols = [c.get_text(strip=True) for c in tr.find_all(['td', 'th'])]
             if len(cols) < 3:
                 continue
-
-            date_col = cols[0].strip()
-            loc_col = cols[1].strip()
-            time_col = cols[2].strip()
-
-            # Filter out cancelled, no route, closed
-            col_str = ' '.join(cols).lower()
-            if any(w in col_str for w in ['cancelled', 'no route', 'closed', 'holiday']):
+            if any(w in ' '.join(cols).lower() for w in ['cancelled', 'no route', 'closed', 'holiday']):
                 continue
-
-            arr, dep = parse_time_range(time_col)
-            if not arr and not dep:
+            arr, dep = parse_times(cols[2])
+            date_match = re.fullmatch(r'(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2})', cols[0].strip(), re.I)
+            if not date_match or not arr:
                 continue
+            visit_date = date(year, month, int(date_match.group(2)))
+            comm, stop_name = extract_location(cols[1])
+            visits.append({'date': visit_date, 'community': comm, 'stop': stop_name, 'arrival': arr, 'departure': dep})
+    return visits
 
-            # Day of week from date_col (e.g. "Tuesday 1", "Wednesday 2")
-            day_match = re.search(r'\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b', date_col, re.I)
-            day = day_match.group(1).capitalize() if day_match else 'Monday'
 
-            comm, stop_name = extract_location(loc_col)
-            stop_key = f"{comm}::{stop_name}::{arr}"
-            if stop_key in seen:
-                continue
-            seen.add(stop_key)
+def parse_schedule(filepath):
+    """Stops from the dated timetable: one per stop, with the 4-week cycle week it is in and its start date.
 
-            route_name = f"Mobile Library - {day}"
-            address = f"{stop_name}, {comm}, North Yorkshire"
+    Weeks are numbered from the first week listed (Week 1 = the week of the first visit on the page). The
+    council skips whole weeks (e.g. Christmas) so the cycle shifts; each stop's start is the first visit
+    from which every later listed visit is a multiple of 4 weeks on, so start + frequency gives the real dates.
+    """
+    visits = parse_visits(filepath)
+    mondays = sorted({v['date'] - timedelta(days=v['date'].weekday()) for v in visits})
+    week_of = {m: i % CYCLE_WEEKS + 1 for i, m in enumerate(mondays)}
 
-            stops.append({
-                'route': route_name,
-                'community': comm,
-                'stop': stop_name,
-                'address': address,
-                'arrival': arr,
-                'departure': dep,
-                'day': day
-            })
+    by_stop = {}
+    for v in sorted(visits, key=lambda v: v['date']):
+        by_stop.setdefault((v['community'], v['stop'].lower()), []).append(v)
 
+    stops = []
+    for group in by_stop.values():
+        start = next(v for i, v in enumerate(group) if all((w['date'] - v['date']).days % (7 * CYCLE_WEEKS) == 0 for w in group[i:]))
+        latest = group[-1]
+        day = WEEKDAYS[start['date'].weekday()]
+        monday = start['date'] - timedelta(days=start['date'].weekday())
+        stops.append({
+            'route': f"Week {week_of[monday]} {day}",
+            'community': latest['community'],
+            'stop': latest['stop'],
+            'address': f"{latest['stop']}, {latest['community']}, North Yorkshire",
+            'arrival': latest['arrival'],
+            'departure': latest['departure'],
+            'day': day,
+            'start': start['date'].isoformat(),
+        })
     return stops
 
 
@@ -167,8 +168,8 @@ def run():
             'Type': 'Public',
             'Arrival': s['arrival'],
             'Departure': s['departure'],
-            'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
-            'Start': '2026-01-01',
+            'Frequency': f'FREQ=WEEKLY;INTERVAL={CYCLE_WEEKS}',
+            'Start': s['start'],
             'End': '',
             'Exceptions': '',
             'Timetable': BASE_URL

@@ -1,0 +1,11 @@
+{"slug":"cheshire_east","rows":92,
+"source_files":["raw/cheshire_east/2026-11-19/mobile_library_routes.html","raw/cheshire_east/2026-12-17/which_mobile_library_week.html","https://www.cheshireeast.gov.uk/libraries/nearest-library/mobile_library_routes.aspx","https://www.cheshireeast.gov.uk/libraries/nearest-library/which_mobile_library_week.aspx"],
+"fields_reconciled":["route","community","stop","day","arrival","departure","type","frequency","row count","start"],
+"rows_matched":92,"rows_mismatched_found":0,
+"mismatch_summary":"Independent regex re-extraction of all 14 route tables (Week N: Day) matched all 92 rows on route, day, community, stop, arrival, departure; type Public and 3-weekly frequency are correct per the page text. Source typo '3:55pm to4:05pm' (Hassall Green) parses correctly. The live routes page (reviewed 09 Nov 2026) was re-fetched on 2026-12-17 and its tables are identical to the archive. Only start was wrong: a nominal 2026-01-05 reference.",
+"fixed":"Scraper now fetches+archives the council's 'Which Mobile Library Week' calendar and sets start to the earliest date listed for each (week number, weekday), skipping HOL/BH cells and mistyped dates that fall on the wrong weekday; raises if a route has no calendar date. Route parsing split into parse_routes() which now raises on unrecognised captions or unparseable times instead of defaulting to Week 1 Monday/skipping. CSV: only the start column changed (92 rows).",
+"start_basis":"online_calendar",
+"start_reference":"'Cheshire's mobile library makes visits to each stop on a three week cycle...' - Dec 2026 table: Week 3 row starts Tue 1 Dec, Week 1 Mon 7 Dec, Week 2 Mon 14 Dec, Week 3 Mon 21 Dec (raw/cheshire_east/2026-12-17/which_mobile_library_week.html). Earliest listed date per week/day used (e.g. Week 1 Tuesday 2026-12-08, Week 2 Tuesday 2026-12-15, Week 3 Tuesday 2026-12-01).",
+"route_labels_changed":false,"scraper_reproduces_csv":true,
+"unresolved":["Christmas closure (Thu 24 Dec 2026 - Fri 1 Jan 2027) and bank holidays are listed on the calendar but not encoded in the exceptions column (out of scope).","Week 1 Monday is the vehicle service day with no route (not in data, as per the council)."],
+"confidence":"high"}

@@ -3,9 +3,13 @@ Kent County Council Mobile Library Ingestion Script
 Harvests all mobile library stops from Kent County Council HTML Directory:
 https://local.kent.gov.uk/kb5/kent/directory/results.page?communitychannel=8
 Writes data/kent.csv, validates schema compliance, and updates services.csv, geocache, and historical vehicle registries.
+
+Each directory page gives the day and times ("When is it on"), the red/blue fortnightly rota the stop belongs to,
+and the real visit dates ("Session Information"), so start and exceptions come from those dates. The page also links
+a "mobile library service calendar" PDF on kent.gov.uk, which is behind a bot check and was not machine-readable.
 """
 
-from _common import batch_lookup_postcodes, clean_time_24h
+from geocoder import Geocoder
 import os
 import re
 import ssl
@@ -13,9 +17,11 @@ import time
 import json
 import csv
 import urllib.request
-from datetime import datetime
+from collections import Counter
+from datetime import date, datetime, timedelta
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import start_issue
 
 AUTHORITY_NAME = "Kent"
 AUTHORITY_CODE = "E10000016"
@@ -56,23 +62,261 @@ def fetch_url(url, retries=3, delay=0.5):
     return None
 
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+MONTH_RE = "|".join(MONTHS)
+DATE_LEFT_RE = re.compile(r"(?:\d{1,2}(?:st|nd|rd|th)?|and|ad|[,&\s])+", re.I)
+WHEN_RE = re.compile(r"(?:Alternate|Alternative|Every other)\s+([A-Za-z]+?)s?\s*:?\s+(.+?)\s*(?:\([^)]*\))?$", re.I)
+TIME_RANGE_RE = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*([ap]m)?\s*(?:to|-|–|and)\s*(\d{1,2})(?::(\d{2}))?\s*([ap]m)?", re.I)
+CYCLE_DAYS = 14
+
+# Source errors that cannot be detected from the page itself, keyed by directory service id
+SERVICE_CORRECTIONS = {
+    # Dates are all Wednesdays (the Wednesday red run has a free slot after Blue Bell Hill at 09:40); the page says
+    # Thursday, when Hartlip is already at the same time on the Thursday red run.
+    "eJzFCnn79aE": {"day": "Wednesday"},
+    # The page's August/September dates fall in blue weeks while its label, its July dates and every other stop on
+    # the Sturry red Tuesday run (1, 15 and 29 September) are red weeks, so the later dates are typos.
+    "F8Bj104xxNU": {"drop_dates": ["2026-08-11", "2026-08-25", "2026-09-08", "2026-09-22"]},
+    # Both lists say "13 and 17 January" (a Sunday); the other blue Wednesday stops visit on 13 and 27 January.
+    "T1grveu4bBo": {"add_dates": ["2027-01-27"]},
+    "W8f3wrqRyvM": {"add_dates": ["2027-01-27"]},
+}
+
+
+def clean_line(text):
+    return re.sub(r"\s+", " ", text.replace("\xa0", " ")).strip()
+
+
+def parse_date_line(line):
+    """(month number, [day numbers]) for lines such as '3 & 17 November' or '2, 16 and 30 April', else None."""
+    m = re.fullmatch(rf"(.*?)\s*({MONTH_RE})", line, re.IGNORECASE)
+    if not m or not DATE_LEFT_RE.fullmatch(m.group(1)) or not re.search(r"\d", m.group(1)):
+        return None
+    return MONTHS.index(m.group(2).title()) + 1, [int(n) for n in re.findall(r"\d+", m.group(1))]
+
+
+def resolve_dates(entries, weekday, ref_year, who):
+    """Dates for year-less (month, days) entries listed in order: the year rolls over at each fall in month number.
+    The starting year is whichever of ref_year-1..ref_year+1 puts most dates on `weekday`."""
+    best = None
+    for first_year in (ref_year - 1, ref_year, ref_year + 1):
+        year, prev, found = first_year, 0, []
+        try:
+            for month, days in entries:
+                if month < prev:
+                    year += 1
+                prev = month
+                found.extend(date(year, month, d) for d in days)
+        except ValueError:
+            continue
+        key = (sum(d.weekday() == weekday for d in found), -abs(first_year - ref_year))
+        if best is None or key > best[0]:
+            best = (key, found)
+    if best is None or best[0][0] < len(best[1]) * 0.6:
+        raise ValueError(f"{who}: listed dates do not fall on a {DAYS[weekday]}")
+    return best[1]
+
+
+def to_minutes(hour, minute, meridiem):
+    h = int(hour)
+    if meridiem == "pm" and h < 12:
+        h += 12
+    elif meridiem == "am" and h == 12:
+        h = 0
+    return h * 60 + int(minute or 0)
+
+
+def parse_time_range(text, who):
+    """(arrival, departure) as HH:MM from '11:15am to 12:10pm', fixing the council's am/pm slips
+    (11:15am to 12:10am, 11:25am - 11:55pm)."""
+    m = TIME_RANGE_RE.search(text)
+    if not m:
+        raise ValueError(f"{who}: cannot read times from {text!r}")
+    h1, m1, a1, h2, m2, a2 = m.groups()
+    a1, a2 = (a1 or a2 or "").lower(), (a2 or a1 or "").lower()
+    if not a1:
+        raise ValueError(f"{who}: no am/pm in {text!r}")
+    start, end = to_minutes(h1, m1, a1), to_minutes(h2, m2, a2)
+    if end <= start and a2 == "am":
+        end += 12 * 60
+    elif end - start > 4 * 60 and a2 == "pm":
+        end -= 12 * 60
+    if not 7 * 60 <= start < end <= 20 * 60 or end - start > 4 * 60:
+        raise ValueError(f"{who}: implausible times {text!r}")
+    return f"{start // 60:02d}:{start % 60:02d}", f"{end // 60:02d}:{end % 60:02d}"
+
+
+def parse_service_page(html, sid, ref_year):
+    """Read one directory page. The "When is it on" line gives the day and times, "Session Information" and the
+    opening sentence give the visit dates (both are used because each has typos the other lacks)."""
+    soup = BeautifulSoup(html, "html.parser")
+    h1 = clean_line(soup.find("h1").get_text(" ")) if soup.find("h1") else ""
+    who = f"{sid} ({h1})"
+    m_h1 = re.match(r"^(.*?)\s*-\s*mobile library stop[\s*-]*\((.*?)\)\s*$", h1, re.IGNORECASE)
+    if not m_h1:
+        raise ValueError(f"{who}: unexpected page title")
+    name, vehicle = m_h1.group(1).strip(), m_h1.group(2).strip()
+    community, stop_name = [x.strip() for x in name.split(",", 1)] if "," in name else (name, name)
+
+    main_elem = soup.find(id="page-content-main")
+    if main_elem is None:
+        raise ValueError(f"{who}: no page content")
+    lines = [clean_line(t) for t in main_elem.get_text("\n", strip=True).split("\n") if clean_line(t)]
+    main_text = "\n".join(lines)
+
+    # Postcode and address (location fields, kept as before)
+    postcode = ""
+    pc_match = re.search(r"Postcode\s+([A-Z]{1,2}[0-9][0-9A-Z]?\s*[0-9][A-Z]{2})", main_text, re.IGNORECASE)
+    if pc_match:
+        postcode = pc_match.group(1).strip().upper()
+    addr_match = re.search(r"Address\s*\n(.*?)(?=\nPostcode|\nView|\nGet directions)", main_text, re.DOTALL)
+    if addr_match:
+        address = ", ".join(l.strip() for l in addr_match.group(1).strip().split("\n") if l.strip())
+    else:
+        address = f"{stop_name}, {community}" if community != stop_name else stop_name
+
+    if "When is it on" not in lines:
+        raise ValueError(f"{who}: no 'When is it on' line")
+    when = lines[lines.index("When is it on") + 1]
+    m_when = WHEN_RE.match(when)
+    if not m_when or m_when.group(1).title() not in DAYS:
+        raise ValueError(f"{who}: cannot read day from {when!r}")
+    day = m_when.group(1).title()
+    arrival, departure = parse_time_range(m_when.group(2), who)
+
+    correction = SERVICE_CORRECTIONS.get(sid, {})
+    day = correction.get("day", day)
+    weekday = DAYS.index(day)
+
+    # Colour of the fortnightly rota (the page says "red route stop" or "red session stop")
+    m_col = re.search(r"This is an? (red|blue) (?:route|session) stop", main_text.replace("\n", " "), re.IGNORECASE)
+    if not m_col:
+        raise ValueError(f"{who}: no red/blue route in the notes")
+    colour = m_col.group(1).title()
+
+    # Visit dates: the opening sentence's lines and the Session Information list
+    if "Who to contact" not in lines or "Session Information" not in lines:
+        raise ValueError(f"{who}: no date sections")
+    lead_entries = [e for e in (parse_date_line(l) for l in lines[1:lines.index("Who to contact")]) if e]
+    session_entries = []
+    for l in lines[lines.index("Session Information") + 1:]:
+        entry = parse_date_line(l)
+        if not entry:
+            break
+        session_entries.append(entry)
+    dates = set()
+    for entries in (lead_entries, session_entries):
+        if entries:
+            found = resolve_dates(entries, weekday, ref_year, who)
+            # A date on the wrong weekday is a typo in that list (13 & 17 November); the other list has it right
+            dates.update(d for d in found if d.weekday() == weekday)
+    dates -= {date.fromisoformat(d) for d in correction.get("drop_dates", [])}
+    dates |= {date.fromisoformat(d) for d in correction.get("add_dates", [])}
+    if not dates:
+        raise ValueError(f"{who}: no visit dates")
+    dates = sorted(dates)
+    if any((b - a).days % CYCLE_DAYS for a, b in zip(dates, dates[1:])):
+        raise ValueError(f"{who}: dates are not a multiple of two weeks apart: {[d.isoformat() for d in dates]}")
+    listed = set(dates)
+    skipped = [dates[0] + timedelta(days=n) for n in range(CYCLE_DAYS, (dates[-1] - dates[0]).days, CYCLE_DAYS)
+               if dates[0] + timedelta(days=n) not in listed]
+
+    stop_type = "Private" if "school" in stop_name.lower() or "nursery" in stop_name.lower() else "Public"
+    return {
+        "id": sid, "community": community, "stop": stop_name, "address": address, "postcode": postcode,
+        "day": day, "start": arrival, "end": departure, "frequency": 2, "vehicle": vehicle,
+        "route": f"{vehicle} {colour} Route - {day}", "colour": colour, "type": stop_type,
+        "first_date": dates[0].isoformat(), "exceptions": ",".join(d.isoformat() for d in skipped),
+        "url": f"{SERVICE_URL}{sid}&communitychannel=8",
+    }
+
+
+FIELDS = [
+    ("local_authority", "Local authority"), ("local_authority_code", "Local authority code"),
+    ("mobile_name", "Mobile name"), ("route", "Route"), ("community", "Community"), ("stop", "Stop"),
+    ("address", "Address"), ("postcode", "Postcode"), ("geox", "GeoX"), ("geoy", "GeoY"), ("day", "Day"),
+    ("type", "Type"), ("arrival", "Arrival"), ("departure", "Departure"), ("frequency", "Frequency"),
+    ("start", "Start"), ("end", "End"), ("exceptions", "Exceptions"), ("timetable", "Timetable"),
+]
+
+
+def build_records(parsed_records, geocoder):
+    """Schema rows, sorted by mobile, route and arrival. Start is the earliest visit date the page lists."""
+    stops_records = []
+    for rec in parsed_records:
+        pc = rec["postcode"]
+        location = geocoder.resolve(AUTHORITY_NAME, rec["community"], rec["stop"], pc, rec["address"])
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        pc = location.get("postcode") or pc
+        frequency = f"FREQ=WEEKLY;INTERVAL={rec['frequency']}"
+        row = {
+            "Local authority": AUTHORITY_NAME,
+            "Local authority code": AUTHORITY_CODE,
+            "Mobile name": rec["vehicle"],
+            "Route": rec["route"],
+            "Community": rec["community"],
+            "Stop": rec["stop"],
+            "Address": rec["address"],
+            "Postcode": pc,
+            "GeoX": lng,
+            "GeoY": lat,
+            "Day": rec["day"],
+            "Type": rec["type"],
+            "Arrival": rec["start"],
+            "Departure": rec["end"],
+            "Frequency": frequency,
+            "Start": rec["first_date"],
+            "End": "",
+            "Exceptions": rec["exceptions"],
+            "Timetable": rec["url"],
+        }
+        issue = start_issue({"start": row["Start"], "day": row["Day"], "frequency": frequency})
+        if issue:
+            raise ValueError(f"{rec['id']}: {issue}")
+        stops_records.append(row)
+    # Same order as ever: by mobile, then route colour (the day suffix is ignored), then arrival
+    stops_records.sort(key=lambda r: (r["Mobile name"], re.sub(r" - \w+day$", "", r["Route"]), r["Arrival"], r["Community"], r["Stop"]))
+    return stops_records
+
+
+def write_csv(path, records):
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow([column for column, _ in FIELDS])
+        for row in records:
+            writer.writerow([row[key] for _, key in FIELDS])
+
+
+def warn_colour_mismatches(parsed_records):
+    """The red and blue rotas alternate weeks, so a stop's first date should fall in the weeks its colour implies.
+    Report stops whose dates disagree with their colour (the page is kept as published)."""
+    def parity(rec):
+        first = date.fromisoformat(rec["first_date"])
+        return ((first - timedelta(days=first.weekday())).toordinal() // 7) % 2
+    votes = {}
+    for rec in parsed_records:
+        votes.setdefault(rec["colour"], Counter())[parity(rec)] += 1
+    usual = {colour: counts.most_common(1)[0][0] for colour, counts in votes.items()}
+    for rec in parsed_records:
+        if parity(rec) != usual[rec["colour"]]:
+            print(f"[{SLUG}] Warning: {rec['id']} {rec['community']}, {rec['stop']} is a {rec['colour']} route stop "
+                  f"but its dates ({rec['first_date']}...) fall in the other colour's weeks")
+
+
 def run():
     """Discover Kent directory pages, extract stops, geocode postcodes, write data/kent.csv,
     validate against the schema, and update geocache, vehicle history, and services.csv."""
     print(f"[{SLUG}] Starting discovery and harvest for {AUTHORITY_NAME} ({AUTHORITY_CODE})...")
     timestamp = datetime.utcnow().strftime("%Y-%m-%d")
+    ref_year = int(timestamp[:4])
     raw_dir = os.path.join("raw", SLUG, timestamp)
     os.makedirs(raw_dir, exist_ok=True)
     raw_services_dir = os.path.join(raw_dir, "services")
     os.makedirs(raw_services_dir, exist_ok=True)
 
-    # Load persistent geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    geocoder = Geocoder()
 
     # Step 1: Discover all service IDs
     sr = 0
@@ -130,139 +374,12 @@ def run():
             with open(raw_path, "w", encoding="utf-8") as f:
                 f.write(html)
         
-        soup = BeautifulSoup(html, "html.parser")
-        
-        h1 = soup.find("h1")
-        h1_text = h1.get_text(strip=True) if h1 else ""
-        
-        community = ""
-        stop_name = ""
-        vehicle = ""
-        
-        # Expect "Community, Stop - mobile library stop (Vehicle)" or fallback without community
-        m_h1 = re.match(r"^(.*?),\s*(.*?)\s*-\s*mobile library stop\s*\((.*?)\)", h1_text, re.IGNORECASE)
-        if m_h1:
-            community = m_h1.group(1).strip()
-            stop_name = m_h1.group(2).strip()
-            vehicle = m_h1.group(3).strip()
-        else:
-            m_h1_alt = re.match(r"^(.*?)\s*-\s*mobile library stop\s*\((.*?)\)", h1_text, re.IGNORECASE)
-            if m_h1_alt:
-                stop_name = m_h1_alt.group(1).strip()
-                community = stop_name
-                vehicle = m_h1_alt.group(2).strip()
-            else:
-                stop_name = h1_text
-                community = h1_text
-                vehicle = "Kent Mobile Library"
+        rec = parse_service_page(html, sid, ref_year)
+        vehicles_seen.add(rec["vehicle"])
+        parsed_records.append(rec)
 
-        if not vehicle:
-            vehicle = "Kent Mobile Library"
-        vehicles_seen.add(vehicle)
-
-        main_elem = soup.find(id="page-content-main")
-        main_text = main_elem.get_text("\n", strip=True) if main_elem else ""
-
-        # Postcode extraction
-        postcode = ""
-        pc_match = re.search(r"Postcode\s+([A-Z]{1,2}[0-9][0-9A-Z]?\s*[0-9][A-Z]{2})", main_text, re.IGNORECASE)
-        if pc_match:
-            postcode = pc_match.group(1).strip().upper()
-        
-        # Address extraction
-        # Positive lookahead stops at the next field label without consuming it
-        addr_match = re.search(r"Address\s*\n(.*?)(?=\nPostcode|\nView|\nGet directions)", main_text, re.DOTALL)
-        if addr_match:
-            lines = [l.strip() for l in addr_match.group(1).strip().split("\n") if l.strip()]
-            address = ", ".join(lines)
-        else:
-            address = f"{stop_name}, {community}" if community != stop_name else stop_name
-
-        # Timing and Day extraction
-        day = ""
-        arr_24 = ""
-        dep_24 = ""
-        frequency = 2  # default fortnightly for Kent ("Every other ...")
-
-        # Check for frequency mention
-        if "every week" in main_text.lower() or "weekly" in main_text.lower():
-            frequency = 1
-        elif "every other" in main_text.lower() or "alternate" in main_text.lower() or "fortnightly" in main_text.lower():
-            frequency = 2
-        elif "monthly" in main_text.lower() or "every 4 weeks" in main_text.lower():
-            frequency = 4
-
-        # Search for Day & Times in text
-        time_match = re.search(
-            r"(?:every other|every|alternate)?\s*(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)[^\d\n]*[:\s]+(\d{1,2}:[0-5]\d\s*[ap]m|\d{1,2}\s*[ap]m)\s*(?:to|and|-)\s*(\d{1,2}:[0-5]\d\s*[ap]m|\d{1,2}\s*[ap]m)",
-            main_text,
-            re.IGNORECASE
-        )
-        if time_match:
-            day = time_match.group(1).title()
-            arr_24 = clean_time_24h(time_match.group(2))
-            dep_24 = clean_time_24h(time_match.group(3))
-        else:
-            # Fallback
-            day_match = re.search(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", main_text, re.IGNORECASE)
-            if day_match:
-                day = day_match.group(1).title()
-            t_span = re.search(r"(\d{1,2}:[0-5]\d\s*[ap]m|\d{1,2}\s*[ap]m)\s*(?:to|and|-)\s*(\d{1,2}:[0-5]\d\s*[ap]m|\d{1,2}\s*[ap]m)", main_text, re.IGNORECASE)
-            if t_span:
-                arr_24 = clean_time_24h(t_span.group(1))
-                dep_24 = clean_time_24h(t_span.group(2))
-
-        # In case departure is empty or before arrival
-        # Council typo fixes for known directory entries
-        if arr_24.startswith("11:") and dep_24 in ("23:50", "23:55"):
-            dep_24 = dep_24.replace("23:", "11:")
-        if arr_24 == "21:10" and dep_24 == "21:40":
-            arr_24 = "09:10"
-            dep_24 = "09:40"
-
-        # Default to a 30-minute stop duration when no departure time is listed
-        if arr_24 and not dep_24:
-            try:
-                ah, am = map(int, arr_24.split(":"))
-                am += 30
-                if am >= 60:
-                    ah = (ah + 1) % 24
-                    am -= 60
-                dep_24 = f"{ah:02d}:{am:02d}"
-            except Exception:
-                dep_24 = ""
-
-        # Route info
-        route_name = ""
-        route_match = re.search(r"This is a\s+([a-zA-Z]+(?:\s+[a-zA-Z]+)*\s+route)", main_text, re.IGNORECASE)
-        if route_match:
-            route_name = f"{vehicle} {route_match.group(1).title()}"
-        else:
-            route_name = f"{vehicle} {day}" if day else vehicle
-
-        # Stop Type
-        stop_type = "Public"
-        if "school" in stop_name.lower() or "nursery" in stop_name.lower():
-            stop_type = "Private"
-
-        parsed_records.append({
-            "id": sid,
-            "community": community,
-            "stop": stop_name,
-            "address": address,
-            "postcode": postcode,
-            "day": day,
-            "start": arr_24,
-            "end": dep_24,
-            "frequency": frequency,
-            "vehicle": vehicle,
-            "route": route_name,
-            "type": stop_type,
-            "url": f"{SERVICE_URL}{sid}&communitychannel=8"
-        })
-
-        if postcode:
-            postcodes_to_lookup.add(postcode)
+        if rec["postcode"]:
+            postcodes_to_lookup.add(rec["postcode"])
 
         if (idx + 1) % 50 == 0:
             print(f"[{SLUG}] Processed {idx + 1}/{len(service_ids)} stops...")
@@ -270,66 +387,15 @@ def run():
     print(f"[{SLUG}] Parsed {len(parsed_records)} stops. Geocoding {len(postcodes_to_lookup)} unique postcodes...")
 
     # Step 3: Batch geocoding
-    needed_pcs = [pc for pc in postcodes_to_lookup if pc not in geocache]
-    print(f"[{SLUG}] {len(needed_pcs)} postcodes to resolve via api.postcodes.io...")
-
-    if needed_pcs:
-        resolved = batch_lookup_postcodes(needed_pcs)
-        for pc, coords in resolved.items():
-            geocache[pc] = coords
-            norm_pc = pc.replace(" ", "").upper()
-            geocache[norm_pc] = coords
-        print(f"[{SLUG}] Successfully resolved {len(resolved)} postcodes.")
-
-        # Persist geocache
-        with open(geocache_path, "w", encoding="utf-8") as f:
-            json.dump(geocache, f, indent=2)
+    geocoder.prime_postcodes(postcodes_to_lookup)
 
     # Step 4: Assemble schema-compliant dataset
-    stops_records = []
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
-
-    for rec in parsed_records:
-        pc = rec["postcode"]
-        norm_pc = pc.replace(" ", "").upper() if pc else ""
-        coords = geocache.get(pc) or geocache.get(norm_pc)
-        lat = round(coords[0], 6) if coords and coords[0] else ""
-        lng = round(coords[1], 6) if coords and coords[1] else ""
-
-        stops_records.append({
-            "Local authority": AUTHORITY_NAME,
-            "Local authority code": AUTHORITY_CODE,
-            "Mobile name": rec["vehicle"],
-            "Route": rec["route"],
-            "Community": rec["community"],
-            "Stop": rec["stop"],
-            "Address": rec["address"],
-            "Postcode": pc,
-            "GeoX": lng,
-            "GeoY": lat,
-            "Day": rec["day"],
-            "Type": rec["type"],
-            "Arrival": rec["start"],
-            "Departure": rec["end"],
-            "Frequency": (f"FREQ=WEEKLY;INTERVAL={rec["frequency"]}" if str(rec["frequency"]).isdigit() else rec["frequency"]),
-            "Start": "2026-01-01",
-            "End": "",
-            "Exceptions": '',
-            "Timetable": rec["url"]
-        })
-
-    # Sort stops deterministically: Mobile name, Route, Arrival
-    stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Community"], r["Stop"]))
+    stops_records = build_records(parsed_records, geocoder)
+    geocoder.save_caches()
+    warn_colour_mismatches(parsed_records)
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
-    with open(out_csv, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stops_records)
+    write_csv(out_csv, stops_records)
 
     print(f"[{SLUG}] Successfully written {len(stops_records)} stops to {out_csv}")
 

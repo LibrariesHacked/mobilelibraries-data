@@ -7,8 +7,10 @@ Resolves coordinates, validates schema compliance, writes data/midlothian.csv,
 and updates services.csv and geocache.
 """
 
-from _common import clean_time, get_html, parse_time_range, reverse_geocode_postcode
+from _common import cached_reviewed_location, clean_time, get_html, parse_time_range, reverse_geocode_postcode
+from location_overrides import find_override, load_overrides
 import os
+from geocoder import Geocoder, normalise_key
 import re
 import csv
 import json
@@ -18,6 +20,7 @@ import urllib.request
 import urllib.parse
 from bs4 import BeautifulSoup
 from frictionless import Resource, Schema
+from start_dates import first_visit_date
 
 DATASET_SLUG = "midlothian"
 AUTHORITY_NAME = "Midlothian"
@@ -150,25 +153,11 @@ def main():
     with open(raw_html_file, "w", encoding="utf-8") as f:
         f.write(html)
 
-    # Load geocache and legacy coordinates
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    # The page's own script anchors its Week 1/Week 2 rota on this Monday.
+    anchor = re.search(r"var startDate = new Date\('(\d{4}-\d{2}-\d{2})'\)", html)
+    cycle_start = anchor.group(1) if anchor else "2026-05-11"
 
-    legacy_path = os.path.join("archive", "data_legacy", "midlothian.csv")
-    legacy_coords = {}
-    if os.path.exists(legacy_path):
-        with open(legacy_path, "r", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                k = f"{r.get('Community', '')} {r.get('Stop', '')}".lower()
-                clean_k = re.sub(r"[^a-z0-9]", "", k)
-                if r.get("GeoX") and r.get("GeoY"):
-                    legacy_coords[clean_k] = (float(r["GeoY"]), float(r["GeoX"]))
-
-    geo_cache = {}
+    geocoder = Geocoder()
     postcode_cache = {}
     stops_records = []
 
@@ -177,38 +166,17 @@ def main():
     for week_num, day_name, community, stop_name, time_range in MIDLOTHIAN_SCHEDULE:
         arrival, departure = parse_time_range(time_range)
         address = f"{stop_name}, {community}" if stop_name != community else community
+        key = "::".join(normalise_key(value) for value in (AUTHORITY_NAME, community, stop_name))
+        reference = geocoder.reference_stops.get(key)
+        if (isinstance(reference, dict) and reference.get("source") == "council_gis"
+                and (reference.get("arrival"), reference.get("departure")) != (arrival, departure)):
+            print(f"[{DATASET_SLUG}] Council map time no longer matches {community} / {stop_name}")
+            del geocoder.reference_stops[key]
 
-        # Find coordinates
-        lat, lng = None, None
-        c_clean = re.sub(r"[^a-z0-9]", "", (community + " " + stop_name).lower())
-
-        # Check legacy coords
-        for lk, (ly, lx) in legacy_coords.items():
-            # Require words > 4 chars to avoid false positives on short tokens
-            if community.lower() in lk and any(w in lk for w in stop_name.lower().split() if len(w) > 4):
-                lat, lng = ly, lx
-                break
-
-        # Check geocache
-        if not lat:
-            cand = f"midlothian::{re.sub(r'[^a-z0-9]', '', stop_name.lower())}"
-            if cand in geocache:
-                res = geocache[cand]
-                lat = res.get("geoy") or res.get("latitude")
-                lng = res.get("geox") or res.get("longitude")
-
-        # Nominatim fallback
-        if not lat:
-            lat, lng = geocode_location(f"{stop_name}, {community}, Midlothian, Scotland", geo_cache)
-            if not lat:
-                lat, lng = geocode_location(f"{stop_name}, Midlothian, Scotland", geo_cache)
-            if not lat:
-                lat, lng = geocode_location(f"{community}, Midlothian, Scotland", geo_cache)
-            time.sleep(0.3)
-
-        # Resolve postcode
-        postcode = ""
-        if lat and lng:
+        location = geocoder.resolve(AUTHORITY_NAME, community, stop_name, address=address)
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        postcode = location.get("postcode", "")
+        if not postcode and location.get("source") not in ("manual_override", "ref_cache:council_map_estimate"):
             postcode = reverse_geocode_postcode(lat, lng, postcode_cache)
 
         route_name = f"{week_num} {day_name}"
@@ -229,7 +197,7 @@ def main():
             "Arrival": arrival,
             "Departure": departure,
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-            "Start": "2026-05-11",
+            "Start": first_visit_date(cycle_start, day_name, "FREQ=WEEKLY;INTERVAL=2", route_name),
             "End": "",
             "Exceptions": "",
             "Timetable": SOURCE_URL
@@ -264,25 +232,7 @@ def main():
         for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
             print("  ", err)
 
-    # Update geocache
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            key = f"{AUTHORITY_NAME}|{s['Community']}|{s['Stop']}|{s['Postcode']}".lower()
-            if key not in geocache:
-                geocache[key] = {
-                    "latitude": float(s["GeoY"]),
-                    "longitude": float(s["GeoX"]),
-                    "postcode": s["Postcode"],
-                    "easting": None,
-                    "northing": None,
-                    "updated": date_stamp
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    geocoder.save_caches()
 
     # Update services.csv
     services_path = "services.csv"

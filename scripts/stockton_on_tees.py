@@ -13,9 +13,10 @@ import json
 from datetime import datetime
 from frictionless import Resource
 
+from start_dates import first_visit_date
+from geocoder import Geocoder
 from _common import (
     create_mobile_library_file,
-    batch_lookup_postcodes,
     parse_time_range,
     clean_time,
     sanitize_text,
@@ -108,52 +109,18 @@ def run():
     with open(raw_file, "w", encoding="utf-8") as f:
         json.dump(STOCKTON_SCHEDULE, f, indent=2)
 
-    # Load stops_reference cache if exists
-    stops_ref = {}
-    stops_ref_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(stops_ref_path):
-        try:
-            with open(stops_ref_path, "r", encoding="utf-8") as f:
-                stops_ref = json.load(f)
-        except Exception:
-            pass
-
-    def normalise_k(text):
-        return re.sub(r"[^a-z0-9]", "", str(text).lower())
-
-    # Batch geocode postcodes
-    postcodes = list(set(item[4] for item in STOCKTON_SCHEDULE if item[4]))
-    coords_map = batch_lookup_postcodes(postcodes)
+    geocoder = Geocoder()
+    geocoder.prime_postcodes(item[4] for item in STOCKTON_SCHEDULE)
 
     stops_data = []
     for week, day, stop, time_str, postcode, community in STOCKTON_SCHEDULE:
         arr, dep = parse_time_range(time_str.replace(" to ", " - "))
         
-        # Check stops_ref cache first
-        full_k = f"stocktonontees::{normalise_k(community)}::{normalise_k(stop)}"
-        short_k = f"stocktonontees::{normalise_k(stop)}"
-        lat, lon = None, None
-        if full_k in stops_ref:
-            val = stops_ref[full_k]
-            if isinstance(val, dict):
-                lat, lon = val.get("geoy"), val.get("geox")
-            elif isinstance(val, (list, tuple)) and len(val) == 2:
-                lon, lat = val
-        elif short_k in stops_ref:
-            val = stops_ref[short_k]
-            if isinstance(val, dict):
-                lat, lon = val.get("geoy"), val.get("geox")
-            elif isinstance(val, (list, tuple)) and len(val) == 2:
-                lon, lat = val
-
-        if lat is None or lon is None:
-            lat, lon = coords_map.get(postcode, (None, None))
-
-        geox = f"{float(lon):.5f}" if lon is not None else ""
-        geoy = f"{float(lat):.5f}" if lat is not None else ""
-
         route_name = f"{week} - {day} Route"
         address = f"{stop}, Stockton-on-Tees"
+        location = geocoder.resolve(AUTHORITY_NAME, community, stop, postcode, address)
+        geox, geoy = location.get("geox", ""), location.get("geoy", "")
+        postcode = location.get("postcode") or postcode
 
         row = {
             "Local authority": AUTHORITY_NAME,
@@ -171,13 +138,14 @@ def run():
             "Arrival": arr,
             "Departure": dep,
             "Frequency": "FREQ=WEEKLY;INTERVAL=3",
-            "Start": "2026-01-05",
+            "Start": first_visit_date('2026-01-05', day, "FREQ=WEEKLY;INTERVAL=3", route_name),
             "End": "",
             "Exceptions": "",
             "Timetable": SOURCE_URL
         }
         stops_data.append(row)
 
+    geocoder.save_caches()
     csv_filename = f"{DATASET_SLUG}.csv"
     create_mobile_library_file(csv_filename, stops_data)
 

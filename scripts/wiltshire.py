@@ -1,7 +1,6 @@
 """
 Wiltshire Council Mobile Library Ingestion Script
 Harvests live mobile library routes, stops, timetables, and Ordnance Survey BNG (EPSG:27700) coordinates
-from _common import clean_time_24h
 from the official Wiltshire Council Libraries Information web application:
 https://apps.wiltshire.gov.uk/librariesinformation/Library/Mobiles
 Validates schema compliance and updates services.csv, geocache, and historical vehicle registries.
@@ -13,10 +12,15 @@ import csv
 import json
 import time
 import urllib.request
-from datetime import datetime
+from collections import Counter
+from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
 import pyproj
 from frictionless import Resource, Schema
+
+from _common import clean_time_24h
+from geocoder import Geocoder
+from start_dates import start_issue
 
 AUTHORITY_NAME = "Wiltshire"
 AUTHORITY_CODE = "E06000054"
@@ -86,6 +90,186 @@ def reverse_geocode_postcodes_batch(coords_list: list) -> dict:
     return results
 
 
+def parse_fleet_routes(fleet: dict, html: str) -> list:
+    """Route pages linked from a mobile library's route listing."""
+    tasks = []
+    for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+        href = a["href"]
+        if "/librariesinformation/Route/Index/" in href:
+            tasks.append({
+                "fleet_name": fleet["name"],
+                "default_type": fleet["type"],
+                "route_id": href.split("/")[-1],
+                "route_url": f"{BASE_HOST}{href}"
+            })
+    return tasks
+
+
+def parse_visit_schedule(visit_dates: list, day: str, route: str) -> dict:
+    """Start, end, frequency and exceptions from a route's listed visit dates (ISO strings).
+
+    The dates must all fall on the route's day and follow one whole-week rhythm; dates missing
+    from that rhythm between the first and last visit become exceptions.
+    """
+    dates = [datetime.strptime(d, "%Y-%m-%d") for d in visit_dates]
+    if not dates:
+        raise ValueError(f"No visit dates listed for {route}")
+    off_day = [d.strftime("%Y-%m-%d") for d in dates if d.strftime("%A") != day]
+    if off_day:
+        raise ValueError(f"{route}: visit dates {off_day} are not on a {day}")
+    gaps = Counter((b - a).days for a, b in zip(dates, dates[1:]))
+    if not gaps:
+        raise ValueError(f"{route}: a single visit date cannot give a frequency")
+    interval_days = gaps.most_common(1)[0][0]
+    if interval_days % 7:
+        raise ValueError(f"{route}: visit gap of {interval_days} days is not a whole number of weeks")
+    if any((d - dates[0]).days % interval_days for d in dates):
+        raise ValueError(f"{route}: visit dates are not on a {interval_days}-day rhythm")
+    listed = set(dates)
+    exceptions = []
+    d = dates[0]
+    while d < dates[-1]:
+        if d not in listed:
+            exceptions.append(d.strftime("%Y-%m-%d"))
+        d += timedelta(days=interval_days)
+    return {
+        "start": visit_dates[0],
+        "end": visit_dates[-1],
+        "freq": interval_days // 7,
+        "exceptions": ",".join(exceptions),
+    }
+
+
+def parse_route_page(r_task: dict, r_html: str) -> list:
+    """Parse a route page: stop timetable (first table) and visit dates (second table)."""
+    r_url = r_task["route_url"]
+    soup = BeautifulSoup(r_html, "html.parser")
+    h1 = soup.find("h1")
+    if not h1:
+        raise ValueError(f"No route heading on {r_url}")
+    route_heading = h1.get_text(" ", strip=True)
+
+    # Example heading: "Route A - Monday, Week 1"
+    day = next((d for d in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+                if d.lower() in route_heading.lower()), None)
+    if not day:
+        raise ValueError(f"No weekday in route heading {route_heading!r}")
+
+    tables = soup.find_all("table")
+    if len(tables) < 2:
+        raise ValueError(f"Expected a stop table and a dates table on {r_url}")
+
+    visit_dates = []
+    for tr in tables[1].find_all("tr")[1:]:
+        tds = tr.find_all("td")
+        if len(tds) >= 2:
+            visit_dates.append(datetime.strptime(tds[1].get_text(strip=True), "%d %B %Y").strftime("%Y-%m-%d"))
+    schedule = parse_visit_schedule(visit_dates, day, route_heading)
+
+    raw_stops = []
+    for tr in tables[0].find_all("tr")[1:]:
+        tds = tr.find_all("td")
+        if len(tds) < 3:
+            continue
+
+        stop_cell = tds[0]
+        stop_full = stop_cell.get_text(" ", strip=True).replace("(fortnightly stop)", "").strip()
+        a_tag = stop_cell.find("a", href=True)
+        stop_id = None
+        if a_tag and "stopId=" in a_tag["href"]:
+            m_sid = re.search(r"stopId=(\d+)", a_tag["href"])
+            if m_sid:
+                stop_id = m_sid.group(1)
+
+        arr = clean_time_24h(tds[1].get_text(strip=True))
+        dep = clean_time_24h(tds[2].get_text(strip=True))
+        if not arr or not dep:
+            raise ValueError(f"Unreadable times for {stop_full!r} on {r_url}")
+
+        if "," in stop_full:
+            comm, stop_name = [p.strip() for p in stop_full.split(",", 1)]
+            stop_name = stop_name.strip(" ,")  # e.g. "Ermin Street," in the source
+        else:
+            comm = stop_name = stop_full
+
+        address = f"{stop_name}, {comm}" if stop_name != comm else comm
+
+        stype = r_task["default_type"]
+        if "school" in stop_name.lower() or "nursery" in stop_name.lower():
+            stype = "Private"
+
+        raw_stops.append({
+            "fleet": r_task["fleet_name"],
+            "route": route_heading,
+            "day": day,
+            "community": comm,
+            "stop": stop_name,
+            "address": address,
+            "arr": arr,
+            "dep": dep,
+            "freq": schedule["freq"],
+            "start": schedule["start"],
+            "end": schedule["end"],
+            "exceptions": schedule["exceptions"],
+            "type": stype,
+            "stop_id": stop_id,
+            "timetable": r_url
+        })
+    return raw_stops
+
+
+def build_stop_records(raw_stops: list, locate) -> list:
+    """Assemble schema-compliant records; `locate(stop)` returns (lat, lon, postcode)."""
+    stops_records = []
+    for s in raw_stops:
+        lat, lon, pc = locate(s)
+        frequency = f"FREQ=WEEKLY;INTERVAL={s['freq']}"
+        issue = start_issue({"start": s["start"], "day": s["day"], "frequency": frequency})
+        if issue:
+            raise ValueError(f"{s['route']}: {issue}")
+        stops_records.append({
+            "Local authority": AUTHORITY_NAME,
+            "Local authority code": AUTHORITY_CODE,
+            "Mobile name": s["fleet"],
+            "Route": s["route"],
+            "Community": s["community"],
+            "Stop": s["stop"],
+            "Address": s["address"],
+            "Postcode": pc,
+            "GeoX": lon,
+            "GeoY": lat,
+            "Day": s["day"],
+            "Type": s["type"],
+            "Arrival": s["arr"],
+            "Departure": s["dep"],
+            "Frequency": frequency,
+            "Start": s["start"],
+            "End": s["end"],
+            "Exceptions": s["exceptions"],
+            "Timetable": s["timetable"]
+        })
+    stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Community"], r["Stop"]))
+    return stops_records
+
+
+def locate_stop(geocoder, stop, stop_coords, postcode_lookup):
+    """Resolve a stop using its council coordinates or a sourced fallback."""
+    coords = stop_coords.get(stop["stop_id"])
+    if coords:
+        lat, lon = coords
+        url = f"{BASE_HOST}/librariesinformation/RouteStop?stopId={stop['stop_id']}&isSearchPage=false"
+        geocoder.remember_stop(AUTHORITY_NAME, stop["community"], stop["stop"], lon, lat,
+                               source='council_gis', source_url=url)
+    location = geocoder.resolve(AUTHORITY_NAME, stop["community"], stop["stop"],
+                                address=stop["address"])
+    lat, lon = location.get('geoy', ''), location.get('geox', '')
+    postcode = location.get('postcode') or (
+        postcode_lookup.get((round(float(lat), 5), round(float(lon), 5)), '')
+        if lat != '' and lon != '' else ''
+    )
+    return lat, lon, postcode
+
+
 def run():
     """Harvest Wiltshire routes and stops, resolve OS BNG coordinates and postcodes, write data/wiltshire.csv, and update metadata."""
     print(f"[{SLUG}] Starting harvest for {AUTHORITY_NAME} ({AUTHORITY_CODE})...")
@@ -96,12 +280,7 @@ def run():
     os.makedirs(routes_raw_dir, exist_ok=True)
     os.makedirs(stops_raw_dir, exist_ok=True)
 
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    geocoder = Geocoder()
 
     # British National Grid (EPSG:27700) to WGS84 (lon, lat)
     transformer = pyproj.Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
@@ -116,121 +295,19 @@ def run():
         f_url = f"{BASE_HOST}/librariesinformation/Library/Routes/{f_id}"
         f_html = fetch_html(f_url, os.path.join(raw_dir, f"fleet_{f_id}.html"))
         if not f_html:
-            continue
-        soup = BeautifulSoup(f_html, "html.parser")
-        for a in soup.find_all("a", href=True):
-            href = a["href"]
-            if "/librariesinformation/Route/Index/" in href:
-                r_id = href.split("/")[-1]
-                route_tasks.append({
-                    "fleet_name": fleet["name"],
-                    "default_type": fleet["type"],
-                    "route_id": r_id,
-                    "route_url": f"{BASE_HOST}{href}"
-                })
+            raise RuntimeError(f"Could not fetch {f_url}")
+        route_tasks.extend(parse_fleet_routes(fleet, f_html))
 
     print(f"[{SLUG}] Discovered {len(route_tasks)} active routes across 3 mobile libraries.")
 
     # Step 2: Parse each route page
     raw_stops = []
-    unique_stop_ids = set()
-
     for r_task in route_tasks:
-        r_id = r_task["route_id"]
-        r_url = r_task["route_url"]
-        r_html = fetch_html(r_url, os.path.join(routes_raw_dir, f"route_{r_id}.html"))
+        r_html = fetch_html(r_task["route_url"], os.path.join(routes_raw_dir, f"route_{r_task['route_id']}.html"))
         if not r_html:
-            continue
-
-        soup = BeautifulSoup(r_html, "html.parser")
-        h1 = soup.find("h1")
-        route_heading = h1.get_text(" ", strip=True) if h1 else f"Route {r_id}"
-
-        # Example heading: "Route A - Monday, Week 1"
-        day = "Monday"
-        for d in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]:
-            if d.lower() in route_heading.lower():
-                day = d
-                break
-
-        tables = soup.find_all("table")
-        if not tables:
-            continue
-
-        # Parse visit dates from second table if available
-        visit_dates = []
-        if len(tables) >= 2:
-            for tr in tables[1].find_all("tr")[1:]:
-                tds = tr.find_all("td")
-                if len(tds) >= 2:
-                    dt_txt = tds[1].get_text(strip=True)
-                    try:
-                        dt_obj = datetime.strptime(dt_txt, "%d %B %Y")
-                        visit_dates.append(dt_obj.strftime("%Y-%m-%d"))
-                    except Exception:
-                        pass
-
-        start_date = visit_dates[0] if visit_dates else "2026-11-30"
-        freq = 4
-        if len(visit_dates) >= 2:
-            try:
-                d0 = datetime.strptime(visit_dates[0], "%Y-%m-%d")
-                d1 = datetime.strptime(visit_dates[1], "%Y-%m-%d")
-                diff_weeks = round((d1 - d0).days / 7)
-                if diff_weeks in (1, 2, 3, 4):
-                    freq = diff_weeks
-            except Exception:
-                pass
-
-        # Parse stops from first table
-        for tr in tables[0].find_all("tr")[1:]:
-            tds = tr.find_all("td")
-            if len(tds) < 3:
-                continue
-
-            stop_cell = tds[0]
-            stop_full = stop_cell.get_text(" ", strip=True).replace("(fortnightly stop)", "").strip()
-            a_tag = stop_cell.find("a", href=True)
-            stop_id = None
-            if a_tag and "stopId=" in a_tag["href"]:
-                m_sid = re.search(r"stopId=(\d+)", a_tag["href"])
-                if m_sid:
-                    stop_id = m_sid.group(1)
-                    unique_stop_ids.add(stop_id)
-
-            arr = clean_time_24h(tds[1].get_text(strip=True))
-            dep = clean_time_24h(tds[2].get_text(strip=True))
-
-            if "," in stop_full:
-                parts = [p.strip() for p in stop_full.split(",", 1)]
-                comm = parts[0]
-                stop_name = parts[1]
-            else:
-                comm = stop_full
-                stop_name = stop_full
-
-            address = f"{stop_name}, {comm}" if stop_name != comm else comm
-
-            stype = r_task["default_type"]
-            if any(w in stop_name.lower() for w in ["school", "nursery", "retirement", "care", "home", "court", "house"]):
-                if "school" in stop_name.lower() or "nursery" in stop_name.lower():
-                    stype = "Private"
-
-            raw_stops.append({
-                "fleet": r_task["fleet_name"],
-                "route": route_heading,
-                "day": day,
-                "community": comm,
-                "stop": stop_name,
-                "address": address,
-                "arr": arr,
-                "dep": dep,
-                "freq": freq,
-                "start": start_date,
-                "type": stype,
-                "stop_id": stop_id,
-                "timetable": r_url
-            })
+            raise RuntimeError(f"Could not fetch {r_task['route_url']}")
+        raw_stops.extend(parse_route_page(r_task, r_html))
+    unique_stop_ids = {s["stop_id"] for s in raw_stops if s["stop_id"]}
 
     print(f"[{SLUG}] Extracted {len(raw_stops)} stop visits across {len(unique_stop_ids)} unique stop locations.")
 
@@ -254,95 +331,10 @@ def run():
 
     print(f"[{SLUG}] Resolved exact OS BNG coordinates for {len(stop_coords)}/{len(unique_stop_ids)} unique stops.")
 
-    # Load historical Wiltshire coordinates for stops without OS BNG in the HTML
-    hist_coords = {}
-    hist_comm_coords = {}
-    hist_csv = os.path.join("history", "historical_mobile_stops.csv")
-    if os.path.exists(hist_csv):
-        with open(hist_csv, "r", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if r.get("Local authority") == AUTHORITY_NAME and r.get("GeoX") and r.get("GeoY"):
-                    try:
-                        c_pair = (round(float(r["GeoY"]), 6), round(float(r["GeoX"]), 6))
-                        hist_coords[r.get("Address", "").strip().lower()] = c_pair
-                        hist_coords[f"{r.get('Community', '').strip()}:{r.get('Stop', '').strip()}".lower()] = c_pair
-                        hist_comm_coords[r.get("Community", "").strip().lower()] = c_pair
-                    except Exception:
-                        pass
-
-    def lookup_place_wiltshire(community_name: str):
-        """Look up (lat, lon) for a Wiltshire community via postcodes.io, falling back to Devizes centroid."""
-        q = urllib.parse.quote(community_name)
-        url = f"https://api.postcodes.io/places?q={q}&limit=5"
-        try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                for p in data.get("result") or []:
-                    lat_p = float(p.get("latitude", 0))
-                    lon_p = float(p.get("longitude", 0))
-                    # Filter ambiguous place names using Wiltshire's approximate lat/lon bounding box
-                    if p.get("county_unitary") == "Wiltshire" or (50.94 <= lat_p <= 51.71 and -2.37 <= lon_p <= -1.48):
-                        return (round(lat_p, 6), round(lon_p, 6))
-        except Exception:
-            pass
-        return (51.3492, -1.9927)  # Devizes / Wiltshire centroid fallback
-
-    all_resolved_coords = list(stop_coords.values()) + list(hist_coords.values())
-    pc_lookup_map = reverse_geocode_postcodes_batch(all_resolved_coords)
-
-    # Step 5: Assemble schema-compliant stop records
-    stops_records = []
-    for s in raw_stops:
-        sid = s["stop_id"]
-        coords = stop_coords.get(sid)
-        if not coords:
-            coords = (
-                hist_coords.get(s["address"].lower())
-                or hist_coords.get(f"{s['community']}:{s['stop']}".lower())
-                or geocache.get(f"{AUTHORITY_NAME}:{s['community']}:{s['stop']}".lower())
-                or hist_comm_coords.get(s["community"].lower())
-            )
-        if not coords:
-            coords = lookup_place_wiltshire(s["community"])
-            hist_comm_coords[s["community"].lower()] = coords
-
-        lat = round(float(coords[0]), 6) if coords else ""
-        lon = round(float(coords[1]), 6) if coords else ""
-
-        pc = ""
-        if lat and lon:
-            pc = pc_lookup_map.get((round(lat, 5), round(lon, 5)), "")
-            geocache[f"{AUTHORITY_NAME}:{s['community']}:{s['stop']}".lower()] = (lat, lon)
-            if pc:
-                geocache[pc] = (lat, lon)
-
-        stops_records.append({
-            "Local authority": AUTHORITY_NAME,
-            "Local authority code": AUTHORITY_CODE,
-            "Mobile name": s["fleet"],
-            "Route": s["route"],
-            "Community": s["community"],
-            "Stop": s["stop"],
-            "Address": s["address"],
-            "Postcode": pc,
-            "GeoX": lon,
-            "GeoY": lat,
-            "Day": s["day"],
-            "Type": s["type"],
-            "Arrival": s["arr"],
-            "Departure": s["dep"],
-            "Frequency": (f"FREQ=WEEKLY;INTERVAL={s["freq"]}" if str(s["freq"]).isdigit() else s["freq"]),
-            "Start": s["start"],
-            "End": "2027-05-31",
-            "Exceptions": '',
-            "Timetable": s["timetable"]
-        })
-
-    stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Community"], r["Stop"]))
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
+    pc_lookup_map = reverse_geocode_postcodes_batch(list(stop_coords.values()))
+    stops_records = build_stop_records(
+        raw_stops, lambda stop: locate_stop(geocoder, stop, stop_coords, pc_lookup_map))
+    geocoder.save_caches()
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
     fieldnames = [
@@ -352,7 +344,7 @@ def run():
     ]
 
     with open(out_csv, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(stops_records)
 

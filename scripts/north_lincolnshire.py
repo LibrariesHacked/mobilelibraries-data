@@ -1,214 +1,201 @@
-"""
-North Lincolnshire Council Mobile Library Ingestion Script
-Processes preserved official GeoJSON export for North Lincolnshire Council:
-raw/north_lincolnshire.geojson
-Resolves postcodes, validates schema compliance, and updates services.csv, geocache, and historical vehicle registries.
-"""
+"""Ingest North Lincolnshire's council map and popup visit dates."""
 
-from _common import reverse_geocode_postcode
-import os
-import re
-import json
 import csv
-import time
-import urllib.request
-from datetime import datetime
-from frictionless import Resource, Schema
+import json
+import logging
+import re
+from datetime import date, datetime, timedelta
+from pathlib import Path
 
-AUTHORITY_NAME = "North Lincolnshire"
-AUTHORITY_CODE = "E06000013"
-SLUG = "north_lincolnshire"
+import requests
+from bs4 import BeautifulSoup
 
-RAW_SOURCE = os.path.join("raw", f"{SLUG}.geojson")
-BASE_TIMETABLE_URL = "https://www.northlincs.gov.uk/schools-libraries-and-learning/libraries/the-mobile-library/"
-HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) LibrariesHacked/MobileLibrariesMonitor'}
+from _common import create_mobile_library_file
+from geocoder import Geocoder, normalise_key
+
+BASE_TIMETABLE_URL = 'https://www.northlincs.gov.uk/schools-libraries-and-learning/mobile-library-service/'
+MAP_URL = 'https://s.northlincs.gov.uk/scripts/northlincs/mobile_library/layers/mobile_libraryosm.js'
+CALENDAR_URL = 'https://s.northlincs.gov.uk/scripts/northlincs/mobile_library/index1.js'
+RAW_DIR = Path('raw/north_lincolnshire')
+AUTHORITY = 'North Lincolnshire'
+AUTHORITY_CODE = 'E06000013'
 
 
+def parse_features(script):
+    script = re.sub(r'^\s*//.*$', '', script, flags=re.MULTILINE)
+    script, count = re.subn(r'^\s*var\s+library\s*=\s*', '', script, count=1)
+    if count != 1:
+        raise ValueError('North Lincolnshire map layer has an unexpected format')
+    script = re.sub(r',\s*]\s*}\s*;?\s*$', '] }', script)
+    data = json.loads(script.strip().rstrip(';'))
+    if data.get('type') != 'FeatureCollection' or not isinstance(data.get('features'), list):
+        raise ValueError('North Lincolnshire map layer has no feature collection')
+    return data['features']
+
+
+def parse_council_map(script):
+    """Return unique, stop-matched coordinates from the council's map layer."""
+    matches = {}
+    for feature in parse_features(script):
+        properties = feature.get('properties') or {}
+        key = (normalise_key(properties.get('name')), normalise_key(properties.get('addr')))
+        geometry = feature.get('geometry') or {}
+        coords = geometry.get('coordinates')
+        if all(key) and geometry.get('type') == 'Point' and isinstance(coords, list) and len(coords) >= 2:
+            matches.setdefault(key, set()).add((float(coords[0]), float(coords[1])))
+    return {key: next(iter(points)) for key, points in matches.items() if len(points) == 1}
+
+
+def parse_calendar(script):
+    """Read the actual route-to-popup mapping and its literal dates."""
+    script = re.sub(r'^\s*//.*$', '', script, flags=re.MULTILINE)
+    arrays = {}
+    for number, body in re.findall(r'var\s+dates(\d+)a\s*=\s*\[([^]]*)\]', script):
+        values = re.findall(r"""['"]([^'"]+)['"]""", body)
+        remainder = re.sub(r"""['"][^'"]+['"]""", '', body).strip(' ,\t\r\n')
+        if not values or remainder or int(number) in arrays:
+            raise ValueError(f'North Lincolnshire date array {number} is invalid')
+        arrays[int(number)] = [datetime.strptime(value, '%d/%m/%Y').date() for value in values]
+    match = re.search(r'function\s+getrouteno\(d\)\s*\{\s*switch\s*\(d\)\s*\{(.*?)default:',
+                      script, re.DOTALL)
+    if not match:
+        raise ValueError('North Lincolnshire popup route mapping not found')
+    pairs = re.findall(r'case\s+(\d+)\s*:\s*return\s+dates(\d+)\[0\]', match.group(1))
+    mapping = {}
+    for route, number in pairs:
+        route, number = int(route), int(number)
+        if route in mapping or number not in arrays:
+            raise ValueError(f'North Lincolnshire route {route} has an invalid date mapping')
+        mapping[route] = arrays[number]
+    if not mapping:
+        raise ValueError('North Lincolnshire popup route mapping is empty')
+    return mapping
+
+
+def parse_closure(html):
+    """Extract the dated Christmas closure when the council publishes one."""
+    text = BeautifulSoup(html, 'html.parser').get_text(' ', strip=True)
+    if not re.search(r'no\s+Mobile Library visits between', text, re.IGNORECASE):
+        return None
+    pattern = (r'Christmas and New Year opening times\s+(\d{4})\s*/\s*(\d{4}).*?'
+               r'no\s+Mobile Library visits between\s+(\w+)\s+(\d{1,2})\s+(\w+)\s+'
+               r'and\s+(\w+)\s+(\d{1,2})\s+(\w+)\s+inclusive')
+    match = re.search(pattern, text, re.IGNORECASE)
+    if not match:
+        raise ValueError('North Lincolnshire closure notice could not be interpreted')
+    first_year, second_year, first_day, first_date, first_month, last_day, last_date, last_month = match.groups()
+    start = datetime.strptime(f'{first_date} {first_month} {first_year}', '%d %B %Y').date()
+    end = datetime.strptime(f'{last_date} {last_month} {second_year}', '%d %B %Y').date()
+    if start > end or start.strftime('%A').lower() != first_day.lower() or end.strftime('%A').lower() != last_day.lower():
+        raise ValueError('North Lincolnshire closure notice has inconsistent dates')
+    return start, end
+
+
+def make_schedules(features, calendar, closure, today):
+    """Represent every active map feature using only published future dates."""
+    if not features:
+        raise ValueError('North Lincolnshire map contains no active stops')
+    counts = {}
+    for feature in features:
+        p = feature.get('properties') or {}
+        key = (normalise_key(p.get('name')), normalise_key(p.get('addr')))
+        counts.setdefault(key, set()).add(tuple((feature.get('geometry') or {}).get('coordinates') or ()))
+    issues, schedules = [], []
+    route_dates = {}
+    for feature in features:
+        p = feature.get('properties') or {}
+        geometry = feature.get('geometry') or {}
+        try:
+            route = int(p['route_no'])
+            community, name, day = p['name'].strip(), p['addr'].strip(), p['day'].strip()
+            arrival = datetime.strptime(p['time1'], '%H:%M:%S').strftime('%H:%M')
+            departure = datetime.strptime(p['time2'], '%H:%M:%S').strftime('%H:%M')
+            coords = geometry['coordinates']
+            if not community or not name or geometry.get('type') != 'Point' or len(coords) < 2:
+                raise ValueError('missing stop name or map point')
+            lon, lat = float(coords[0]), float(coords[1])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f'Invalid North Lincolnshire map feature: {p}') from exc
+        if route not in calendar:
+            raise ValueError(f'North Lincolnshire route {route} has no popup dates')
+        if route not in route_dates:
+            dates = calendar[route]
+            if len(set(dates)) != len(dates):
+                raise ValueError(f'North Lincolnshire route {route} repeats a popup date')
+            if dates != sorted(dates):
+                issues.append(f'Route {route}: popup dates are not chronological: '
+                              + ', '.join(item.isoformat() for item in dates))
+            for visit in dates:
+                if visit.strftime('%A') != day:
+                    issues.append(f'Route {route}: popup date {visit} is not a {day}')
+                if closure and closure[0] <= visit <= closure[1]:
+                    issues.append(f'Route {route}: popup date {visit} conflicts with the published closure; excluded')
+            future = sorted(visit for visit in dates if visit >= today and not (
+                closure and closure[0] <= visit <= closure[1]))
+            if not future:
+                raise ValueError(f'North Lincolnshire route {route} has no current or future popup dates')
+            route_dates[route] = (day, future)
+        route_day, dates = route_dates[route]
+        if route_day != day:
+            raise ValueError(f'North Lincolnshire route {route} has conflicting map weekdays')
+        key = (normalise_key(community), normalise_key(name))
+        stop = name
+        if len(counts[key]) > 1:
+            stop = f'{name} ({arrival})'
+            issues.append(f'Route {route}: {community} - {name} has multiple map points; '
+                          f'using arrival time to distinguish {stop}')
+        by_day = {}
+        for visit in dates:
+            by_day.setdefault(visit.strftime('%A'), []).append(visit)
+        for actual_day, day_dates in by_day.items():
+            interval = 3 if all((visit - day_dates[0]).days % 21 == 0 for visit in day_dates) else 1
+            exceptions = [day_dates[0] + timedelta(weeks=interval * i)
+                          for i in range((day_dates[-1] - day_dates[0]).days // (interval * 7) + 1)
+                          if day_dates[0] + timedelta(weeks=interval * i) not in day_dates]
+            schedules.append({
+                'Local authority': AUTHORITY, 'Local authority code': AUTHORITY_CODE,
+                'Mobile name': 'Mobile Library', 'Route': f'Route {route}', 'Community': community,
+                'Stop': stop, 'Address': f'{name}, {community}, North Lincolnshire', 'Day': actual_day,
+                'Type': 'Public', 'Arrival': arrival, 'Departure': departure,
+                'Frequency': f'FREQ=WEEKLY;INTERVAL={interval}', 'Start': day_dates[0].isoformat(),
+                'End': day_dates[-1].isoformat(), 'Exceptions': ','.join(v.isoformat() for v in exceptions),
+                'Timetable': BASE_TIMETABLE_URL, '_point': (lon, lat),
+            })
+    return schedules, issues
 
 
 def run():
-    """Ingest raw/north_lincolnshire.geojson, geocode postcodes, write data/north_lincolnshire.csv, and update registries."""
-    print(f"[{SLUG}] Starting ingestion for {AUTHORITY_NAME} ({AUTHORITY_CODE})...")
-    
-    if not os.path.exists(RAW_SOURCE):
-        print(f"[{SLUG}] Raw source {RAW_SOURCE} not found!")
-        return
-
-    # Load persistent geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    with open(RAW_SOURCE, "r", encoding="utf-8") as f:
-        data = json.load(f)
-
-    features = data.get("features", [])
-    print(f"[{SLUG}] Found {len(features)} stops in GeoJSON source.")
-
-    pc_cache = {}
-    stops_records = []
-    vehicle_name = "North Lincolnshire Mobile Library"
-
-    for idx, feat in enumerate(features):
-        props = feat.get("properties", {})
-        geom = feat.get("geometry", {})
-        coords = geom.get("coordinates", [None, None])
-
-        lng = round(float(coords[0]), 6) if coords[0] is not None else None
-        lat = round(float(coords[1]), 6) if coords[1] is not None else None
-
-        route_id = props.get("id") or props.get("route_no") or ""
-        route_name = f"Route {route_id}"
-        day = (props.get("day") or "").strip().title()
-        stop_name = (props.get("addr") or "").strip()
-        community = (props.get("name") or "").strip()
-        address = f"{stop_name}, {community}" if stop_name != community else community
-
-        time1 = props.get("time1") or ""
-        time2 = props.get("time2") or ""
-
-        # Format to 24h HH:MM
-        arr = time1[:5] if time1 and len(time1) >= 5 else ""
-        dep = time2[:5] if time2 and len(time2) >= 5 else ""
-
-        # Frequency: 3-weekly cycle standard, route 12 is weekly
-        freq = 1 if route_id == 12 else 3
-
-        # Resolve postcode from coordinates
-        postcode = ""
-        if lat and lng:
-            postcode = reverse_geocode_postcode(lat, lng, pc_cache)
-            # Rate-limit requests to postcodes.io
-            time.sleep(0.05)
-
-        # Stop Type
-        stop_type = "Public"
-        if "school" in stop_name.lower() or "nursery" in stop_name.lower():
-            stop_type = "Private"
-
-        stops_records.append({
-            "Local authority": AUTHORITY_NAME,
-            "Local authority code": AUTHORITY_CODE,
-            "Mobile name": vehicle_name,
-            "Route": route_name,
-            "Community": community,
-            "Stop": stop_name,
-            "Address": address,
-            "Postcode": postcode,
-            "GeoX": lng if lng is not None else "",
-            "GeoY": lat if lat is not None else "",
-            "Day": day,
-            "Type": stop_type,
-            "Arrival": arr,
-            "Departure": dep,
-            "Frequency": (f"FREQ=WEEKLY;INTERVAL={freq}" if str(freq).isdigit() else freq),
-            "Start": "2026-01-05",
-            "End": "",
-            "Exceptions": '',
-            "Timetable": BASE_TIMETABLE_URL
-        })
-
-        if lat and lng:
-            if postcode:
-                geocache[postcode] = (lat, lng)
-                geocache[postcode.replace(" ", "")] = (lat, lng)
-            ref_key = f"{AUTHORITY_NAME}:{community}:{stop_name}".lower()
-            geocache[ref_key] = (lat, lng)
-
-    # Sort records
-    stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Community"], r["Stop"]))
-
-    # Save geocache
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-
-    # Write CSV
-    out_csv = os.path.join("data", f"{SLUG}.csv")
-    fieldnames = [
-        "Local authority", "Local authority code", "Mobile name", "Route", "Community",
-        "Stop", "Address", "Postcode", "GeoX", "GeoY", "Day", "Type", "Arrival",
-        "Departure", "Frequency", "Start", "End", "Exceptions", "Timetable"
-    ]
-
-    with open(out_csv, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(stops_records)
-
-    print(f"[{SLUG}] Saved {len(stops_records)} stops to {out_csv}")
-
-    # Frictionless validation
-    print(f"[{SLUG}] Validating schema compliance...")
-    schema = Schema("schemas/mobile-library-stops.json")
-    # Disable foreign key checks because reference tables are validated separately
-    schema.foreign_keys = []
-    resource = Resource(out_csv, schema=schema)
-    report = resource.validate()
-    print(f"[{SLUG}] Validation result: valid={report.valid}, errors={len(report.flatten(['rowNumber', 'fieldNumber', 'code', 'message']))}")
-    if not report.valid:
-        for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
-            print(f"  Row {err[0]}, Field {err[1]}: [{err[2]}] {err[3]}")
-    else:
-        print(f"[{SLUG}] 0 schema errors! Validation successful.")
-
-    # Update historical vehicles
-    vehicles_csv = os.path.join("history", "historical_mobile_vehicles.csv")
-    if os.path.exists(vehicles_csv):
-        existing_rows = []
-        with open(vehicles_csv, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            v_fieldnames = reader.fieldnames
-            existing_rows = list(reader)
-
-        existing_keys = {(r.get("Local authority"), r.get("Mobile name")) for r in existing_rows}
-        key = (AUTHORITY_NAME, vehicle_name)
-        if key not in existing_keys:
-            existing_rows.append({
-                "Local authority": AUTHORITY_NAME,
-                "Mobile name": vehicle_name,
-                "Dataset slug": SLUG,
-                "Status": "Active",
-                "Notes": "North Lincolnshire Mobile Library serving rural parishes"
-            })
-            with open(vehicles_csv, "w", encoding="utf-8", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=v_fieldnames)
-                writer.writeheader()
-                writer.writerows(existing_rows)
-            print(f"[{SLUG}] Added vehicle to historical vehicle registry.")
-
-    # Update services.csv
-    services_csv = "services.csv"
-    if os.path.exists(services_csv):
-        rows = []
-        with open(services_csv, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            s_fieldnames = reader.fieldnames
-            rows = list(reader)
-
-        updated = False
-        today = datetime.now().strftime("%Y-%m-%d")
-        for r in rows:
-            if r.get("dataset_slug") == SLUG or r.get("local_authority_code") == AUTHORITY_CODE:
-                r["has_mobile_service"] = "Yes"
-                r["status"] = "Active Verified"
-                r["source_url"] = BASE_TIMETABLE_URL
-                r["source_format"] = "GeoJSON / Council GIS"
-                r["last_checked"] = today
-                r["last_updated"] = today
-                r["notes"] = f"Harvested {len(stops_records)} stops from official North Lincolnshire GeoJSON dataset."
-                updated = True
-                break
-
-        if updated:
-            with open(services_csv, "w", encoding="utf-8", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=s_fieldnames)
-                writer.writeheader()
-                writer.writerows(rows)
-            print(f"[{SLUG}] Updated services.csv record.")
+    directory = RAW_DIR / date.today().isoformat()
+    directory.mkdir(parents=True, exist_ok=True)
+    sources = {}
+    for filename, url in [('mobile_libraryosm.js', MAP_URL), ('index1.js', CALENDAR_URL),
+                          ('service.html', BASE_TIMETABLE_URL)]:
+        response = requests.get(url, timeout=30)
+        response.raise_for_status()
+        (directory / filename).write_bytes(response.content)
+        sources[filename] = response.content.decode('utf-8-sig')
+    features = parse_features(sources['mobile_libraryosm.js'])
+    schedules, issues = make_schedules(features, parse_calendar(sources['index1.js']),
+                                       parse_closure(sources['service.html']), date.today())
+    report = directory / 'source_issues.csv'
+    with report.open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['source_issue'])
+        writer.writerows([[issue] for issue in issues])
+    if issues:
+        logging.warning('North Lincolnshire has %d source issues; see %s', len(issues), report)
+    geocoder = Geocoder()
+    for stop in schedules:
+        lon, lat = stop.pop('_point')
+        geocoder.remember_stop(AUTHORITY, stop['Community'], stop['Stop'], lon, lat,
+                               source='council_gis', source_url=MAP_URL, accuracy='exact')
+        location = geocoder.resolve(AUTHORITY, stop['Community'], stop['Stop'], address=stop['Address'])
+        stop.update({'GeoX': location.get('geox', ''), 'GeoY': location.get('geoy', ''),
+                     'Postcode': location.get('postcode', '')})
+    geocoder.save_caches()
+    create_mobile_library_file('north_lincolnshire.csv', schedules)
+    print(f'Extracted {len(schedules)} North Lincolnshire map features.')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     run()

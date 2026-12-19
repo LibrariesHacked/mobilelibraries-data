@@ -11,15 +11,17 @@ import csv
 import json
 import time
 import requests
+from datetime import date
 from pathlib import Path
 
 from _common import create_mobile_library_file, normalise_postcode
 from geocoder import Geocoder
+from start_dates import first_visit_date
 
 AUTHORITY_NAME = 'Cambridgeshire'
 AUTHORITY_CODE = 'E10000003'
 SLUG = 'cambridgeshire'
-DATE_DIR = '2026-11-19'
+DATE_DIR = date.today().isoformat()
 RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.cambridgeshire.gov.uk/residents/libraries-leisure-culture/libraries/visit-a-library/mobile-libraries/find-a-mobile-library-stop'
@@ -202,8 +204,12 @@ def parse_cambridgeshire_items(items):
                 geox=lon,
                 geoy=lat,
                 postcode=pc,
-                source='contensis_delivery_api'
+                source='council_gis',
+                source_url=API_URL
             )
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop_name, pc, address)
+        lon, lat = location.get('geox', ''), location.get('geoy', '')
+        pc = location.get('postcode') or pc
 
         stops.append({
             'Local authority': AUTHORITY_NAME,
@@ -214,14 +220,14 @@ def parse_cambridgeshire_items(items):
             'Stop': stop_name,
             'Address': address,
             'Postcode': pc,
-            'GeoX': f"{lon:.6f}" if lon else '',
-            'GeoY': f"{lat:.6f}" if lat else '',
+            'GeoX': lon,
+            'GeoY': lat,
             'Day': day,
             'Type': 'Public',
             'Arrival': arr,
             'Departure': dep,
             'Frequency': frequency,
-            'Start': '2026-01-01',
+            'Start': first_visit_date('2026-01-01', day, frequency, route_name),
             'End': '',
             'Exceptions': '',
             'Timetable': BASE_URL

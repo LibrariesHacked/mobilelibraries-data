@@ -79,17 +79,13 @@ def parse_shropshire_features(data):
         arr = (attrs.get('From_') or '').strip()
         dep = (attrs.get('To') or '').strip()
 
-        # Extract day from Date1 timestamp if available
+        # Date1 is the council's first scheduled visit to this stop (ArcGIS epoch milliseconds)
         d1 = attrs.get('Date1')
-        day = 'Monday'
-        start_date = '2026-01-01'
-        if d1:
-            try:
-                # ArcGIS epoch timestamps are in milliseconds
-                dt = datetime.fromtimestamp(d1 / 1000, tz=timezone.utc)
-                day = dt.strftime('%A')
-            except Exception:
-                pass
+        if not d1:
+            continue
+        first_visit = datetime.fromtimestamp(d1 / 1000, tz=timezone.utc)
+        day = first_visit.strftime('%A')
+        start_date = first_visit.strftime('%Y-%m-%d')
 
         freq_raw = (attrs.get('Frequency') or '').lower()
         if 'alternate' in freq_raw or '2' in freq_raw or 'fortnight' in freq_raw:
@@ -102,7 +98,6 @@ def parse_shropshire_features(data):
         address = f"{stop_name}, {comm}, Shropshire"
 
         # Index coordinates in geocoder cache
-        geo_pc = ''
         if lon and lat:
             geocoder.remember_stop(
                 authority=AUTHORITY_NAME,
@@ -111,8 +106,11 @@ def parse_shropshire_features(data):
                 geox=lon,
                 geoy=lat,
                 postcode='',
-                source='arcgis_featureserver'
+                source='council_gis',
+                source_url=ARCGIS_QUERY_URL
             )
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop_name, address=address)
+        lon, lat = location.get('geox', ''), location.get('geoy', '')
 
         stops.append({
             'Local authority': AUTHORITY_NAME,
@@ -122,9 +120,9 @@ def parse_shropshire_features(data):
             'Community': comm,
             'Stop': stop_name,
             'Address': address,
-            'Postcode': '',
-            'GeoX': f"{lon:.6f}" if lon else '',
-            'GeoY': f"{lat:.6f}" if lat else '',
+            'Postcode': location.get('postcode', ''),
+            'GeoX': lon,
+            'GeoY': lat,
             'Day': day,
             'Type': 'Public',
             'Arrival': arr,

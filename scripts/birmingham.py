@@ -7,6 +7,7 @@ and outputs schema-compliant data/birmingham.csv.
 
 import re
 import urllib.request
+from datetime import date
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -17,18 +18,20 @@ AUTHORITY_NAME = 'Birmingham'
 AUTHORITY_CODE = 'E08000025'
 SLUG = 'birmingham'
 TIMETABLE_URL = 'https://www.birmingham.gov.uk/info/50163/library_services/1479/mobile_library_service/3'
-RAW_DIR = Path('raw') / SLUG / '2026-12-09'
+RAW_DIR = Path('raw') / SLUG / date.today().isoformat()
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 }
 
+# Monday and Saturday list their dates on the page (7 & 21 Dec, 4 & 18 Jan; 16 Jan, 13 Feb,
+# 13 Mar): start/end are the first/last listed. Tuesday-Friday run every week with no dates given.
 DAY_SCHEDULE = {
-    'Monday': ('FREQ=WEEKLY;INTERVAL=2', '2026-12-07', ''),
+    'Monday': ('FREQ=WEEKLY;INTERVAL=2', '2026-12-07', '2027-01-18'),
     'Tuesday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-08', ''),
     'Wednesday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-09', ''),
     'Thursday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-10', ''),
     'Friday': ('FREQ=WEEKLY;INTERVAL=1', '2026-12-11', ''),
-    'Saturday': ('FREQ=WEEKLY;INTERVAL=4', '2027-01-16', ''),
+    'Saturday': ('FREQ=WEEKLY;INTERVAL=4', '2027-01-16', '2027-03-13'),
 }
 
 
@@ -105,18 +108,10 @@ def run():
                 continue
 
             addr = f"{road}, {area}, Birmingham"
-            # Strip parenthetical notes for cleaner OSM geocoding when needed
             geo = geocoder.resolve(AUTHORITY_NAME, area, road, address=addr)
             geox = geo.get('geox', '')
             geoy = geo.get('geoy', '')
             pc = geo.get('postcode', '')
-            if not geox or not geoy:
-                clean_road = re.sub(r'\s*\([^)]*\)', '', road).strip()
-                geo2 = geocoder.resolve(AUTHORITY_NAME, area, clean_road, address=f"{clean_road}, {area}, Birmingham")
-                geox = geo2.get('geox', '')
-                geoy = geo2.get('geoy', '')
-                pc = geo2.get('postcode', '')
-
             stop_type = 'Private' if any(w in road.lower() for w in ['school', 'nursery', 'academy']) else 'Public'
 
             processed.append({

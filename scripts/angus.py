@@ -5,14 +5,18 @@ parses stop tables, resolves coordinates via Geocoder,
 validates against Frictionless Schema, and updates services.csv.
 """
 
+import argparse
 import os
 import re
 import csv
 import io
 import time
 import requests
+from datetime import date
 from pathlib import Path
 import pdfplumber
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
 
 from _common import create_mobile_library_file
 from geocoder import Geocoder
@@ -20,7 +24,7 @@ from geocoder import Geocoder
 AUTHORITY_NAME = 'Angus'
 AUTHORITY_CODE = 'S12000041'
 SLUG = 'angus'
-DATE_DIR = '2026-11-18'
+DATE_DIR = date.today().isoformat()
 RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://angusalive.scot/libraries/mobile-library/'
@@ -30,6 +34,12 @@ HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
 def download_raw_pdf():
     """Download the Angus timetable PDF to RAW_DIR if missing and return its local Path."""
+    page = requests.get(BASE_URL, headers=HEADERS, timeout=20)
+    page.raise_for_status()
+    links = [urljoin(page.url, a['href']) for a in BeautifulSoup(page.content, 'html.parser').select('a[href]')
+             if 'mobile library timetable' in a.get_text(' ', strip=True).lower()]
+    if links != [PDF_URL]:
+        raise ValueError('Angus timetable link changed; review the new source before ingesting')
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     filepath = RAW_DIR / 'Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf'
     if not filepath.exists():
@@ -61,25 +71,52 @@ def extract_angus_location(loc_raw):
     return comm, stop
 
 
+MONTHS = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
+DAY_HEADING_RE = re.compile(r'(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY)\s+DATES', re.IGNORECASE)
+VISIT_DATE_RE = re.compile(
+    r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\b(\s+no run\b)?',
+    re.IGNORECASE,
+)
+
+
+def listed_schedule(table, year, day):
+    """Read published fortnightly dates and explicit cancellations from a table."""
+    lines = []
+    for row in table:
+        if row[1] and re.search(r'\d{1,2}[:.]\d{2}\s*[-–]', row[1]):
+            break
+        lines.append(row[0] or '')
+    dates = []
+    for month, d, cancelled in VISIT_DATE_RE.findall(' '.join(lines)):
+        month = MONTHS[month.title()]
+        if dates and month < dates[-1][0].month:
+            year += 1
+        dates.append((date(year, month, int(d)), bool(cancelled)))
+    if not dates or any(d.strftime('%A') != day for d, _ in dates):
+        raise ValueError(f'Invalid or missing Angus dates for {day}')
+    if any((b[0] - a[0]).days != 14 for a, b in zip(dates, dates[1:])):
+        raise ValueError(f'Angus {day} dates do not form a fortnightly sequence')
+    visits = [d for d, cancelled in dates if not cancelled]
+    if not visits:
+        raise ValueError(f'No Angus visits listed for {day}')
+    exceptions = [d.isoformat() for d, cancelled in dates if cancelled and visits[0] <= d <= visits[-1]]
+    return visits[0].isoformat(), visits[-1].isoformat(), ','.join(exceptions)
+
+
 def parse_angus_pdf(filepath):
-    """Extract raw stop dicts from the two-page Angus PDF tables by van, week, and day."""
+    """Extract raw stop dicts from the two-page Angus PDF tables by van, week, day and first listed visit."""
     stops = []
     with pdfplumber.open(filepath) as pdf:
         for p_idx, page in enumerate(pdf.pages):
             # Page 0 holds Van 1 (Isla); page 1 holds Van 2 (Glen)
             van_name = 'Van 1 - Isla' if p_idx == 0 else 'Van 2 - Glen'
-            tables = page.extract_tables()
+            year = int(re.search(r'Beginning[^\n]*?(\d{4})', page.extract_text()).group(1))
 
-            # 8 tables per page: Mon-Thu pairs where even indices are Week 1 and odd are Week 2
-            for t_idx, table in enumerate(tables):
-                week = 'Week 1' if t_idx % 2 == 0 else 'Week 2'
-                day = 'Monday'
-                if t_idx in [2, 3]:
-                    day = 'Tuesday'
-                elif t_idx in [4, 5]:
-                    day = 'Wednesday'
-                elif t_idx in [6, 7]:
-                    day = 'Thursday'
+            for page_table, table in zip(page.find_tables(), page.extract_tables()):
+                # Week 1 is the left-hand column and Week 2 the right-hand column
+                week = 'Week 1' if page_table.bbox[0] < page.width / 2 else 'Week 2'
+                day = DAY_HEADING_RE.search(table[0][0]).group(1).capitalize()
+                start, end, exceptions = listed_schedule(table, year, day)
 
                 for row in table:
                     if len(row) < 2 or not row[1]:
@@ -106,7 +143,10 @@ def parse_angus_pdf(filepath):
                         'arrival': arr,
                         'departure': dep,
                         'day': day,
-                        'week': week
+                        'week': week,
+                        'start': start,
+                        'end': end,
+                        'exceptions': exceptions,
                     })
 
     return stops
@@ -148,9 +188,9 @@ def run():
             'Arrival': s['arrival'],
             'Departure': s['departure'],
             'Frequency': 'FREQ=WEEKLY;INTERVAL=2',
-            'Start': '2026-10-05',
-            'End': '',
-            'Exceptions': '',
+            'Start': s['start'],
+            'End': s['end'],
+            'Exceptions': s['exceptions'],
             'Timetable': PDF_URL
         })
 
@@ -184,4 +224,5 @@ def run():
 
 
 if __name__ == '__main__':
+    argparse.ArgumentParser(description='Build Angus mobile library data.').parse_args()
     run()

@@ -22,6 +22,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
+from combine import evidence_key
+from location_overrides import load_overrides
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -29,6 +31,7 @@ GEOCACHE_DIR = ROOT / "geocache"
 MANUAL_PINS_FILE = GEOCACHE_DIR / "manual_pins.json"
 STOPS_REF_FILE = GEOCACHE_DIR / "stops_reference.json"
 BBOX_FILE = GEOCACHE_DIR / "authority_bboxes.json"
+GIS_VERIFIED_FILE = GEOCACHE_DIR / "gis_verified_stops.json"
 
 USER_AGENT = "LibrariesHacked-MobileLibraries-Bot/1.0 (info@librarieshacked.org)"
 
@@ -117,6 +120,7 @@ def upgrade_authority_stops(
     bboxes: dict[str, Any] | None = None,
     manual_pins: dict[str, Any] | None = None,
     ref_stops: dict[str, Any] | None = None,
+    gis_verified: set[str] | None = None,
 ) -> tuple[int, int]:
     """Search and upgrade stops for a given local authority."""
     slug = re.sub(r"[^a-z0-9]+", "_", authority.lower()).strip("_")
@@ -151,8 +155,13 @@ def upgrade_authority_stops(
 
         # Skip if stop is manually verified (protected)
         full_k = f"{normalise_key(auth)}::{normalise_key(comm)}::{normalise_key(stop)}"
-        short_k = f"{normalise_key(auth)}::{normalise_key(stop)}"
-        if (manual_pins and (full_k in manual_pins or short_k in manual_pins)):
+        if manual_pins and full_k in manual_pins:
+            continue
+        reference = ref_stops.get(full_k) if ref_stops else None
+        if (isinstance(reference, dict) and reference.get("source") == "council_gis"
+                and reference.get("source_url")):
+            continue
+        if gis_verified and evidence_key(r) in gis_verified:
             continue
 
         # Skip stops that are identical to community name (e.g. Village name repeated as stop name with no detail)
@@ -235,7 +244,6 @@ def upgrade_authority_stops(
                     "updated_at": "2026-11-22",
                 }
                 ref_stops[full_k] = entry
-                ref_stops[short_k] = entry
 
             upgraded += 1
 
@@ -263,8 +271,9 @@ def main() -> None:
     args = parser.parse_args()
 
     bboxes = load_json(BBOX_FILE)
-    manual_pins = load_json(MANUAL_PINS_FILE)
+    manual_pins = load_overrides(MANUAL_PINS_FILE)
     ref_stops = load_json(STOPS_REF_FILE)
+    gis_verified = set(json.loads(GIS_VERIFIED_FILE.read_text(encoding="utf-8"))) if GIS_VERIFIED_FILE.exists() else set()
 
     if args.authority:
         upgraded, checked = upgrade_authority_stops(
@@ -275,6 +284,7 @@ def main() -> None:
             bboxes=bboxes,
             manual_pins=manual_pins,
             ref_stops=ref_stops,
+            gis_verified=gis_verified,
         )
         print(f"\nDone: {upgraded} stops upgraded out of {checked} checked.")
     elif args.all:
@@ -299,6 +309,7 @@ def main() -> None:
                 bboxes=bboxes,
                 manual_pins=manual_pins,
                 ref_stops=ref_stops,
+                gis_verified=gis_verified,
             )
             total_upgraded += upg
             if not args.dry_run and STOPS_REF_FILE.exists():

@@ -52,6 +52,8 @@ def generate_briefing():
     sc = summary['service_coverage']
     by_status = sc['by_status']
     acc = summary['coordinate_accuracy']
+    coordinate_sources = summary['coordinate_sources']
+    omissions = summary['route_omissions']
 
     gen_raw = summary.get('generated_at', '')
     try:
@@ -112,6 +114,8 @@ def generate_briefing():
         '# UK mobile libraries data briefing',
         '',
         f"Summary of UK mobile library provision, routes, location accuracy, and known data limits ({snapshot_label} snapshot).",
+        '',
+        '> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, so their count is not a count of stops operating today. The source of each coordinate is not yet consistently recorded; locations and derived routes are not source-assured. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.',
         '',
         '## Headline figures',
         '',
@@ -203,15 +207,46 @@ def generate_briefing():
             f"{a['vehicles']} | {a['distance_km']:,.1f} |"
         )
 
+    source_groups = Counter()
+    for source, count in coordinate_sources.items():
+        if source in ('council_gis', 'council_map_estimate'):
+            group = 'Council map'
+        elif source in ('osm_search', 'osm_settlement', 'osm_area'):
+            group = 'OpenStreetMap'
+        elif source == 'postcode_api':
+            group = 'Postcode lookup'
+        elif source == 'manual_override':
+            group = 'Reviewed manual override'
+        elif source == 'unlocated':
+            group = 'No coordinate'
+        elif source == 'source_review_pending':
+            group = 'Source documentation pending'
+        else:
+            group = f'Other recorded source ({source})'
+        source_groups[group] += count
+
+    lines.extend([
+        '',
+        '## Coordinate sources',
+        '',
+        'This is an **incomplete provenance audit**, not a final source breakdown. Counts are stop records, not distinct places. A recorded source is not proof of an exact stopping position. Records pending source documentation still need refreshing or removal of their coordinates.',
+        '',
+        '| Recorded method | Stop records |',
+        '| :--- | ---: |',
+    ])
+    for group, count in sorted(source_groups.items()):
+        lines.append(f'| {group} | {count:,} |')
+
     lines.extend([
         '',
         '## Location accuracy',
         '',
-        'Every stop is graded in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv) rather than assuming all coordinates are exact:',
+        'Every stop has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). These grades do not establish coordinate provenance, are not a completed stop-by-stop audit, and the distances are not guaranteed limits. Coordinates without documented sources must be refreshed or removed while retaining the stop:',
         '',
-        f"* **High confidence (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stops UK-wide):** **{acc['exact']['count']:,}** exact council GIS or verified pins (`5–10 m`) + **{acc['landmark']['count']:,}** matched landmarks (`35 m`).",
-        f"* **Moderate confidence (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` stops):** Published postcode centres (Voronoi half-neighbour radius `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`).",
-        f"* **Low confidence (`{acc['low_confidence_total']['percentage']}%`, `{acc['low_confidence_total']['count']:,}` stops):** **{acc['street']['count']:,}** street estimates (`300–400 m`) + **{acc['community']['count']:,}** village/town centres (`1,000 m`).",
+        f"* **Higher-detail locations (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stop records):** **{acc['exact']['count']:,}** council map coordinates or reviewed overrides (`5–10 m`) and **{acc['landmark']['count']:,}** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.",
+        f"* **Postcode-labelled (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` records):** Estimated distance `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`. The label alone does not prove the coordinate was derived from a postcode.",
+        f"* **Low confidence (`{acc['low_confidence_total']['percentage']}%`, `{acc['low_confidence_total']['count']:,}` stops):** **{acc['street']['count']:,}** street estimates (`300–400 m`) + **{acc['community']['count']:,}** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).",
+        f"* **Not located (`{acc['unlocated']['percentage']}%`, `{acc['unlocated']['count']:,}` stops):** these stops are listed without coordinates, including locations still to be checked.",
         '',
         '### Location accuracy by nation',
         '',
@@ -243,8 +278,10 @@ def generate_briefing():
         '',
         '### Routing & timetable plausibility by nation',
         '',
-        '| Nation | Total flags | Travel-time mismatches | Detour reversals | Non-exact flagged | Share of stops |',
-        '| :--- | :--- | :--- | :--- | :--- | :--- |',
+        'These are review flags, not confirmed errors. Gaps can include breaks, refuelling or unlisted activity; they are not assumed to be continuous driving. Travel-time flags compare estimated driving alone with the available gap, without assigning a break duration. Travel-time and long-leg checks below use published route legs; routes left out are counted separately after the table. The non-exact column counts flags, not necessarily different stops.',
+        '',
+        '| Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flags | Flags per 100 stops |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
     ])
 
     plaus = summary.get('plausibility_audit', {})
@@ -256,14 +293,20 @@ def generate_briefing():
         pct_ne = round(ne / st_tot * 100, 1) if st_tot else 0.0
         lines.append(
             f"| {nat} | {pn.get('total_flags', 0):,} | {pn.get('travel_time_mismatch', 0):,} | "
-            f"{pn.get('route_detour_reversal', 0):,} | {ne:,} | {pct_ne}% |"
+            f"{pn.get('route_detour_reversal', 0):,} | {pn.get('postcode_coordinate_mismatch', 0):,} | "
+            f"{pn.get('long_leg', 0):,} | {ne:,} | {pct_ne}% |"
         )
 
     uk_ne = plaus.get('non_exact_flagged', 0)
     uk_pct_ne = round(uk_ne / nt['stops'] * 100, 1) if nt['stops'] else 0.0
     lines.extend([
         f"| **UK total** | **{plaus.get('total_flags', 0):,}** | **{plaus.get('travel_time_mismatch', 0):,}** | "
-        f"**{plaus.get('route_detour_reversal', 0):,}** | **{uk_ne:,}** | **{uk_pct_ne}%** |",
+        f"**{plaus.get('route_detour_reversal', 0):,}** | **{plaus.get('postcode_coordinate_mismatch', 0):,}** | "
+        f"**{plaus.get('long_leg', 0):,}** | **{uk_ne:,}** | **{uk_pct_ne}%** |",
+        '',
+        f"**Routes left out:** {omissions['total']:,} route groups, including {omissions['missing_coordinates']:,} with missing locations and {omissions['travel_time']:,} where estimated travel time is much longer than the timetable allows. Another {omissions['other']:,} have other issues. See the [route omission report](../data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.",
+        '',
+        f"**Partial routes:** {summary['partial_route_groups']:,} route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.",
         '',
         '## Data gaps & limits',
         '',

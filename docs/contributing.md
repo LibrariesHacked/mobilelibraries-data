@@ -17,6 +17,7 @@ Checklist:
 
 * Output all 19 columns in [`docs/schema.md`](schema.md).
 * Save raw source files (HTML, PDF, DOCX, JSON, KML) to `raw/<council>/<YYYY-MM-DD>/` with `save_raw()`.
+* Set `start` from the source: the earliest listed visit date, or `first_visit_date(reference, day, frequency, route)` from [`scripts/start_dates.py`](../scripts/start_dates.py) with the date the timetable cycle begins. Never hard-code a placeholder date.
 * Use `HH:MM` times, spaced postcodes (`LL21 4ST`), 5-decimal coordinates, RFC 5545 `frequency` rules, and comma-separated `YYYY-MM-DD` `exceptions`.
 * Add new councils to [`services.csv`](../services.csv), [`datapackage.json`](../datapackage.json), and [`geocache/authority_bboxes.json`](../geocache/authority_bboxes.json).
 

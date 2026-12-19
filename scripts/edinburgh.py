@@ -16,13 +16,14 @@ import csv
 import json
 import time
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
 from frictionless import Resource
 
+from start_dates import WEEKDAYS
+from geocoder import Geocoder
 from _common import (
     create_mobile_library_file,
-    batch_lookup_postcodes,
     clean_time,
     parse_time_range,
     sanitize_text,
@@ -36,6 +37,39 @@ SOURCE_URL = "https://www.edinburgh.gov.uk/directory/10194/mobile-library-stops"
 ARCGIS_FS_URL = "https://services-eu1.arcgis.com/FgpikkYuSUOuITxp/arcgis/rest/services/Mobile_Library_Community_Route/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=json"
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) LibrariesHacked/MobileLibrariesMonitor"}
+
+VISIT_DATE_RE = re.compile(r'(\d{1,2} [A-Z][a-z]+ \d{4})(\s*-\s*no service[^\d]*)?')
+
+
+def parse_visit_dates(dates: str):
+    """Return (visits, no_service) date lists from the directory's 'Dates' text.
+
+    Entries run together, e.g. '14 September 202628 September 2026', and a cancelled visit is
+    annotated '25 December 2026 - no service public holiday'.
+    """
+    visits, no_service = [], []
+    for date_text, note in VISIT_DATE_RE.findall(dates):
+        d = datetime.strptime(date_text, "%d %B %Y").date()
+        (no_service if note else visits).append(d)
+    return sorted(visits), sorted(no_service)
+
+
+def first_listed_visit(dates: str, day: str) -> str:
+    """Earliest date on which the stop is actually visited (cancelled dates are skipped)."""
+    visits, _ = parse_visit_dates(dates)
+    if not visits:
+        return ""
+    first = visits[0]
+    # A listing whose dates fall on another weekday than its stated day is moved to that day in the same week
+    if day in WEEKDAYS and WEEKDAYS[first.weekday()] != day:
+        first += timedelta(days=WEEKDAYS.index(day) - first.weekday())
+    return first.isoformat()
+
+
+def no_service_dates(dates: str) -> str:
+    """Comma separated ISO dates, from the first real visit on, that the directory marks as 'no service'."""
+    visits, cancelled = parse_visit_dates(dates)
+    return ",".join(d.isoformat() for d in cancelled if visits and d > visits[0])
 
 
 def extract_community(stop_name: str, address: str) -> str:
@@ -177,7 +211,8 @@ def run():
 
     # Batch lookup postcodes
     postcodes = [s["postcode"] for s in scraped_records if s.get("postcode")]
-    pc_coords = batch_lookup_postcodes(postcodes)
+    geocoder = Geocoder()
+    geocoder.prime_postcodes(postcodes)
 
     stops_data = []
 
@@ -247,22 +282,15 @@ def run():
         if arr_dep:
             arrival, departure = arr_dep
 
-        # Coordinates: prioritize official ArcGIS FeatureServer pins
-        lat, lon = None, None
-        arcgis_key = manual_arcgis_map.get(title)
-        if arcgis_key and arcgis_key in fs_lookup:
-            lat, lon = fs_lookup[arcgis_key]
-        
-        # Fallback to postcode lookup if needed or for Ratho Station
-        if (lat is None or lon is None or title.startswith("Ratho Station")) and postcode in pc_coords:
-            pc_pt = pc_coords[postcode]
-            if pc_pt and pc_pt[0] is not None:
-                lat, lon = pc_pt
-
-        geox = f"{lon:.5f}" if lon is not None else ""
-        geoy = f"{lat:.5f}" if lat is not None else ""
-
         community = extract_community(title, addr)
+        arcgis_key = manual_arcgis_map.get(title)
+        if arcgis_key and arcgis_key in fs_lookup and not title.startswith("Ratho Station"):
+            lat, lon = fs_lookup[arcgis_key]
+            geocoder.remember_stop(AUTHORITY_NAME, community, title, lon, lat,
+                                   source='council_gis', source_url=ARCGIS_FS_URL)
+        location = geocoder.resolve(AUTHORITY_NAME, community, title, postcode, addr)
+        geox, geoy = location.get('geox', ''), location.get('geoy', '')
+        postcode = location.get('postcode') or postcode
         route_name = f"{day} Route" if day else "Community Route"
 
         row = {
@@ -281,13 +309,14 @@ def run():
             "Arrival": arrival,
             "Departure": departure,
             "Frequency": "FREQ=WEEKLY;INTERVAL=2",
-            "Start": "2026-09-14",
+            "Start": first_listed_visit(s.get("dates", ""), day),
             "End": "",
-            "Exceptions": "",
+            "Exceptions": no_service_dates(s.get("dates", "")),
             "Timetable": SOURCE_URL
         }
         stops_data.append(row)
 
+    geocoder.save_caches()
     csv_filename = f"{DATASET_SLUG}.csv"
     create_mobile_library_file(csv_filename, stops_data)
 

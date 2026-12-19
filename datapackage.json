@@ -13,12 +13,29 @@
       "name": "MIT",
       "path": "https://opensource.org/licenses/MIT",
       "title": "MIT License (Code and Scrapers)"
+    },
+    {
+      "name": "ODbL-1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "title": "Open Database Licence (applies to OpenStreetMap-derived coordinates and routes)"
     }
   ],
   "sources": [
     {
       "title": "Libraries Hacked",
       "path": "https://www.librarieshacked.org"
+    },
+    {
+      "title": "Council mobile library timetables and maps (see the timetable column)",
+      "path": "https://github.com/librarieshacked/mobilelibraries-data/blob/main/README.md#data-sources-and-attribution"
+    },
+    {
+      "title": "Postcodes.io (ONS Postcode Directory, OS Open Names, Scottish Postcode Directory)",
+      "path": "https://postcodes.io"
+    },
+    {
+      "title": "OpenStreetMap contributors (Nominatim and OSRM)",
+      "path": "https://www.openstreetmap.org/copyright"
     }
   ],
   "contributors": [

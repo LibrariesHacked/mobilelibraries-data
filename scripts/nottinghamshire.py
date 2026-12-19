@@ -1,21 +1,23 @@
 """
 Nottinghamshire County Council (Inspire Culture) Mobile Library Ingestion Script.
-Downloads all live 2026 timetables (DOCX & PDF), parses stops,
+Downloads all live timetables (DOCX & PDF), parses stops,
 resolves coordinates, validates against Frictionless Schema, and updates services.csv.
+
+Every timetable prints the real visit dates above its stop table, so `start` is the
+earliest of those dates that falls on the route's day (no nominal reference date).
 """
 
-from _common import normalise_postcode
-import os
-import re
 import csv
-import io
+import re
 import time
 import zipfile
-import requests
+from datetime import date
 from pathlib import Path
-from bs4 import BeautifulSoup
 from urllib.parse import urljoin
+
 import pdfplumber
+import requests
+from bs4 import BeautifulSoup
 
 from _common import create_mobile_library_file, normalise_postcode
 from geocoder import Geocoder
@@ -23,21 +25,65 @@ from geocoder import Geocoder
 AUTHORITY_NAME = 'Nottinghamshire'
 AUTHORITY_CODE = 'E10000024'
 SLUG = 'nottinghamshire'
-DATE_DIR = '2026-11-18'
-RAW_DIR = Path('raw') / SLUG / DATE_DIR
+DATE_DIR = date.today().isoformat()
+RAW_ROOT = Path('raw') / SLUG
+RAW_DIR = RAW_ROOT / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.inspireculture.org.uk/reading-information/libraries/mobile-libraries/'
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
+WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+WEEKDAY_RE = re.compile(r'\b(' + '|'.join(WEEKDAYS) + ')', re.IGNORECASE)
+POSTCODE_RE = r'[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}'
+# The lookahead is case-sensitive so a month glued to the next word ("AprilClosed") still matches
+MONTH_PATTERN = (r'(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|'
+                 r'Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)(?-i:(?![a-z]))')
+MONTH_NUMBERS = {m: i for i, m in enumerate(
+    ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], 1)}
+# West timetables write "14th Jan" (and typos like "24h Nov"); East and North ones write "Jan 14th"
+DAY_FIRST_DATE = re.compile(
+    r'(?<!\d)(\d{1,2})(?!\d)\s*(?:st|nd|rd|th|h)?\s*' + MONTH_PATTERN + r'(?:\s*(20\d\d))?', re.IGNORECASE)
+MONTH_FIRST_DATE = re.compile(
+    MONTH_PATTERN + r'\.?\s*(\d{1,2})(?!\d)\s*(?:st|nd|rd|th)?(?:\s+(20\d\d))?', re.IGNORECASE)
 
+# Single-stop timetables: the page gives the stop in prose rather than a table
+SPECIAL_STOPS = {
+    'gotham': {
+        'route': 'West Mobile - Gotham',
+        'mobile': 'West Mobile',
+        'community': 'Gotham',
+        'stop': 'Opposite the Sun Inn, The Square',
+        'address': 'The Square, Gotham, Nottinghamshire, NG11 0HX',
+        'postcode': 'NG11 0HX',
+    },
+    'tuxford': {
+        'route': 'West / North Mobile - Tuxford',
+        'mobile': 'West Mobile',
+        'community': 'Tuxford',
+        'stop': 'Sun Inn car park, 1 Newcastle Street',
+        'address': '1 Newcastle Street, Tuxford, Newark, NG22 0LN',
+        'postcode': 'NG22 0LN',
+    },
+}
 
 
 def extract_postcode(text):
     """Extract and normalise the first UK postcode found in text, or return ''."""
-    match = re.search(r'([A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})', text, re.IGNORECASE)
+    match = re.search(f'({POSTCODE_RE})', text, re.IGNORECASE)
     if match:
         return normalise_postcode(match.group(1))
     return ''
+
+
+def fetch_index_page(page):
+    """HTML of one page of the timetable listing, archived in the current dated folder."""
+    path = RAW_DIR / f'index_p{page}.html'
+    if not path.exists():
+        r = requests.get(f'{BASE_URL}?p={page}', headers=HEADERS, timeout=15)
+        r.raise_for_status()
+        RAW_DIR.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(r.content)
+    return path.read_text(encoding='utf-8', errors='replace')
 
 
 def discover_route_files():
@@ -46,10 +92,7 @@ def discover_route_files():
     page = 1
     while True:
         url = f'{BASE_URL}?p={page}'
-        r = requests.get(url, headers=HEADERS, timeout=15)
-        if r.status_code != 200:
-            break
-        soup = BeautifulSoup(r.text, 'html.parser')
+        soup = BeautifulSoup(fetch_index_page(page), 'html.parser')
         files_on_page = []
         for a in soup.find_all('a', href=True):
             href = a['href']
@@ -74,13 +117,13 @@ def discover_route_files():
 
 
 def download_raw_files(file_list):
-    """Download all raw files into raw/nottinghamshire/2026-11-18/."""
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    """Return local paths for all route files, downloading any not yet archived into raw/nottinghamshire/<date>/."""
     downloaded = []
     for title, link in file_list:
         filename = link.split('/')[-1]
         filepath = RAW_DIR / filename
         if not filepath.exists():
+            RAW_DIR.mkdir(parents=True, exist_ok=True)
             print(f'Downloading {filename}...')
             r = requests.get(link, headers=HEADERS, timeout=20)
             r.raise_for_status()
@@ -114,281 +157,210 @@ def parse_time_str(time_str):
     return ''
 
 
-def parse_docx_timetable(filepath):
-    """Extract stop data from docx file."""
-    stops = []
+def to_service_hours(hhmm):
+    """The mobiles never run before 07:00, so a time like '2.00' is a 12-hour clock afternoon time."""
+    if hhmm and int(hhmm[:2]) < 7:
+        return f'{int(hhmm[:2]) + 12:02d}{hhmm[2:]}'
+    return hhmm
+
+
+def add_minutes(hhmm, minutes):
+    h, m = map(int, hhmm.split(':'))
+    total = (h * 60 + m + minutes) % (24 * 60)
+    return f'{total // 60:02d}:{total % 60:02d}'
+
+
+def stop_times(arrive_raw, depart_raw):
+    """Arrival and departure as 'HH:MM'. A missing or inverted bound is inferred as a 20-minute stop."""
+    arr = to_service_hours(parse_time_str(arrive_raw))
+    dep = to_service_hours(parse_time_str(depart_raw))
+    if not arr and not dep:
+        raise ValueError(f'No times in {arrive_raw!r}, {depart_raw!r}')
+    if arr and not dep:
+        dep = add_minutes(arr, 20)
+    elif dep and not arr:
+        arr = add_minutes(dep, -20)
+    elif dep <= arr:
+        # e.g. East Route 12 Stanstead Ave prints "13.10" to "13.0"
+        dep = add_minutes(arr, 20)
+    return arr, dep
+
+
+def table_rows(tbl):
+    """Cell texts of each row of a table, using only a row's own cells.
+
+    Some cells hold a nested table (East Route 1 stop 2); counting its rows would add phantom
+    rows. West Route 1 wraps its whole page in a one-cell table, so there the nested rows are the real ones.
+    """
+    rows = []
+    for tr in tbl.find_all('w:tr', recursive=False):
+        tcs = tr.find_all('w:tc', recursive=False)
+        nested = tcs[0].find_all('w:tbl', recursive=False) if len(tcs) == 1 else []
+        if nested:
+            for inner in nested:
+                rows.extend(table_rows(inner))
+        else:
+            rows.append([''.join(t.text for t in tc.find_all('w:t')).strip() for tc in tcs])
+    return rows
+
+
+def read_docx(filepath):
+    """Return (document text, table rows) for a docx, both in document order."""
     with zipfile.ZipFile(filepath) as z:
         xml = z.read('word/document.xml').decode('utf-8')
     soup = BeautifulSoup(xml, 'xml')
-
-    all_text = ' '.join(t.text for t in soup.find_all('w:t'))
-
-    route_name = filepath.stem.replace('_', ' ')
-    mobile_name = 'Mobile Library'
-    if 'east' in route_name.lower():
-        mobile_name = 'East Mobile'
-    elif 'north' in route_name.lower():
-        mobile_name = 'North Mobile'
-    elif 'west' in route_name.lower():
-        mobile_name = 'West Mobile'
-
-    day_match = re.search(r'\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\b', all_text, re.IGNORECASE)
-    day = day_match.group(1).capitalize() if day_match else 'Monday'
-
-    frequency = 'FREQ=WEEKLY;INTERVAL=4'
-    if 'every second monday' in all_text.lower():
-        frequency = 'FREQ=WEEKLY;INTERVAL=2'
-    elif 'every monday' in all_text.lower():
-        frequency = 'FREQ=WEEKLY;INTERVAL=1'
-
-    # Special single-stop cases
-    if 'gotham' in route_name.lower():
-        times = re.search(r'(\d{1,2}[.:]\d{2})\s+to\s+(\d{1,2}[.:]\d{2})', all_text)
-        arrive = parse_time_str(times.group(1)) if times else '10:15'
-        depart = parse_time_str(times.group(2)) if times else '13:15'
-        postcode = extract_postcode(all_text)
-        return [{
-            'route': 'West Mobile - Gotham',
-            'mobile': 'West Mobile',
-            'community': 'Gotham',
-            'stop': 'Opposite the Sun Inn, The Square',
-            'address': 'The Square, Gotham, Nottinghamshire, NG11 0HX',
-            'postcode': postcode or 'NG11 0HX',
-            'arrival': arrive,
-            'departure': depart,
-            'day': 'Monday',
-            'frequency': 'FREQ=WEEKLY;INTERVAL=2'
-        }]
-
-    if 'tuxford' in route_name.lower():
-        times = re.search(r'(\d{1,2}[.:]\d{2})\s+to\s+(\d{1,2}[.:]\d{2})', all_text)
-        arrive = parse_time_str(times.group(1)) if times else '10:15'
-        depart = parse_time_str(times.group(2)) if times else '13:15'
-        postcode = extract_postcode(all_text)
-        return [{
-            'route': 'West / North Mobile - Tuxford',
-            'mobile': 'West Mobile',
-            'community': 'Tuxford',
-            'stop': 'Sun Inn car park, 1 Newcastle Street',
-            'address': '1 Newcastle Street, Tuxford, Newark, NG22 0LN',
-            'postcode': postcode or 'NG22 0LN',
-            'arrival': arrive,
-            'departure': depart,
-            'day': 'Monday',
-            'frequency': 'FREQ=WEEKLY;INTERVAL=1'
-        }]
-
-    # Extract tables from XML
-    for tbl in soup.find_all('w:tbl'):
-        rows = []
-        for tr in tbl.find_all('w:tr'):
-            cells = []
-            for tc in tr.find_all('w:tc'):
-                cell_text = ''.join(t.text for t in tc.find_all('w:t')).strip()
-                cells.append(cell_text)
-            if any(cells):
-                rows.append(cells)
-
-        for r_idx, row in enumerate(rows):
-            row_lower = [c.lower() for c in row]
-            if any('stop' in c for c in row_lower) and any('arrive' in c for c in row_lower):
-                for stop_row in rows[r_idx+1:]:
-                    if len(stop_row) < 4:
-                        continue
-                    row_str = ' '.join(stop_row).lower()
-                    if 'lunch' in row_str or not stop_row[0].strip():
-                        continue
-                    if len(stop_row) >= 5:
-                        comm = stop_row[1].strip()
-                        stop_name = stop_row[2].strip()
-                        arr = parse_time_str(stop_row[3])
-                        dep = parse_time_str(stop_row[4])
-                    else:
-                        comm = stop_row[0].strip()
-                        stop_name = stop_row[1].strip()
-                        arr = parse_time_str(stop_row[2])
-                        dep = parse_time_str(stop_row[3])
-
-                    if not arr and not dep:
-                        continue
-                    # Infer a 20-minute stop duration if one bound is missing or inverted
-                    if arr and not dep:
-                        ah, am = map(int, arr.split(':'))
-                        am += 20
-                        if am >= 60:
-                            ah = (ah + 1) % 24
-                            am -= 60
-                        dep = f"{ah:02d}:{am:02d}"
-                    elif dep and not arr:
-                        dh, dm = map(int, dep.split(':'))
-                        dm -= 20
-                        if dm < 0:
-                            dh = (dh - 1) % 24
-                            dm += 60
-                        arr = f"{dh:02d}:{dm:02d}"
-                    elif arr and dep and dep <= arr:
-                        ah, am = map(int, arr.split(':'))
-                        am += 20
-                        if am >= 60:
-                            ah = (ah + 1) % 24
-                            am -= 60
-                        dep = f"{ah:02d}:{am:02d}"
-
-                    pc = extract_postcode(f'{comm} {stop_name}')
-                    # Strip embedded UK postcode from the stop name
-                    clean_stop = re.sub(r'[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}', '', stop_name).strip()
-
-                    stops.append({
-                        'route': route_name,
-                        'mobile': mobile_name,
-                        'community': comm,
-                        'stop': clean_stop or stop_name,
-                        'address': f'{clean_stop or stop_name}, {comm}, Nottinghamshire',
-                        'postcode': pc,
-                        'arrival': arr,
-                        'departure': dep,
-                        'day': day,
-                        'frequency': frequency
-                    })
-                break
-        if stops:
-            break
-
-    return stops
+    body = soup.find('w:body')
+    text = ' '.join(''.join(t.text for t in p.find_all('w:t')) for p in body.find_all('w:p'))
+    rows = []
+    for tbl in body.find_all('w:tbl', recursive=False):
+        rows.extend(table_rows(tbl))
+    return text, rows
 
 
-def parse_pdf_timetable(filepath):
-    """Extract stop data from pdf file."""
-    stops = []
+def read_pdf(filepath):
+    """Return (page text, rows) for a PDF; empty spanning cells are dropped from each row."""
+    text = ''
+    rows = []
     with pdfplumber.open(filepath) as pdf:
-        all_text = ''
-        all_tables = []
         for page in pdf.pages:
-            all_text += (page.extract_text() or '') + '\n'
-            tables = page.extract_tables()
-            if tables:
-                all_tables.extend(tables)
+            text += (page.extract_text() or '') + '\n'
+            for table in page.extract_tables():
+                for row in table:
+                    cells = [(c or '').replace('\n', ' ').strip() for c in row]
+                    rows.append([c for c in cells if c])
+    return text, rows
 
-    route_name = filepath.stem.replace('_', ' ')
-    mobile_name = 'Mobile Library'
-    if 'east' in route_name.lower():
-        mobile_name = 'East Mobile'
-    elif 'north' in route_name.lower():
-        mobile_name = 'North Mobile'
-    elif 'west' in route_name.lower():
-        mobile_name = 'West Mobile'
 
-    day_match = re.search(r'\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\b', all_text, re.IGNORECASE)
-    day = day_match.group(1).capitalize() if day_match else 'Wednesday'
+def listed_dates(text, month_first, day):
+    """All dates the timetable lists on `day`, sorted.
+
+    Dates on another weekday are source typos or one-off swaps (e.g. a Thursday for a
+    Good Friday) and are ignored.
+    """
+    text = re.sub(r'Updated\s+\d{1,2}\s+[A-Za-z]+\s+\d{4}', '', text)
+    text = re.split(r'Stop\s*No', text, maxsplit=1)[0]
+    year_match = re.search(r'\b(20\d\d)\b', text)
+    default_year = int(year_match.group(1)) if year_match else 2026
+    found = set()
+    for m in (MONTH_FIRST_DATE if month_first else DAY_FIRST_DATE).finditer(text):
+        if month_first:
+            mon, d, y = m.group(1), m.group(2), m.group(3)
+        else:
+            d, mon, y = m.group(1), m.group(2), m.group(3)
+        try:
+            visit = date(int(y) if y else default_year, MONTH_NUMBERS[mon[:3].lower()], int(d))
+        except ValueError:
+            continue
+        if visit.weekday() == WEEKDAYS.index(day):
+            found.add(visit)
+    if not found:
+        raise ValueError(f'No {day} dates found in timetable')
+    return sorted(found)
+
+
+def parse_special_timetable(key, text):
+    """Single-stop Gotham / Tuxford timetable (one Monday stop, dates listed in prose)."""
+    stop = dict(SPECIAL_STOPS[key])
+    times = re.search(r'(\d{1,2}[.:]\d{2})\s+to\s+(\d{1,2}[.:]\d{2})', text)
+    if not times:
+        raise ValueError(f'No opening hours found for {key}')
+    stop['arrival'] = parse_time_str(times.group(1))
+    stop['departure'] = parse_time_str(times.group(2))
+    stop['postcode'] = extract_postcode(text) or stop['postcode']
+    day = 'Monday'
+    if re.search(r'every\s+second\s+monday', text, re.IGNORECASE):
+        stop['frequency'] = 'FREQ=WEEKLY;INTERVAL=2'
+    elif re.search(r'every\s+monday', text, re.IGNORECASE):
+        stop['frequency'] = 'FREQ=WEEKLY;INTERVAL=1'
+    else:
+        raise ValueError(f'No frequency found for {key}')
+    stop['day'] = day
+    stop['start'] = listed_dates(text, False, day)[0].isoformat()
+    return [stop]
+
+
+def parse_timetable(filepath):
+    """Extract stop data from a route timetable (docx or pdf)."""
+    text, rows = read_docx(filepath) if filepath.suffix.lower() == '.docx' else read_pdf(filepath)
+
+    for key in SPECIAL_STOPS:
+        if key in filepath.name.lower():
+            return parse_special_timetable(key, text)
+
+    header = re.split(r'Stop\s*No', text, maxsplit=1)[0]
+    day_match = re.search(r'\bDay:\s*(' + '|'.join(WEEKDAYS) + ')', header, re.IGNORECASE) or WEEKDAY_RE.search(header)
+    if not day_match:
+        raise ValueError(f'No day found in {filepath.name}')
+    day = day_match.group(1).capitalize()
+
+    mobile_match = re.search(r'Mobile:\s*(East|North|West)', header, re.IGNORECASE) \
+        or re.search(r'(West)\s*Mobile', header, re.IGNORECASE)
+    if not mobile_match:
+        raise ValueError(f'No mobile library name found in {filepath.name}')
+    mobile_name = f'{mobile_match.group(1).capitalize()} Mobile'
+
+    # East and North timetables have a "Day: Monday | Mobile: East | ..." header and "Jan 14th" dates
+    month_first = bool(re.search(r'\bDay:', header))
+    start = listed_dates(header, month_first, day)[0].isoformat()
     frequency = 'FREQ=WEEKLY;INTERVAL=4'
 
-    for table in all_tables:
-        for r_idx, row in enumerate(table):
-            if not row:
-                continue
-            row_str = ' '.join(str(c or '') for c in row).lower()
-            if 'stop' in row_str and 'arrive' in row_str:
-                for stop_row in table[r_idx+1:]:
-                    if not stop_row or len(stop_row) < 4:
-                        continue
-                    s_str = ' '.join(str(c or '') for c in stop_row).lower()
-                    if 'lunch' in s_str or not str(stop_row[0] or '').strip():
-                        continue
-                    if len(stop_row) >= 5:
-                        comm = str(stop_row[1] or '').strip().replace('\n', ' ')
-                        stop_name = str(stop_row[2] or '').strip().replace('\n', ' ')
-                        arr = parse_time_str(str(stop_row[3] or ''))
-                        dep = parse_time_str(str(stop_row[4] or ''))
-                    else:
-                        comm = str(stop_row[0] or '').strip().replace('\n', ' ')
-                        stop_name = str(stop_row[1] or '').strip().replace('\n', ' ')
-                        arr = parse_time_str(str(stop_row[2] or ''))
-                        dep = parse_time_str(str(stop_row[3] or ''))
+    stops = []
+    # West Route 1 also has a one-cell row holding the whole page text, so require several cells
+    header_row = next((i for i, row in enumerate(rows) if len(row) >= 4
+                       and any('stop' in c.lower() for c in row) and any('arrive' in c.lower() for c in row)), None)
+    if header_row is None:
+        raise ValueError(f'No stop table found in {filepath.name}')
+    for row in rows[header_row + 1:]:
+        if not row or not re.fullmatch(r'\d+', row[0].strip()):
+            continue  # blank padding and lunch-break rows carry no stop number
+        if len(row) != 5:
+            raise ValueError(f'Unexpected stop row in {filepath.name}: {row}')
+        comm = row[1].strip()
+        stop_name = row[2].strip()
+        arr, dep = stop_times(row[3], row[4])
+        pc = extract_postcode(f'{comm} {stop_name}')
+        # Strip embedded UK postcode from the stop name
+        clean_stop = re.sub(POSTCODE_RE, '', stop_name).strip()
 
-                    if not arr and not dep:
-                        continue
-                    # Infer a 20-minute stop duration if one bound is missing or inverted
-                    if arr and not dep:
-                        ah, am = map(int, arr.split(':'))
-                        am += 20
-                        if am >= 60:
-                            ah = (ah + 1) % 24
-                            am -= 60
-                        dep = f"{ah:02d}:{am:02d}"
-                    elif dep and not arr:
-                        dh, dm = map(int, dep.split(':'))
-                        dm -= 20
-                        if dm < 0:
-                            dh = (dh - 1) % 24
-                            dm += 60
-                        arr = f"{dh:02d}:{dm:02d}"
-                    elif arr and dep and dep <= arr:
-                        ah, am = map(int, arr.split(':'))
-                        am += 20
-                        if am >= 60:
-                            ah = (ah + 1) % 24
-                            am -= 60
-                        dep = f"{ah:02d}:{am:02d}"
-
-                    pc = extract_postcode(f'{comm} {stop_name}')
-                    # Strip embedded UK postcode from the stop name
-                    clean_stop = re.sub(r'[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}', '', stop_name).strip()
-
-                    stops.append({
-                        'route': route_name,
-                        'mobile': mobile_name,
-                        'community': comm,
-                        'stop': clean_stop or stop_name,
-                        'address': f'{clean_stop or stop_name}, {comm}, Nottinghamshire',
-                        'postcode': pc,
-                        'arrival': arr,
-                        'departure': dep,
-                        'day': day,
-                        'frequency': frequency
-                    })
-                break
-        if stops:
-            break
-
+        stops.append({
+            'route': filepath.stem.replace('_', ' '),
+            'mobile': mobile_name,
+            'community': comm,
+            'stop': clean_stop or stop_name,
+            'address': f'{clean_stop or stop_name}, {comm}, Nottinghamshire',
+            'postcode': pc,
+            'arrival': arr,
+            'departure': dep,
+            'day': day,
+            'frequency': frequency,
+            'start': start,
+        })
+    if not stops:
+        raise ValueError(f'No stops found in {filepath.name}')
     return stops
 
 
-def run():
-    """Harvest Nottinghamshire timetables, geocode stops, and write data/nottinghamshire.csv."""
-    print('=== Starting Nottinghamshire Mobile Library Ingestion ===')
-    route_files = discover_route_files()
-    print(f'Discovered {len(route_files)} route timetable files.')
-
-    downloaded = download_raw_files(route_files)
-    print(f'Downloaded/verified {len(downloaded)} local raw files.')
-
+def collect_stops(downloaded):
+    """Parse every downloaded timetable into raw stop dicts labelled with the website's route name."""
     raw_stops = []
     for title, link, filepath in downloaded:
-        ext = filepath.suffix.lower()
-        try:
-            if ext == '.docx':
-                file_stops = parse_docx_timetable(filepath)
-            elif ext == '.pdf':
-                file_stops = parse_pdf_timetable(filepath)
-            else:
-                continue
+        if filepath.suffix.lower() not in ('.docx', '.pdf'):
+            continue
+        file_stops = parse_timetable(filepath)
+        nice_route = title.replace('Download the ', '').replace(' timetable', '').strip()
+        # Strip file-format/size suffix such as '(PDF, 120KB)' from link text
+        nice_route = re.sub(r'\(PDF,.*?\)', '', nice_route).strip()
+        for s in file_stops:
+            if nice_route:
+                s['route'] = nice_route
+            s['timetable_url'] = link
+        raw_stops.extend(file_stops)
+    return raw_stops
 
-            nice_route = title.replace('Download the ', '').replace(' timetable', '').strip()
-            # Strip file-format/size suffix such as '(PDF, 120KB)' from link text
-            nice_route = re.sub(r'\(PDF,.*?\)', '', nice_route).strip()
-            for s in file_stops:
-                if nice_route:
-                    s['route'] = nice_route
-                s['timetable_url'] = link
-            raw_stops.extend(file_stops)
-        except Exception as e:
-            print(f'Error parsing {filepath}: {e}')
 
-    print(f'Extracted {len(raw_stops)} total stops from Nottinghamshire timetables.')
-
-    geocoder = Geocoder()
+def build_rows(raw_stops, geocoder):
+    """Geocode each stop and build the output rows."""
     processed_stops = []
-
     for s in raw_stops:
         comm = s['community']
         stop_name = s['stop']
@@ -416,11 +388,28 @@ def run():
             'Arrival': s['arrival'],
             'Departure': s['departure'],
             'Frequency': s['frequency'],
-            'Start': '2026-01-05',
+            'Start': s['start'],
             'End': '',
             'Exceptions': '',
             'Timetable': s.get('timetable_url', BASE_URL)
         })
+    return processed_stops
+
+
+def run():
+    """Harvest Nottinghamshire timetables, geocode stops, and write data/nottinghamshire.csv."""
+    print('=== Starting Nottinghamshire Mobile Library Ingestion ===')
+    route_files = discover_route_files()
+    print(f'Discovered {len(route_files)} route timetable files.')
+
+    downloaded = download_raw_files(route_files)
+    print(f'Downloaded/verified {len(downloaded)} local raw files.')
+
+    raw_stops = collect_stops(downloaded)
+    print(f'Extracted {len(raw_stops)} total stops from Nottinghamshire timetables.')
+
+    geocoder = Geocoder()
+    processed_stops = build_rows(raw_stops, geocoder)
 
     geocoder.save_caches()
     print(f'Writing {len(processed_stops)} stops to {DATA_FILE}...')
@@ -439,9 +428,9 @@ def run():
                     row['status'] = 'Active Verified'
                     row['source_url'] = BASE_URL
                     row['source_format'] = 'DOCX/PDF'
-                    row['last_checked'] = '2026-11-18'
-                    row['last_updated'] = '2026-11-18'
-                    row['notes'] = f'Verified 2026 routes: {len(processed_stops)} stops across East, North and West mobiles.'
+                    row['last_checked'] = DATE_DIR
+                    row['last_updated'] = DATE_DIR
+                    row['notes'] = f'Verified routes: {len(processed_stops)} stops across East, North and West mobiles.'
                 rows.append(row)
         with open(services_path, mode='w', encoding='utf-8', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)

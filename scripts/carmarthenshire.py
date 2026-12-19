@@ -19,7 +19,6 @@ INDEX_PATH = '/home/council-services/libraries-archives/mobile-libraries/'
 VEHICLE = 'Carmarthenshire Mobile Library'
 
 BBOX = (51.65, 52.15, -4.65, -3.70)
-DEFAULT_CENTRE = (51.8576, -4.3121)
 RENAMES = {'Crosshands': 'Cross Hands', 'Banc y felin': 'Bancyfelin', 'Mynyddygarreg': 'Mynydd-y-garreg'}
 # "Llansteffan Square", "Llanybri Hen Gapel", "Llanpumsaint 1" -> the village name only.
 SUFFIX = re.compile(r'\s+(Square|Y Wesle|Ger-Y-Capel|Hall|Ger Y Marbell|Hen Gapel|1)$', re.I)
@@ -71,9 +70,9 @@ def parse_stop_page(html, url):
 def locate(community, stop, cache, session, pc_cache):
     """Return (lat, lng, postcode) for a stop, updating the shared cache."""
     village = SUFFIX.sub('', community).strip()
-    lat, lng = c.geocode_place(AUTHORITY, village, stop, cache, session,
-                               BBOX, AUTHORITY, DEFAULT_CENTRE, RENAMES)
-    cache[f'{AUTHORITY}:{community}:{stop}'.lower()] = (lat, lng)
+    lat, lng = c.geocode_place(AUTHORITY, community, stop, cache, session,
+                               BBOX, RENAMES,
+                               lookup_community=village)
     return lat, lng, c.reverse_geocode_postcode(lat, lng, pc_cache)
 
 
@@ -115,7 +114,7 @@ def main():
                                 'Status': 'Suspended / Unscheduled'})
 
     print(f'{len(rows)} active, {len(unscheduled)} unscheduled stops')
-    c.save_geocache(cache)
+    c.save_geocache(cache, session)
     c.archive_stops(unscheduled)
     c.create_mobile_library_file(f'{SLUG}.csv', rows)
     c.validate_dataset(c.DATA_OUTPUT / f'{SLUG}.csv')

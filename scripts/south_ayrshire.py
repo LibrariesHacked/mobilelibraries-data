@@ -7,6 +7,7 @@ Geocodes stops within South Ayrshire bounds, validates schema compliance, and up
 """
 
 from _common import reverse_geocode_postcode
+from geocoder import Geocoder
 import os
 import csv
 import json
@@ -119,49 +120,17 @@ SOUTH_AYRSHIRE_STOPS = [
 ]
 
 
-def geocode_sa_place(community: str, cache: dict):
-    """Resolve a South Ayrshire community name to (lat, lon) via postcodes.io, using cache and Ayr fallback."""
-    if community in cache:
-        return cache[community]
-    q = urllib.parse.quote(community)
-    url = f"https://api.postcodes.io/places?q={q}&limit=10"
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=8) as r:
-            data = json.loads(r.read().decode("utf-8"))
-            for p in data.get("result") or []:
-                lat = float(p.get("latitude", 0))
-                lon = float(p.get("longitude", 0))
-                # Bounding box for South Ayrshire
-                if p.get("county_unitary") == "South Ayrshire" or (55.0 <= lat <= 55.62 and -5.05 <= lon <= -4.3):
-                    cache[community] = (round(lat, 6), round(lon, 6))
-                    return cache[community]
-    except Exception:
-        pass
-    cache[community] = (55.4586, -4.6292)  # Ayr / South Ayrshire fallback
-    return cache[community]
-
-
-
-
 def run():
     """Geocode SOUTH_AYRSHIRE_STOPS, write data/south_ayrshire.csv, validate schema, and update registries."""
     print(f"[{SLUG}] Starting ingestion for {AUTHORITY_NAME} ({AUTHORITY_CODE})...")
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    place_cache = {}
+    geocoder = Geocoder()
     pc_cache = {}
     stops_records = []
 
     for rt, day, start, comm, stop, arr, dep, stype in SOUTH_AYRSHIRE_STOPS:
-        lat, lon = geocode_sa_place(comm, place_cache)
-        pc = reverse_geocode_postcode(lat, lon, pc_cache)
-        geocache[f"{AUTHORITY_NAME}:{comm}:{stop}".lower()] = (lat, lon)
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop)
+        lat, lon = location.get("geoy", ""), location.get("geox", "")
+        pc = location.get("postcode") or reverse_geocode_postcode(lat, lon, pc_cache)
 
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
@@ -187,8 +156,7 @@ def run():
 
     stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Stop"]))
 
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
+    geocoder.save_caches()
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
     fieldnames = [
