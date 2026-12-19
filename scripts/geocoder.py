@@ -3,13 +3,16 @@ Unified Geocoding Engine with Reference Cache and Hierarchy Resolution.
 
 Priority resolution strategy:
 1. Explicitly reviewed stop-specific overrides.
-2. Stop-specific council-map references and other cached references.
-3. Postcodes, open-map search and community-level fallbacks.
+2. Stop-specific council coordinates.
+3. Suitable open-data lookups, with documented cached locations as fallback.
 """
 
 import json
+import logging
+import math
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -22,14 +25,6 @@ BBOX_FILE = CACHE_DIR / 'authority_bboxes.json'
 MANUAL_PINS_FILE = CACHE_DIR / 'manual_pins.json'
 
 
-GENERIC_STOP_NAMES = {
-    'church', 'villagehall', 'hall', 'square', 'thesquare', 'carpark', 'thecarpark',
-    'chapel', 'methodistchurch', 'parishchurch', 'postoffice', 'school', 'primaryschool',
-    'communitycentre', 'inn', 'theinn', 'pub', 'arms', 'cross', 'green', 'thegreen',
-    'busstop', 'memorial', 'warmemorial', 'layby', 'phonebox', 'telephonebox'
-}
-
-
 def normalise_key(text):
     """Lowercase text and strip non-alphanumeric characters for cache key matching."""
     if not text:
@@ -38,35 +33,31 @@ def normalise_key(text):
 
 
 class Geocoder:
+    _next_nominatim_request = 0.0
+
     def __init__(self):
         """Initialize stop, place, and manual pin caches and load existing JSON cache files."""
         self.manual_pins = {}
         self.reference_stops = {}
         self.places_cache = {}
         self.bboxes = {}
+        self._postcode_results = {}
+        self._nominatim_results = {}
+        self._council_points = {}
         self._load_caches()
 
     def _load_caches(self):
         """Load persisted manual pins, reference stops, and place caches from disk."""
         self.manual_pins = load_overrides(MANUAL_PINS_FILE)
 
-        if CACHE_FILE.exists():
-            try:
-                self.reference_stops = json.loads(CACHE_FILE.read_text(encoding='utf-8'))
-            except Exception as e:
-                print(f"Warning: could not read {CACHE_FILE}: {e}")
-
-        if PLACES_CACHE_FILE.exists():
-            try:
-                self.places_cache = json.loads(PLACES_CACHE_FILE.read_text(encoding='utf-8'))
-            except Exception as e:
-                print(f"Warning: could not read {PLACES_CACHE_FILE}: {e}")
-
-        if BBOX_FILE.exists():
-            try:
-                self.bboxes = json.loads(BBOX_FILE.read_text(encoding='utf-8'))
-            except Exception as e:
-                print(f"Warning: could not read {BBOX_FILE}: {e}")
+        for path, attribute in ((CACHE_FILE, 'reference_stops'),
+                                (PLACES_CACHE_FILE, 'places_cache'),
+                                (BBOX_FILE, 'bboxes')):
+            if path.exists():
+                value = json.loads(path.read_text(encoding='utf-8'))
+                if not isinstance(value, dict):
+                    raise ValueError(f'Expected an object in {path}')
+                setattr(self, attribute, value)
 
     def get_bbox(self, authority):
         """Lookup bounding box for authority name or slug."""
@@ -98,17 +89,49 @@ class Geocoder:
         CACHE_FILE.write_text(json.dumps(self.reference_stops, indent=2), encoding='utf-8')
         PLACES_CACHE_FILE.write_text(json.dumps(self.places_cache, indent=2), encoding='utf-8')
 
-    def add_manual_pin(self, authority, community, stop, geox, geoy, postcode='', notes='', reviewed_by=''):
+    def add_manual_pin(self, authority, community, stop, geox, geoy, postcode='', notes='', reviewed_by='',
+                       source_reference='', accuracy='', estimated_radius_m=None):
         """Record an explicitly reviewed, stop-specific override."""
         from manual_geocode import apply_manual_pin
-        entry = apply_manual_pin(authority, community, stop, geoy, geox, postcode, notes, reviewed_by)
+        entry = apply_manual_pin(authority, community, stop, geoy, geox, postcode, notes, reviewed_by,
+                                 source_reference, accuracy, estimated_radius_m)
         self.manual_pins = load_overrides(MANUAL_PINS_FILE)
         return entry
 
-    def resolve(self, authority, community, stop, postcode='', address=''):
+    def _documented(self, entry, bbox):
+        if not isinstance(entry, dict):
+            return False
+        if not all(isinstance(entry.get(field), str) and entry[field].strip()
+                   for field in ('source', 'source_url')):
+            return False
+        try:
+            lon, lat = float(entry['geox']), float(entry['geoy'])
+        except (KeyError, TypeError, ValueError):
+            return False
+        return (math.isfinite(lon) and math.isfinite(lat) and -180 <= lon <= 180
+                and -90 <= lat <= 90
+                and (entry['source'] == 'council_gis' or self.is_in_bbox(lat, lon, bbox)))
+
+    @staticmethod
+    def _accuracy(entry):
+        source = entry['source']
+        accuracy = entry.get('accuracy')
+        if accuracy in ('settlement', 'area'):
+            return 'community'
+        if accuracy:
+            return accuracy
+        if source == 'council_gis':
+            return 'exact'
+        if source == 'postcode_api':
+            return 'postcode'
+        if source in ('osm_settlement', 'osm_area', 'community_reference', 'council_map_estimate', 'place_api'):
+            return 'community'
+        return 'street'
+
+    def resolve(self, authority, community, stop, postcode='', address='', lookup_community=''):
         """
         Attempts to resolve GeoX (longitude), GeoY (latitude), and full Postcode.
-        Returns dict: {'geox': float, 'geoy': float, 'postcode': str, 'source': str, 'accuracy': str}
+        Returns coordinates, their source reference and an estimated accuracy.
         """
         auth_k = normalise_key(authority)
         comm_k = normalise_key(community)
@@ -121,80 +144,70 @@ class Geocoder:
             return {
                 'geox': override['geox'], 'geoy': override['geoy'],
                 'postcode': override.get('postcode') or postcode,
-                'source': 'manual_override', 'accuracy': 'exact'
+                'source': 'manual_override', 'source_url': override['source_reference'],
+                'accuracy': override['accuracy']
             }
-        council = self.reference_stops.get(full_k)
-        if (isinstance(council, dict) and council.get('source') == 'council_gis'
-                and council.get('source_url')
-                and council.get('geox') is not None and council.get('geoy') is not None):
-            return {
-                'geox': council['geox'],
-                'geoy': council['geoy'],
-                'postcode': council.get('postcode') or postcode,
-                'source': 'ref_cache:council_gis',
-                'accuracy': 'exact'
-            }
+        cached = self.reference_stops.get(full_k)
+        if not self._documented(cached, bbox):
+            cached = None
 
-        # 1. Match full reference key (auth + community + stop)
-        if full_k in self.reference_stops:
-            entry = self.reference_stops[full_k]
-            if isinstance(entry, list) and len(entry) == 2:
-                entry = {'geoy': entry[0], 'geox': entry[1], 'source': 'known'}
-            if (isinstance(entry, dict) and entry.get('geoy') is not None
-                    and entry.get('geox') is not None
-                    and self.is_in_bbox(entry['geoy'], entry['geox'], bbox)):
-                src = entry.get('source', 'known')
-                accuracy = entry.get('accuracy') or (
-                    'community' if src in ('osm_settlement', 'osm_area', 'community_reference', 'council_map_estimate', 'place_api')
-                    else 'postcode' if src == 'postcode_api' else 'landmark'
-                )
-                return {
-                    'geox': entry['geox'],
-                    'geoy': entry['geoy'],
-                    'postcode': entry.get('postcode') or postcode,
-                    'source': f"ref_cache:{src}",
-                    'accuracy': 'community' if accuracy in ('settlement', 'area') else accuracy
-                }
+        from _common import normalise_postcode
+        clean_pc = normalise_postcode(postcode)
+        if cached and (cached['source'] == 'council_gis'
+                       or self._accuracy(cached) in ('exact', 'landmark', 'street')):
+            return {**cached, 'source': f"ref_cache:{cached['source']}",
+                    'accuracy': self._accuracy(cached)}
 
-        # 2. Postcode lookup if valid full UK postcode (highest spatial precision for specific address)
-        clean_pc = postcode.strip().upper()
-        if clean_pc and len(clean_pc.split()) == 2:
-            geo = self._lookup_postcode(clean_pc)
-            if geo and self.is_in_bbox(geo.get('geoy'), geo.get('geox'), bbox):
-                self.remember_stop(authority, community, stop, geo['geox'], geo['geoy'], clean_pc, 'postcode_api')
-                return geo
+        candidates = []
+        cached_postcode = (normalise_postcode(cached.get('postcode', ''))
+                           if cached and cached['source'] == 'postcode_api' else '')
+        if clean_pc and len(clean_pc.split()) == 2 and clean_pc != cached_postcode:
+            if not hasattr(self, '_postcode_results'):
+                self._postcode_results = {}
+            if clean_pc not in self._postcode_results:
+                self._postcode_results[clean_pc] = self._lookup_postcode(clean_pc)
+            candidates.append(self._postcode_results[clean_pc])
+        search_community = lookup_community or community
+        if stop and (cached and self._accuracy(cached) == 'postcode'
+                     or not any(self._documented(c, bbox) for c in candidates)):
+            query = (stop, search_community, authority)
+            if not hasattr(self, '_nominatim_results'):
+                self._nominatim_results = {}
+            if query not in self._nominatim_results:
+                self._nominatim_results[query] = self._lookup_nominatim(*query)
+            candidates.append(self._nominatim_results[query])
+        if not cached and community and not any(self._documented(c, bbox) for c in candidates):
+            candidates.append(self._lookup_place(search_community, authority))
 
-        # 4. Lookup street/POI via Nominatim before falling back to settlement centroid
-        if stop:
-            nom_geo = self._lookup_nominatim(stop, community, authority)
-            if nom_geo and self.is_in_bbox(nom_geo.get('geoy'), nom_geo.get('geox'), bbox):
-                self.remember_stop(authority, community, stop, nom_geo['geox'], nom_geo['geoy'], nom_geo.get('postcode', ''), 'nominatim')
-                return nom_geo
-
-        # 5. Fallback lookup community/village in places cache or API
-        if community:
-            place_geo = self._lookup_place(community, authority)
-            if place_geo and self.is_in_bbox(place_geo.get('geoy'), place_geo.get('geox'), bbox):
-                self.remember_stop(authority, community, stop, place_geo['geox'], place_geo['geoy'], place_geo.get('postcode', ''), 'place_api')
-                return place_geo
-
+        quality = {'community': 0, 'postcode': 1, 'street': 2, 'landmark': 3, 'exact': 4}
+        best = cached
+        for candidate in candidates:
+            if (self._documented(candidate, bbox)
+                    and (not best or quality.get(self._accuracy(candidate), -1)
+                         > quality.get(self._accuracy(best), -1)
+                         or (candidate['source'] == 'postcode_api'
+                             and best.get('source') == 'postcode_api'
+                             and clean_pc != normalise_postcode(best.get('postcode', ''))))):
+                best = candidate
+        if best is cached and cached:
+            return {**cached, 'source': f"ref_cache:{cached['source']}",
+                    'accuracy': self._accuracy(cached)}
+        if best:
+            self.remember_stop(authority, community, stop, best['geox'], best['geoy'],
+                               best.get('postcode', ''), best['source'], best['source_url'],
+                               best.get('accuracy', ''))
+            return best
+        logging.warning("No sourced coordinate found for %s / %s / %s", authority, community, stop)
         return {'geox': '', 'geoy': '', 'postcode': clean_pc, 'source': 'none'}
 
-    def remember_stop(self, authority, community, stop, geox, geoy, postcode='', source='runtime'):
-        """Save a resolved stop's coordinates in reference_stops under full and short keys."""
+    def remember_stop(self, authority, community, stop, geox, geoy, postcode='', source='', source_url='', accuracy=''):
+        """Save a stop-specific coordinate and its source reference."""
         bbox = self.get_bbox(authority)
-        if not self.is_in_bbox(geoy, geox, bbox):
-            return
         auth_k = normalise_key(authority)
         comm_k = normalise_key(community)
         stop_k = normalise_key(stop)
 
         full_k = f"{auth_k}::{comm_k}::{stop_k}"
-        short_k = f"{auth_k}::{stop_k}"
-        if full_k in self.manual_pins:
-            # Protected manually verified pin - never overwrite
-            return
-
         entry = {
             'authority': authority,
             'community': community,
@@ -202,12 +215,46 @@ class Geocoder:
             'postcode': postcode,
             'geox': round(float(geox), 5),
             'geoy': round(float(geoy), 5),
-            'source': source
+            'source': source,
+            'source_url': source_url
         }
-
+        if accuracy:
+            entry['accuracy'] = accuracy
+        if not self._documented(entry, bbox):
+            raise ValueError(f'Invalid or unsourced coordinate for {authority} / {community} / {stop}')
+        if source == 'council_gis':
+            point = (entry['geox'], entry['geoy'])
+            if full_k in self._council_points and self._council_points[full_k] != point:
+                raise ValueError(f'Conflicting council coordinates for {full_k}')
+            self._council_points[full_k] = point
+        previous = self.reference_stops.get(full_k)
+        if (self._documented(previous, bbox) and previous['source'] == 'council_gis'
+                and source != 'council_gis'):
+            raise ValueError(f'Cannot replace council coordinates with {source} for {full_k}')
         self.reference_stops[full_k] = entry
-        if stop_k not in GENERIC_STOP_NAMES and short_k not in self.reference_stops:
-            self.reference_stops[short_k] = entry
+
+    def prime_postcodes(self, postcodes):
+        """Batch postcode lookups, reusing documented postcode results where available."""
+        from _common import batch_lookup_postcodes, normalise_postcode
+
+        wanted = {normalise_postcode(pc) for pc in postcodes if pc}
+        wanted.discard('')
+        for entry in self.reference_stops.values():
+            if not self._documented(entry, None) or entry['source'] != 'postcode_api':
+                continue
+            pc = normalise_postcode(entry.get('postcode', ''))
+            if pc in wanted:
+                self._postcode_results[pc] = entry
+        missing = wanted - self._postcode_results.keys()
+        results = batch_lookup_postcodes(list(missing))
+        for pc in missing:
+            coords = results.get(pc) or results.get(pc.replace(' ', ''))
+            self._postcode_results[pc] = ({
+                'geoy': coords[0], 'geox': coords[1], 'postcode': pc,
+                'source': 'postcode_api',
+                'source_url': f"https://api.postcodes.io/postcodes/{urllib.parse.quote(pc.replace(' ', ''))}",
+                'accuracy': 'postcode',
+            } if coords else None)
 
     def _lookup_postcode(self, postcode):
         """Look up a UK postcode via postcodes.io and return coordinates dict or None."""
@@ -223,48 +270,54 @@ class Geocoder:
                         'geox': round(r['longitude'], 5),
                         'geoy': round(r['latitude'], 5),
                         'postcode': r.get('postcode', postcode),
-                        'source': 'postcodes.io'
+                        'source': 'postcode_api',
+                        'source_url': url,
+                        'accuracy': 'postcode'
                     }
-        except Exception:
-            pass
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                logging.warning("Postcode lookup failed for %s: %s", postcode, exc)
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError) as exc:
+            logging.warning("Postcode lookup failed for %s: %s", postcode, exc)
         return None
 
     def _lookup_place(self, community, authority):
         """Resolve a community via places_cache or postcodes.io places API filtered by authority."""
         cache_k = f"{normalise_key(authority)}::{normalise_key(community)}"
-        if cache_k in self.places_cache:
-            return self.places_cache[cache_k]
+        cached = self.places_cache.get(cache_k)
+        if self._documented(cached, self.get_bbox(authority)):
+            return cached
 
         q = urllib.parse.quote(community)
-        url = f"https://api.postcodes.io/places?q={q}&limit=5"
+        url = f"https://api.postcodes.io/places?q={q}&limit=10"
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'LibrariesHacked-Data/1.0'})
             with urllib.request.urlopen(req, timeout=5) as res:
                 data = json.loads(res.read().decode('utf-8'))
                 results = data.get('result', [])
-                match = None
-                for r in results:
-                    county = r.get('county_unitary') or ''
-                    district = r.get('district_borough') or ''
-                    if authority.lower() in county.lower() or authority.lower() in district.lower():
-                        match = r
-                        break
-                if not match and results:
-                    match = results[0]
+                matches = [r for r in results
+                           if normalise_key(r.get('name_1', '')) == normalise_key(community)
+                           and self.is_in_bbox(r.get('latitude'), r.get('longitude'), self.get_bbox(authority))]
+                authority_matches = [r for r in matches
+                                     if normalise_key(authority) in (
+                                         normalise_key(r.get('county_unitary', '')),
+                                         normalise_key(r.get('district_borough', '')))]
+                matches = authority_matches or (matches if self.get_bbox(authority) else [])
+                match = matches[0] if len(matches) == 1 else None
 
                 if match:
                     geo = {
                         'geox': round(match['longitude'], 5),
                         'geoy': round(match['latitude'], 5),
                         'postcode': '',
-                        'source': 'places.io'
+                        'source': 'place_api',
+                        'source_url': url,
+                        'accuracy': 'community'
                     }
                     self.places_cache[cache_k] = geo
                     return geo
-        except Exception:
-            pass
-
-        self.places_cache[cache_k] = None
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as exc:
+            logging.warning("Place lookup failed for %s / %s: %s", authority, community, exc)
         return None
 
     def _lookup_nominatim(self, stop, community, authority):
@@ -273,18 +326,32 @@ class Geocoder:
         q = urllib.parse.quote(query_str)
         url = f"https://nominatim.openstreetmap.org/search?q={q}&format=json&limit=1"
         try:
+            delay = Geocoder._next_nominatim_request - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            Geocoder._next_nominatim_request = time.monotonic() + 1
             req = urllib.request.Request(url, headers={'User-Agent': 'LibrariesHacked-DataPipeline/1.0'})
             with urllib.request.urlopen(req, timeout=5) as res:
                 data = json.loads(res.read().decode('utf-8'))
                 if data:
-                    # Respect Nominatim's 1 request/second usage policy
-                    time.sleep(1.0)
+                    display_parts = data[0].get('display_name', '').split(',')
+                    name = data[0].get('name') or display_parts[0]
+                    if (normalise_key(name) != normalise_key(stop)
+                            or normalise_key(community) not in
+                            {normalise_key(part) for part in display_parts[1:]}):
+                        return None
+                    osm_type = data[0].get('osm_type')
+                    osm_id = data[0].get('osm_id')
+                    if osm_type not in ('node', 'way', 'relation') or not osm_id:
+                        raise ValueError('Nominatim result has no OpenStreetMap object reference')
                     return {
                         'geox': round(float(data[0]['lon']), 5),
                         'geoy': round(float(data[0]['lat']), 5),
                         'postcode': '',
-                        'source': 'nominatim'
+                        'source': 'osm_search',
+                        'source_url': f'https://www.openstreetmap.org/{osm_type}/{osm_id}',
+                        'accuracy': 'community' if data[0].get('class') == 'place' else 'street'
                     }
-        except Exception:
-            pass
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as exc:
+            logging.warning("OpenStreetMap lookup failed for %s / %s / %s: %s", authority, community, stop, exc)
         return None

@@ -169,13 +169,6 @@ def build_rows(stops_raw, geocoder):
         geox = geo.get('geox', '')
         geoy = geo.get('geoy', '')
         pc = geo.get('postcode', '')
-        if not geox or not geoy:
-            # Fallback to Peterborough city centre if community lookup missed
-            geo2 = geocoder.resolve(AUTHORITY_NAME, 'Peterborough', stop, address=addr)
-            geox = geo2.get('geox', '')
-            geoy = geo2.get('geoy', '')
-            pc = geo2.get('postcode', '')
-
         stop_type = 'Private' if any(w in stop.lower() for w in ['school', 'nursery', 'care home', 'college', 'academy']) else 'Public'
 
         processed.append({

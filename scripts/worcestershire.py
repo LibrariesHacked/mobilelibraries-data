@@ -8,6 +8,7 @@ and updates services.csv and geocache.
 
 from _common import clean_time, http_get, reverse_geocode_postcode
 import os
+from geocoder import Geocoder
 import re
 import csv
 import json
@@ -120,6 +121,7 @@ def main():
     transformer = pyproj.Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
 
     postcode_regex = re.compile(r"^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$", re.I)
+    geocoder = Geocoder()
     postcode_cache = {}
 
     stops_records = []
@@ -170,6 +172,12 @@ def main():
             else:
                 postcode = ""
 
+        if geox != "" and geoy != "":
+            geocoder.remember_stop(AUTHORITY_NAME, community, stop_name, geox, geoy,
+                                   source="council_gis", source_url=BASE_URL)
+        location = geocoder.resolve(AUTHORITY_NAME, community, stop_name, postcode, address)
+        geox, geoy = location.get("geox", ""), location.get("geoy", "")
+        postcode = location.get("postcode") or postcode
         route_name = f"Week {week.strip()} {day.strip()}"
         day_abbr_map = {
             "Monday": "MO", "Tuesday": "TU", "Wednesday": "WE",
@@ -238,32 +246,7 @@ def main():
         for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
             print("  ", err)
 
-    # Update geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            key = f"{AUTHORITY_NAME}|{s['Community']}|{s['Stop']}|{s['Postcode']}".lower()
-            if key not in geocache:
-                geocache[key] = {
-                    "latitude": float(s["GeoY"]),
-                    "longitude": float(s["GeoX"]),
-                    "postcode": s["Postcode"],
-                    "easting": None,
-                    "northing": None,
-                    "updated": date_stamp
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    geocoder.save_caches()
 
     # Update services.csv
     services_path = "services.csv"

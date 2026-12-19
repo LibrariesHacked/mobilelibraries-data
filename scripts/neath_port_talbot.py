@@ -24,7 +24,6 @@ MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'augus
 DATE_RE = re.compile(r'(' + '|'.join(MONTHS) + r')\s+(\d{1,2})(?:st|nd|rd|th)?', re.IGNORECASE)
 
 BBOX = (51.50, 51.85, -3.95, -3.55)
-DEFAULT_CENTRE = (51.6631, -3.8035)
 RENAMES = {"Godre'r graig": 'Godrergraig', 'Gwaun Cae Gurwen': 'Gwaun-Cae-Gurwen'}
 
 
@@ -125,13 +124,12 @@ def main():
 
     def geocode(community, venue):
         lat, lng = c.geocode_place(AUTHORITY, community, venue, cache, session,
-                                   BBOX, AUTHORITY, DEFAULT_CENTRE, RENAMES)
-        cache[f'{AUTHORITY}:{community}:{venue}'.lower()] = (lat, lng)
+                                   BBOX, RENAMES)
         return lat, lng, c.reverse_geocode_postcode(lat, lng, pc_cache)
 
     rows = build_rows(weeks, geocode)
 
-    c.save_geocache(cache)
+    c.save_geocache(cache, session)
     c.create_mobile_library_file(f'{SLUG}.csv', rows)
     c.validate_dataset(c.DATA_OUTPUT / f'{SLUG}.csv')
     c.register_vehicles(AUTHORITY, SLUG, {VEHICLE: '3-weekly mobile library service'})

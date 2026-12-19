@@ -39,9 +39,12 @@ class ReviewedOverridesTests(unittest.TestCase):
     def test_explicit_review_creates_only_stop_specific_override(self):
         manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall',
                                        55.1, -2.1, notes='Checked council map',
-                                       reviewed_by='Reviewer')
+                                       reviewed_by='Reviewer', source_reference='https://example.org/map',
+                                       accuracy='street', estimated_radius_m=300)
         entries = load_overrides(self.pins)
         self.assertEqual(list(entries), ['testcouncil::example::villagehall'])
+        self.assertEqual((entries['testcouncil::example::villagehall']['accuracy'],
+                          entries['testcouncil::example::villagehall']['estimated_radius_m']), ('street', 300))
         row = override_row(dict(self.row), entries)
         self.assertEqual((row['geox'], row['geoy']), ('-2.10000', '55.10000'))
         other = dict(self.row, community='Other')
@@ -56,9 +59,23 @@ class ReviewedOverridesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'reviewer'):
             manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall',
                                            55.1, -2.1, notes='Checked')
+        with self.assertRaisesRegex(ValueError, 'source reference'):
+            manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall',
+                                           55.1, -2.1, notes='Checked', reviewed_by='Reviewer')
+        with self.assertRaisesRegex(ValueError, 'accuracy tier'):
+            manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall',
+                                           55.1, -2.1, notes='Checked', reviewed_by='Reviewer',
+                                           source_reference='https://example.org/map')
+        with self.assertRaisesRegex(ValueError, 'positive estimated radius'):
+            manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall',
+                                           55.1, -2.1, notes='Checked', reviewed_by='Reviewer',
+                                           source_reference='https://example.org/map',
+                                           accuracy='community', estimated_radius_m=0)
         with self.assertRaisesRegex(ValueError, 'No stop found'):
             manual_geocode.apply_manual_pin('Test Council', 'Example', 'Missing',
-                                           55.1, -2.1, notes='Checked', reviewed_by='Reviewer')
+                                           55.1, -2.1, notes='Checked', reviewed_by='Reviewer',
+                                           source_reference='https://example.org/map', accuracy='exact',
+                                           estimated_radius_m=10)
         self.assertEqual(json.loads(self.pins.read_text()), {})
         with self.csv.open(encoding='utf-8', newline='') as stream:
             self.assertEqual(next(csv.DictReader(stream))['geox'], '-2.00000')
@@ -72,10 +89,13 @@ class ReviewedOverridesTests(unittest.TestCase):
     def test_import_preflights_every_review_before_writing(self):
         queue = self.root / 'queue.csv'
         fields = ['local_authority', 'community', 'stop', 'new_latitude', 'new_longitude',
-                  'verified', 'reviewed_by', 'verification_notes']
+                  'verified', 'reviewed_by', 'source_reference', 'verification_notes',
+                  'new_accuracy_tier', 'new_estimated_radius_m']
         good = {'local_authority': 'Test Council', 'community': 'Example', 'stop': 'Village Hall',
                 'new_latitude': '55.1', 'new_longitude': '-2.1', 'verified': 'yes',
-                'reviewed_by': 'Reviewer', 'verification_notes': 'Checked map'}
+                'reviewed_by': 'Reviewer', 'source_reference': 'https://example.org/map',
+                'verification_notes': 'Checked map', 'new_accuracy_tier': 'street',
+                'new_estimated_radius_m': '300'}
         with queue.open('w', encoding='utf-8', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
@@ -97,13 +117,16 @@ class ReviewedOverridesTests(unittest.TestCase):
         with patch.object(manual_geocode, 'save_manual_pins', side_effect=OSError('disk error')):
             with self.assertRaisesRegex(OSError, 'disk error'):
                 manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall',
-                                               55.1, -2.1, notes='Checked', reviewed_by='Reviewer')
+                                               55.1, -2.1, notes='Checked', reviewed_by='Reviewer',
+                                               source_reference='https://example.org/map',
+                                               accuracy='exact', estimated_radius_m=10)
         with self.csv.open(encoding='utf-8', newline='') as stream:
             self.assertEqual(next(csv.DictReader(stream))['geox'], '-2.00000')
 
     def test_shared_writer_applies_override_to_dict_and_sequence(self):
         manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall', 55.1, -2.1,
-                                       notes='Checked', reviewed_by='Reviewer')
+                                       notes='Checked', reviewed_by='Reviewer', source_reference='https://example.org/map',
+                                       accuracy='exact', estimated_radius_m=10)
         entries = load_overrides(self.pins)
         row = dict(self.row, route='Route', mobile_name='Mobile', arrival='09:00')
         sequence = [row.get(column, '') for column in _common.SCHEMA_COLUMNS]
@@ -115,7 +138,8 @@ class ReviewedOverridesTests(unittest.TestCase):
 
     def test_routing_refuses_a_stale_override(self):
         manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall', 55.1, -2.1,
-                                       notes='Checked', reviewed_by='Reviewer')
+                                       notes='Checked', reviewed_by='Reviewer', source_reference='https://example.org/map',
+                                       accuracy='exact', estimated_radius_m=10)
         entries = load_overrides(self.pins)
         with self.csv.open('w', encoding='utf-8', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=self.fields)
@@ -132,7 +156,8 @@ class ReviewedOverridesTests(unittest.TestCase):
 
     def test_override_postcode_is_applied_and_checked(self):
         manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall', 55.1, -2.1,
-                                       notes='Checked', reviewed_by='Reviewer')
+                                       notes='Checked', reviewed_by='Reviewer', source_reference='https://example.org/map',
+                                       accuracy='exact', estimated_radius_m=10)
         entries = load_overrides(self.pins)
         entries['testcouncil::example::villagehall']['postcode'] = 'AB1 2CD'
         row = dict(self.row, postcode='AB1 2EF')
@@ -145,7 +170,8 @@ class ReviewedOverridesTests(unittest.TestCase):
 
     def test_national_build_rejects_an_override_for_a_removed_stop(self):
         manual_geocode.apply_manual_pin('Test Council', 'Example', 'Village Hall', 55.1, -2.1,
-                                       notes='Checked', reviewed_by='Reviewer')
+                                       notes='Checked', reviewed_by='Reviewer', source_reference='https://example.org/map',
+                                       accuracy='exact', estimated_radius_m=10)
         with self.csv.open('w', encoding='utf-8', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=self.fields)
             writer.writeheader()

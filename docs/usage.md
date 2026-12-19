@@ -2,7 +2,10 @@
 
 ## 1. Refresh one council
 
-Each active council has a script in `scripts/<council>.py` that downloads its timetable, saves raw files to `raw/<council>/<YYYY-MM-DD>/`, standardises times and repeat rules, looks up coordinates (5 dp), and writes `data/<council>.csv`:
+Where source material is available, council scripts read the timetable, resolve
+documented coordinates and write `data/<council>.csv`. Some require manual
+source updates or are blocked pending council information; see the
+[audit checkpoint](accuracy-audit-checkpoint.md) before running them:
 
 ```bash
 python scripts/conwy.py
@@ -10,10 +13,29 @@ python scripts/peterborough.py
 python scripts/highland.py
 ```
 
-For Somerset, `python scripts/somerset.py --refresh-archived-schedule` rolls
-dates forward using the archived PDF without changing coordinates. It does not
-check the live timetable; check the council source separately. Refresh the
-routes and national files afterwards.
+Leicestershire uses the three archived council 2027 timetable PDFs, including
+both route columns and the dates explicitly listed for each route. Review and
+update the sources when the council publishes newer timetables.
+
+Norfolk reads the council's route PDFs and uses stop-matched map coordinates.
+To use the reviewed December 2026 archive if the council website prevents an
+automated download:
+
+```bash
+python scripts/norfolk.py --archive raw/norfolk/2026-12-19
+```
+
+Review its dated `source_differences.csv`: it lists map-only and timetable-only
+stop identities. The PDF supplies the published stops and visit dates; the map
+supplies coordinates where the stop matches. The map's feature count and IDs are
+checked, but these checks do not prove that the council sources are complete.
+
+North Lincolnshire archives the current map, popup calendar and service page.
+It retains each active map feature and uses only the popup's dated visits;
+the council's explicit closure notice takes precedence over conflicting popup
+dates. Review the dated `source_issues.csv` for inconsistent dates and map
+points. Identically named features with different points are distinguished
+by their listed arrival times; they are not verified unique-stop counts.
 
 ## 2. Rebuild routes and check the data
 
@@ -48,7 +70,7 @@ python scripts/manual_geocode.py --import-queue data/geocoding_review_queue.csv
 python scripts/manual_geocode.py --apply-overrides
 ```
 
-Overrides require a named reviewer and verification notes. Reapply them after
+Overrides require a named reviewer, source reference and verification notes. Reapply them after
 refreshing a council, then rebuild its routes and the national files. See
 [location and map coordinates](geocoding.md).
 

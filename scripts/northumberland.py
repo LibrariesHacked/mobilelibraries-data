@@ -6,7 +6,8 @@ Harvests live timetables from Northumberland Libraries Spydus portal:
 Resolves postcodes, validates schema compliance, and updates services.csv, geocache, and historical vehicle registries.
 """
 
-from _common import SCHEMA_COLUMNS, TITLE_CASE_MAP, batch_lookup_postcodes, clean_time_24h, normalise_postcode
+from _common import SCHEMA_COLUMNS, TITLE_CASE_MAP, clean_time_24h, normalise_postcode
+from geocoder import Geocoder
 import os
 import re
 import json
@@ -135,13 +136,7 @@ def run():
     raw_dir = os.path.join("raw", SLUG, date_stamp)
     os.makedirs(raw_dir, exist_ok=True)
 
-    # Load persistent geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    geocoder = Geocoder()
 
     raw_stops = []
     all_routes = []
@@ -215,25 +210,16 @@ def run():
     print(f"[{SLUG}] Extracted {len(raw_stops)} stops across North & West mobile fleets.")
 
     # Geocoding
-    pcs_to_lookup = set(s["postcode"] for s in raw_stops if s["postcode"] and s["postcode"] not in geocache)
-    if pcs_to_lookup:
-        print(f"[{SLUG}] Resolving {len(pcs_to_lookup)} postcodes via postcodes.io...")
-        resolved = batch_lookup_postcodes(list(pcs_to_lookup))
-        for pc, coords in resolved.items():
-            geocache[pc] = coords
-            geocache[pc.replace(" ", "")] = coords
-
-        with open(geocache_path, "w", encoding="utf-8") as f:
-            json.dump(geocache, f, indent=2)
+    geocoder.prime_postcodes(s["postcode"] for s in raw_stops)
 
     # Format schema-compliant dataset
     stops_records = []
 
     for s in raw_stops:
         pc = s["postcode"]
-        coords = geocache.get(pc) or geocache.get(pc.replace(" ", ""))
-        lat = round(coords[0], 6) if coords else ""
-        lng = round(coords[1], 6) if coords else ""
+        location = geocoder.resolve(AUTHORITY_NAME, s["community"], s["stop"], pc, s["address"])
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        pc = location.get("postcode") or pc
 
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
@@ -257,6 +243,7 @@ def run():
             "Timetable": s["url"]
         })
 
+    geocoder.save_caches()
     stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Community"], r["Stop"]))
 
     out_csv = os.path.join("data", f"{SLUG}.csv")

@@ -6,7 +6,7 @@ resolves postcodes and coordinates, writes data/east_riding_of_yorkshire.csv,
 validates schema compliance, and updates services.csv and geocache.
 """
 
-from _common import batch_lookup_postcodes
+from geocoder import Geocoder
 import os
 import re
 import csv
@@ -161,7 +161,7 @@ def parse_venues(dir2_data: dict) -> list:
     return venues
 
 
-def build_stop_records(venues: list, schedules: dict, geo_lookup: dict) -> list:
+def build_stop_records(venues: list, schedules: dict) -> list:
     """One record per venue, with its schedule from the matching Directory 1 entry."""
     stops_records = []
     for v in venues:
@@ -170,17 +170,6 @@ def build_stop_records(venues: list, schedules: dict, geo_lookup: dict) -> list:
             raise ValueError(f"No scheduled visits found for {v['name']} ({v['alias']})")
         sched_info = build_schedule(visits)
         day_name = sched_info["day"]
-
-        # Coordinates
-        pc = v["postcode"]
-        geo_info = geo_lookup.get(pc)
-        if geo_info:
-            geox = round(geo_info["lng"], 6)
-            geoy = round(geo_info["lat"], 6)
-            postcode = geo_info["postcode"]
-        else:
-            geox, geoy = "", ""
-            postcode = pc
 
         # Community, Stop, Address
         community = v["town"] if v["town"] else v["name"].replace("Mobile Library", "").strip()
@@ -203,9 +192,9 @@ def build_stop_records(venues: list, schedules: dict, geo_lookup: dict) -> list:
             "Community": community,
             "Stop": stop_name,
             "Address": address,
-            "Postcode": postcode,
-            "GeoX": geox,
-            "GeoY": geoy,
+            "Postcode": v["postcode"],
+            "GeoX": "",
+            "GeoY": "",
             "Day": day_name,
             "Type": "Public",
             "Arrival": sched_info["arrival"],
@@ -217,6 +206,16 @@ def build_stop_records(venues: list, schedules: dict, geo_lookup: dict) -> list:
             "Timetable": timetable_url
         })
     return stops_records
+
+
+def resolve_stop_locations(geocoder, stops_records):
+    """Resolve each stop and retain the selected source in the geocoder cache."""
+    geocoder.prime_postcodes(stop["Postcode"] for stop in stops_records)
+    for stop in stops_records:
+        location = geocoder.resolve(AUTHORITY_NAME, stop["Community"], stop["Stop"],
+                                    stop["Postcode"], stop["Address"])
+        stop["GeoX"], stop["GeoY"] = location.get("geox", ""), location.get("geoy", "")
+        stop["Postcode"] = location.get("postcode") or stop["Postcode"]
 
 
 def main():
@@ -237,13 +236,10 @@ def main():
 
     schedules = parse_schedules(dir1_data)
     venues = parse_venues(dir2_data)
-    postcodes_to_lookup = [v["postcode"] for v in venues if v["postcode"]]
-
     print(f"[{DATASET_SLUG}] Found {len(venues)} mobile library venues.")
-    print(f"[{DATASET_SLUG}] Resolving {len(postcodes_to_lookup)} postcodes via postcodes.io batch...")
-    geo_lookup = batch_lookup_postcodes(postcodes_to_lookup)
-
-    stops_records = build_stop_records(venues, schedules, geo_lookup)
+    stops_records = build_stop_records(venues, schedules)
+    geocoder = Geocoder()
+    resolve_stop_locations(geocoder, stops_records)
 
     print(f"[{DATASET_SLUG}] Extracted {len(stops_records)} stop records.")
 
@@ -275,31 +271,8 @@ def main():
             print("  ", err)
 
     # Update geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            key = f"{AUTHORITY_NAME}|{s['Community']}|{s['Stop']}|{s['Postcode']}".lower()
-            if key not in geocache:
-                geocache[key] = {
-                    "latitude": float(s["GeoY"]),
-                    "longitude": float(s["GeoX"]),
-                    "postcode": s["Postcode"],
-                    "easting": None,
-                    "northing": None,
-                    "updated": date_stamp
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    geocoder.save_caches()
+    print(f"[{DATASET_SLUG}] Saved sourced stop references.")
 
     # Update services.csv
     services_path = "services.csv"

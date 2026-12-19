@@ -5,13 +5,14 @@ Conforms to LibrariesHacked schema-librarydata/mobile-library-stops.json
 
 import csv
 import json
+import logging
 import re
 import time
 import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
-from location_overrides import find_override, load_overrides, override_row
+from location_overrides import load_overrides, override_row
 
 DATA_OUTPUT = Path(__file__).resolve().parent.parent / 'data'
 SCHEMA_PATH = Path(__file__).resolve().parent.parent / 'schemas' / 'mobile-library-stops.json'
@@ -337,8 +338,8 @@ def batch_lookup_postcodes(postcodes_list: list) -> dict:
                     results[query] = coords
                     results[result.get("postcode", "")] = coords
                     results[result.get("postcode", "").replace(" ", "").upper()] = coords
-        except Exception:
-            pass
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as exc:
+            logging.warning("Postcode batch lookup failed: %s", exc)
     return results
 
 
@@ -382,84 +383,49 @@ def to_24h(text, pm_from=1, pm_to=5):
 
 
 def load_geocache():
-    """Load the shared place -> (lat, lng) cache."""
-    cache = {}
+    """Load the shared stop-specific source cache."""
     if GEOCACHE_PATH.exists():
-        try:
-            cache = json.loads(GEOCACHE_PATH.read_text(encoding='utf-8'))
-        except Exception:
-            cache = {}
-    return cache
+        cache = json.loads(GEOCACHE_PATH.read_text(encoding='utf-8'))
+        if not isinstance(cache, dict):
+            raise ValueError(f'Expected an object in {GEOCACHE_PATH}')
+        return cache
+    return {}
 
 
-def save_geocache(cache):
-    """Persist the shared geocache."""
+def save_geocache(cache, session=None):
+    """Persist stop and place references accumulated during a geocoding session."""
+    geocoder = (session or {}).get('_geocoder')
+    if geocoder is not None:
+        geocoder.save_caches()
+        return
     GEOCACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     GEOCACHE_PATH.write_text(json.dumps(cache, indent=2), encoding='utf-8')
 
 
-def geocode_place(authority, community, stop, cache, session, bbox, county, default,
-                  renames=None):
-    """Resolve a community name to (lat, lng) using the Postcodes.io places API.
-
-    Lookup order: shared cache (authority:community:stop or manual pins) -> this run's cache
-    -> Postcodes.io (enforcing candidate is strictly inside `bbox`) -> `default` centroid.
-    `renames` maps awkward timetable spellings to searchable place names.
-    """
-    override = find_override(load_overrides(), authority, community, stop)
-    if override is not None:
-        return float(override['geoy']), float(override['geox'])
-
-    full_key = f'{authority}:{community}:{stop}'.lower()
-    if full_key in cache:
-        res = tuple(cache[full_key])
-        if is_in_bbox(res[0], res[1], bbox):
-            return res
-
-    short_key = f'{authority}:{stop}'.lower()
-    if short_key in cache:
-        res = tuple(cache[short_key])
-        if is_in_bbox(res[0], res[1], bbox):
-            return res
-
-    norm_full = re.sub(r'[^a-z0-9]', '', f'{authority}{community}{stop}'.lower())
-    for k, v in cache.items():
-        if re.sub(r'[^a-z0-9]', '', k) == norm_full:
-            res = tuple(v) if isinstance(v, (list, tuple)) else (v.get('geoy'), v.get('geox'))
-            if is_in_bbox(res[0], res[1], bbox):
-                return res
-
-    comm_key = f'{authority}:{community}'.lower()
-    if comm_key in session:
-        return session[comm_key]
-
-    name = community
+def geocode_place(authority, community, stop, cache, session, bbox, renames=None, lookup_community=''):
+    """Resolve a stop using documented sources, retaining results in the shared cache."""
+    from geocoder import Geocoder
+    geocoder = session.get('_geocoder')
+    if geocoder is None:
+        geocoder = Geocoder()
+        geocoder.reference_stops = cache
+        if bbox:
+            min_lat, max_lat, min_lon, max_lon = bbox
+            slug = re.sub(r'[^a-z0-9]+', '_', authority.lower()).strip('_')
+            geocoder.bboxes[slug] = {'min_lat': min_lat, 'max_lat': max_lat,
+                                     'min_lon': min_lon, 'max_lon': max_lon}
+        session['_geocoder'] = geocoder
+    name = lookup_community or community
     for old, new in (renames or {}).items():
         name = name.replace(old, new)
-    url = f'https://api.postcodes.io/places?q={urllib.parse.quote(name)}&limit=10'
-    try:
-        results = json.loads(http_get(url, timeout=8, retries=1)).get('result') or []
-        for place in results:
-            lat, lng = float(place['latitude']), float(place['longitude'])
-            if is_in_bbox(lat, lng, bbox):
-                if place.get('county_unitary') == county or not county:
-                    session[comm_key] = (round(lat, 5), round(lng, 5))
-                    return session[comm_key]
-        for place in results:
-            lat, lng = float(place['latitude']), float(place['longitude'])
-            if is_in_bbox(lat, lng, bbox):
-                session[comm_key] = (round(lat, 5), round(lng, 5))
-                return session[comm_key]
-    except Exception:
-        pass
-    if is_in_bbox(default[0], default[1], bbox):
-        session[comm_key] = default
-        return default
-    return ('', '')
+    location = geocoder.resolve(authority, community, stop, lookup_community=name)
+    return location.get('geoy', ''), location.get('geox', '')
 
 
 def reverse_geocode_postcode(lat, lng, cache):
     """Nearest postcode for a coordinate via Postcodes.io ('' if none). Cached in `cache`."""
+    if lat in ('', None) or lng in ('', None):
+        return ''
     key = f'{round(lat, 4)},{round(lng, 4)}'
     if key not in cache:
         url = f'https://api.postcodes.io/postcodes?lat={lat}&lon={lng}&limit=1&radius=1000'

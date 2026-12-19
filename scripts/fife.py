@@ -5,7 +5,8 @@ https://www.onfife.com/read-learn/borrow-browse-request/mobile-and-home-delivery
 Validates schema compliance and updates services.csv, geocache, and historical vehicle registries.
 """
 
-from _common import cached_reviewed_location, reverse_geocode_postcode
+from _common import reverse_geocode_postcode
+from geocoder import Geocoder
 import os
 import re
 import json
@@ -15,7 +16,6 @@ import urllib.request
 from datetime import date, datetime, timedelta
 import pdfplumber
 from frictionless import Resource, Schema
-from location_overrides import find_override, load_overrides
 
 AUTHORITY_NAME = "Fife"
 AUTHORITY_CODE = "S12000047"
@@ -65,46 +65,6 @@ def format_24h(t_str: str) -> str:
     elif len(t_str) == 3:
         return f"0{t_str[0]}:{t_str[1:]}"
     return ""
-
-
-def geocode_fife_place(community: str, stop: str, geocache: dict, session_cache: dict):
-    """Resolve (lat, lng) for a Fife community and stop using caches, postcodes.io places API, or Fife centroid fallback."""
-    ref_key = f"{AUTHORITY_NAME}:{community}:{stop}".lower()
-    if ref_key in geocache:
-        return geocache[ref_key]
-    comm_key = f"{AUTHORITY_NAME}:{community}".lower()
-    if comm_key in session_cache:
-        return session_cache[comm_key]
-
-    # Query postcodes.io places API within Scotland/Fife bounding area
-    q = urllib.parse.quote(community)
-    url = f"https://api.postcodes.io/places?q={q}&limit=5"
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            for p in data.get("result") or []:
-                # Fife geographic bounding box (56.0-56.5 N, -3.8 to -2.5 E) to disambiguate places
-                if p.get("county_unitary") == "Fife" or (56.0 <= float(p.get("latitude", 0)) <= 56.5 and -3.8 <= float(p.get("longitude", 0)) <= -2.5):
-                    coords = (round(float(p["latitude"]), 6), round(float(p["longitude"]), 6))
-                    session_cache[comm_key] = coords
-                    return coords
-            if data.get("result"):
-                p = data["result"][0]
-                # Wider Fife/East Scotland latitude band fallback when county_unitary is absent
-                if 55.8 <= float(p.get("latitude", 0)) <= 56.6:
-                    coords = (round(float(p["latitude"]), 6), round(float(p["longitude"]), 6))
-                    session_cache[comm_key] = coords
-                    return coords
-    except Exception:
-        pass
-
-    # Fallback default Fife centroid if not matched
-    default_coords = (56.2082, -3.1495)
-    session_cache[comm_key] = default_coords
-    return default_coords
-
-
 
 
 def parse_pdf_timetable(pdf_path: str, vehicle: str, source_url: str):
@@ -208,12 +168,7 @@ def run():
     raw_dir = os.path.join("raw", SLUG, date_stamp)
     os.makedirs(raw_dir, exist_ok=True)
 
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    geocoder = Geocoder()
 
     all_raw_stops = []
     vehicles_seen = set()
@@ -240,26 +195,15 @@ def run():
         print(f"[{SLUG}] Extracted {len(parsed)} stops for {v_name}")
         all_raw_stops.extend(parsed)
 
-    session_cache = {}
     pc_cache = {}
     stops_records = []
-    overrides = load_overrides()
 
     for s in all_raw_stops:
         comm = s["community"]
         stop_name = s["stop"]
-        reference = (find_override(overrides, AUTHORITY_NAME, comm, stop_name)
-                     or cached_reviewed_location(geocache, AUTHORITY_NAME, comm, stop_name))
-        if reference:
-            lat, lng = reference["geoy"], reference["geox"]
-            postcode = reference.get("postcode", "")
-        else:
-            lat, lng = geocode_fife_place(comm, stop_name, geocache, session_cache)
-            postcode = reverse_geocode_postcode(lat, lng, pc_cache)
-
-        geocache[f"{AUTHORITY_NAME}:{comm}:{stop_name}".lower()] = (lat, lng)
-        if postcode:
-            geocache[postcode] = (lat, lng)
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop_name)
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        postcode = location.get("postcode") or reverse_geocode_postcode(lat, lng, pc_cache)
 
         address = f"{stop_name}, {comm}, Fife" if stop_name != comm else f"{comm}, Fife"
         stype = "Private" if any(w in stop_name.lower() for w in ["school", "nursery", "kindergarten", "p.s"]) else "Public"
@@ -288,8 +232,7 @@ def run():
 
     stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Community"], r["Stop"]))
 
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
+    geocoder.save_caches()
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
     fieldnames = [

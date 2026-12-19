@@ -27,7 +27,8 @@ Checks the resources in [`datapackage.json`](../datapackage.json) and the author
 * **Coordinates:** Requires 5 decimal places (`^-?\d+\.\d{5}$`) within UK/Ireland bounds.
 * **Visit rules:** Checks `frequency` matches supported RFC 5545 RRULEs and that `start` falls on the stated weekday or monthly rule. This does not establish that the date or recurrence phase matches the council's real visits.
 * **Exceptions:** Allows only empty values or comma-separated `YYYY-MM-DD` dates (no free text).
-* **Times & dates:** Checks `arrival <= departure`, `start <= end` (when `end` is given), and reports stop records with an end date that has passed or is within 30 days. A blank `end` cannot be checked for expiry; one expired stop does not mean the whole service has ended.
+* **Times & dates:** Warns when `arrival > departure` so questionable source times can be retained and reviewed; rejects `start > end`. Reports stop records with an end date that has passed or is within 30 days. A blank `end` cannot be checked for expiry; one expired stop does not mean the whole service has ended.
+* **Coverage:** Reports services marked active with a missing or empty stop dataset, and authorities whose service status has less than high confidence or lacks a source URL. These are review prompts, not confirmation of service status or stop-list completeness.
 * **Clean text:** Rejects multi-line cells, unmatched brackets `(` / `)`, and broken characters (`â€™`, `â€“`, `Â`, `RichaRoad`, `UndeRoad`).
 * **Route links and geometry:** Checks authority road legs against known routes and stops, validates their lines, and flags endpoints more than 1 km from their stops.
 
@@ -40,8 +41,8 @@ python -m frictionless validate data/conwy.csv --schema schemas/mobile-library-s
 
 ## 3. Continuous integration
 
-[`.github/workflows/monitor.yml`](../.github/workflows/monitor.yml) runs these checks automatically on every push and pull request.
-It tests the routing code and checks committed route coverage, stop order,
+[`.github/workflows/monitor.yml`](../.github/workflows/monitor.yml) runs these checks on relevant pushes, pull requests and weekly. Expiry and coverage warnings appear in the workflow run; they do not prove that a source is current or trigger a data refresh.
+It runs the offline test suite and checks committed route coverage, stop order,
 private gaps and timetable plausibility offline before rebuilding the national
 outputs. It does not reroute against a live server or verify that an existing
 road-routing omission would still occur with a different map extract. Rebuild

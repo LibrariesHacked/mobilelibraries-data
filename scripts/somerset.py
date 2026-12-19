@@ -6,8 +6,8 @@ validates against Frictionless Schema, and updates services.csv.
 """
 
 from _common import normalise_postcode
-import os
 import argparse
+import os
 import re
 import csv
 import json
@@ -113,6 +113,7 @@ def parse_somerset_pdf(filepath, as_of=None):
     time_re = re.compile(r'(\d{1,2}[.:]\d{2})\s*[-–—]\s*(\d{1,2}[.:]\d{2})')
 
     stops = []
+    routes = set()
     with pdfplumber.open(filepath) as pdf:
         # Pages 0-1 are cover/intro; Route A starts on page index 2
         for page in pdf.pages[2:]:
@@ -125,10 +126,15 @@ def parse_somerset_pdf(filepath, as_of=None):
             day = next((d for d in WEEKDAYS if d.lower() in header.lower()), None)
             if not m_route or not day:
                 raise ValueError(f'Cannot read route letter and day from {header!r}')
+            route = m_route.group(1)
+            if route in routes:
+                raise ValueError(f'Duplicate Somerset route {route}')
+            routes.add(route)
             route_name = f'Route {m_route.group(1)} - {day}'
             start, end, exceptions = visit_cycle(parse_visit_dates(page, day), as_of)
 
             current_comm = ''
+            page_start = len(stops)
             for line in lines[intro_end + 1:]:
                 if line.startswith('Visits on'):
                     break
@@ -159,30 +165,14 @@ def parse_somerset_pdf(filepath, as_of=None):
                         'exceptions': ','.join(d.isoformat() for d in exceptions),
                     })
 
+            if len(stops) == page_start:
+                raise ValueError(f'No stops found for Somerset route {route}')
+
+    expected_routes = set('ABCDEFGHIJKLMNOP')
+    if routes != expected_routes:
+        raise ValueError(f'Somerset routes differ from the published timetable: '
+                         f'missing {sorted(expected_routes - routes)}, unexpected {sorted(routes - expected_routes)}')
     return stops
-
-
-def refresh_archived_schedule(as_of=None):
-    """Refresh dates only from the archived PDF, retaining the existing stop locations."""
-    source = parse_somerset_pdf(RAW_DIR / 'mobile_library_routes_2026_2027.pdf', as_of)
-    fields = ('route', 'community', 'stop', 'day', 'arrival', 'departure')
-    lookup = {tuple(stop[field] for field in fields): stop for stop in source}
-    if len(lookup) != len(source):
-        raise ValueError('Duplicate Somerset stop identities in the archived PDF')
-    with DATA_FILE.open(encoding='utf-8', newline='') as stream:
-        rows = list(csv.DictReader(stream))
-    if len(rows) != len(source):
-        raise ValueError('Somerset stop count differs from the archived PDF; review before refreshing')
-    for row in rows:
-        key = tuple(row[field] for field in fields)
-        stop = lookup.pop(key, None)
-        if stop is None:
-            raise ValueError(f'Somerset stop differs from the archived PDF: {key}')
-        for field in ('start', 'end', 'exceptions'):
-            row[field] = stop[field]
-    if lookup:
-        raise ValueError('Some Somerset source stops were not matched')
-    create_mobile_library_file('somerset.csv', rows)
 
 
 def run():
@@ -236,6 +226,7 @@ def run():
     services_path = Path('services.csv')
     if services_path.exists():
         rows = []
+        checked_on = date.today().isoformat()
         with open(services_path, mode='r', encoding='utf-8') as f:
             reader = csv.DictReader(f)
             fieldnames = reader.fieldnames
@@ -245,8 +236,8 @@ def run():
                     row['status'] = 'Active Verified'
                     row['source_url'] = BASE_URL
                     row['source_format'] = 'PDF'
-                    row['last_checked'] = '2026-11-19'
-                    row['last_updated'] = '2026-11-19'
+                    row['last_checked'] = checked_on
+                    row['last_updated'] = checked_on
                     row['notes'] = f'Verified 2026/2027 routes: {len(processed_stops)} stops across Routes A through P.'
                 rows.append(row)
         with open(services_path, mode='w', encoding='utf-8', newline='') as f:
@@ -258,12 +249,5 @@ def run():
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Refresh Somerset mobile library data.')
-    parser.add_argument('--refresh-archived-schedule', action='store_true',
-                        help='Update dates from the archived PDF without downloading or geocoding; verify the source separately')
-    args = parser.parse_args()
-    if args.refresh_archived_schedule:
-        print('Using the archived timetable without checking the current council source.')
-        refresh_archived_schedule()
-    else:
-        run()
+    argparse.ArgumentParser(description='Build Somerset mobile library data.').parse_args()
+    run()

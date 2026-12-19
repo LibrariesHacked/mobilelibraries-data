@@ -15,6 +15,8 @@ import requests
 from datetime import date
 from pathlib import Path
 import pdfplumber
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
 
 from _common import create_mobile_library_file
 from geocoder import Geocoder
@@ -22,7 +24,7 @@ from geocoder import Geocoder
 AUTHORITY_NAME = 'Angus'
 AUTHORITY_CODE = 'S12000041'
 SLUG = 'angus'
-DATE_DIR = '2026-11-18'
+DATE_DIR = date.today().isoformat()
 RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://angusalive.scot/libraries/mobile-library/'
@@ -32,6 +34,12 @@ HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
 def download_raw_pdf():
     """Download the Angus timetable PDF to RAW_DIR if missing and return its local Path."""
+    page = requests.get(BASE_URL, headers=HEADERS, timeout=20)
+    page.raise_for_status()
+    links = [urljoin(page.url, a['href']) for a in BeautifulSoup(page.content, 'html.parser').select('a[href]')
+             if 'mobile library timetable' in a.get_text(' ', strip=True).lower()]
+    if links != [PDF_URL]:
+        raise ValueError('Angus timetable link changed; review the new source before ingesting')
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     filepath = RAW_DIR / 'Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf'
     if not filepath.exists():
@@ -144,35 +152,6 @@ def parse_angus_pdf(filepath):
     return stops
 
 
-def refresh_archived_schedule():
-    """Reconcile route labels and dates without changing existing location data."""
-    source = parse_angus_pdf(RAW_DIR / 'Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf')
-    fields = ('mobile', 'day', 'arrival', 'departure', 'start')
-    lookup = {tuple(stop[field] for field in fields): stop for stop in source}
-    if len(lookup) != len(source):
-        raise ValueError('Duplicate Angus timetable identities in the archived PDF')
-    with DATA_FILE.open(encoding='utf-8', newline='') as stream:
-        rows = list(csv.DictReader(stream))
-    if len(rows) != len(source):
-        raise ValueError('Angus stop count differs from the archived PDF; review before refreshing')
-    def clean(text):
-        return re.sub(r'[^a-z0-9]', '', text.lower())
-
-    for row in rows:
-        key = (row['mobile_name'], row['day'], row['arrival'], row['departure'], row['start'])
-        stop = lookup.pop(key, None)
-        if stop is None:
-            raise ValueError(f'Angus stop differs from the archived PDF: {key}')
-        for field in ('community', 'stop'):
-            if clean(row[field]) != clean(stop[field]):
-                raise ValueError(f'Angus {field} differs from the archived PDF: {key}')
-        for field in ('route', 'start', 'end', 'exceptions'):
-            row[field] = stop[field]
-    if lookup:
-        raise ValueError('Some Angus source stops were not matched')
-    create_mobile_library_file('angus.csv', rows)
-
-
 def run():
     """Fetch and parse the Angus timetable PDF, geocode stops, write data/angus.csv, and update services.csv."""
     print('=== Starting Angus Mobile Library Ingestion ===')
@@ -245,11 +224,5 @@ def run():
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Build Angus mobile library data.')
-    parser.add_argument('--refresh-archived-schedule', action='store_true',
-                        help='Update route labels and dates while retaining current locations.')
-    args = parser.parse_args()
-    if args.refresh_archived_schedule:
-        refresh_archived_schedule()
-    else:
-        run()
+    argparse.ArgumentParser(description='Build Angus mobile library data.').parse_args()
+    run()

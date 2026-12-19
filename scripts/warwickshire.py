@@ -6,6 +6,7 @@ Warwickshire Mobile Libraries application (apps.warwickshire.gov.uk/MobileLibrar
 
 from _common import clean_time, get_html, reverse_geocode_postcode
 import os
+from geocoder import Geocoder
 import re
 import csv
 import json
@@ -92,6 +93,7 @@ def main():
     print(f"[{DATASET_SLUG}] Found {len(route_links)} routes.")
 
     # Location cache: loc_id -> {lat, lng, title, postcode}
+    geocoder = Geocoder()
     loc_cache = {}
     postcode_cache = {}
 
@@ -195,6 +197,13 @@ def main():
                     except Exception as e:
                         print(f"    Error scraping location {loc_id}: {e}")
 
+            if lat and lng and loc_id:
+                geocoder.remember_stop(AUTHORITY_NAME, community, stop_name, lng, lat,
+                                       source="council_gis",
+                                       source_url=f"{BASE_URL}/MobileLibraries/locations/{loc_id}")
+            location = geocoder.resolve(AUTHORITY_NAME, community, stop_name, postcode, address)
+            lat, lng = location.get("geoy", ""), location.get("geox", "")
+            postcode = location.get("postcode") or postcode
             stops_records.append({
                 "Local authority": AUTHORITY_NAME,
                 "Local authority code": GSS_CODE,
@@ -246,32 +255,7 @@ def main():
         for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
             print("  ", err)
 
-    # Update geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            key = f"{AUTHORITY_NAME}|{s['Community']}|{s['Stop']}|{s['Postcode']}".lower()
-            if key not in geocache:
-                geocache[key] = {
-                    "latitude": float(s["GeoY"]),
-                    "longitude": float(s["GeoX"]),
-                    "postcode": s["Postcode"],
-                    "easting": None,
-                    "northing": None,
-                    "updated": date_stamp
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    geocoder.save_caches()
 
     # Update services.csv
     services_path = "services.csv"

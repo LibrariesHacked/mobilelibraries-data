@@ -3,8 +3,8 @@ Suffolk Community Libraries Mobile Library Ingestion Script
 Processes the Livewire directory export from Suffolk Community Libraries:
 https://suffolkcommunitylibraries.co.uk/visit/mobile-libraries/
 (saved in raw/suffolk/<date>/suffolk_livewire.json)
-Matches coordinates against historical Suffolk stop coordinates, reference geocache, and OS Open Names (postcodes.io),
-reverse-geocodes postcodes, archives unscheduled/closed stops, and validates schema compliance.
+Resolves stops using documented coordinate sources, reverse-geocodes postcodes,
+archives unscheduled/closed stops, and validates schema compliance.
 """
 
 import os
@@ -13,10 +13,10 @@ import csv
 import glob
 import json
 import time
-import urllib.parse
 import urllib.request
 from datetime import datetime
 from frictionless import Resource, Schema
+from geocoder import Geocoder
 
 AUTHORITY_NAME = "Suffolk"
 AUTHORITY_CODE = "E10000029"
@@ -59,37 +59,6 @@ def find_latest_livewire_json() -> str:
     raise FileNotFoundError("Could not find suffolk_livewire.json in raw/suffolk/")
 
 
-def lookup_place_suffolk(place_name: str, session_cache: dict):
-    """Geocode a Suffolk place name via postcodes.io/places, caching in session_cache and falling back to a county centroid."""
-    # Strip parenthetical notes and secondary qualifiers before querying
-    clean_p = re.sub(r"\(.*?\)", "", place_name).split(",")[0].strip()
-    key = clean_p.lower()
-    if key in session_cache:
-        return session_cache[key]
-
-    q = urllib.parse.quote(clean_p)
-    url = f"https://api.postcodes.io/places?q={q}&limit=10"
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            for p in data.get("result") or []:
-                lat_p = float(p.get("latitude", 0))
-                lon_p = float(p.get("longitude", 0))
-                # Match Suffolk unitary or approximate Suffolk bounding box
-                if p.get("county_unitary") == "Suffolk" or (51.93 <= lat_p <= 52.56 and 0.34 <= lon_p <= 1.77):
-                    coords = (round(lat_p, 6), round(lon_p, 6))
-                    session_cache[key] = coords
-                    return coords
-    except Exception:
-        pass
-
-    # Fallback Suffolk centroid (Stowmarket/Mid Suffolk)
-    fallback = (52.1889, 0.9972)
-    session_cache[key] = fallback
-    return fallback
-
-
 def reverse_geocode_postcodes_batch(coords_list: list) -> dict:
     """Reverse-geocode (lat, lon) pairs in batches of 100 via postcodes.io, returning a rounded-coords to postcode map."""
     results = {}
@@ -127,33 +96,7 @@ def run():
     with open(raw_json_path, "r", encoding="utf-8") as f:
         raw_items = json.load(f)
 
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    # Load historical Suffolk stop coordinates
-    hist_exact = {}
-    hist_comm = {}
-    hist_csv = os.path.join("history", "historical_mobile_stops.csv")
-    if os.path.exists(hist_csv):
-        with open(hist_csv, "r", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if r.get("Local authority") == AUTHORITY_NAME and r.get("GeoX") and r.get("GeoY"):
-                    try:
-                        c = (round(float(r["GeoY"]), 6), round(float(r["GeoX"]), 6))
-                        comm_k = r.get("Community", "").strip().lower()
-                        stop_k = r.get("Stop", "").strip().lower()
-                        addr_k = r.get("Address", "").strip().lower()
-                        hist_exact[(comm_k, stop_k)] = c
-                        hist_exact[addr_k] = c
-                        hist_comm[comm_k] = c
-                    except Exception:
-                        pass
-
-    session_place_cache = {}
+    geocoder = Geocoder()
     parsed_stops = []
     unscheduled_stops = []
     vehicles_seen = set()
@@ -175,16 +118,9 @@ def run():
         # Resolve coordinates
         clean_comm = re.sub(r"\(.*?\)", "", comm_raw).split(",")[0].strip()
         addr_str = f"{stop_raw}, {comm_raw}"
-        coords = (
-            hist_exact.get((comm_raw.lower(), stop_raw.lower()))
-            or hist_exact.get((clean_comm.lower(), stop_raw.lower()))
-            or hist_exact.get(addr_str.lower())
-            or geocache.get(f"{AUTHORITY_NAME}:{comm_raw}:{stop_raw}".lower())
-            or hist_comm.get(comm_raw.lower())
-            or hist_comm.get(clean_comm.lower())
-        )
-        if not coords:
-            coords = lookup_place_suffolk(clean_comm, session_place_cache)
+        location = geocoder.resolve(AUTHORITY_NAME, comm_raw, stop_raw,
+                                   address=addr_str, lookup_community=clean_comm)
+        coords = (location.get("geoy", ""), location.get("geox", ""))
 
         m_dt = re.match(r"^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(\d{1,2}\s+[A-Za-z]+\s+\d{4})$", date_raw)
         m_tm = re.match(r"^(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})$", time_raw)
@@ -225,6 +161,7 @@ def run():
             "stop": stop_raw,
             "address": addr_str,
             "coords": coords,
+            "source_postcode": location.get("postcode", ""),
             "day": day_name,
             "type": stype,
             "arr": arr,
@@ -236,17 +173,16 @@ def run():
     print(f"[{SLUG}] Parsed {len(parsed_stops)} active scheduled stops and {len(unscheduled_stops)} unscheduled stops.")
 
     # Batch reverse geocode postcodes
-    all_coords = [s["coords"] for s in parsed_stops if s["coords"]]
+    all_coords = [s["coords"] for s in parsed_stops if all(value != "" for value in s["coords"])]
     pc_map = reverse_geocode_postcodes_batch(all_coords)
 
     stops_records = []
     for s in parsed_stops:
         lat, lon = s["coords"]
-        pc = pc_map.get((round(lat, 5), round(lon, 5)), "")
-
-        geocache[f"{AUTHORITY_NAME}:{s['community']}:{s['stop']}".lower()] = (lat, lon)
-        if pc:
-            geocache[pc] = (lat, lon)
+        pc = s["source_postcode"] or (
+            pc_map.get((round(float(lat), 5), round(float(lon), 5)), "")
+            if lat != "" and lon != "" else ""
+        )
 
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
@@ -272,8 +208,7 @@ def run():
 
     stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Community"], r["Stop"]))
 
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
+    geocoder.save_caches()
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
     fieldnames = [
@@ -301,6 +236,7 @@ def run():
             print(f"  Row {err[0]}, Field {err[1]}: [{err[2]}] {err[3]}")
 
     # Archive unscheduled stops in history/historical_mobile_stops.csv
+    hist_csv = os.path.join("history", "historical_mobile_stops.csv")
     if os.path.exists(hist_csv) and unscheduled_stops:
         with open(hist_csv, "r", encoding="utf-8") as f:
             reader = csv.DictReader(f)

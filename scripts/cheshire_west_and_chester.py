@@ -7,6 +7,7 @@ Geocodes via postcodes.io, validates schema compliance, and updates services.csv
 
 from _common import bulk_lookup_postcodes
 import os
+from geocoder import Geocoder
 import re
 import csv
 import json
@@ -178,20 +179,17 @@ def parse_page(html_content):
     return raw_records
 
 
-def build_stop_records(raw_records, coords_cache):
+def build_stop_records(raw_records, geocoder):
     stops_records = []
     for r in raw_records:
         comm = r["community"]
         stop = r["stop"]
         pc = r["postcode"]
 
-        lat, lng = None, None
-        if pc in coords_cache:
-            lat = coords_cache[pc]["lat"]
-            lng = coords_cache[pc]["lon"]
-            pc = coords_cache[pc]["postcode"]
-
         address = f"{stop}, {comm}" if stop != comm else comm
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop, pc, address)
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        pc = location.get("postcode") or pc
 
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
@@ -241,17 +239,9 @@ def main():
 
     print(f"[{DATASET_SLUG}] Extracted {len(raw_records)} raw stop records.")
 
-    coords_cache = bulk_lookup_postcodes(pcs_to_lookup)
-
-    # Load existing geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    stops_records = build_stop_records(raw_records, coords_cache)
+    geocoder = Geocoder()
+    geocoder.prime_postcodes(pcs_to_lookup)
+    stops_records = build_stop_records(raw_records, geocoder)
 
     print(f"[{DATASET_SLUG}] Prepared {len(stops_records)} validated stop records.")
 
@@ -282,29 +272,7 @@ def main():
         for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
             print("  ", err)
 
-    # Update geocache
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            norm_c = re.sub(r"[^a-z0-9]", "", s["Community"].lower())
-            norm_st = re.sub(r"[^a-z0-9]", "", s["Stop"].lower())
-            k1 = f"{DATASET_SLUG}::{norm_c}::{norm_st}"
-            if k1 not in geocache:
-                geocache[k1] = {
-                    "authority": AUTHORITY_NAME,
-                    "community": s["Community"],
-                    "stop": s["Stop"],
-                    "address": s["Address"],
-                    "postcode": s["Postcode"],
-                    "geox": float(s["GeoX"]),
-                    "geoy": float(s["GeoY"]),
-                    "source": f"{DATASET_SLUG}.csv"
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    geocoder.save_caches()
 
     # Update services.csv
     services_path = "services.csv"

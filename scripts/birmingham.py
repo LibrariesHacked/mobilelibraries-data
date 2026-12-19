@@ -7,6 +7,7 @@ and outputs schema-compliant data/birmingham.csv.
 
 import re
 import urllib.request
+from datetime import date
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -17,7 +18,7 @@ AUTHORITY_NAME = 'Birmingham'
 AUTHORITY_CODE = 'E08000025'
 SLUG = 'birmingham'
 TIMETABLE_URL = 'https://www.birmingham.gov.uk/info/50163/library_services/1479/mobile_library_service/3'
-RAW_DIR = Path('raw') / SLUG / '2026-12-09'
+RAW_DIR = Path('raw') / SLUG / date.today().isoformat()
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 }
@@ -107,18 +108,10 @@ def run():
                 continue
 
             addr = f"{road}, {area}, Birmingham"
-            # Strip parenthetical notes for cleaner OSM geocoding when needed
             geo = geocoder.resolve(AUTHORITY_NAME, area, road, address=addr)
             geox = geo.get('geox', '')
             geoy = geo.get('geoy', '')
             pc = geo.get('postcode', '')
-            if not geox or not geoy:
-                clean_road = re.sub(r'\s*\([^)]*\)', '', road).strip()
-                geo2 = geocoder.resolve(AUTHORITY_NAME, area, clean_road, address=f"{clean_road}, {area}, Birmingham")
-                geox = geo2.get('geox', '')
-                geoy = geo2.get('geoy', '')
-                pc = geo2.get('postcode', '')
-
             stop_type = 'Private' if any(w in road.lower() for w in ['school', 'nursery', 'academy']) else 'Public'
 
             processed.append({

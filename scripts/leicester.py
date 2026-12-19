@@ -7,6 +7,7 @@ and outputs schema-compliant data/leicester.csv.
 
 import re
 import urllib.request
+from datetime import date
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -17,7 +18,7 @@ AUTHORITY_NAME = 'Leicester'
 AUTHORITY_CODE = 'E06000016'
 SLUG = 'leicester'
 TIMETABLE_URL = 'https://libraries.leicester.gov.uk/-/children-s-book-bus'
-RAW_DIR = Path('raw') / SLUG / '2026-12-09'
+RAW_DIR = Path('raw') / SLUG / date.today().isoformat()
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 }
@@ -95,21 +96,6 @@ def run():
         geox = geo.get('geox', '')
         geoy = geo.get('geoy', '')
         pc = geo.get('postcode', '')
-
-        # Fallback: if 'Road A / Road B' fails, try Road A alone
-        if (not geox or not geoy) and '/' in stop_raw:
-            primary_road = stop_raw.split('/')[0].strip()
-            geo2 = geocoder.resolve(AUTHORITY_NAME, community, primary_road, address=f"{primary_road}, Leicester")
-            geox = geo2.get('geox', '')
-            geoy = geo2.get('geoy', '')
-            pc = geo2.get('postcode', '')
-
-        if not geox or not geoy:
-            clean_stop = re.sub(r'\s*\([^)]*\)', '', stop_raw).strip()
-            geo3 = geocoder.resolve(AUTHORITY_NAME, community, clean_stop, address=f"{clean_stop}, Leicester")
-            geox = geo3.get('geox', '')
-            geoy = geo3.get('geoy', '')
-            pc = geo3.get('postcode', '')
 
         processed.append({
             'Local authority': AUTHORITY_NAME,

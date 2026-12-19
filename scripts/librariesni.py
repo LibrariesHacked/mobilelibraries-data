@@ -26,7 +26,7 @@ from start_dates import first_visit_date
 AUTHORITY_NAME = 'LibrariesNI'
 AUTHORITY_CODE = 'N92000002'
 SLUG = 'librariesni'
-DATE_DIR = '2026-12-17'
+DATE_DIR = date.today().isoformat()
 RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.librariesni.org.uk/libraries/mobile-libraries/'

@@ -8,6 +8,7 @@ validates schema compliance, and updates services.csv and geocache.
 
 from _common import get_html, reverse_geocode_postcode
 import os
+from geocoder import Geocoder
 import re
 import csv
 import json
@@ -89,24 +90,7 @@ def main():
 
     soup = BeautifulSoup(html, "html.parser")
 
-    # Load geocache and legacy coordinates
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    legacy_path = os.path.join("archive", "data_legacy", "west_dunbartonshire.csv")
-    legacy_coords = {}
-    if os.path.exists(legacy_path):
-        with open(legacy_path, "r", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                k = f"{r.get('Community', '')} {r.get('Stop', '')}".lower()
-                clean_k = re.sub(r"[^a-z0-9]", "", k)
-                if r.get("GeoX") and r.get("GeoY"):
-                    legacy_coords[clean_k] = (float(r["GeoY"]), float(r["GeoX"]), r.get("Community", ""))
-
+    geocoder = Geocoder()
     postcode_cache = {}
     stops_records = []
 
@@ -132,47 +116,25 @@ def main():
 
             arrival, departure = parse_time_range_12h(raw_time)
 
-            # Match coordinates
-            lat, lng = None, None
             matched_community = route_clean.split(",")[0].strip()
 
             clean_loc = re.sub(r"[^a-z0-9]", "", raw_loc.lower())
 
-            # Specific overrides for slight naming variations
+            # Community names for stops whose route covers multiple settlements
             if "43" in clean_loc and "ohare" in clean_loc:
-                lat, lng = 55.981985, -4.56515
                 matched_community = "Bonhill & Haldane"
             elif "glencairn" in clean_loc:
-                lat, lng = 55.952500, -4.562100
                 matched_community = "Dumbarton"
             elif "cordale" in clean_loc:
-                lat, lng = 55.973400, -4.582800
                 matched_community = "Renton"
             elif "kindergarden" in clean_loc or "kindergarten" in clean_loc:
-                lat, lng = 55.926500, -4.437200
                 matched_community = "Duntocher"
-
-            if not lat:
-                for lk, (ly, lx, lcomm) in legacy_coords.items():
-                    # Ignore short words (< 5 chars) to prevent false-positive fuzzy matches
-                    if clean_loc in lk or any(w in lk for w in raw_loc.lower().split() if len(w) > 4):
-                        lat, lng = ly, lx
-                        matched_community = lcomm
-                        break
-
-            if not lat:
-                cand = f"westdunbartonshire::{clean_loc}"
-                if cand in geocache:
-                    res = geocache[cand]
-                    lat = res.get("geoy") or res.get("latitude")
-                    lng = res.get("geox") or res.get("longitude")
-
-            postcode = ""
-            if lat and lng:
-                postcode = reverse_geocode_postcode(lat, lng, postcode_cache)
 
             stop_name = raw_loc
             address = f"{stop_name}, {matched_community}"
+            location = geocoder.resolve(AUTHORITY_NAME, matched_community, stop_name, address=address)
+            lat, lng = location.get("geoy", ""), location.get("geox", "")
+            postcode = location.get("postcode") or reverse_geocode_postcode(lat, lng, postcode_cache)
 
             stops_records.append({
                 "Local authority": AUTHORITY_NAME,
@@ -225,25 +187,7 @@ def main():
         for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
             print("  ", err)
 
-    # Update geocache
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            key = f"{AUTHORITY_NAME}|{s['Community']}|{s['Stop']}|{s['Postcode']}".lower()
-            if key not in geocache:
-                geocache[key] = {
-                    "latitude": float(s["GeoY"]),
-                    "longitude": float(s["GeoX"]),
-                    "postcode": s["Postcode"],
-                    "easting": None,
-                    "northing": None,
-                    "updated": date_stamp
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    geocoder.save_caches()
 
     # Update services.csv
     services_path = "services.csv"

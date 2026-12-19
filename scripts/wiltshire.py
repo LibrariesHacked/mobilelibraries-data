@@ -11,7 +11,6 @@ import re
 import csv
 import json
 import time
-import urllib.parse
 import urllib.request
 from collections import Counter
 from datetime import datetime, timedelta
@@ -20,6 +19,7 @@ import pyproj
 from frictionless import Resource, Schema
 
 from _common import clean_time_24h
+from geocoder import Geocoder
 from start_dates import start_issue
 
 AUTHORITY_NAME = "Wiltshire"
@@ -252,6 +252,24 @@ def build_stop_records(raw_stops: list, locate) -> list:
     return stops_records
 
 
+def locate_stop(geocoder, stop, stop_coords, postcode_lookup):
+    """Resolve a stop using its council coordinates or a sourced fallback."""
+    coords = stop_coords.get(stop["stop_id"])
+    if coords:
+        lat, lon = coords
+        url = f"{BASE_HOST}/librariesinformation/RouteStop?stopId={stop['stop_id']}&isSearchPage=false"
+        geocoder.remember_stop(AUTHORITY_NAME, stop["community"], stop["stop"], lon, lat,
+                               source='council_gis', source_url=url)
+    location = geocoder.resolve(AUTHORITY_NAME, stop["community"], stop["stop"],
+                                address=stop["address"])
+    lat, lon = location.get('geoy', ''), location.get('geox', '')
+    postcode = location.get('postcode') or (
+        postcode_lookup.get((round(float(lat), 5), round(float(lon), 5)), '')
+        if lat != '' and lon != '' else ''
+    )
+    return lat, lon, postcode
+
+
 def run():
     """Harvest Wiltshire routes and stops, resolve OS BNG coordinates and postcodes, write data/wiltshire.csv, and update metadata."""
     print(f"[{SLUG}] Starting harvest for {AUTHORITY_NAME} ({AUTHORITY_CODE})...")
@@ -262,12 +280,7 @@ def run():
     os.makedirs(routes_raw_dir, exist_ok=True)
     os.makedirs(stops_raw_dir, exist_ok=True)
 
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    geocoder = Geocoder()
 
     # British National Grid (EPSG:27700) to WGS84 (lon, lat)
     transformer = pyproj.Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
@@ -318,72 +331,10 @@ def run():
 
     print(f"[{SLUG}] Resolved exact OS BNG coordinates for {len(stop_coords)}/{len(unique_stop_ids)} unique stops.")
 
-    # Load historical Wiltshire coordinates for stops without OS BNG in the HTML
-    hist_coords = {}
-    hist_comm_coords = {}
-    hist_csv = os.path.join("history", "historical_mobile_stops.csv")
-    if os.path.exists(hist_csv):
-        with open(hist_csv, "r", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if r.get("Local authority") == AUTHORITY_NAME and r.get("GeoX") and r.get("GeoY"):
-                    try:
-                        c_pair = (round(float(r["GeoY"]), 6), round(float(r["GeoX"]), 6))
-                        hist_coords[r.get("Address", "").strip().lower()] = c_pair
-                        hist_coords[f"{r.get('Community', '').strip()}:{r.get('Stop', '').strip()}".lower()] = c_pair
-                        hist_comm_coords[r.get("Community", "").strip().lower()] = c_pair
-                    except Exception:
-                        pass
-
-    def lookup_place_wiltshire(community_name: str):
-        """Look up (lat, lon) for a Wiltshire community via postcodes.io, falling back to Devizes centroid."""
-        q = urllib.parse.quote(community_name)
-        url = f"https://api.postcodes.io/places?q={q}&limit=5"
-        try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                for p in data.get("result") or []:
-                    lat_p = float(p.get("latitude", 0))
-                    lon_p = float(p.get("longitude", 0))
-                    # Filter ambiguous place names using Wiltshire's approximate lat/lon bounding box
-                    if p.get("county_unitary") == "Wiltshire" or (50.94 <= lat_p <= 51.71 and -2.37 <= lon_p <= -1.48):
-                        return (round(lat_p, 6), round(lon_p, 6))
-        except Exception:
-            pass
-        return (51.3492, -1.9927)  # Devizes / Wiltshire centroid fallback
-
-    all_resolved_coords = list(stop_coords.values()) + list(hist_coords.values())
-    pc_lookup_map = reverse_geocode_postcodes_batch(all_resolved_coords)
-
-    # Step 5: Assemble schema-compliant stop records
-    def locate(s):
-        coords = stop_coords.get(s["stop_id"])
-        if not coords:
-            coords = (
-                hist_coords.get(s["address"].lower())
-                or hist_coords.get(f"{s['community']}:{s['stop']}".lower())
-                or geocache.get(f"{AUTHORITY_NAME}:{s['community']}:{s['stop']}".lower())
-                or hist_comm_coords.get(s["community"].lower())
-            )
-        if not coords:
-            coords = lookup_place_wiltshire(s["community"])
-            hist_comm_coords[s["community"].lower()] = coords
-
-        lat = round(float(coords[0]), 6) if coords else ""
-        lon = round(float(coords[1]), 6) if coords else ""
-
-        pc = ""
-        if lat and lon:
-            pc = pc_lookup_map.get((round(lat, 5), round(lon, 5)), "")
-            geocache[f"{AUTHORITY_NAME}:{s['community']}:{s['stop']}".lower()] = (lat, lon)
-            if pc:
-                geocache[pc] = (lat, lon)
-        return lat, lon, pc
-
-    stops_records = build_stop_records(raw_stops, locate)
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
+    pc_lookup_map = reverse_geocode_postcodes_batch(list(stop_coords.values()))
+    stops_records = build_stop_records(
+        raw_stops, lambda stop: locate_stop(geocoder, stop, stop_coords, pc_lookup_map))
+    geocoder.save_caches()
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
     fieldnames = [

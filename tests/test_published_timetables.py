@@ -1,19 +1,218 @@
+import json
 import re
-import csv
 import sys
 import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import angus
+import derbyshire
+import east_riding_of_yorkshire as east_riding
 import fife
+import flintshire
+import leicestershire
+import norfolk
+import north_somerset
+import north_lincolnshire
+import nottinghamshire
+import staffordshire
 import the_scottish_borders as borders
+import validate
 
 
 class PublishedTimetableTests(unittest.TestCase):
+    def test_flintshire_refuses_incomplete_current_source(self):
+        with self.assertRaisesRegex(RuntimeError, 'complete current mobile library timetable'):
+            flintshire.main()
+
+    def test_north_lincolnshire_preserves_map_features_and_exact_popup_dates(self):
+        root = Path('raw/north_lincolnshire/2026-12-19')
+        features = north_lincolnshire.parse_features((root / 'mobile_libraryosm.js').read_text())
+        calendar = north_lincolnshire.parse_calendar((root / 'index1.js').read_text())
+        closure = north_lincolnshire.parse_closure((root / 'service.html').read_text())
+        today = date(2026, 12, 19)
+        schedules, issues = north_lincolnshire.make_schedules(features, calendar, closure, today)
+        self.assertEqual(len(features), 110)
+        self.assertEqual(len(schedules), 110)
+        self.assertEqual(closure, (date(2026, 12, 21), date(2027, 1, 1)))
+        self.assertTrue(any('Route 15' in issue and '2026-04-16' in issue for issue in issues))
+        self.assertTrue(any('Route 34' in issue and '2026-02-04' in issue for issue in issues))
+        self.assertTrue(any('Route 31' in issue and 'closure' in issue for issue in issues))
+        for feature, schedule in zip(features, schedules):
+            route = int(feature['properties']['route_no'])
+            expected = {visit for visit in calendar[route]
+                        if visit >= today and not closure[0] <= visit <= closure[1]}
+            start = date.fromisoformat(schedule['Start'])
+            end = date.fromisoformat(schedule['End'])
+            interval = int(schedule['Frequency'].split('=')[-1])
+            exceptions = set(schedule['Exceptions'].split(','))
+            actual = {start + timedelta(days=n) for n in range(0, (end - start).days + 1, 7 * interval)
+                      if (start + timedelta(days=n)).isoformat() not in exceptions}
+            self.assertEqual(actual, expected)
+            self.assertEqual(schedule['_point'], tuple(feature['geometry']['coordinates']))
+        self.assertEqual(calendar[21][0], date(2026, 11, 23))
+        self.assertEqual(calendar[31][0], date(2026, 11, 30))
+        ambiguous = [row for row in schedules if row['Community'] == 'Roxby cum Risby'
+                     and row['Stop'].startswith('South Street (')]
+        self.assertEqual(len(ambiguous), 2)
+        self.assertNotEqual(ambiguous[0]['_point'], ambiguous[1]['_point'])
+        with self.assertRaisesRegex(ValueError, 'no current or future popup dates'):
+            north_lincolnshire.make_schedules(features, calendar, closure, date(2029, 1, 1))
+
+    def test_north_lincolnshire_flags_and_retains_future_wrong_weekday(self):
+        feature = {'properties': {'route_no': 1, 'name': 'Example', 'addr': 'Hall',
+                                  'day': 'Monday', 'time1': '10:00:00', 'time2': '10:30:00'},
+                   'geometry': {'type': 'Point', 'coordinates': [-0.5, 53.5]}}
+        calendar = {1: [date(2027, 1, 4), date(2027, 1, 12)]}
+        schedules, issues = north_lincolnshire.make_schedules([feature], calendar, None, date(2027, 1, 1))
+        self.assertEqual([(row['Day'], row['Start']) for row in schedules],
+                         [('Monday', '2027-01-04'), ('Tuesday', '2027-01-12')])
+        self.assertTrue(any('not a Monday' in issue for issue in issues))
+
+    def test_north_lincolnshire_run_archives_and_resolves_council_points(self):
+        root = Path('raw/north_lincolnshire/2026-12-19')
+        files = ['mobile_libraryosm.js', 'index1.js', 'service.html']
+        responses = [MagicMock(content=(root / name).read_bytes()) for name in files]
+        with tempfile.TemporaryDirectory() as temp:
+            with (patch.object(north_lincolnshire, 'RAW_DIR', Path(temp)),
+                  patch.object(north_lincolnshire, 'date', wraps=date) as clock,
+                  patch.object(north_lincolnshire.requests, 'get', side_effect=responses),
+                  patch.object(north_lincolnshire, 'Geocoder') as geocoder,
+                  patch.object(north_lincolnshire, 'create_mobile_library_file') as write,
+                  self.assertLogs(level='WARNING')):
+                clock.today.return_value = date(2026, 12, 19)
+                geocoder.return_value.resolve.return_value = {'geox': -0.5, 'geoy': 53.5}
+                north_lincolnshire.run()
+            archived = Path(temp) / '2026-12-19'
+            self.assertTrue(all((archived / name).read_bytes() == response.content
+                                for name, response in zip(files, responses)))
+            self.assertIn('conflicts with the published closure', (archived / 'source_issues.csv').read_text())
+            self.assertEqual(len(write.call_args.args[1]), 110)
+            self.assertEqual(geocoder.return_value.remember_stop.call_count, 110)
+            self.assertEqual(geocoder.return_value.remember_stop.call_args.kwargs['source_url'],
+                             north_lincolnshire.MAP_URL)
+
+    def test_derbyshire_reports_conflicts_and_retains_stops(self):
+        source_row = {'week': '1', 'place': 'Example (N)', 'location': 'Hall', 'day': 'Monday',
+                      'arrival': '11:30', 'departure': '00:30', 'visits': [date(2027, 1, 4)]}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'source.pdf'
+            with (patch.object(derbyshire, 'download_timetables', return_value=(2027, [path])),
+                  patch.object(derbyshire, 'parse_timetable', return_value=([source_row], ['weekday conflict'])),
+                  patch.object(derbyshire, 'Geocoder') as geocoder,
+                  patch.object(derbyshire, 'create_mobile_library_file') as write,
+                  self.assertLogs(level='WARNING')):
+                geocoder.return_value.resolve.return_value = {}
+                derbyshire.run()
+            self.assertIn('weekday conflict', (Path(temp) / 'source_issues.csv').read_text())
+            self.assertEqual(write.call_args.args[1][0]['Departure'], '00:30')
+
+    def test_derbyshire_downloads_only_latest_published_year(self):
+        page = MagicMock(url='https://council.example/timetable', content=b'''
+            <a href="/old.pdf">Mobile library routes September to December 2026</a>
+            <a href="/one.pdf">Mobile library routes January to March 2027</a>
+            <a href="/two.pdf">Mobile library routes April to June 2027</a>''')
+        one = MagicMock(content=b'first timetable')
+        two = MagicMock(content=b'second timetable')
+        with tempfile.TemporaryDirectory() as temp:
+            with (patch.object(derbyshire, 'RAW_DIR', Path(temp)),
+                  patch.object(derbyshire.requests, 'get', side_effect=[page, one, two]) as get):
+                year, paths = derbyshire.download_timetables()
+            self.assertEqual(year, 2027)
+            self.assertEqual([path.read_bytes() for path in paths], [b'first timetable', b'second timetable'])
+            self.assertEqual([call.args[0] for call in get.call_args_list],
+                             [derbyshire.TIMETABLE_URL, 'https://council.example/one.pdf',
+                              'https://council.example/two.pdf'])
+
+    def test_derbyshire_council_pdfs_preserve_listed_dates_and_surface_conflicts(self):
+        root = Path('raw/derbyshire/2026-12-19')
+        january, jan_errors = derbyshire.parse_timetable(
+            root / 'mobile-library-routes-january-to-march-2027-dates.pdf', 2027)
+        april, apr_errors = derbyshire.parse_timetable(
+            root / 'mobile-library-routes-april-to-june-2027-dates.pdf', 2027)
+        self.assertTrue(any("Angler's Rest" in error and 'departure' in error for error in jan_errors))
+        self.assertTrue(any('Willington' in error and 'not a Thursday' in error for error in jan_errors))
+        self.assertTrue(any('Stanley' in error and 'not a Tuesday' in error for error in apr_errors))
+        self.assertTrue(any('West Hallam' in error and 'not a Tuesday' in error for error in apr_errors))
+        self.assertEqual(len(january), 181)
+        self.assertEqual(len(april), 181)
+        dove_holes = next(row for row in january if row['place'] == 'Dove Holes (N)')
+        self.assertEqual(dove_holes['location'], 'Hallsteads, DCC Property Services building')
+        expected = {}
+        for row in january + april:
+            mobile = 'South Mobile (Long Eaton)' if row['place'].endswith('(S)') else 'North Mobile (Buxton)'
+            for visit in row['visits']:
+                key = (mobile, f"Week {row['week']} - {row['day']}",
+                       re.sub(r'\s*\([SN]\)$', '', row['place']), row['location'],
+                       row['arrival'], row['departure'], visit.strftime('%A'))
+                expected.setdefault(key, set()).add(visit)
+        actual = {}
+        for schedule in derbyshire.make_schedules(january + april):
+            key = tuple(schedule[field] for field in
+                        ('Mobile name', 'Route', 'Community', 'Stop', 'Arrival', 'Departure', 'Day'))
+            start = date.fromisoformat(schedule['Start'])
+            end = date.fromisoformat(schedule['End'])
+            interval = int(schedule['Frequency'].split('=')[-1])
+            exceptions = set(schedule['Exceptions'].split(','))
+            actual.setdefault(key, set()).update(
+                start + timedelta(days=n) for n in range(0, (end - start).days + 1, 7 * interval)
+                if (start + timedelta(days=n)).isoformat() not in exceptions)
+        self.assertEqual(actual, expected)
+        barlborough = [row for row in january + april if row['place'] == 'Barlborough (N)']
+        schedules = derbyshire.make_schedules(barlborough)
+        visits = set()
+        for schedule in schedules:
+            start = date.fromisoformat(schedule['Start'])
+            end = date.fromisoformat(schedule['End'])
+            interval = int(schedule['Frequency'].split('=')[-1])
+            exceptions = set(schedule['Exceptions'].split(','))
+            visits.update(start + timedelta(days=n) for n in range(0, (end - start).days + 1, interval * 7)
+                          if (start + timedelta(days=n)).isoformat() not in exceptions)
+        self.assertEqual(visits, {visit for row in barlborough for visit in row['visits']})
+        self.assertIn(date(2027, 3, 22), visits)
+        self.assertNotIn(date(2027, 3, 29), visits)
+
+    def test_nottinghamshire_fetches_current_route_even_if_older_archive_exists(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            old = root / '2026-01-01'
+            old.mkdir()
+            (old / 'route.pdf').write_bytes(b'old')
+            current = root / '2026-12-19'
+            response = MagicMock(content=b'current')
+            with (patch.object(nottinghamshire, 'RAW_DIR', current),
+                  patch.object(nottinghamshire.requests, 'get', return_value=response) as get,
+                  patch.object(nottinghamshire.time, 'sleep')):
+                files = nottinghamshire.download_raw_files([('Route', 'https://example.org/route.pdf')])
+            self.assertEqual(files[0][2].read_bytes(), b'current')
+            get.assert_called_once()
+
+    def test_north_somerset_refuses_changed_schedule_source(self):
+        page = MagicMock(content=f'<a href="{north_somerset.PDF_URL}">Mobile library timetable</a>'.encode(),
+                         url=north_somerset.BASE_URL)
+        pdf = MagicMock(content=b'changed')
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'mobile_library_timetable_aug26_mar27.pdf').write_bytes(b'approved')
+            with (patch.object(north_somerset, 'RAW_DIR', root),
+                  patch.object(north_somerset.requests, 'get', side_effect=[page, pdf])):
+                with self.assertRaisesRegex(ValueError, 'timetable changed'):
+                    north_somerset.download_raw_pdf()
+
+    def test_east_riding_uses_selected_sourced_location(self):
+        stop = {'Community': 'Example', 'Stop': 'Hall', 'Postcode': 'HU1 1AA',
+                'GeoX': '', 'GeoY': '', 'Address': 'Hall, Example'}
+        geocoder = MagicMock()
+        geocoder.resolve.return_value = {'geox': -0.4, 'geoy': 53.7,
+                                        'source': 'ref_cache:council_gis'}
+        east_riding.resolve_stop_locations(geocoder, [stop])
+        self.assertEqual((stop['GeoX'], stop['GeoY']), (-0.4, 53.7))
+        geocoder.resolve.assert_called_once_with(east_riding.AUTHORITY_NAME, 'Example', 'Hall',
+                                                  'HU1 1AA', 'Hall, Example')
+
     def test_angus_uses_source_week_and_excludes_cancelled_dates(self):
         stops = angus.parse_angus_pdf('raw/angus/2026-11-18/Mobile-Library-Timetable-Aut-2026-Spring-2027-.pdf')
         wellbank = next(s for s in stops if s['mobile'] == 'Van 1 - Isla'
@@ -29,30 +228,165 @@ class PublishedTimetableTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid or missing'):
             angus.listed_schedule([['Monday dates Oct 5', None]], 2026, 'Tuesday')
 
-    def test_angus_refresh_preserves_locations_and_rejects_mismatched_names(self):
-        source = {'mobile': 'Bus', 'day': 'Monday', 'arrival': '09:00', 'departure': '09:30',
-                  'start': '2026-10-05', 'end': '2027-03-22', 'exceptions': '2026-12-28',
-                  'route': 'Week 2', 'community': 'Example', 'stop': 'Hall'}
-        row = {'mobile_name': 'Bus', 'day': 'Monday', 'arrival': '09:00', 'departure': '09:30',
-               'start': '2026-10-05', 'route': 'Week 1', 'community': 'Example', 'stop': 'Hall',
-               'geox': '-2.00000', 'geoy': '56.00000'}
+    def test_norfolk_discovers_route_pdfs_and_reads_listed_dates_and_stops(self):
+        html = '<table><tr><th>CEN 114</th><td><a href="/route.pdf">PDF</a></td></tr></table>'
+        self.assertEqual(norfolk.discover_route_pdfs(html),
+                         {'CEN 114': 'https://www.norfolk.gov.uk/route.pdf'})
+        with self.assertRaisesRegex(ValueError, 'unique PDF'):
+            norfolk.discover_route_pdfs(html.replace('</td>', '<a href="/two.pdf">PDF</a></td>'))
+        content = Path('raw/norfolk/2026-12-19/CEN114.pdf').read_bytes()
+        result = norfolk.parse_route_pdf(content, 'CEN 114', 'https://example.org/route.pdf',
+                                         date(2026, 12, 19))
+        self.assertEqual(len(result['stops']), 5)
+        self.assertEqual(result['visits'][0], date(2027, 1, 25))
+        self.assertEqual(result['visits'][-1], date(2027, 11, 29))
+        with self.assertRaisesRegex(ValueError, 'identity'):
+            norfolk.parse_route_pdf(content, 'CEN 115', 'https://example.org/route.pdf',
+                                    date(2026, 12, 19))
+
+    def test_norfolk_reads_all_archived_route_pdfs(self):
+        routes = norfolk.load_timetables(Path('raw/norfolk/2026-12-19'), date(2026, 12, 19))
+        self.assertEqual(len(routes), 81)
+        self.assertEqual(sum(len(route['stops']) for route in routes.values()), 939)
+
+    def test_norfolk_reports_source_differences(self):
+        features = [{'attributes': {'OperatingCentre': 'CEN', 'RouteNumber': 101,
+                                    'Village': 'Example', 'StopName': 'Map only'}}]
+        routes = {'CEN 101': {'stops': [['Example', 'PDF only', '10:00', '10:30', '']]}}
         with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp) / 'angus.csv'
-            with path.open('w', encoding='utf-8', newline='') as file:
-                writer = csv.DictWriter(file, fieldnames=row)
-                writer.writeheader()
-                writer.writerow(row)
-            with (patch.object(angus, 'DATA_FILE', path),
-                  patch.object(angus, 'parse_angus_pdf', return_value=[source]),
-                  patch.object(angus, 'create_mobile_library_file') as write):
-                angus.refresh_archived_schedule()
-                updated = write.call_args.args[1][0]
-                self.assertEqual(('Week 2', '2026-12-28', '-2.00000', '56.00000'),
-                                 (updated['route'], updated['exceptions'], updated['geox'], updated['geoy']))
-                source['stop'] = 'Different'
-                with self.assertRaisesRegex(ValueError, 'stop differs'):
-                    angus.refresh_archived_schedule()
-                self.assertEqual(1, write.call_count)
+            path = Path(temp) / 'differences.csv'
+            with self.assertLogs(level='WARNING'):
+                norfolk.report_source_differences(features, routes, path)
+            self.assertIn('map_only,CEN 101,Example,Map only', path.read_text())
+            self.assertIn('timetable_only,CEN 101,Example,PDF only', path.read_text())
+
+    def test_norfolk_fetches_all_features_even_when_a_page_is_short(self):
+        feature = lambda object_id: {'attributes': {'OBJECTID': object_id}}
+        responses = [json.dumps({'count': 3}),
+                     json.dumps({'features': [feature(1)]}),
+                     json.dumps({'features': [feature(2), feature(3)]})]
+        with patch.object(norfolk, 'save_raw', side_effect=responses):
+            self.assertEqual([f['attributes']['OBJECTID'] for f in norfolk.fetch_features(Path('raw'))],
+                             [1, 2, 3])
+        responses = [json.dumps({'count': 2}), json.dumps({'features': [feature(1)]}),
+                     json.dumps({'features': [feature(1)]})]
+        with patch.object(norfolk, 'save_raw', side_effect=responses):
+            with self.assertRaisesRegex(ValueError, 'duplicate object ID'):
+                norfolk.fetch_features(Path('raw'))
+
+    def test_norfolk_output_contains_only_listed_route_visits(self):
+        source = {'source_url': 'https://council.example/route.pdf',
+                  'visits': [date(2027, 1, 4), date(2027, 2, 1), date(2027, 3, 22)],
+                  'stops': [['EXAMPLE', 'HALL', '10:00', '10:30', '']]}
+        feature = {'attributes': {'OBJECTID': 1, 'OperatingCentre': 'CEN', 'RouteNumber': 101,
+                                  'Village': 'EXAMPLE', 'StopName': 'HALL',
+                                  'Arrival': '10:00', 'Departure': '10:30'},
+                   'geometry': {'x': 1.1, 'y': 52.6}}
+        geocoder = MagicMock()
+        geocoder.resolve.return_value = {'geox': 1.1, 'geoy': 52.6}
+        stops = norfolk.build_stops([feature], {'CEN 101': source}, geocoder)
+        self.assertEqual([(stop['Start'], stop['End'], stop['Timetable']) for stop in stops],
+                         [('2027-01-04', '2027-03-22', source['source_url'])])
+        row = stops[0]
+        start, end = date.fromisoformat(row['Start']), date.fromisoformat(row['End'])
+        excluded = set(row['Exceptions'].split(','))
+        visits = {start + timedelta(days=n) for n in range(0, (end - start).days + 1, 7)
+                  if (start + timedelta(days=n)).isoformat() not in excluded}
+        self.assertEqual(visits, set(source['visits']))
+        geocoder.remember_stop.assert_called_once()
+
+    def test_leicestershire_requires_every_timetable_before_geocoding(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'missing.pdf'
+            with (patch.object(leicestershire, 'FILES', [('Van', path, 'https://example.org')]),
+                  patch.object(leicestershire, 'Geocoder') as geocoder):
+                with self.assertRaisesRegex(FileNotFoundError, 'missing.pdf'):
+                    leicestershire.run()
+                geocoder.assert_not_called()
+
+    def test_leicestershire_keeps_continuation_rows_from_council_pdfs(self):
+        archive = Path('raw/leicestershire/2026-11-18')
+        checks = [(archive / 'Mobile-Library-A-Timetable-Melton.pdf', 4, 'Loughborough',
+                   {'Glebe Street', 'Rendell Street', 'Parklands Avenue', 'Ledbury Road',
+                    'Badger Court', 'Windleden Court', 'Windsor Road',
+                    'Buckingham Drive/Cothelstone Av.'}),
+                  (archive / 'Mobile-library-B-timetable-Lutterworth.pdf', 9, 'Kibworth', {'Kiddi Caru Nursery'})]
+        for path, page_index, community, names in checks:
+            with leicestershire.pdfplumber.open(path) as pdf:
+                table = pdf.pages[page_index].extract_tables()[0]
+            stops = leicestershire.parse_stop_table(table, str(path))
+            self.assertTrue(names <= {stop for village, stop, _, _ in stops if village == community})
+        with self.assertRaisesRegex(ValueError, 'Incomplete stop row'):
+            leicestershire.parse_stop_table([['Village', 'Stop', 'From', 'To'],
+                                              ['', 'Hall', '10:00', '10:30']], 'source')
+        with self.assertRaisesRegex(ValueError, 'Incomplete stop row'):
+            leicestershire.parse_stop_table([['Village', 'Stop', 'From', 'To'],
+                                              ['Example', 'Hall', '10:00', '10:30'],
+                                              ['', '', '', ''], ['', 'Other', '11:00', '11:30']], 'source')
+
+    def test_leicestershire_uses_actual_moved_visits_and_flags_conflicts(self):
+        source = leicestershire.FILES[0][1]
+        with leicestershire.pdfplumber.open(source) as pdf:
+            page = pdf.pages[0]
+            text = page.crop((0, 0, page.width / 2, page.height)).extract_text()
+        runs = leicestershire.parse_visit_runs(text, 2027, str(source))
+        visits = {visit for run in runs for visit in run}
+        self.assertIn(date(2027, 3, 25), visits)
+        self.assertNotIn(date(2027, 3, 29), visits)
+        expanded = set()
+        for _, interval, start, end, exceptions in leicestershire.visit_rules(runs):
+            expanded.update(start + timedelta(days=n) for n in range(0, (end - start).days + 1, interval * 7)
+                            if start + timedelta(days=n) not in exceptions)
+        self.assertEqual(expanded, visits)
+        with self.assertLogs(level='WARNING') as logs:
+            runs = leicestershire.parse_visit_runs('following dates Friday 9 April', 2026, 'source')
+        self.assertEqual(runs, [[date(2026, 4, 9)]])
+        self.assertIn('conflicting weekday', logs.output[0])
+
+    def test_leicestershire_reads_all_2027_source_routes(self):
+        with self.assertLogs(level='WARNING'):
+            rows = leicestershire.read_timetables(date(2026, 12, 19))
+        counts = {mobile: len({row['Route'] for row in rows if row['Mobile name'] == mobile})
+                  for mobile in ('Mobile A', 'Mobile B', 'Mobile C')}
+        self.assertEqual(counts, {'Mobile A': 11, 'Mobile B': 12, 'Mobile C': 11})
+        identities = {(row['Mobile name'], row['Route'], row['Community'], row['Stop']) for row in rows}
+        self.assertEqual(len(identities), 254)
+        keys = [tuple(row[field] for field in ('Local authority code', 'Mobile name', 'Route',
+                                                'Stop', 'Day', 'Arrival')) for row in rows]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_staffordshire_follows_all_listed_pages_and_rejects_empty_page(self):
+        pages = {
+            'mobile-libraries.html': '<a href="?page=2">2</a><a href="?page=1">1</a>'
+                                     '<a href="/libraries/mobile-libraries/mobile-1-one">A</a>',
+            'mobile-libraries_page1.html': '<a href="/libraries/mobile-libraries/mobile-1-two">B</a>',
+            'mobile-libraries_page2.html': '<a href="/libraries/mobile-libraries/mobile-2-three">C</a>',
+        }
+        def fetch(directory, name, url):
+            return pages.get(name, f'route {name}')
+        with patch.object(staffordshire, 'save_raw', side_effect=fetch):
+            self.assertEqual(set(staffordshire.fetch_routes(Path('raw'))),
+                             {'mobile-1-one', 'mobile-1-two', 'mobile-2-three'})
+            pages['mobile-libraries_page1.html'] = '<p>Unexpected page</p>'
+            with self.assertRaisesRegex(ValueError, 'No Staffordshire routes'):
+                staffordshire.fetch_routes(Path('raw'))
+
+    def test_service_coverage_flags_missing_empty_and_unverified(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            services = root / 'services.csv'
+            services.write_text(
+                'local_authority,has_mobile_service,dataset_slug,confidence,source_url\n'
+                'Active missing,Yes,missing,High,https://example.org\n'
+                'Active empty,Yes,empty,High,https://example.org\n'
+                'Active present,Yes,present,High,https://example.org\n'
+                'Needs evidence,No,uncertain,Medium,\n',
+                encoding='utf-8')
+            (root / 'empty.csv').write_text('stop\n', encoding='utf-8')
+            (root / 'present.csv').write_text('stop\nHall\n', encoding='utf-8')
+            missing, review = validate.service_coverage(services, root)
+            self.assertEqual(missing, ['Active missing: stop dataset missing', 'Active empty: stop dataset empty'])
+            self.assertEqual(review, ['Needs evidence'])
 
     def test_fife_2027_friday_route_two_uses_its_own_dates_despite_pdf_spacing(self):
         source = fife.PDF_SOURCES[1]

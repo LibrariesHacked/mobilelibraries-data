@@ -4,6 +4,12 @@ We bring together council information and use automated checks to help keep the 
 
 > **Further checks:** Location labels and distances are estimates. Even if a point appears on a council map, we have not always checked that it marks the right stop. See the [audit checkpoint](accuracy-audit-checkpoint.md) for known gaps.
 
+> **Location provenance is not yet assured:** The coordinate source is not
+> consistently recorded in the current outputs. The standard is one documented
+> source per published coordinate; coordinates without documented sources must
+> be refreshed or removed, with their stops retained. Do not treat the current locations or
+> derived routes as source-assured for DCMS.
+
 For the step-by-step review and progress for every council with a published
 stop list, see the [council audit checklist](council-audit.md).
 
@@ -18,9 +24,9 @@ stop list, see the [council audit checklist](council-audit.md).
 
 Rather than assuming every map pin is exact, [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv) assigns each stop a tier and an estimated error radius (`estimated_radius_m`):
 
-* **Exact (`5–10 m`):** Explicitly reviewed overrides (`manual_verified`) or coordinates found in the council's archived map data (`council_gis`). Some map points have been matched by stop name and time; others are matched by coordinate using [`scripts/verify_gis_provenance.py`](../scripts/verify_gis_provenance.py). Old manual pins were removed; a coordinate match alone does not confirm that it belongs to the right stop.
+* **Exact (`5–10 m`):** Explicitly reviewed overrides (`manual_verified`) or coordinates found in the council's archived map data (`council_gis`). Some map points have been matched by stop name and time; others are matched by coordinate using [`scripts/verify_gis_provenance.py`](../scripts/verify_gis_provenance.py). A coordinate match alone does not confirm that it belongs to the right stop.
 * **Named landmark (`35 m`):** Matched physical building or named point of interest (`osm_poi`, `gazetteer_poi`).
-* **Postcode centre (`25–1,500 m`, median `62 m`):** For stops located using a UK postcode (`postcode_centroid`), [`scripts/compute_postcode_radii.py`](../scripts/compute_postcode_radii.py) measures half the median distance to the nearest 3 neighbouring postcodes via Postcodes.io. Postcodes may come from the council or a geographic lookup; the source has not been checked for every stop.
+* **Postcode centre (`25–1,500 m`, median `62 m`):** [`scripts/compute_postcode_radii.py`](../scripts/compute_postcode_radii.py) estimates postcode radii using nearby postcodes. The current `postcode_centroid` label can be inferred from proximity or postcode presence; it does not prove that the coordinate came from that postcode.
 * **Street or village centre (`300–1,000 m`):** Road midpoints (`osm_street_approx`, `street_approximate`) or village/town centre fallbacks (`settlement_centroid`).
 * **Area estimates (`1,000 m or more`):** A settlement, mapped area or nearby feature can give an approximate location (`osm_settlement`, `osm_area`, `community_reference`). A council map point with an uncertain match is recorded separately (`council_map_estimate`). Some cover several kilometres; see the source notes for the reason.
 * **Shared or conflicting points (`1,000–10,000+ m`):** A point shared by 5+ different stops (`shared_fallback_point`), or a coordinate more than 2 km from its own postcode centroid, is graded `community` rather than `postcode`.
@@ -109,4 +115,4 @@ had varying levels of checks, not a complete audit.
 * **Start dates re-derived from the council's own dated source, but other fields not yet independently reconciled:** Angus, Bedford, Derbyshire, Fife, Highland (also 82 corrected days), Shropshire, Stirling, The Scottish Borders. Other councils whose scripts already read real visit dates: Bath and North East Somerset, Carmarthenshire, East Ayrshire, Lancashire, Leicestershire, Orkney Islands, Perth and Kinross, South Ayrshire, Walsall, Warwickshire.
 * **Repeat dates still need checking:** Several services originally had an assumed starting week. Some have since been updated using dated council sources, but Norfolk's and Lincolnshire's repeat weeks still need confirmation. See the [audit checkpoint](accuracy-audit-checkpoint.md) and individual working reports rather than assuming that a weekday match proves a real visit date.
 * **Somerset:** Start and end dates come from the timetable's listed visits. The current council PDF was checked against the archive on 18 December and was identical. The dataset uses the current four-week cycle, or the next one after it ends.
-* **Known gaps:** Some location estimates still need confirmation; Angus term-time and holiday alternatives are not fully represented; Flintshire's source is a May 2023 snapshot whose current validity is unconfirmed; Shetland times are council-given for only about 15 stops; Libraries NI has 8 stops in the Republic of Ireland. See the [audit checkpoint](accuracy-audit-checkpoint.md) for the latest unresolved location and route issues.
+* **Known gaps:** Some location estimates still need confirmation; Angus term-time and holiday alternatives are not fully represented; Flintshire's May 2023 snapshot has a fortnightly schedule, but the council now describes a three-week rota and only publishes part of it on its Connects page; Shetland times are council-given for only about 15 stops; Libraries NI has 8 stops in the Republic of Ireland. See the [audit checkpoint](accuracy-audit-checkpoint.md) for the latest unresolved location and route issues.

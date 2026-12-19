@@ -1,4 +1,6 @@
+import csv
 import sys
+import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -33,6 +35,42 @@ class SomersetTimetableTests(unittest.TestCase):
                                 if start + timedelta(days=n) not in exceptions]
                     self.assertEqual(expanded, [d for d in dates if start <= d <= end])
 
+    def test_december_refresh_selects_the_published_next_cycle(self):
+        path = Path('raw/somerset/2026-11-19/mobile_library_routes_2026_2027.pdf')
+        stops = somerset.parse_somerset_pdf(path, date(2026, 12, 19))
+        self.assertTrue(stops)
+        self.assertTrue(all(date.fromisoformat(stop['start']).year == 2027 for stop in stops))
+
+    def test_missing_route_page_fails_before_writing(self):
+        path = Path('raw/somerset/2026-11-19/mobile_library_routes_2026_2027.pdf')
+        with somerset.pdfplumber.open(path) as pdf:
+            incomplete = Mock()
+            incomplete.__enter__ = Mock(return_value=Mock(pages=pdf.pages[:-1]))
+            incomplete.__exit__ = Mock(return_value=False)
+            with patch.object(somerset.pdfplumber, 'open', return_value=incomplete):
+                with self.assertRaisesRegex(ValueError, 'Somerset routes differ'):
+                    somerset.parse_somerset_pdf(path, date(2026, 12, 19))
+
+    def test_refresh_records_the_actual_check_date(self):
+        fields = ['dataset_slug', 'local_authority_code', 'has_mobile_service', 'status',
+                  'source_url', 'source_format', 'last_checked', 'last_updated', 'notes']
+        with tempfile.TemporaryDirectory() as temp:
+            services = Path(temp) / 'services.csv'
+            with services.open('w', newline='', encoding='utf-8') as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow({'dataset_slug': 'somerset', 'local_authority_code': somerset.AUTHORITY_CODE})
+            with (patch.object(somerset, 'Path', return_value=services),
+                  patch.object(somerset, 'download_raw_pdf'),
+                  patch.object(somerset, 'parse_somerset_pdf', return_value=[]),
+                  patch.object(somerset, 'Geocoder'),
+                  patch.object(somerset, 'create_mobile_library_file')):
+                somerset.run()
+            with services.open(newline='', encoding='utf-8') as stream:
+                row = next(csv.DictReader(stream))
+            self.assertEqual(row['last_checked'], date.today().isoformat())
+            self.assertEqual(row['last_updated'], date.today().isoformat())
+
     @patch.object(somerset.requests, 'get')
     def test_changed_source_link_is_not_silently_accepted(self, get):
         response = Mock()
@@ -41,17 +79,6 @@ class SomersetTimetableTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'timetable link changed'):
             somerset.download_raw_pdf()
         self.assertEqual(get.call_count, 1)
-
-    @patch.object(somerset, 'create_mobile_library_file')
-    def test_schedule_refresh_rolls_the_last_route_without_changing_locations(self, write):
-        somerset.refresh_archived_schedule(date(2026, 12, 19))
-        filename, rows = write.call_args.args
-        route = [row for row in rows if row['route'] == 'Route D - Friday']
-        self.assertEqual(filename, 'somerset.csv')
-        self.assertTrue(route)
-        self.assertEqual({row['start'] for row in route}, {'2027-01-29'})
-        self.assertTrue(all(row['geox'] and row['geoy'] for row in route))
-
 
 if __name__ == '__main__':
     unittest.main()

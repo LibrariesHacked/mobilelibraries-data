@@ -5,7 +5,7 @@ Records explicitly reviewed, stop-specific coordinate overrides in geocache/manu
 Usage:
   python scripts/manual_geocode.py --export-queue
   python scripts/manual_geocode.py --import-queue data/geocoding_review_queue.csv
-  python scripts/manual_geocode.py --update --authority conwy --community "Example" --stop "Village Hall" --lat 53.02340 --lon -3.56120 --reviewed-by "Reviewer" --notes "Checked against council stop map"
+  python scripts/manual_geocode.py --update --authority conwy --community "Example" --stop "Village Hall" --lat 53.02340 --lon -3.56120 --reviewed-by "Reviewer" --source-reference "https://example.org/map" --notes "Checked against council stop map"
   python scripts/manual_geocode.py --apply-overrides
   python scripts/manual_geocode.py --review [--limit 10]
 """
@@ -99,7 +99,9 @@ def is_in_bbox(lat: float, lon: float, bbox: dict[str, float] | None) -> bool:
 
 
 def reviewed_entry(authority: str, community: str, stop: str, lat: float, lon: float,
-                   postcode: str = "", notes: str = "", reviewed_by: str = "") -> tuple[str, dict[str, Any]]:
+                   postcode: str = "", notes: str = "", reviewed_by: str = "",
+                   source_reference: str = "", accuracy: str = "",
+                   estimated_radius_m: int | None = None) -> tuple[str, dict[str, Any]]:
     bboxes = load_bboxes()
     bbox = get_authority_bbox(authority, bboxes)
 
@@ -119,9 +121,11 @@ def reviewed_entry(authority: str, community: str, stop: str, lat: float, lon: f
         "geox": lon,
         "geoy": lat,
         "source": "manual_override",
-        "accuracy": "exact",
+        "accuracy": accuracy,
+        "estimated_radius_m": estimated_radius_m,
         "verified": True,
         "notes": notes,
+        "source_reference": source_reference,
         "reviewed_by": reviewed_by,
         "reviewed_on": date.today().isoformat()
     }
@@ -130,10 +134,13 @@ def reviewed_entry(authority: str, community: str, stop: str, lat: float, lon: f
 
 
 def apply_manual_pin(authority: str, community: str, stop: str, lat: float, lon: float,
-                     postcode: str = "", notes: str = "", reviewed_by: str = "") -> dict[str, Any]:
+                     postcode: str = "", notes: str = "", reviewed_by: str = "",
+                     source_reference: str = "", accuracy: str = "",
+                     estimated_radius_m: int | None = None) -> dict[str, Any]:
     """Record a reviewed override and update matching authority records."""
     pins = load_manual_pins()
-    full_k, entry = reviewed_entry(authority, community, stop, lat, lon, postcode, notes, reviewed_by)
+    full_k, entry = reviewed_entry(authority, community, stop, lat, lon, postcode, notes,
+                                   reviewed_by, source_reference, accuracy, estimated_radius_m)
     changes = prepare_authority_updates({full_k: entry})
     pins[full_k] = entry
     save_manual_pins(pins)
@@ -298,6 +305,9 @@ def export_review_queue(output_path: Path) -> None:
             "new_longitude": "",
             "verified": "",
             "reviewed_by": "",
+            "source_reference": "",
+            "new_accuracy_tier": "",
+            "new_estimated_radius_m": "",
             "verification_notes": "",
             "notes": plaus_notes
         })
@@ -311,7 +321,8 @@ def export_review_queue(output_path: Path) -> None:
         "review_priority", "accuracy_tier", "estimated_radius_m", "local_authority",
         "community", "stop", "address", "postcode", "visit_frequency", "current_latitude", "current_longitude",
         "geocoding_source", "google_maps_search", "streetview_link",
-        "new_latitude", "new_longitude", "verified", "reviewed_by", "verification_notes", "notes"
+        "new_latitude", "new_longitude", "verified", "reviewed_by", "source_reference",
+        "new_accuracy_tier", "new_estimated_radius_m", "verification_notes", "notes"
     ]
 
     with open(output_path, mode="w", encoding="utf-8", newline="") as f:
@@ -349,9 +360,14 @@ def import_review_queue(queue_path: Path) -> None:
             pc = r.get("postcode", "")
             notes = r.get("verification_notes", "").strip()
             reviewer = r.get("reviewed_by", "").strip()
+            source_reference = r.get("source_reference", "").strip()
             if r.get("verified", "").strip().lower() != "yes":
                 raise ValueError(f"Review requires verified=yes for {stop}")
-            key, entry = reviewed_entry(auth, comm, stop, lat, lon, pc, notes, reviewer)
+            radius = r.get("new_estimated_radius_m", "").strip()
+            if not radius.isdecimal():
+                raise ValueError(f"Review requires an estimated radius in metres for {stop}")
+            key, entry = reviewed_entry(auth, comm, stop, lat, lon, pc, notes, reviewer, source_reference,
+                                        r.get("new_accuracy_tier", "").strip(), int(radius))
             if key in entries and entries[key] != entry:
                 raise ValueError(f"Conflicting reviews for {auth} / {comm} / {stop}")
             entries[key] = entry
@@ -413,9 +429,13 @@ def interactive_review(limit: int = 10) -> None:
             coords = re.findall(r"[-+]?\d*\.\d+|\d+", val)
             if len(coords) >= 2:
                 reviewer = input("  Reviewed by: ").strip()
+                source_reference = input("  Source reference: ").strip()
+                accuracy = input("  Accuracy tier (exact/landmark/street/postcode/community): ").strip()
+                estimated_radius_m = int(input("  Estimated radius in metres: ").strip())
                 notes = input("  Verification evidence: ").strip()
                 apply_manual_pin(auth, comm, stop, float(coords[0]), float(coords[1]), pc,
-                                 notes=notes, reviewed_by=reviewer)
+                                 notes=notes, reviewed_by=reviewer, source_reference=source_reference,
+                                 accuracy=accuracy, estimated_radius_m=estimated_radius_m)
             else:
                 print("  Skipped (coordinates not recognized).")
         print()
@@ -436,6 +456,9 @@ def main() -> None:
     parser.add_argument("--postcode", type=str, default="", help="Postcode")
     parser.add_argument("--notes", type=str, default="", help="Verification evidence")
     parser.add_argument("--reviewed-by", type=str, default="", help="Person or team who verified the location")
+    parser.add_argument("--source-reference", type=str, default="", help="Source used for the coordinates")
+    parser.add_argument("--accuracy", choices=["exact", "landmark", "street", "postcode", "community"])
+    parser.add_argument("--estimated-radius-m", type=int, help="Estimated uncertainty radius in metres")
     parser.add_argument("--apply-overrides", action="store_true", help="Reapply reviewed overrides after refreshing council data")
 
     args = parser.parse_args()
@@ -445,10 +468,12 @@ def main() -> None:
     elif args.import_queue:
         import_review_queue(Path(args.import_queue))
     elif args.update:
-        if not all((args.authority, args.community, args.stop, args.reviewed_by, args.notes)) or args.lat is None or args.lon is None:
-            parser.error("--update requires --authority, --community, --stop, --lat, --lon, --reviewed-by and --notes")
+        if not all((args.authority, args.community, args.stop, args.reviewed_by, args.source_reference,
+                    args.notes, args.accuracy)) or args.lat is None or args.lon is None or args.estimated_radius_m is None:
+            parser.error("--update requires stop details, coordinates, reviewer, source, notes, accuracy and estimated radius")
         apply_manual_pin(args.authority, args.community, args.stop, args.lat, args.lon, args.postcode,
-                         notes=args.notes, reviewed_by=args.reviewed_by)
+                         notes=args.notes, reviewed_by=args.reviewed_by, source_reference=args.source_reference,
+                         accuracy=args.accuracy, estimated_radius_m=args.estimated_radius_m)
     elif args.apply_overrides:
         write_authority_updates(prepare_authority_updates(load_manual_pins()))
     elif args.review:

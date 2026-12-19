@@ -2,7 +2,7 @@
 
 Summary of UK mobile library provision, routes, location accuracy, and known data limits (December 2026 snapshot).
 
-> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, so their count is not a count of stops operating today. Locations and road distances are estimates, and some routes are omitted. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.
+> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, so their count is not a count of stops operating today. The source of each coordinate is not yet consistently recorded; locations and derived routes are not source-assured. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.
 
 ## Headline figures
 
@@ -70,24 +70,37 @@ xychart-beta
 | Wiltshire | 307 | 360 | 3 | 1,875.4 |
 | LibrariesNI | 300 | 304 | 13 | 1,265.5 |
 
+## Coordinate sources
+
+This is an **incomplete provenance audit**, not a final source breakdown. Counts are stop records, not distinct places. A recorded source is not proof of an exact stopping position. Records pending source documentation still need refreshing or removal of their coordinates.
+
+| Recorded method | Stop records |
+| :--- | ---: |
+| Council map | 50 |
+| No coordinate | 10 |
+| OpenStreetMap | 166 |
+| Other recorded source (community_reference) | 1 |
+| Postcode lookup | 152 |
+| Source documentation pending | 8,180 |
+
 ## Location accuracy
 
-Every stop has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). These grades are not a completed stop-by-stop audit, and the distances are not guaranteed limits:
+Every stop has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). These grades do not establish coordinate provenance, are not a completed stop-by-stop audit, and the distances are not guaranteed limits. Coordinates without documented sources must be refreshed or removed while retaining the stop:
 
-* **Higher-detail locations (`38.9%`, `3,326` stop records):** **2,739** council map coordinates or reviewed overrides (`5–10 m`) and **587** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.
-* **Postcode centres (`35.1%`, `3,007` records):** Estimated distance `25–1,500 m`, median `62 m`. Not all postcodes have been checked against council sources.
-* **Low confidence (`25.9%`, `2,217` stops):** **996** street estimates (`300–400 m`) + **1,221** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).
-* **Not located (`0.1%`, `9` stops):** these stops are listed without coordinates, including locations still to be checked.
+* **Higher-detail locations (`0.9%`, `77` stop records):** **41** council map coordinates or reviewed overrides (`5–10 m`) and **36** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.
+* **Postcode-labelled (`1.8%`, `152` records):** Estimated distance `25–845 m`, median `49 m`. The label alone does not prove the coordinate was derived from a postcode.
+* **Low confidence (`97.2%`, `8,320` stops):** **43** street estimates (`300–400 m`) + **8,277** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).
+* **Not located (`0.1%`, `10` stops):** these stops are listed without coordinates, including locations still to be checked.
 
 ### Location accuracy by nation
 
 | Nation | Stops | Exact | Landmark | High total | Moderate (Postcode) | Street | Community | Low total |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 6,505 | 2,538 (39.0%) | 400 (6.1%) | **45.2%** (2,938) | 28.9% (1,878) | 758 | 929 | 25.9% (1,687) |
-| Scotland | 1,494 | 201 (13.5%) | 164 (11.0%) | **24.4%** (365) | 46.0% (687) | 193 | 242 | 29.1% (435) |
-| Wales | 256 | 0 (0.0%) | 20 (7.8%) | **7.8%** (20) | 71.9% (184) | 34 | 18 | 20.3% (52) |
-| Northern Ireland | 304 | 0 (0.0%) | 3 (1.0%) | **1.0%** (3) | 84.9% (258) | 11 | 32 | 14.1% (43) |
-| **UK total** | **8,559** | **2,739 (32.0%)** | **587 (6.9%)** | **38.9% (3,326)** | **35.1% (3,007)** | **996** | **1,221** | **25.9% (2,217)** |
+| England | 6,505 | 0 (0.0%) | 28 (0.4%) | **0.4%** (28) | 2.3% (150) | 28 | 6,296 | 97.2% (6,324) |
+| Scotland | 1,494 | 41 (2.7%) | 6 (0.4%) | **3.1%** (47) | 0.1% (2) | 8 | 1,430 | 96.3% (1,438) |
+| Wales | 256 | 0 (0.0%) | 0 (0.0%) | **0.0%** (0) | 0.0% (0) | 0 | 256 | 100.0% (256) |
+| Northern Ireland | 304 | 0 (0.0%) | 2 (0.7%) | **0.7%** (2) | 0.0% (0) | 7 | 295 | 99.3% (302) |
+| **UK total** | **8,559** | **41 (0.5%)** | **36 (0.4%)** | **0.9% (77)** | **1.8% (152)** | **43** | **8,277** | **97.2% (8,320)** |
 
 ### Routing & timetable plausibility by nation
 
@@ -95,11 +108,11 @@ These are review flags, not confirmed errors. Gaps can include breaks, refuellin
 
 | Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flags | Flags per 100 stops |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 142 | 0 | 132 | 4 | 6 | 104 | 1.6% |
-| Scotland | 98 | 0 | 75 | 18 | 5 | 75 | 5.0% |
+| England | 146 | 0 | 136 | 4 | 6 | 146 | 2.2% |
+| Scotland | 98 | 0 | 75 | 18 | 5 | 97 | 6.5% |
 | Wales | 4 | 0 | 3 | 0 | 1 | 4 | 1.6% |
 | Northern Ireland | 9 | 0 | 5 | 0 | 4 | 9 | 3.0% |
-| **UK total** | **253** | **0** | **215** | **22** | **16** | **192** | **2.2%** |
+| **UK total** | **257** | **0** | **219** | **22** | **16** | **256** | **3.0%** |
 
 **Routes left out:** 143 route groups, including 4 with missing locations and 50 where estimated travel time is much longer than the timetable allows. Another 89 have other issues. See the [route omission report](../data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.
 

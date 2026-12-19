@@ -25,7 +25,7 @@ from geocoder import Geocoder
 AUTHORITY_NAME = 'Nottinghamshire'
 AUTHORITY_CODE = 'E10000024'
 SLUG = 'nottinghamshire'
-DATE_DIR = '2026-12-17'
+DATE_DIR = date.today().isoformat()
 RAW_ROOT = Path('raw') / SLUG
 RAW_DIR = RAW_ROOT / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
@@ -75,16 +75,6 @@ def extract_postcode(text):
     return ''
 
 
-def archived_file(filename):
-    """Path of `filename` in any dated archive under raw/nottinghamshire/ (newest first), or None."""
-    if not RAW_ROOT.exists():
-        return None
-    for folder in sorted((p for p in RAW_ROOT.iterdir() if p.is_dir()), reverse=True):
-        if (folder / filename).exists():
-            return folder / filename
-    return None
-
-
 def fetch_index_page(page):
     """HTML of one page of the timetable listing, archived in the current dated folder."""
     path = RAW_DIR / f'index_p{page}.html'
@@ -131,9 +121,8 @@ def download_raw_files(file_list):
     downloaded = []
     for title, link in file_list:
         filename = link.split('/')[-1]
-        filepath = archived_file(filename)
-        if filepath is None:
-            filepath = RAW_DIR / filename
+        filepath = RAW_DIR / filename
+        if not filepath.exists():
             RAW_DIR.mkdir(parents=True, exist_ok=True)
             print(f'Downloading {filename}...')
             r = requests.get(link, headers=HEADERS, timeout=20)

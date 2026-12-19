@@ -98,7 +98,6 @@ def parse_shropshire_features(data):
         address = f"{stop_name}, {comm}, Shropshire"
 
         # Index coordinates in geocoder cache
-        geo_pc = ''
         if lon and lat:
             geocoder.remember_stop(
                 authority=AUTHORITY_NAME,
@@ -107,8 +106,11 @@ def parse_shropshire_features(data):
                 geox=lon,
                 geoy=lat,
                 postcode='',
-                source='arcgis_featureserver'
+                source='council_gis',
+                source_url=ARCGIS_QUERY_URL
             )
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop_name, address=address)
+        lon, lat = location.get('geox', ''), location.get('geoy', '')
 
         stops.append({
             'Local authority': AUTHORITY_NAME,
@@ -118,9 +120,9 @@ def parse_shropshire_features(data):
             'Community': comm,
             'Stop': stop_name,
             'Address': address,
-            'Postcode': '',
-            'GeoX': f"{lon:.6f}" if lon else '',
-            'GeoY': f"{lat:.6f}" if lat else '',
+            'Postcode': location.get('postcode', ''),
+            'GeoX': lon,
+            'GeoY': lat,
             'Day': day,
             'Type': 'Public',
             'Arrival': arr,

@@ -5,7 +5,7 @@ Harvests routes, timetables, and stops from Stirling Council official website
 Geocodes via postcodes.io, validates schema compliance, and updates services.csv and geocache.
 """
 
-from _common import bulk_lookup_postcodes, cached_reviewed_location
+from geocoder import Geocoder
 import os
 import re
 import csv
@@ -27,47 +27,6 @@ HEADERS = {
     "Accept-Language": "en-GB,en;q=0.9"
 }
 
-POSTCODE_MAP = {
-    "lochearnhead": "FK19 8PR",
-    "strathyre": "FK18 8NA",
-    "thornhill": "FK8 3PJ",
-    "gargunnock": "FK8 3BW",
-    "dunblane": "FK15 0EH",
-    "croftamie": "G63 0EU",
-    "miltonofbuchanan": "G63 0JE",
-    "drymen": "G63 0BP",
-    "riverside": "FK8 1UD",
-    "causewayhead": "FK9 5JS",
-    "blairlogie": "FK9 5PX",
-    "manorpowis": "FK9 5PS",
-    "killearn": "G63 9NP",
-    "buchlyvie": "FK8 3LX",
-    "portofmenteith": "FK8 3RA",
-    "dykehead": "FK8 3JY",
-    "gartmore": "FK8 3RW",
-    "camphill": "FK16 6HG",
-    "brigo'turk": "FK17 8HT",
-    "balquhidder": "FK19 8NY",
-    "fintry": "G63 0YB",
-    "kippen": "FK8 3DN",
-    "kingspark": "FK8 2PQ",
-    "stninians": "FK7 0PW",
-    "torbrex": "FK8 2LB",
-    "cultenhove": "FK7 9NP",
-    "throsk": "FK7 7NA",
-    "cambuskenneth": "FK9 5NX",
-    "kincardineinmenteith": "FK16 6AB",
-    "deanston": "FK16 6AH",
-    "kinbuck": "FK15 0NQ",
-    "ashfield": "FK15 0JN",
-    "arnprior": "FK8 3HA",
-    "braeval": "FK8 3TU",
-    "aberfoyle": "FK8 3SY",
-    "aberoyle": "FK8 3SY",
-    "kinlochard": "FK8 3TL",
-    "crianlarich": "FK20 8QN",
-    "tyndrum": "FK20 8RY"
-}
 
 
 def first_listed_visit(dates_list, year, day):
@@ -192,40 +151,16 @@ def main():
 
     # Geocode postcodes
     pcs_to_lookup = []
-    for r in raw_records:
-        norm_c = re.sub(r"[^a-z0-9]", "", r["locality"].lower())
-        pc = POSTCODE_MAP.get(norm_c, "")
-        if pc:
-            pcs_to_lookup.append(pc)
-
-    coords_cache = bulk_lookup_postcodes(pcs_to_lookup)
-
-    # Load existing geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    geocoder = Geocoder()
 
     stops_records = []
     for r in raw_records:
         comm = r["locality"]
         stop = r["stop"]
-        norm_c = re.sub(r"[^a-z0-9]", "", comm.lower())
-        pc = POSTCODE_MAP.get(norm_c, "")
-
-        lat, lng = None, None
-        if pc in coords_cache:
-            lat = coords_cache[pc]["lat"]
-            lng = coords_cache[pc]["lon"]
-            pc = coords_cache[pc]["postcode"]
-        if not lat or not lng:
-            reference = cached_reviewed_location(geocache, AUTHORITY_NAME, comm, stop)
-            if reference:
-                lat, lng = reference["geoy"], reference["geox"]
-
         address = f"{stop}, {comm}" if stop != comm else comm
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop, address=address)
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        pc = location.get("postcode", "")
 
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
@@ -278,29 +213,7 @@ def main():
         for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
             print("  ", err)
 
-    # Update geocache
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            norm_c = re.sub(r"[^a-z0-9]", "", s["Community"].lower())
-            norm_st = re.sub(r"[^a-z0-9]", "", s["Stop"].lower())
-            k1 = f"{DATASET_SLUG}::{norm_c}::{norm_st}"
-            if k1 not in geocache:
-                geocache[k1] = {
-                    "authority": AUTHORITY_NAME,
-                    "community": s["Community"],
-                    "stop": s["Stop"],
-                    "address": s["Address"],
-                    "postcode": s["Postcode"],
-                    "geox": float(s["GeoX"]),
-                    "geoy": float(s["GeoY"]),
-                    "source": f"{DATASET_SLUG}.csv"
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    geocoder.save_caches()
 
     # Update services.csv
     services_path = "services.csv"

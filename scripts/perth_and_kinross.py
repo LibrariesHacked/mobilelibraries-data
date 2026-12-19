@@ -1,13 +1,12 @@
 """
 Ingestion script for Perth and Kinross Council Mobile Library Service.
 Harvests schedules from Culture Perth & Kinross (culturepk.org.uk/library/mobile-library),
-cross-references historical geocache and Nominatim/postcodes.io, validates schema compliance,
+resolves locations using documented sources, validates schema compliance,
 and updates services.csv and geocache.
 """
 
-from _common import cached_reviewed_location, clean_time, create_mobile_library_file, get_html, parse_time_range, reverse_geocode_postcode
+from _common import clean_time, create_mobile_library_file, get_html, parse_time_range, reverse_geocode_postcode
 from geocoder import Geocoder
-from location_overrides import find_override
 import os
 import re
 import csv
@@ -35,20 +34,6 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) LibrariesHac
 
 
 
-def geocode_nominatim(query: str) -> tuple:
-    """Fallback geocode via Nominatim."""
-    url = f"https://nominatim.openstreetmap.org/search?q={urllib.parse.quote(query)}&format=json&countrycodes=gb&limit=1"
-    req = urllib.request.Request(url, headers={"User-Agent": "LibrariesHacked/MobileLibrariesIngest"})
-    try:
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            if data:
-                return float(data[0]["lat"]), float(data[0]["lon"])
-    except Exception:
-        pass
-    return None, None
-
-
 def main():
     """Scrape Perth and Kinross timetables, geocode stops, write data/perth_and_kinross.csv, and validate."""
     date_stamp = datetime.now().strftime("%Y-%m-%d")
@@ -66,35 +51,6 @@ def main():
             f.write(html)
 
     soup = BeautifulSoup(html, "html.parser")
-
-    # Load geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    def match_geocache(comm, stp):
-        """Return (lat, lon, postcode) from geocache for a community and stop, or (None, None, '')."""
-        # Strip non-alphanumeric chars to match normalised geocache keys
-        c_clean = re.sub(r"[^a-z0-9]", "", comm.lower())
-        s_clean = re.sub(r"[^a-z0-9]", "", stp.lower())
-        candidates = [
-            f"perthandkinross::{s_clean}::{c_clean}",
-            f"perthandkinross::{c_clean}::{s_clean}",
-            f"perthandkinross::{s_clean}",
-            f"perthandkinross::{c_clean}"
-        ]
-        for cand in candidates:
-            res = geocache.get(cand)
-            if isinstance(res, dict):
-                return res.get("geoy") or res.get("latitude"), res.get("geox") or res.get("longitude"), res.get("postcode", "")
-        # partial check
-        for k, v in geocache.items():
-            if "perth" in k and c_clean in k and isinstance(v, dict):
-                return v.get("geoy") or v.get("latitude"), v.get("geox") or v.get("longitude"), v.get("postcode", "")
-        return None, None, ""
 
     postcode_cache = {}
     shared_geocoder = Geocoder()
@@ -192,32 +148,13 @@ def main():
 
             arrival, departure = parse_time_range(raw_time)
 
-            reference = (find_override(shared_geocoder.manual_pins, AUTHORITY_NAME, community, stop_name)
-                         or cached_reviewed_location(geocache, AUTHORITY_NAME, community, stop_name))
-            if reference:
-                lat, lng, pc = reference["geoy"], reference["geox"], reference.get("postcode", "")
-            else:
-                lat, lng, pc = match_geocache(community, stop_name)
-
-            if not lat or not lng:
-                # Fallback to the shared geocoder (postcode, street/landmark, then town centre),
-                # retrying with the place name alone, then its first word (e.g. "Errol (near school)" -> "Errol")
-                base = re.sub(r"\s*\(.*?\)", "", community).strip() or community
-                for comm_try in dict.fromkeys([community, base, base.split()[0]]):
-                    res = shared_geocoder.resolve(AUTHORITY_NAME, comm_try, stop_name)
-                    lat, lng = res.get("geoy") or None, res.get("geox") or None
-                    if lat and lng:
-                        pc = pc or res.get("postcode", "")
-                        break
-            if not lat or not lng:
-                # Fallback to Nominatim
-                lat, lng = geocode_nominatim(f"{stop_name}, {community}, Perth and Kinross, Scotland")
-                if not lat:
-                    lat, lng = geocode_nominatim(f"{community}, Perth and Kinross, Scotland")
-                time.sleep(0.5)
-
-            if lat and lng and not pc and not reference:
-                pc = reverse_geocode_postcode(float(lat), float(lng), postcode_cache)
+            base = re.sub(r"\s*\(.*?\)", "", community).strip() or community
+            location = shared_geocoder.resolve(AUTHORITY_NAME, community, stop_name,
+                                                address=address, lookup_community=base)
+            lat, lng = location.get("geoy", ""), location.get("geox", "")
+            pc = location.get("postcode", "")
+            if not pc and not location.get("source", "").startswith(("ref_cache:", "manual_override")):
+                pc = reverse_geocode_postcode(lat, lng, postcode_cache)
 
             stops_records.append({
                 "Local authority": AUTHORITY_NAME,
@@ -287,25 +224,7 @@ def main():
         for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
             print("  ", err)
 
-    # Update geocache
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            key = f"{AUTHORITY_NAME}|{s['Community']}|{s['Stop']}|{s['Postcode']}".lower()
-            if key not in geocache:
-                geocache[key] = {
-                    "latitude": float(s["GeoY"]),
-                    "longitude": float(s["GeoX"]),
-                    "postcode": s["Postcode"],
-                    "easting": None,
-                    "northing": None,
-                    "updated": date_stamp
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    shared_geocoder.save_caches()
 
     # Update services.csv
     services_path = "services.csv"

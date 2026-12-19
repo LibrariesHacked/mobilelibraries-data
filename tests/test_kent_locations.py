@@ -1,6 +1,8 @@
 import unittest
 
 from scripts.kent import build_records
+from scripts.geocoder import Geocoder
+from unittest.mock import patch
 
 
 class KentLocationTests(unittest.TestCase):
@@ -13,13 +15,16 @@ class KentLocationTests(unittest.TestCase):
         }
         reference = {'source': 'osm_search', 'source_url': 'https://www.openstreetmap.org/way/1',
                      'geox': 0.23496, 'geoy': 51.16975}
-        cache = {'kent::bidborough::villagehall': reference}
-        row = build_records([record], cache)[0]
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.manual_pins, geocoder._postcode_results = {}, {}, {}
+        geocoder.reference_stops = {'kent::bidborough::villagehall': reference}
+        row = build_records([record], geocoder)[0]
         self.assertEqual((row['GeoX'], row['GeoY']), (0.23496, 51.16975))
         record['postcode'] = 'TN3 0XD'
-        cache['TN3 0XD'] = [51.17, 0.23]
-        row = build_records([record], cache)[0]
-        self.assertEqual((row['GeoX'], row['GeoY']), (0.23, 51.17))
+        with patch.object(geocoder, '_lookup_postcode') as lookup:
+            row = build_records([record], geocoder)[0]
+            lookup.assert_not_called()
+        self.assertEqual((row['GeoX'], row['GeoY']), (0.23496, 51.16975))
 
 
 if __name__ == '__main__':

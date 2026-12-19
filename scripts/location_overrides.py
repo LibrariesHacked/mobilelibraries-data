@@ -23,8 +23,13 @@ def validate_override(key, entry):
     if entry.get('source') != 'manual_override' or entry.get('verified') is not True:
         raise ValueError(f'Location override {key} has not been explicitly verified')
     if not all(isinstance(entry.get(field), str) and entry[field].strip()
-               for field in ('reviewed_by', 'notes')):
-        raise ValueError(f'Location override {key} needs a reviewer and verification notes')
+               for field in ('reviewed_by', 'notes', 'source_reference')):
+        raise ValueError(f'Location override {key} needs a reviewer, source reference and verification notes')
+    if entry.get('accuracy') not in ('exact', 'landmark', 'street', 'postcode', 'community'):
+        raise ValueError(f'Location override {key} needs an accuracy tier')
+    radius = entry.get('estimated_radius_m')
+    if not isinstance(radius, int) or isinstance(radius, bool) or radius <= 0:
+        raise ValueError(f'Location override {key} needs a positive estimated radius in metres')
     if not isinstance(entry.get('postcode', ''), str):
         raise ValueError(f'Invalid postcode for {key}')
     try:

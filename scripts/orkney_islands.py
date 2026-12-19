@@ -7,6 +7,7 @@ Geocodes stops within Orkney Islands bounds, validates schema compliance, and up
 """
 
 from _common import reverse_geocode_postcode
+from geocoder import Geocoder
 import os
 import csv
 import json
@@ -108,51 +109,18 @@ ORKNEY_STOPS = [
 ]
 
 
-def geocode_orkney_place(community: str, cache: dict):
-    """Look up (lat, lon) for an Orkney community via postcodes.io with caching, falling back to Kirkwall."""
-    # Drop parenthetical island qualifiers like 'Lyness (Hoy)' before querying
-    clean = community.split("(")[0].strip()
-    if clean in cache:
-        return cache[clean]
-    q = urllib.parse.quote(clean)
-    url = f"https://api.postcodes.io/places?q={q}&limit=10"
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=8) as r:
-            data = json.loads(r.read().decode("utf-8"))
-            for p in data.get("result") or []:
-                lat = float(p.get("latitude", 0))
-                lon = float(p.get("longitude", 0))
-                # Bounding box filter to reject similarly named places outside Orkney
-                if p.get("county_unitary") == "Orkney Islands" or (58.7 <= lat <= 59.45 and -3.5 <= lon <= -2.3):
-                    cache[clean] = (round(lat, 6), round(lon, 6))
-                    return cache[clean]
-    except Exception:
-        pass
-    cache[clean] = (58.9809, -2.9605)  # Kirkwall / Orkney fallback
-    return cache[clean]
-
-
-
-
 def run():
     """Geocode Orkney stops, write data/orkney_islands.csv, validate schema, and update metadata CSVs."""
     print(f"[{SLUG}] Starting ingestion for {AUTHORITY_NAME} ({AUTHORITY_CODE})...")
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    place_cache = {}
+    geocoder = Geocoder()
     pc_cache = {}
     stops_records = []
 
     for rt, day, start, comm, stop, arr, dep, stype in ORKNEY_STOPS:
-        lat, lon = geocode_orkney_place(comm, place_cache)
-        pc = reverse_geocode_postcode(lat, lon, pc_cache)
-        geocache[f"{AUTHORITY_NAME}:{comm}:{stop}".lower()] = (lat, lon)
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop,
+                                    lookup_community=comm.split("(")[0].strip())
+        lat, lon = location.get("geoy", ""), location.get("geox", "")
+        pc = location.get("postcode") or reverse_geocode_postcode(lat, lon, pc_cache)
 
         stops_records.append({
             "Local authority": AUTHORITY_NAME,
@@ -178,8 +146,7 @@ def run():
 
     stops_records.sort(key=lambda r: (r["Mobile name"], r["Route"], r["Arrival"], r["Stop"]))
 
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
+    geocoder.save_caches()
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
     fieldnames = [

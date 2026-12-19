@@ -7,6 +7,7 @@ and outputs schema-compliant data/walsall.csv.
 
 import re
 import urllib.request
+from datetime import date
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -17,7 +18,7 @@ AUTHORITY_NAME = 'Walsall'
 AUTHORITY_CODE = 'E08000030'
 SLUG = 'walsall'
 TIMETABLE_URL = 'https://go.walsall.gov.uk/walsall-libraries/our-libraries/mobile-library-services'
-RAW_DIR = Path('raw') / SLUG / '2026-12-09'
+RAW_DIR = Path('raw') / SLUG / date.today().isoformat()
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 }
@@ -100,22 +101,6 @@ def run():
             geox = geo.get('geox', '')
             geoy = geo.get('geoy', '')
             pc = geo.get('postcode', '')
-
-            if not geox or not geoy:
-                # Fallback: try street/locality without descriptive suffix
-                short_loc = location.split(' - ')[0].strip()
-                geo2 = geocoder.resolve(AUTHORITY_NAME, community, short_loc, address=f"{short_loc}, Walsall")
-                geox = geo2.get('geox', '')
-                geoy = geo2.get('geoy', '')
-                pc = geo2.get('postcode', '')
-
-            if not geox or not geoy:
-                # Fallback 2: try just the road name with community='Walsall'
-                road_only = location.split(' - ')[0].split(',')[0].strip()
-                geo3 = geocoder.resolve(AUTHORITY_NAME, 'Walsall', road_only, address=f"{road_only}, Walsall")
-                geox = geo3.get('geox', '')
-                geoy = geo3.get('geoy', '')
-                pc = geo3.get('postcode', '')
 
             processed.append({
                 'Local authority': AUTHORITY_NAME,

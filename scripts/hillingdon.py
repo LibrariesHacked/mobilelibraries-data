@@ -5,7 +5,8 @@ https://pre.hillingdon.gov.uk/libraries/mobile-library
 Writes data/hillingdon.csv, resolves postcodes, validates schema compliance, and updates services.csv, geocache, and historical vehicle registries.
 """
 
-from _common import batch_lookup_postcodes, clean_time_24h
+from _common import clean_time_24h
+from geocoder import Geocoder
 import os
 import re
 import json
@@ -62,13 +63,7 @@ def run():
     os.makedirs(raw_dir, exist_ok=True)
     raw_file = os.path.join(raw_dir, "mobile_library.html")
 
-    # Load persistent geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    geocoder = Geocoder()
 
     req = urllib.request.Request(TIMETABLE_URL, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=15) as resp:
@@ -233,24 +228,15 @@ def run():
     print(f"[{SLUG}] Extracted {len(raw_stops)} stops. Resolving postcodes...")
 
     # Batch geocode postcodes
-    pcs_to_lookup = set(s["postcode"] for s in raw_stops if s["postcode"] and s["postcode"] not in geocache)
-    if pcs_to_lookup:
-        print(f"[{SLUG}] Looking up {len(pcs_to_lookup)} postcodes via postcodes.io...")
-        resolved = batch_lookup_postcodes(list(pcs_to_lookup))
-        for pc, coords in resolved.items():
-            geocache[pc] = coords
-            geocache[pc.replace(" ", "")] = coords
-
-        with open(geocache_path, "w", encoding="utf-8") as f:
-            json.dump(geocache, f, indent=2)
+    geocoder.prime_postcodes(s["postcode"] for s in raw_stops)
 
     # Build schema-compliant stops
     stops_records = []
     for s in raw_stops:
         pc = s["postcode"]
-        coords = geocache.get(pc) or geocache.get(pc.replace(" ", ""))
-        lat = round(coords[0], 6) if coords else ""
-        lng = round(coords[1], 6) if coords else ""
+        location = geocoder.resolve(AUTHORITY_NAME, s["comm"], s["stop"], pc, s["addr"])
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        pc = location.get("postcode") or pc
         frequency = f"FREQ=WEEKLY;INTERVAL={s['freq']}" if str(s["freq"]).isdigit() else s["freq"]
 
         stops_records.append({
@@ -275,6 +261,7 @@ def run():
             "Timetable": TIMETABLE_URL
         })
 
+    geocoder.save_caches()
     stops_records.sort(key=lambda r: (r["Mobile name"], r["Day"], r["Arrival"], r["Stop"]))
 
     out_csv = os.path.join("data", f"{SLUG}.csv")

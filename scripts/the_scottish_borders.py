@@ -7,6 +7,7 @@ Geocodes coordinates via postcodes.io/places, validates schema compliance, and u
 
 from _common import cached_reviewed_location, clean_time, parse_time_range, reverse_geocode_postcode
 import os
+from geocoder import Geocoder
 import re
 import csv
 import json
@@ -103,51 +104,13 @@ def parse_timetable(pdf_bytes: bytes, van_name: str, pdf_url: str) -> list[dict]
     return raw_stops
 
 
-def geocode_place_postcodes_io(place: str, cache: dict) -> tuple:
-    """Geocode place using postcodes.io/places API with priority for TD / EH outcodes."""
-    clean_p = place.replace("\n", " ").strip()
-    if clean_p in cache:
-        return cache[clean_p]
-
-    url = f"https://api.postcodes.io/places?q={urllib.parse.quote(clean_p)}"
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            results = data.get("result", [])
-            if results:
-                # Prioritize Scottish Borders outcodes (TD, EH)
-                sb_matches = [r for r in results if str(r.get("outcode", "")).upper().startswith(("TD", "EH"))]
-                chosen = sb_matches[0] if sb_matches else results[0]
-                lat = float(chosen["latitude"])
-                lng = float(chosen["longitude"])
-                outcode = chosen.get("outcode", "")
-                cache[clean_p] = (lat, lng, outcode)
-                return lat, lng, outcode
-    except Exception:
-        pass
-
-    cache[clean_p] = (None, None, "")
-    return None, None, ""
-
-
-
-
 def main():
     """Download and parse the West/East PDF timetables, geocode stops, write data/the_scottish_borders.csv, and update metadata."""
     date_stamp = datetime.now().strftime("%Y-%m-%d")
     raw_dir = os.path.join("raw", DATASET_SLUG, date_stamp)
     os.makedirs(raw_dir, exist_ok=True)
 
-    # Load geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    place_cache = {}
+    geocoder = Geocoder()
     postcode_cache = {}
     raw_stops = []
 
@@ -164,8 +127,6 @@ def main():
     print(f"[{DATASET_SLUG}] Extracted {len(raw_stops)} raw stop entries from PDFs.")
 
     stops_records = []
-    overrides = load_overrides()
-
     for item in raw_stops:
         loc = item["location"]
         stop = item["stop"]
@@ -179,29 +140,9 @@ def main():
         m_day = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)", week_day_str, re.I)
         day_name = m_day.group(1).title() if m_day else "Monday"
 
-        norm_comm = re.sub(r"[^a-z0-9]", "", loc.lower())
-        norm_stop = re.sub(r"[^a-z0-9]", "", stop.lower())
-        cache_key = f"{DATASET_SLUG}::{norm_comm}::{norm_stop}"
-
-        lat, lng = None, None
-        postcode = ""
-
-        reference = (find_override(overrides, AUTHORITY_NAME, loc, stop)
-                     or cached_reviewed_location(geocache, AUTHORITY_NAME, loc, stop))
-        if reference:
-            lat, lng = reference["geoy"], reference["geox"]
-            postcode = reference.get("postcode", "")
-        elif cache_key in geocache:
-            entry = geocache[cache_key]
-            lat = entry.get("geoy")
-            lng = entry.get("geox")
-            postcode = entry.get("postcode", "")
-
-        if not lat:
-            lat, lng, outcode = geocode_place_postcodes_io(loc, place_cache)
-
-        if lat and lng and not postcode and not reference:
-            postcode = reverse_geocode_postcode(lat, lng, postcode_cache)
+        location = geocoder.resolve(AUTHORITY_NAME, loc, stop)
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        postcode = location.get("postcode") or reverse_geocode_postcode(lat, lng, postcode_cache)
 
         address = f"{stop}, {loc}" if stop != loc else loc
 
@@ -256,29 +197,7 @@ def main():
         for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
             print("  ", err)
 
-    # Update geocache
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            norm_c = re.sub(r"[^a-z0-9]", "", s["Community"].lower())
-            norm_st = re.sub(r"[^a-z0-9]", "", s["Stop"].lower())
-            k1 = f"{DATASET_SLUG}::{norm_c}::{norm_st}"
-            if k1 not in geocache:
-                geocache[k1] = {
-                    "authority": AUTHORITY_NAME,
-                    "community": s["Community"],
-                    "stop": s["Stop"],
-                    "address": s["Address"],
-                    "postcode": s["Postcode"],
-                    "geox": float(s["GeoX"]),
-                    "geoy": float(s["GeoY"]),
-                    "source": f"{DATASET_SLUG}.csv"
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    geocoder.save_caches()
 
     # Update services.csv
     services_path = "services.csv"

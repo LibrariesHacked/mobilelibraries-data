@@ -23,7 +23,7 @@ from start_dates import WEEKDAYS, first_visit_date
 AUTHORITY_NAME = 'Highland'
 AUTHORITY_CODE = 'S12000017'
 SLUG = 'highland'
-DATE_DIR = '2026-11-18'
+DATE_DIR = date.today().isoformat()
 RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.highlifehighland.com/libraries/mobile-libraries/'

@@ -8,6 +8,7 @@ year ("Dates 2026-27"). Coordinates come from the Geocoder reference cache.
 import re
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import parse_qs, urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
@@ -41,16 +42,30 @@ def parse_ampm(h_str, m_str, meridiem):
 
 def fetch_routes(raw_dir):
     """Archive every page of the route listing and each route page; return {slug: html}."""
-    slugs = []
-    page = 0
-    while True:
+    slugs, pending, visited = set(), {0}, set()
+    while pending:
+        page = min(pending)
+        pending.remove(page)
         name = 'mobile-libraries.html' if page == 0 else f'mobile-libraries_page{page}.html'
         html = save_raw(raw_dir, name, f"{BASE_URL}?page={page}")
-        slugs.extend(s for s in ROUTE_LINK_RE.findall(html) if s not in slugs)
-        if f'page={page + 1}' not in html:
-            break
-        page += 1
-    return {slug: save_raw(Path(raw_dir) / 'routes', f'{slug}.html', f"{BASE_URL}/{slug}") for slug in slugs}
+        page_slugs = set(ROUTE_LINK_RE.findall(html))
+        if not page_slugs:
+            raise ValueError(f'No Staffordshire routes found on listing page {page}')
+        slugs.update(page_slugs)
+        visited.add(page)
+        for link in BeautifulSoup(html, 'html.parser').select('a[href]'):
+            url = urlparse(urljoin(BASE_URL, link['href']))
+            if url.netloc != urlparse(BASE_URL).netloc or url.path.rstrip('/') != urlparse(BASE_URL).path:
+                continue
+            values = parse_qs(url.query).get('page', [])
+            if len(values) == 1 and values[0].isdigit():
+                linked = int(values[0])
+                if linked not in visited:
+                    pending.add(linked)
+    if visited != set(range(max(visited) + 1)):
+        raise ValueError(f'Staffordshire listing has missing page numbers: {sorted(visited)}')
+    return {slug: save_raw(Path(raw_dir) / 'routes', f'{slug}.html', f"{BASE_URL}/{slug}")
+            for slug in sorted(slugs)}
 
 
 def parse_visit_dates(soup):

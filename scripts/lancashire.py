@@ -221,7 +221,11 @@ def run():
 
         # Cache coordinates into persistent geocache
         if geox and geoy:
-            geocoder.remember_stop(LOCAL_AUTHORITY, community, stop_name, geox, geoy, postcode, 'lancashire_arcgis')
+            geocoder.remember_stop(LOCAL_AUTHORITY, community, stop_name, geox, geoy, postcode,
+                                   'council_gis', ARCGIS_URL)
+        location = geocoder.resolve(LOCAL_AUTHORITY, community, stop_name, postcode, address)
+        geox, geoy = location.get('geox', ''), location.get('geoy', '')
+        postcode = location.get('postcode') or postcode
 
         stops.append({
             'Local authority': LOCAL_AUTHORITY,

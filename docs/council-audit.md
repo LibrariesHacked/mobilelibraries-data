@@ -1,14 +1,17 @@
 # Council-by-council audit
 
 This list covers the 54 services with published stop datasets. It is a work
-list, not a claim that the locations have all been checked. The other five
-active services do not publish stop-by-stop timetables; their service status
-still needs to be checked in [`services.csv`](../services.csv).
+list, not a claim that the locations have all been checked. Five services
+recorded as active have no stop dataset; their status and available stop
+information still need checking in [`services.csv`](../services.csv).
 
 ## How to review a council
 
 1. Record the date and link to the current council timetable and map. Keep an
    archive where permitted. Check whether the service and its stop list are current.
+   Account for every listing page, route, PDF and table, including pagination,
+   continuation rows and advertised feature counts. Investigate differences
+   rather than treating a smaller extraction as a confirmed reduction.
 2. Compare every stop, its day, times, vehicle, route and frequency with the
    source. Check that `start` is a real visit in the correct cycle and record
    published cancellations or moved visits. Do not invent dates.
@@ -36,6 +39,11 @@ An **Earlier schedule review** covered schedule fields, not every location.
 A **Working report** is an unverified review that needs checking against its
 sources. **To review** means no complete review is recorded here; it does not
 mean that no previous work was done.
+
+Stop records are not necessarily unique stops: one stop can have multiple
+routes or date ranges. Check identities and counting rules against the source
+before reporting provision; neither a row count nor matching names alone prove
+a count. Record services with missing stop information as unknown, not zero.
 
 On 18 December 2026, an Angus timetable check corrected route labels and
 published cancellations. Its holiday alternatives and locations still need
@@ -98,7 +106,7 @@ See the [checkpoint](accuracy-audit-checkpoint.md) for details.
 | West Dunbartonshire | Earlier schedule review |
 | Carmarthenshire | To review |
 | Conwy | Earlier schedule review |
-| Flintshire | Earlier schedule review |
+| Flintshire | May 2023 snapshot conflicts with the council's three-week rota; complete current timetable needed |
 | Neath Port Talbot | Earlier schedule review |
 | Pembrokeshire | Working report |
 

@@ -484,8 +484,10 @@ class RouteTripValidationTests(unittest.TestCase):
             expired, expiring = validate.timetable_expiry(
                 sorted(data_dir.glob("*.csv")), "2026-12-18", "2027-01-17"
             )
+            undated = validate.undated_schedules(sorted(data_dir.glob("*.csv")))
         self.assertEqual({"sample": ["2026-12-10"]}, expired)
         self.assertEqual({"sample": ["2026-12-18", "2026-12-28"]}, expiring)
+        self.assertEqual({"sample": 1}, undated)
 
     def test_route_trip_relationships_match_stops(self):
         with tempfile.TemporaryDirectory() as temp_dir:

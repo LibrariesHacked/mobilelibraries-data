@@ -21,9 +21,9 @@ from bs4 import BeautifulSoup
 from frictionless import Resource
 
 from start_dates import WEEKDAYS
+from geocoder import Geocoder
 from _common import (
     create_mobile_library_file,
-    batch_lookup_postcodes,
     clean_time,
     parse_time_range,
     sanitize_text,
@@ -211,7 +211,8 @@ def run():
 
     # Batch lookup postcodes
     postcodes = [s["postcode"] for s in scraped_records if s.get("postcode")]
-    pc_coords = batch_lookup_postcodes(postcodes)
+    geocoder = Geocoder()
+    geocoder.prime_postcodes(postcodes)
 
     stops_data = []
 
@@ -281,22 +282,15 @@ def run():
         if arr_dep:
             arrival, departure = arr_dep
 
-        # Coordinates: prioritize official ArcGIS FeatureServer pins
-        lat, lon = None, None
-        arcgis_key = manual_arcgis_map.get(title)
-        if arcgis_key and arcgis_key in fs_lookup:
-            lat, lon = fs_lookup[arcgis_key]
-        
-        # Fallback to postcode lookup if needed or for Ratho Station
-        if (lat is None or lon is None or title.startswith("Ratho Station")) and postcode in pc_coords:
-            pc_pt = pc_coords[postcode]
-            if pc_pt and pc_pt[0] is not None:
-                lat, lon = pc_pt
-
-        geox = f"{lon:.5f}" if lon is not None else ""
-        geoy = f"{lat:.5f}" if lat is not None else ""
-
         community = extract_community(title, addr)
+        arcgis_key = manual_arcgis_map.get(title)
+        if arcgis_key and arcgis_key in fs_lookup and not title.startswith("Ratho Station"):
+            lat, lon = fs_lookup[arcgis_key]
+            geocoder.remember_stop(AUTHORITY_NAME, community, title, lon, lat,
+                                   source='council_gis', source_url=ARCGIS_FS_URL)
+        location = geocoder.resolve(AUTHORITY_NAME, community, title, postcode, addr)
+        geox, geoy = location.get('geox', ''), location.get('geoy', '')
+        postcode = location.get('postcode') or postcode
         route_name = f"{day} Route" if day else "Community Route"
 
         row = {
@@ -322,6 +316,7 @@ def run():
         }
         stops_data.append(row)
 
+    geocoder.save_caches()
     csv_filename = f"{DATASET_SLUG}.csv"
     create_mobile_library_file(csv_filename, stops_data)
 

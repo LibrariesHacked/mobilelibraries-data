@@ -12,6 +12,8 @@ import json
 import time
 import requests
 from pathlib import Path
+from urllib.parse import urljoin
+from bs4 import BeautifulSoup
 import pdfplumber
 
 from _common import create_mobile_library_file
@@ -76,15 +78,18 @@ SCHEDULE_STOPS = [
 
 
 def download_raw_pdf():
-    """Download the North Somerset timetable PDF into RAW_DIR if missing, returning its Path."""
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    """Verify the published timetable against the source of the structured schedule."""
     filepath = RAW_DIR / 'mobile_library_timetable_aug26_mar27.pdf'
-    if not filepath.exists():
-        print(f'Downloading North Somerset timetable PDF...')
-        r = requests.get(PDF_URL, headers=HEADERS, timeout=20)
-        r.raise_for_status()
-        filepath.write_bytes(r.content)
-        print(f'Saved raw PDF to {filepath}')
+    page = requests.get(BASE_URL, headers=HEADERS, timeout=20)
+    page.raise_for_status()
+    links = [urljoin(page.url, a['href']) for a in BeautifulSoup(page.content, 'html.parser').select('a[href]')
+             if 'mobile library timetable' in a.get_text(' ', strip=True).lower()]
+    if links != [PDF_URL]:
+        raise ValueError('North Somerset timetable link changed; review the structured schedule')
+    response = requests.get(PDF_URL, headers=HEADERS, timeout=20)
+    response.raise_for_status()
+    if not filepath.exists() or response.content != filepath.read_bytes():
+        raise ValueError('North Somerset timetable changed or source is missing; review the structured schedule')
     return filepath
 
 

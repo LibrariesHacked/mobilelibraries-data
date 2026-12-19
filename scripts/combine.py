@@ -85,6 +85,34 @@ def evidence_key(row):
     return f"{normalise_key(auth)}::{normalise_key(comm)}::{normalise_key(stop)}@{x:.5f},{y:.5f}"
 
 
+def matching_coordinates(row, entry):
+    if not isinstance(entry, dict):
+        return False
+    try:
+        return all(round(float(row.get(field) or row.get(legacy)), 5) ==
+                   round(float(entry[field]), 5)
+                   for field, legacy in (("geox", "GeoX"), ("geoy", "GeoY")))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def coordinate_provenance(row, manual_pins, ref_stops):
+    """Return recorded coordinate method and evidence, not an inferred accuracy tier."""
+    if not (row.get("geox") or row.get("GeoX") or "").strip() or not (row.get("geoy") or row.get("GeoY") or "").strip():
+        return "unlocated", ""
+    key = "::".join(normalise_key(row.get(field) or row.get(legacy, ""))
+                    for field, legacy in (("local_authority", "Local authority"),
+                                          ("community", "Community"), ("stop", "Stop")))
+    if matching_coordinates(row, manual_pins.get(key)):
+        return "manual_override", manual_pins[key]["source_reference"]
+    ref = ref_stops.get(key)
+    if (matching_coordinates(row, ref) and isinstance(ref.get("source"), str)
+            and ref["source"].strip() and isinstance(ref.get("source_url"), str)
+            and ref["source_url"].strip()):
+        return ref["source"], ref["source_url"]
+    return "source_review_pending", ""
+
+
 def find_shared_points(rows):
     """Map (authority, lon, lat) -> (distinct stops, distinct communities) where many stops share one point."""
     groups = defaultdict(set)
@@ -118,29 +146,20 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
         return "unlocated", "none", 0, False
 
     def matches_coordinates(entry):
-        if not isinstance(entry, dict):
-            return False
-        try:
-            return all(round(float(row.get(field) or row.get(legacy)), 5) ==
-                       round(float(entry[field]), 5)
-                       for field, legacy in (("geox", "GeoX"), ("geoy", "GeoY")))
-        except (KeyError, TypeError, ValueError):
-            return False
+        return matching_coordinates(row, entry)
 
     pin = manual_pins.get(full_k)
     pin_conflict = isinstance(pin, dict) and not matches_coordinates(pin)
     if matches_coordinates(pin):
-        return "exact", "manual_verified", 5, True
+        return pin['accuracy'], "manual_verified", pin['estimated_radius_m'], True
 
     ref_entry = ref_stops.get(full_k) if ref_stops else None
     if (matches_coordinates(ref_entry) and ref_entry.get("source") == "council_gis"
             and ref_entry.get("source_url")):
         return "exact", "council_gis", 10, False
 
-    if gis_verified and evidence_key(row) in gis_verified:
-        return "exact", "council_gis", 10, False
-
-    ref_src = ref_entry.get("source", "") if matches_coordinates(ref_entry) else ""
+    ref_src = (ref_entry.get("source", "")
+               if matches_coordinates(ref_entry) and ref_entry.get("source_url") else "")
     community_radius = None
     if ref_src in ("osm_settlement", "osm_area", "community_reference", "council_map_estimate"):
         community_radius = ref_entry.get("estimated_radius_m", 1000)
@@ -190,6 +209,8 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
         return "postcode", "postcode_centroid", 200, False
 
     if ref_src in ("osm_search", "nominatim"):
+        if ref_entry.get("accuracy") in ("community", "settlement", "area"):
+            return "community", "osm_settlement", max(1000, community_radius or 0), False
         if ref_entry.get("accuracy") == "street":
             return "street", "osm_street_approx", 300, False
         if ref_entry.get("accuracy") == "landmark" and ref_entry.get("source_url"):
@@ -227,10 +248,7 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
                     pass
         return "community", "unverified_coordinates", max(1000, round(max(distances, default=0))), False
 
-    if pc:
-        return postcode_result()
-
-    return "community", "settlement_centroid", 1000, False
+    return "community", "source_review_pending", 1000, False
 
 
 def sync_library_services_reference():
@@ -303,6 +321,7 @@ def combine_datasets():
                 all_rows.append(row)
 
                 tier, source, radius_m, verified = determine_accuracy(row, manual_pins, ref_stops, gis_verified, shared_points, pc_centroids)
+                source_method, source_reference = coordinate_provenance(row, manual_pins, ref_stops)
                 if source == 'postcode_centroid':
                     pc_clean = (row.get('postcode') or row.get('Postcode') or '').strip().upper()
                     if pc_clean in postcode_radii:
@@ -320,6 +339,8 @@ def combine_datasets():
                     'geoy': row.get('geoy') or row.get('GeoY', ''),
                     'accuracy_tier': tier,
                     'geocoding_source': source,
+                    'coordinate_source': source_method,
+                    'coordinate_source_reference': source_reference,
                     'estimated_radius_m': radius_m,
                     'verified': verified
                 })
@@ -347,6 +368,8 @@ def combine_datasets():
                             }
                             feature_props['accuracy_tier'] = tier
                             feature_props['geocoding_source'] = source
+                            feature_props['coordinate_source'] = source_method
+                            feature_props['coordinate_source_reference'] = source_reference
                             feature_props['estimated_radius_m'] = radius_m
                             feature_props['verified'] = verified
 
@@ -394,7 +417,8 @@ def combine_datasets():
     accuracy_fieldnames = [
         'local_authority', 'local_authority_code', 'mobile_name', 'route',
         'community', 'stop', 'address', 'postcode', 'geox', 'geoy',
-        'accuracy_tier', 'geocoding_source', 'estimated_radius_m', 'verified'
+        'accuracy_tier', 'geocoding_source', 'coordinate_source', 'coordinate_source_reference',
+        'estimated_radius_m', 'verified'
     ]
     with open(OUTPUT_ACCURACY_CSV, mode='w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=accuracy_fieldnames, lineterminator='\n')
@@ -672,6 +696,7 @@ def generate_summary(all_rows, accuracy_rows, plausibility_flags=None):
 
     summary_data = {
         'generated_at': datetime.now(timezone.utc).isoformat(),
+        'coordinate_sources': dict(sorted(Counter(r['coordinate_source'] for r in accuracy_rows).items())),
         'national_totals': {
             'authorities_with_mobile_service': len(authorities),
             'active_vehicles': len(vehicles),

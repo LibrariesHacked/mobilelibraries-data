@@ -52,6 +52,7 @@ def generate_briefing():
     sc = summary['service_coverage']
     by_status = sc['by_status']
     acc = summary['coordinate_accuracy']
+    coordinate_sources = summary['coordinate_sources']
     omissions = summary['route_omissions']
 
     gen_raw = summary.get('generated_at', '')
@@ -114,7 +115,7 @@ def generate_briefing():
         '',
         f"Summary of UK mobile library provision, routes, location accuracy, and known data limits ({snapshot_label} snapshot).",
         '',
-        '> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, so their count is not a count of stops operating today. Locations and road distances are estimates, and some routes are omitted. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.',
+        '> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, so their count is not a count of stops operating today. The source of each coordinate is not yet consistently recorded; locations and derived routes are not source-assured. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.',
         '',
         '## Headline figures',
         '',
@@ -206,14 +207,44 @@ def generate_briefing():
             f"{a['vehicles']} | {a['distance_km']:,.1f} |"
         )
 
+    source_groups = Counter()
+    for source, count in coordinate_sources.items():
+        if source in ('council_gis', 'council_map_estimate'):
+            group = 'Council map'
+        elif source in ('osm_search', 'osm_settlement', 'osm_area'):
+            group = 'OpenStreetMap'
+        elif source == 'postcode_api':
+            group = 'Postcode lookup'
+        elif source == 'manual_override':
+            group = 'Reviewed manual override'
+        elif source == 'unlocated':
+            group = 'No coordinate'
+        elif source == 'source_review_pending':
+            group = 'Source documentation pending'
+        else:
+            group = f'Other recorded source ({source})'
+        source_groups[group] += count
+
+    lines.extend([
+        '',
+        '## Coordinate sources',
+        '',
+        'This is an **incomplete provenance audit**, not a final source breakdown. Counts are stop records, not distinct places. A recorded source is not proof of an exact stopping position. Records pending source documentation still need refreshing or removal of their coordinates.',
+        '',
+        '| Recorded method | Stop records |',
+        '| :--- | ---: |',
+    ])
+    for group, count in sorted(source_groups.items()):
+        lines.append(f'| {group} | {count:,} |')
+
     lines.extend([
         '',
         '## Location accuracy',
         '',
-        'Every stop has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). These grades are not a completed stop-by-stop audit, and the distances are not guaranteed limits:',
+        'Every stop has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). These grades do not establish coordinate provenance, are not a completed stop-by-stop audit, and the distances are not guaranteed limits. Coordinates without documented sources must be refreshed or removed while retaining the stop:',
         '',
         f"* **Higher-detail locations (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stop records):** **{acc['exact']['count']:,}** council map coordinates or reviewed overrides (`5–10 m`) and **{acc['landmark']['count']:,}** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.",
-        f"* **Postcode centres (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` records):** Estimated distance `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`. Not all postcodes have been checked against council sources.",
+        f"* **Postcode-labelled (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` records):** Estimated distance `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`. The label alone does not prove the coordinate was derived from a postcode.",
         f"* **Low confidence (`{acc['low_confidence_total']['percentage']}%`, `{acc['low_confidence_total']['count']:,}` stops):** **{acc['street']['count']:,}** street estimates (`300–400 m`) + **{acc['community']['count']:,}** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).",
         f"* **Not located (`{acc['unlocated']['percentage']}%`, `{acc['unlocated']['count']:,}` stops):** these stops are listed without coordinates, including locations still to be checked.",
         '',

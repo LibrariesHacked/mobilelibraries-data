@@ -17,7 +17,6 @@ URL = ('https://www.pembrokeshire.gov.uk/pembrokeshire-libraries/'
 VEHICLE = 'Pembrokeshire Mobile Library'
 
 BBOX = (51.60, 52.12, -5.35, -4.50)
-DEFAULT_CENTRE = (51.8017, -4.9708)
 RENAMES = {'Glanrhyd (Penrallt)': 'Moylegrove', 'St. Dogmaels': 'St Dogmaels',
            'St.Florence': 'St Florence', 'St.Ishmaels': 'St Ishmaels',
            'Hayscastle Cross': 'Hayscastle', 'Simpson Cross': 'Roch',
@@ -107,8 +106,7 @@ def main():
         slots = [start + timedelta(weeks=4 * k) for k in range((end - start).days // 28 + 1)]
         exceptions = ','.join(d.isoformat() for d in slots if d not in regular)
         lat, lng = c.geocode_place(AUTHORITY, community, stop, cache, session,
-                                   BBOX, AUTHORITY, DEFAULT_CENTRE, RENAMES)
-        cache[f'{AUTHORITY}:{community}:{stop}'.lower()] = (lat, lng)
+                                   BBOX, RENAMES)
         rows.append({
             'Local authority': AUTHORITY, 'Local authority code': CODE,
             'Mobile name': VEHICLE, 'Route': route, 'Community': community, 'Stop': stop,
@@ -120,7 +118,7 @@ def main():
             'Exceptions': exceptions, 'Timetable': URL,
         })
 
-    c.save_geocache(cache)
+    c.save_geocache(cache, session)
     c.create_mobile_library_file(f'{SLUG}.csv', rows)
     c.validate_dataset(c.DATA_OUTPUT / f'{SLUG}.csv')
     c.register_vehicles(AUTHORITY, SLUG, {VEHICLE: '4-weekly village routes A-H'})

@@ -12,6 +12,7 @@ from __future__ import annotations
 import csv
 from datetime import datetime, timedelta
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -146,6 +147,49 @@ def timetable_expiry(csv_files: list[Path], today: str, soon: str) -> tuple[dict
     return expired, expiring
 
 
+def service_coverage(services_file: Path, data_dir: Path) -> tuple[list[str], list[str]]:
+    """Report services without stops and authority statuses lacking strong recorded evidence."""
+    missing, review = [], []
+    with services_file.open(encoding='utf-8', newline='') as stream:
+        for service in csv.DictReader(stream):
+            name = service['local_authority']
+            status = service['has_mobile_service'].strip().lower()
+            slug = service['dataset_slug'].strip()
+            if status == 'yes':
+                path = data_dir / f'{slug}.csv'
+                if not slug or not path.is_file():
+                    missing.append(f'{name}: stop dataset missing')
+                else:
+                    with path.open(encoding='utf-8', newline='') as stops:
+                        reader = csv.DictReader(stops)
+                        if not reader.fieldnames or not {'stop', 'Stop'}.intersection(reader.fieldnames):
+                            missing.append(f'{name}: stop dataset has no stop column')
+                        elif not any(_first_value(row, 'stop', 'Stop') for row in reader):
+                            missing.append(f'{name}: stop dataset empty')
+            if (status not in ('yes', 'no') or service['confidence'].strip().lower() != 'high'
+                    or not service['source_url'].strip()):
+                review.append(name)
+    return missing, review
+
+
+def undated_schedules(csv_files: list[Path]) -> dict[str, int]:
+    """Count stop records whose end dates cannot be checked for expiry."""
+    undated = {}
+    for path in csv_files:
+        if path.name.startswith(('uk_', 'library-services')) or 'review_queue' in path.name:
+            continue
+        with path.open(encoding='utf-8', newline='') as stream:
+            for row in csv.DictReader(stream):
+                if not _first_value(row, 'end', 'End'):
+                    undated[path.stem] = undated.get(path.stem, 0) + 1
+    return undated
+
+
+def workflow_warning(message: str) -> None:
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        print(f'::warning::{message}')
+
+
 def main() -> int:
     errors = 0
     print("=" * 60)
@@ -172,6 +216,7 @@ def main() -> int:
     freq_issues = 0
     exc_issues = 0
     time_issues = 0
+    date_issues = 0
     newline_issues = 0
     syntax_issues = 0
     start_issues = 0
@@ -229,7 +274,7 @@ def main() -> int:
                             print(f"  [Start Warning] {csv_file.name}:{i} ({row.get('Stop')}) {problem}")
 
                 if start_str and end_str and start_str > end_str:
-                    time_issues += 1
+                    date_issues += 1
                     print(f"  [Date Warning] {csv_file.name}:{i} ({row.get('Stop')}) Start ({start_str}) > End ({end_str})")
 
                 # Syntax / corruption checks: unclosed parentheses or corrupted text
@@ -256,16 +301,39 @@ def main() -> int:
     soon = (datetime.now() + timedelta(days=30)).strftime("%Y-%m-%d")
     expired_authorities, expiring_soon = timetable_expiry(csv_files, today, soon)
     if expired_authorities:
+        workflow_warning(f'Stop schedules have expired in {len(expired_authorities)} authorities; see validation log.')
         print(f"⚠️ Notice: stop schedules have passed their end dates in {len(expired_authorities)} authorities:")
         for auth, dates in sorted(expired_authorities.items()):
             print(f"   - {auth}: {len(dates)} stop records; most recent end date {max(dates)}")
     if expiring_soon:
+        workflow_warning(f'Stop schedules expire within 30 days in {len(expiring_soon)} authorities; see validation log.')
         print(f"ℹ️ Notice: stop schedules end within 30 days in {len(expiring_soon)} authorities:")
         for auth, dates in sorted(expiring_soon.items()):
             print(f"   - {auth}: {len(dates)} stop records; earliest end date {min(dates)}")
     if not expired_authorities and not expiring_soon:
         print("✓ No stop schedules with an end date have expired or are due to end within 30 days.")
-    print("  Stop records without an end date cannot be checked for expiry.")
+    undated = undated_schedules(csv_files)
+    if undated:
+        workflow_warning(f'Stop schedules have no end date in {len(undated)} authorities; expiry cannot be checked.')
+        print(f"  Stop records without an end date cannot be checked for expiry ({len(undated)} authorities):")
+        for auth, count in sorted(undated.items()):
+            print(f"   - {auth}: {count} records")
+
+    print("\n4. Checking recorded service coverage...")
+    missing, review = service_coverage(Path('services.csv'), Path('data'))
+    if missing:
+        workflow_warning(f'{len(missing)} active services have no stop records; see validation log.')
+        print(f"⚠️ Active services without stop records ({len(missing)}):")
+        for item in sorted(missing):
+            print(f"   - {item}")
+    else:
+        print("✓ Every service marked active has at least one stop record.")
+    if review:
+        workflow_warning(f'{len(review)} authority statuses have uncertain or unreferenced registry evidence.')
+        print(f"⚠️ Authority statuses with uncertain or unreferenced registry evidence ({len(review)}):")
+        for name in sorted(review):
+            print(f"   - {name}")
+    print("  Dataset presence and registry confidence do not establish complete or current coverage.")
 
     if coord_issues > 0:
         print(f"❌ Found {coord_issues} coordinate precision warnings.")
@@ -286,10 +354,14 @@ def main() -> int:
         print(f"✓ All Exceptions fields are either empty or valid ISO-8601 date lists.")
 
     if time_issues > 0:
-        print(f"❌ Found {time_issues} time order issues (Arrival > Departure).")
-        errors += 1
+        workflow_warning(f'{time_issues} stop records have arrival after departure; review source times.')
+        print(f"⚠️ Found {time_issues} time order issues (Arrival > Departure); review source times.")
     else:
         print(f"✓ All stops have valid chronologically ordered times (Arrival <= Departure).")
+
+    if date_issues:
+        print(f"❌ Found {date_issues} date order issues (Start > End).")
+        errors += 1
 
     if start_issues > 0:
         print(f"❌ Found {start_issues} rows whose start date is not the first visit date for day/frequency (scrapers must assign it with start_dates.first_visit_date).")

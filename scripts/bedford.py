@@ -6,6 +6,7 @@ Geocodes via postcodes.io, validates schema compliance, and updates services.csv
 """
 
 from _common import clean_time, reverse_geocode_postcode
+from geocoder import Geocoder
 import os
 import re
 import csv
@@ -84,36 +85,6 @@ def first_visit(calendar, timetable_from, day, route):
     return min(d for d, label in calendar.items() if label == week and d >= timetable_from and WEEKDAYS[d.weekday()] == day).isoformat()
 
 
-def geocode_place_postcodes_io(place: str, cache: dict) -> tuple:
-    """Geocode place using postcodes.io/places API with priority for MK / SG outcodes."""
-    clean_p = place.strip()
-    if clean_p in cache:
-        return cache[clean_p]
-
-    url = f"https://api.postcodes.io/places?q={urllib.parse.quote(clean_p)}"
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            results = data.get("result", [])
-            if results:
-                # Prioritize Bedfordshire outcodes
-                bed_matches = [r for r in results if "Bedford" in str(r.get("admin_district", "")) or str(r.get("outcode", "")).startswith(("MK", "SG"))]
-                chosen = bed_matches[0] if bed_matches else results[0]
-                lat = float(chosen["latitude"])
-                lng = float(chosen["longitude"])
-                outcode = chosen.get("outcode", "")
-                cache[clean_p] = (lat, lng, outcode)
-                return lat, lng, outcode
-    except Exception:
-        pass
-
-    cache[clean_p] = (None, None, "")
-    return None, None, ""
-
-
-
-
 def main():
     """Download and parse Bedford's timetable PDF, geocode stops, validate, and write data/bedford.csv.
 
@@ -170,39 +141,16 @@ def main():
 
     print(f"[{DATASET_SLUG}] Extracted {len(raw_stops)} raw stop entries from PDF.")
 
-    # Load existing geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
-
-    place_cache = {}
+    geocoder = Geocoder()
     postcode_cache = {}
     stops_records = []
 
     for item in raw_stops:
         comm = item["community"]
         stop = item["stop"]
-        norm_c = re.sub(r"[^a-z0-9]", "", comm.lower())
-        norm_s = re.sub(r"[^a-z0-9]", "", stop.lower())
-        cache_key = f"{DATASET_SLUG}::{norm_c}::{norm_s}"
-
-        lat, lng = None, None
-        postcode = ""
-
-        if cache_key in geocache:
-            entry = geocache[cache_key]
-            lat = entry.get("geoy")
-            lng = entry.get("geox")
-            postcode = entry.get("postcode", "")
-
-        if not lat:
-            lat, lng, outcode = geocode_place_postcodes_io(comm, place_cache)
-
-        if lat and lng and not postcode:
-            postcode = reverse_geocode_postcode(lat, lng, postcode_cache)
+        location = geocoder.resolve(AUTHORITY_NAME, comm, stop)
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        postcode = location.get("postcode") or reverse_geocode_postcode(lat, lng, postcode_cache)
 
         # Extract Day from route string
         m_day = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)", item["route"], re.I)
@@ -263,29 +211,7 @@ def main():
         for err in report.flatten(['rowNumber', 'fieldNumber', 'code', 'message'])[:10]:
             print("  ", err)
 
-    # Update geocache
-    added_geos = 0
-    for s in stops_records:
-        if s["GeoX"] and s["GeoY"]:
-            norm_c = re.sub(r"[^a-z0-9]", "", s["Community"].lower())
-            norm_st = re.sub(r"[^a-z0-9]", "", s["Stop"].lower())
-            k1 = f"{DATASET_SLUG}::{norm_c}::{norm_st}"
-            if k1 not in geocache:
-                geocache[k1] = {
-                    "authority": AUTHORITY_NAME,
-                    "community": s["Community"],
-                    "stop": s["Stop"],
-                    "address": s["Address"],
-                    "postcode": s["Postcode"],
-                    "geox": float(s["GeoX"]),
-                    "geoy": float(s["GeoY"]),
-                    "source": f"{DATASET_SLUG}.csv"
-                }
-                added_geos += 1
-
-    with open(geocache_path, "w", encoding="utf-8") as f:
-        json.dump(geocache, f, indent=2)
-    print(f"[{DATASET_SLUG}] Updated reference geocache with {added_geos} new lookups (total {len(geocache)}).")
+    geocoder.save_caches()
 
     # Update services.csv
     services_path = "services.csv"

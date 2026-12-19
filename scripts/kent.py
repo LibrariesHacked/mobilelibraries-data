@@ -9,7 +9,7 @@ and the real visit dates ("Session Information"), so start and exceptions come f
 a "mobile library service calendar" PDF on kent.gov.uk, which is behind a bot check and was not machine-readable.
 """
 
-from _common import batch_lookup_postcodes, cached_reviewed_location
+from geocoder import Geocoder
 import os
 import re
 import ssl
@@ -242,18 +242,14 @@ FIELDS = [
 ]
 
 
-def build_records(parsed_records, geocache):
+def build_records(parsed_records, geocoder):
     """Schema rows, sorted by mobile, route and arrival. Start is the earliest visit date the page lists."""
     stops_records = []
     for rec in parsed_records:
         pc = rec["postcode"]
-        norm_pc = pc.replace(" ", "").upper() if pc else ""
-        coords = geocache.get(pc) or geocache.get(norm_pc)
-        lat = round(coords[0], 6) if coords and coords[0] else ""
-        lng = round(coords[1], 6) if coords and coords[1] else ""
-        reference = cached_reviewed_location(geocache, AUTHORITY_NAME, rec["community"], rec["stop"])
-        if reference and (reference["source"] == "council_gis" or not (lat and lng)):
-            lat, lng = reference["geoy"], reference["geox"]
+        location = geocoder.resolve(AUTHORITY_NAME, rec["community"], rec["stop"], pc, rec["address"])
+        lat, lng = location.get("geoy", ""), location.get("geox", "")
+        pc = location.get("postcode") or pc
         frequency = f"FREQ=WEEKLY;INTERVAL={rec['frequency']}"
         row = {
             "Local authority": AUTHORITY_NAME,
@@ -320,13 +316,7 @@ def run():
     raw_services_dir = os.path.join(raw_dir, "services")
     os.makedirs(raw_services_dir, exist_ok=True)
 
-    # Load persistent geocache
-    geocache_path = os.path.join("geocache", "stops_reference.json")
-    if os.path.exists(geocache_path):
-        with open(geocache_path, "r", encoding="utf-8") as f:
-            geocache = json.load(f)
-    else:
-        geocache = {}
+    geocoder = Geocoder()
 
     # Step 1: Discover all service IDs
     sr = 0
@@ -397,23 +387,11 @@ def run():
     print(f"[{SLUG}] Parsed {len(parsed_records)} stops. Geocoding {len(postcodes_to_lookup)} unique postcodes...")
 
     # Step 3: Batch geocoding
-    needed_pcs = [pc for pc in postcodes_to_lookup if pc not in geocache]
-    print(f"[{SLUG}] {len(needed_pcs)} postcodes to resolve via api.postcodes.io...")
-
-    if needed_pcs:
-        resolved = batch_lookup_postcodes(needed_pcs)
-        for pc, coords in resolved.items():
-            geocache[pc] = coords
-            norm_pc = pc.replace(" ", "").upper()
-            geocache[norm_pc] = coords
-        print(f"[{SLUG}] Successfully resolved {len(resolved)} postcodes.")
-
-        # Persist geocache
-        with open(geocache_path, "w", encoding="utf-8") as f:
-            json.dump(geocache, f, indent=2)
+    geocoder.prime_postcodes(postcodes_to_lookup)
 
     # Step 4: Assemble schema-compliant dataset
-    stops_records = build_records(parsed_records, geocache)
+    stops_records = build_records(parsed_records, geocoder)
+    geocoder.save_caches()
     warn_colour_mismatches(parsed_records)
 
     out_csv = os.path.join("data", f"{SLUG}.csv")
