@@ -1,6 +1,9 @@
+---
+---
+
 # Driving routes between stops
 
-[`scripts/routing.py`](../scripts/routing.py) builds road lines, distances (metres), and driving times (seconds) between stops on each route.
+[`scripts/routing.py`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/scripts/routing.py) builds road lines, distances (metres), and driving times (seconds) between stops on each route.
 
 ## How routes are built
 
@@ -16,7 +19,7 @@ flowchart TD
     F --> G
 ```
 
-* **Official lines:** Stored in [`data/routes/official/`](../data/routes/official/) (`*_official_routes.geojson`) when councils publish real road geometry.
+* **Official lines:** Stored in [`data/routes/official/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/data/routes/official/) (`*_official_routes.geojson`) when councils publish real road geometry.
 * **Estimated road routing:** Uses **OSRM**'s car profile (`http://router.project-osrm.org/route/v1/driving`, or `--osrm-url` / `OSRM_URL`) or **OpenRouteService** HGV (`ORS_API_KEY`). Neither establishes the actual vehicle path or guarantees vehicle-specific restrictions.
 
 For national rebuilds, use the local OSRM setup below. It avoids relying on

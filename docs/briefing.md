@@ -1,38 +1,41 @@
+---
+---
+
 # UK mobile libraries data briefing
 
 Summary of UK mobile library provision, routes, location accuracy, and known data limits (December 2026 snapshot).
 
 > **Use with care:** These figures are not an official census or a count of stops operating today. Records cover different timetable periods, not all locations have a confirmed source, and automated checks cannot prove the data is correct. See the [data limitations](accuracy-audit-checkpoint.md).
 
-> **Incomplete coverage:** Eilean Siar, Highland, Flintshire have partial or approximate datasets. See the [service registry](../services.csv) and [data limitations](accuracy-audit-checkpoint.md) for details.
+> **Incomplete coverage:** Eilean Siar, Highland, Flintshire have partial or approximate datasets. See the [service registry](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) and [data limitations](accuracy-audit-checkpoint.md) for details.
 
 ## Headline figures
 
-* **Active services:** **59** of **210** UK library authorities run a mobile library (**55** with stop or area datasets, **4** active without stop datasets, **0** on-demand).
-* **Closed & non-mobile authorities:** **48** have closed a mobile service since 2011; **103** run static branches and/or home delivery only.
-* **Stops & fleet (55 published services):** **8,306** named stop/area combinations (**8,581** schedule records), **1,314** routes, and **107** vehicles (~**114** active vans UK-wide including the 4 non-public services). Names do not establish distinct physical stops.
+* **Active services:** **60** of **210** UK library authorities run a mobile library (**55** with stop or area datasets, **5** active without stop datasets, **0** on-demand).
+* **Other authorities:** **1** temporarily suspended; **47** closed since 2011; **102** with static branches and/or home delivery only.
+* **Stops & fleet (55 published services):** **8,306** named stop/area combinations (**8,581** schedule records), **1,314** routes, and **107** vehicles recorded in those datasets. Names do not establish distinct physical stops.
 * **Road travel:** **23,950.7 km (14,882.3 miles)** across **5,079** road legs (**528.7** driving hours; avg **4.72 km / 6.2 min** per leg).
 
 ## Breakdown by nation
 
-| Nation | Authorities | Active (Published) | Active (Other) | Closed | No Mobile | Vans | Named stops/areas | Schedule records | Road km |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 155 | 35 | 2 | 36 | 82 | 64 | 6,260 | 6,452 | 19,050.3 |
-| Scotland | 32 | 14 | 0 | 8 | 10 | 25 | 1,529 | 1,596 | 3,572.1 |
-| Wales | 22 | 5 | 2 | 4 | 11 | 5 | 217 | 229 | 421.4 |
-| Northern Ireland | 1 | 1 | 0 | 0 | 0 | 13 | 300 | 304 | 906.7 |
-| **UK total** | **210** | **55** | **4** | **48** | **103** | **107** | **8,306** | **8,581** | **23,950.7** |
+| Nation | Authorities | Active (Published) | Active (Other) | Suspended | Closed | No Mobile | Vans | Named stops/areas | Schedule records | Road km |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| England | 155 | 35 | 2 | 0 | 36 | 82 | 64 | 6,260 | 6,452 | 19,050.3 |
+| Scotland | 32 | 14 | 1 | 1 | 7 | 9 | 25 | 1,529 | 1,596 | 3,572.1 |
+| Wales | 22 | 5 | 2 | 0 | 4 | 11 | 5 | 217 | 229 | 421.4 |
+| Northern Ireland | 1 | 1 | 0 | 0 | 0 | 0 | 13 | 300 | 304 | 906.7 |
+| **UK total** | **210** | **55** | **5** | **1** | **47** | **102** | **107** | **8,306** | **8,581** | **23,950.7** |
 
 ## Service provision over time (2010–2026)
 
-Across the **107** councils known to have run a mobile library since 2010 (`59` active + `48` closed), **44.9%** have ended their service:
+Of the **107** councils counted here (`60` active + `47` closed), **43.9%** have ended their service. This estimate assumes currently active services were running in 2010 and excludes temporarily suspended services:
 
 ```mermaid
 xychart-beta
-    title "Active UK mobile library services (known cohort of 107)"
+    title "Active UK mobile library services (selected cohort of 107)"
     x-axis [2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026]
     y-axis "Services operating" 40 --> 115
-    line [107, 104, 101, 90, 83, 68, 68, 62, 59]
+    line [107, 104, 101, 90, 83, 68, 68, 62, 60]
 ```
 
 ### By nation
@@ -40,10 +43,10 @@ xychart-beta
 | Nation | Authorities | 2010 | 2015 | 2020 | 2026 | Change (2010–2026) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | England | 155 | 73 | 61 | 42 | 37 | -49.3% (`-36`) |
-| Scotland | 32 | 22 | 22 | 17 | 14 | -36.4% (`-8`) |
+| Scotland | 32 | 22 | 22 | 17 | 15 | -31.8% (`-7`) |
 | Wales | 22 | 11 | 11 | 8 | 7 | -36.4% (`-4`) |
 | Northern Ireland | 1 | 1 | 1 | 1 | 1 | 0.0% (`0`) |
-| **UK total** | **210** | **107** | **95** | **68** | **59** | **-44.9% (`-48`)** |
+| **UK total** | **210** | **107** | **95** | **68** | **60** | **-43.9% (`-47`)** |
 
 ### By English region
 
@@ -88,7 +91,7 @@ These counts describe the recorded sources for stop records, not distinct places
 
 ## Location accuracy
 
-Each record has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). The grades and distances are only estimates; they do not prove where the vehicle stops:
+Each record has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv). The grades and distances are only estimates; they do not prove where the vehicle stops:
 
 * **Higher-detail locations (`35.4%`, `3,035` stop records):** **3,000** council map coordinates or reviewed overrides (`5–10 m`) and **35** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.
 * **Postcode-labelled (`13.9%`, `1,191` records):** Estimated distance `25–1,500 m`, median `58 m`. The label alone does not prove the coordinate was derived from a postcode.
@@ -117,11 +120,12 @@ These are review flags, not confirmed errors. Gaps can include breaks, refuellin
 | Northern Ireland | 4 | 0 | 4 | 0 | 0 | 4 | 1.3% |
 | **UK total** | **173** | **0** | **156** | **8** | **9** | **147** | **1.7%** |
 
-**Routes left out:** 326 route groups, including 229 with missing locations and 16 where estimated travel time is much longer than the timetable allows. Another 81 have other issues. See the [route omission report](../data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.
+**Routes left out:** 326 route groups, including 229 with missing locations and 16 where estimated travel time is much longer than the timetable allows. Another 81 have other issues. See the [route omission report](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.
 
 **Partial routes:** 10 route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.
 
 ## Data gaps & limits
 
-* **Active services without stop datasets:** Sandwell, Wakefield, Ceredigion, Isle of Anglesey.
-* **Historical coverage:** [`history/`](../history/) contains some older stop and vehicle records, but coverage is incomplete.
+* **Active services without stop datasets:** Sandwell, Wakefield, Renfrewshire, Ceredigion, Isle of Anglesey.
+* **Temporarily suspended services:** Argyll and Bute.
+* **Historical coverage:** [`history/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/history/) contains some older stop and vehicle records, but coverage is incomplete.

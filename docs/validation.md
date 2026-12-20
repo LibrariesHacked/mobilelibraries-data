@@ -1,3 +1,6 @@
+---
+---
+
 # Data checking and quality
 
 ## Automated check suite
@@ -9,7 +12,7 @@ briefing. It stops if those steps or its schema check fail. Resolve errors and
 review discrepancies before publishing; automated checks do not replace the
 [council-by-council audit](council-audit.md).
 
-Checks the resources in [`datapackage.json`](../datapackage.json) and the authority stop files:
+Checks the resources in [`datapackage.json`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/datapackage.json) and the authority stop files:
 
 * **Table schema:** Checks column types, required fields, formats, and council links (`data/library-services.csv`).
 * **Coordinates:** Requires 5 decimal places (`^-?\d+\.\d{5}$`) within UK/Ireland bounds.
@@ -29,7 +32,7 @@ python -m frictionless validate data/conwy.csv --schema schemas/mobile-library-s
 
 ## Continuous integration
 
-[`.github/workflows/monitor.yml`](../.github/workflows/monitor.yml) runs these checks on relevant pushes, pull requests and weekly. Expiry and coverage warnings appear in the workflow run; they do not prove that a source is current or trigger a data refresh.
+[`.github/workflows/monitor.yml`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/.github/workflows/monitor.yml) runs these checks on relevant pushes, pull requests and weekly. Expiry and coverage warnings appear in the workflow run; they do not prove that a source is current or trigger a data refresh.
 It runs the offline test suite and checks committed route coverage, stop order,
 private gaps and timetable plausibility offline before rebuilding the national
 outputs. It does not reroute against a live server or verify that an existing

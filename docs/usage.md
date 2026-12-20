@@ -1,3 +1,6 @@
+---
+---
+
 # How to run the scripts
 
 ## Setup
@@ -80,20 +83,14 @@ queue and requirements for a sourced override.
 
 ## 4. Build the documentation site
 
-The site uses the GitHub Pages Cayman theme and is configured for
-`https://data.mobilelibraries.org/`. To build it locally:
+The site uses the GitHub Pages Cayman theme and is published from `docs` on
+`main`. To build it locally:
 
 ```bash
 bundle install
-python scripts/prepare_docs.py site-source
-bundle exec jekyll serve --source site-source --destination _site
+bundle exec jekyll serve --source docs --destination _site
 ```
 
-`site-source` must be empty or absent; it and `_site` are generated and ignored
-by Git. The preparation step ties downloads and repository links to the current
-commit. The Pages workflow builds on pull requests, deploys on pushes to `main`,
-and supports manual deployment. Enable GitHub Pages with **GitHub Actions** as
-the source, configure the custom domain in repository Pages settings, and point
-the `data` DNS CNAME to `librarieshacked.github.io` after the domain is added
-to GitHub. Verify the domain with GitHub first where possible, and enable HTTPS
-when the certificate is available.
+`_site` is generated and ignored by Git. GitHub Pages builds the site when
+`main` changes. Download links on the published site use the revision used to
+build it; repository links elsewhere in the guides point to `main`.

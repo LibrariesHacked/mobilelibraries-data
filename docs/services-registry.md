@@ -1,6 +1,9 @@
+---
+---
+
 # UK library services list
 
-[`services.csv`](../services.csv) records mobile library status for all **216** UK library authorities (**210** active councils + **6** abolished historic councils).
+[`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) records mobile library status for all **216** UK library authorities (**210** active councils + **6** abolished historic councils).
 
 ## Columns
 
@@ -31,6 +34,7 @@
 | `Active Verified` | Active service with a stop or area dataset in `data/<slug>.csv` |
 | `Active (No Public Timetable)` | Active service without a public stop dataset |
 | `Active - On Demand` | Active on-demand / door-to-door service |
+| `Temporarily Suspended` | Not currently running, but not known to have closed permanently |
 | `Discontinued` | Closed mobile service |
 | `No Mobile (Urban/Home Delivery)` | Static libraries and/or home delivery only |
 | `Dissolved Historic Council` | Replaced by newer unitary councils (excluded from active count) |

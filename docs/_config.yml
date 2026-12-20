@@ -5,4 +5,11 @@ baseurl: ""
 theme: jekyll-theme-cayman
 plugins:
   - jekyll-seo-tag
+  - jekyll-relative-links
 show_downloads: false
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page

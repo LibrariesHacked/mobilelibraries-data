@@ -1,7 +1,10 @@
+---
+---
+
 # Reviewing a council's data
 
 Review published services periodically and when their source information
-changes. Use [`services.csv`](../services.csv) to identify services and their
+changes. Use [`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) to identify services and their
 sources. A service without a public stop list is a gap in the data; this does
 not mean it has no stops.
 
@@ -17,9 +20,9 @@ not mean it has no stops.
 3. Check locations against council data for the same stop first. Otherwise use
    a documented open source or leave the location blank. Record the source
    and how precise it is. Do not guess the locations of private house calls.
-4. Review the [accuracy file](../data/uk_mobile_library_stops_accuracy.csv),
-   [possible problems](../data/uk_mobile_library_plausibility.csv) and
-   [routes left out](../data/uk_mobile_library_route_omissions.csv). A flag
+4. Review the [accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv),
+   [possible problems](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_plausibility.csv) and
+   [routes left out](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv). A flag
    means something needs checking; it does not prove there is an error.
 5. Correct the script and data only where the source supports it. Keep older
    stop data and record unmatched names without assuming a stop has closed.
@@ -29,7 +32,7 @@ not mean it has no stops.
    and run the [validation workflow](usage.md#2-rebuild-routes-and-check-the-data).
    Review failures and retain the previous dataset if a refresh fails.
 7. Record the review date, source and remaining uncertainty in
-   [`services.csv`](../services.csv) and the source reports. Do not
+   [`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) and the source reports. Do not
    describe a timetable-only check or automated pass as a complete review.
 
 The [data limitations](accuracy-audit-checkpoint.md) explain what the

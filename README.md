@@ -37,7 +37,7 @@ validation commands.
 
 ## Documentation
 
-The Cayman documentation site is configured for [data.mobilelibraries.org](https://data.mobilelibraries.org/). It builds on pushes to `main` and can also be deployed manually through the **Build and deploy documentation** workflow after GitHub Pages and DNS are configured.
+The [documentation site](https://data.mobilelibraries.org/) uses the Cayman theme and is published from the `docs` folder on `main`.
 
 * **[UK mobile libraries data briefing](docs/briefing.md)** — Nation totals, closure timeline, accuracy summary, and data limits.
 * **[How we check the data](docs/assurance.md)** — Sources, plausibility checks and requesting information.
