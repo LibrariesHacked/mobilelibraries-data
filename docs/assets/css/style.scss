@@ -2,6 +2,10 @@
 ---
 @import "{{ site.theme }}";
 
+.page-header > a.btn[href="{{ site.github.repository_url }}"] {
+  display: none;
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;

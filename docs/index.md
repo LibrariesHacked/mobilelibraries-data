@@ -8,12 +8,11 @@ layout: page
 
 Open data on UK mobile library stops, schedules, estimated road routes and services.
 
-> **Use with care:** This is not an official census or a count of stops operating today. Data may be incomplete, expired or approximate. Read the [briefing](briefing.md) and check with the service before travelling.
+> **Use with care:** This is not an official census but is as good a count and aggregation of UK mobile library data that has been done. Data may be incomplete or expired or approximate. Read the [briefing](briefing.md) and check with the service if using for critical purposes.
 
 ## Download the data
 
-Downloads below are tied to the same repository revision as this site.
-Files are UTF-8 CSV or GeoJSON, unless otherwise stated.
+Downloads below are tied to the same repository revision as this site. Files are UTF-8 CSV or GeoJSON, unless otherwise stated.
 
 | Dataset                | Download                                                                                                                                                                                                                                                      | What it contains                                                             |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -40,4 +39,4 @@ Files are UTF-8 CSV or GeoJSON, unless otherwise stated.
 
 Data comes from council publications and open geographic sources. Check individual council licences and the [source and attribution notices](https://github.com/LibrariesHacked/mobilelibraries-data/blob/{{ ref }}/README.md#acknowledgments) before reuse.
 
-To report an error or request support, [open an issue](https://github.com/LibrariesHacked/mobilelibraries-data/issues).
+To report an error or request support, [open an issue](https://github.com/LibrariesHacked mobilelibraries-data/issues).
