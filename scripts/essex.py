@@ -6,8 +6,8 @@ Two sources per district on libraries.essex.gov.uk/digital-content/our-mobile-an
     (2026 and 2027). This is the current timetable and supplies van, day, times, start and exceptions.
   * the embedded Google My Maps KML feed: stop names and map pins (the pins' coordinates are the
     location source). Its day/time/van text is out of date for several stops and is not used.
-Every web page card must match a KML placemark; KML placemarks missing from the page are no longer
-on the timetable and are left out.
+Every web page card must match a KML placemark; placemarks missing from the timetable page are
+left out, but whether they are still served needs checking.
 Validates schema compliance and updates services.csv, geocache, and historical vehicle registries.
 """
 
@@ -435,7 +435,8 @@ def main():
                     row["source_format"] = "Google My Maps / KML"
                     row["last_checked"] = date_stamp
                     row["last_updated"] = date_stamp
-                    row["notes"] = f"Harvested {len(stops_records)} stops across all 12 districts from official Essex County Council Google My Maps feeds."
+                    row["notes"] = (f"{len(stops_records)} scheduled stops matched to council district timetables and Google My Maps pins. "
+                                    "Map-only stops are omitted; whether they are still served needs checking.")
                 rows.append(row)
         with open(services_path, "w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=fn)

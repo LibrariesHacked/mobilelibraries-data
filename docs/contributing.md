@@ -1,4 +1,5 @@
 ---
+layout: page
 ---
 
 # How to contribute
@@ -18,21 +19,19 @@ from geocoder import Geocoder
 
 Checklist:
 
-* Output all 19 columns in [`docs/schema.md`](schema.md).
-* Save raw source files (HTML, PDF, DOCX, JSON, KML) to `raw/<council>/<YYYY-MM-DD>/` with `save_raw()`.
-* Set `start` from the source: the earliest listed visit date, or `first_visit_date(reference, day, frequency, route)` from [`scripts/start_dates.py`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/scripts/start_dates.py) with the date the timetable cycle begins. Never hard-code a placeholder date.
-* Use `HH:MM` times, spaced postcodes (`LL21 4ST`), 5-decimal coordinates, RFC 5545 `frequency` rules, and comma-separated `YYYY-MM-DD` `exceptions`.
-* Add new councils to [`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv), [`datapackage.json`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/datapackage.json), and [`geocache/authority_bboxes.json`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/geocache/authority_bboxes.json).
+- Follow the [stop schema](schema.md) for columns, formats and repeat rules.
+- Save raw source files (HTML, PDF, DOCX, JSON, KML) to `raw/<council>/<YYYY-MM-DD>/` with `save_raw()`.
+- Set `start` from the source: the earliest listed visit date, or `first_visit_date(reference, day, frequency, route)` from [`scripts/start_dates.py`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/scripts/start_dates.py) with the date the timetable cycle begins. Never hard-code a placeholder date.
+- Add new councils to [`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv), [`datapackage.json`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/datapackage.json), and [`geocache/authority_bboxes.json`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/geocache/authority_bboxes.json).
 
-## 2. Rebuild & check
+## 2. Rebuild and check
 
 Follow the [refresh and validation workflow](usage.md).
 
 ## 3. Submit
 
 ```bash
-git checkout -b feature/update-<council_slug>
-git commit -m "Update <council_slug> mobile library timetable"
+git switch -c update-conwy
 ```
 
-Open a pull request with `python scripts/validate.py` passing with 0 errors.
+Choose a suitable branch name, stage and commit the changes, then open a pull request with `python scripts/validate.py` passing with 0 errors.

@@ -1,16 +1,13 @@
 ---
+layout: page
 ---
 
 # Data checking and quality
 
 ## Automated check suite
 
-Follow the [refresh workflow](usage.md#2-rebuild-routes-and-check-the-data)
-before running these checks. The combine step rebuilds accuracy estimates and
-the plausibility report, combines routes and omissions, and generates the
-briefing. It stops if those steps or its schema check fail. Resolve errors and
-review discrepancies before publishing; automated checks do not replace the
-[council-by-council audit](council-audit.md).
+The [refresh workflow](usage.md#2-rebuild-routes-and-check-the-data) rebuilds national outputs and runs validation. Resolve errors and review discrepancies
+before publishing; automated checks do not replace [source review](council-audit.md).
 
 Checks the resources in [`datapackage.json`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/datapackage.json) and the authority stop files:
 
@@ -33,8 +30,6 @@ python -m frictionless validate data/conwy.csv --schema schemas/mobile-library-s
 ## Continuous integration
 
 [`.github/workflows/monitor.yml`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/.github/workflows/monitor.yml) runs these checks on relevant pushes, pull requests and weekly. Expiry and coverage warnings appear in the workflow run; they do not prove that a source is current or trigger a data refresh.
-It runs the offline test suite and checks committed route coverage, stop order,
-private gaps and timetable plausibility offline before rebuilding the national
-outputs. It does not reroute against a live server or verify that an existing
-road-routing omission would still occur with a different map extract. Rebuild
-affected council routes locally after changing their stops or timetables.
+
+It runs the offline test suite and checks committed route coverage, stop order, private gaps and timetable plausibility offline before rebuilding the national
+outputs. It does not reroute against a live server or verify that an existing road-routing omission would still occur with a different map extract. Rebuild affected council routes locally after changing their stops or timetables.

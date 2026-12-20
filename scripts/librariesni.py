@@ -335,7 +335,8 @@ def run():
                     row['source_format'] = 'HTML'
                     row['last_checked'] = DATE_DIR
                     row['last_updated'] = DATE_DIR
-                    row['notes'] = f'Verified routes: {len(processed_stops)} stops across 14 mobile library vehicles in Northern Ireland.'
+                    row['notes'] = (f'Published timetables: {len(processed_stops)} stop records across 14 route pages. '
+                                    "Conflicting Fermanagh notices leave the interim Enniskillen stop's dates and hours unconfirmed; it is omitted.")
                 rows.append(row)
         with open(services_path, mode='w', encoding='utf-8', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)

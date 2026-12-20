@@ -1,13 +1,14 @@
 ---
+layout: page
 ---
 
 # UK mobile libraries data briefing
 
-Summary of UK mobile library provision, routes, location accuracy, and known data limits (December 2026 snapshot).
+UK mobile library provision, routes and location accuracy (December 2026 snapshot).
 
-> **Use with care:** These figures are not an official census or a count of stops operating today. Records cover different timetable periods, not all locations have a confirmed source, and automated checks cannot prove the data is correct. See the [data limitations](accuracy-audit-checkpoint.md).
+> **Use with care:** These figures are not an official census or a count of stops operating today. Timetable periods vary, some location sources are unconfirmed, and automated checks cannot prove the data is correct. Check with the service before travelling.
 
-> **Incomplete coverage:** Eilean Siar, Highland, Flintshire have partial or approximate datasets. See the [service registry](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) and [data limitations](accuracy-audit-checkpoint.md) for details.
+> **Incomplete coverage:** Eilean Siar, Highland, Flintshire have partial or approximate datasets. See the [service registry](services-registry.md) for details.
 
 ## Headline figures
 
@@ -77,7 +78,7 @@ xychart-beta
 
 ## Coordinate sources
 
-These counts describe the recorded sources for stop records, not distinct places. A recorded source does not prove the exact stopping position. Some locations still need their sources checked.
+Counts are for stop records, not distinct places. A recorded source does not prove where the vehicle stops; some sources still need checking.
 
 | Recorded method | Stop records |
 | :--- | ---: |
@@ -91,7 +92,7 @@ These counts describe the recorded sources for stop records, not distinct places
 
 ## Location accuracy
 
-Each record has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv). The grades and distances are only estimates; they do not prove where the vehicle stops:
+The [accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv) grades each record. Grades and distances are estimates, not proof of stopping positions:
 
 * **Higher-detail locations (`35.4%`, `3,035` stop records):** **3,000** council map coordinates or reviewed overrides (`5–10 m`) and **35** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.
 * **Postcode-labelled (`13.9%`, `1,191` records):** Estimated distance `25–1,500 m`, median `58 m`. The label alone does not prove the coordinate was derived from a postcode.
@@ -110,7 +111,7 @@ Each record has an estimated location grade in [`data/uk_mobile_library_stops_ac
 
 ### Routing & timetable plausibility by nation
 
-These are review flags, not confirmed errors. Gaps can include breaks, refuelling or unlisted activity; they are not assumed to be continuous driving. Travel-time flags compare estimated driving alone with the available gap, without assigning a break duration. Travel-time and long-leg checks below use published route legs; routes left out are counted separately after the table. The non-exact column counts flags, not necessarily different stops.
+These are review flags, not confirmed errors. Travel-time flags compare estimated driving alone with the available gap, without assuming a break. Travel-time and long-leg checks use published legs; omissions are counted below. The non-exact column counts flags, not necessarily different stops. See [how we check the data](assurance.md#checking-timetables-and-routes).
 
 | Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flags | Flags per 100 stops |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

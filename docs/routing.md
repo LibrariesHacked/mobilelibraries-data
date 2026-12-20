@@ -1,9 +1,10 @@
 ---
+layout: page
 ---
 
 # Driving routes between stops
 
-[`scripts/routing.py`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/scripts/routing.py) builds road lines, distances (metres), and driving times (seconds) between stops on each route.
+[`scripts/routing.py`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/scripts/routing.py) builds road lines, distances (metres) and driving times (seconds) between stops. These are not records of actual journeys.
 
 ## How routes are built
 
@@ -19,22 +20,20 @@ flowchart TD
     F --> G
 ```
 
-* **Official lines:** Stored in [`data/routes/official/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/data/routes/official/) (`*_official_routes.geojson`) when councils publish real road geometry.
-* **Estimated road routing:** Uses **OSRM**'s car profile (`http://router.project-osrm.org/route/v1/driving`, or `--osrm-url` / `OSRM_URL`) or **OpenRouteService** HGV (`ORS_API_KEY`). Neither establishes the actual vehicle path or guarantees vehicle-specific restrictions.
+- **Official lines:** Stored in [`data/routes/official/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/data/routes/official/) (`*_official_routes.geojson`) when councils publish real road geometry.
+- **Estimated road routing:** Uses **OSRM**'s car profile (`http://router.project-osrm.org/route/v1/driving`, or `--osrm-url` / `OSRM_URL`) or **OpenRouteService** HGV (`ORS_API_KEY`). Neither establishes the actual vehicle path or guarantees vehicle-specific restrictions.
 
-For national rebuilds, use the local OSRM setup below. It avoids relying on
-the public demonstration server. Pass `--engine osrm` explicitly so an
-`ORS_API_KEY` in the environment does not select a different engine.
+For national rebuilds, use the local OSRM setup below. It avoids relying on the public demonstration server. Pass `--engine osrm` explicitly so an `ORS_API_KEY` in the environment does not select a different engine.
 
 Cached routes with a known routing source reuse their geometry when stop coordinates and order are unchanged, while updating stop names in the trip rows. Older cached routes without source metadata are recalculated because their leg boundaries may be incorrect. Routing failures leave the authority's existing files unchanged and cause the command to fail.
 
 OSRM occasionally reports slightly different snapped points on either side of a waypoint. Differences of up to 5 m are joined in the line; larger gaps and disconnected steps fail routing for investigation.
 
-Routes are only generated when their stops have a common day and recurrence phase, and non-overlapping visit times. An unlocated private visit splits a validated group into separate sections: only consecutive located stops are routed, never across the gap. A section needs at least two stops. Partial GeoJSON features have `route_status: partial` and a `section` number; their legs contribute to totals, but do not represent the whole journey. Official and cached whole-route geometry is not reused for these groups. An unlocated public stop still causes the whole group to be omitted. Located private venues remain routable. Different stop exceptions can still change a particular day's journey; the line is an estimated regular route, not a record of actual travel. East Riding's week/day labels are calculated by its scraper and do not identify individual vehicles, so those groups are omitted until source evidence establishes the vehicles. These checks do not prove that other published route labels identify a single vehicle.
+Stops must share a day and recurrence phase, with no overlapping visits. Different exceptions can still change a particular day's journey.
 
-Groups that cannot safely be routed, routes the engine cannot connect, and routes whose stop coordinates snap more than 1 km from the road network are listed in `data/routes/<council>_route_omissions.csv` and `data/uk_mobile_library_route_omissions.csv`. Routes are also omitted when estimated driving time exceeds the timetable gap by both 20 minutes and 1.8 times (and is over 12 minutes). The gap includes any scheduled breaks between stops; no extra break is assumed. These are review flags, not proof that a stop or timetable is wrong; road routing times are estimates. Stop and timetable records are retained. The national route combiner requires the per-council omission reports so it cannot silently drop them.
+An unlocated private visit splits a valid group into sections of at least two consecutive located stops; journeys across the gap are not routed. Partial GeoJSON features have `route_status: partial` and a `section` number. Their legs contribute to totals but do not represent the whole journey; official and cached whole-route geometry is not reused. An unlocated public stop causes the whole group to be omitted. Located private venues remain routable.
 
-If any routable section fails a routing or plausibility check, the entire group is omitted rather than publishing an incomplete subset without explaining the additional gap. The briefing counts partial groups separately from omitted groups.
+Omission reports list groups that cannot safely be routed, cannot be connected, or have stops that snap more than 1 km from the road network. They also list routes where estimated driving time exceeds the timetable gap by both 20 minutes and 1.8 times (and is over 12 minutes). The gap includes scheduled breaks; no extra break is assumed. These are review flags, not proof of errors. If any section fails, the whole group is omitted; its stop and timetable records remain. The national combiner requires per-council omission reports. The [briefing](briefing.md) counts partial and omitted groups separately.
 
 ## Commands
 
@@ -49,20 +48,14 @@ python scripts/routing.py --authority lancashire --force-engine  # Ignore offici
 
 ## Using local OSRM
 
-Install OSRM's command-line tools and car profile, then work in a directory
-outside this repository with enough disk space and memory. Download
-Geofabrik's Britain and Ireland extract and its checksum:
+Install OSRM's command-line tools and car profile, then work in a directory outside this repository with enough disk space and memory. Download Geofabrik's Britain and Ireland extract and its checksum:
 
 ```bash
 curl -fLO https://download.geofabrik.de/europe/britain-and-ireland-latest.osm.pbf
 curl -fLO https://download.geofabrik.de/europe/britain-and-ireland-latest.osm.pbf.md5
 ```
 
-Compare the downloaded file's MD5 with the published checksum before
-continuing (for example, `md5 -q britain-and-ireland-latest.osm.pbf` on macOS).
-If they differ, do not build routes from it. Record the extract date and OSRM
-version with the release. Replace `/path/to/car.lua` below with the installed
-OSRM car profile:
+Compare the downloaded file's MD5 with the published checksum before continuing (for example, `md5 -q britain-and-ireland-latest.osm.pbf` on macOS). If they differ, do not build routes from it. Record the extract date and OSRM version with the release. Replace `/path/to/car.lua` below with the installed OSRM car profile:
 
 ```bash
 osrm-extract -p /path/to/car.lua britain-and-ireland-latest.osm.pbf
@@ -71,16 +64,12 @@ osrm-customize britain-and-ireland-latest.osrm
 osrm-routed --algorithm mld --ip 127.0.0.1 --port 5099 britain-and-ireland-latest.osrm
 ```
 
-Leave that process running while building routes. In another terminal, from
-the repository, follow the [refresh workflow](usage.md#2-rebuild-routes-and-check-the-data).
-Use `--all` to route all councils. Add `--force` to recalculate cached routes
-when deliberately updating the road map; otherwise unchanged routes may be
-reused from an earlier extract. Stop the local server when finished.
+Leave that process running while building routes. In another terminal, from the repository, follow the [refresh workflow](usage.md#2-rebuild-routes-and-check-the-data). Use `--all` to route all councils. Add `--force` to recalculate cached routes when deliberately updating the road map; otherwise unchanged routes may be reused from an earlier extract. Stop the local server when finished.
 
 ## Outputs
 
-* **`data/routes/<council>_routes.csv`** / **`.geojson`**: Per-council road legs and route lines.
-* **`data/routes/official/`**: Council route lines (`*_official_routes.geojson`) and service areas (`*_official_route_areas.geojson`).
-* **`data/uk_mobile_library_routes.csv`**: Combined road legs.
-* **`data/uk_mobile_library_routes.geojson`**: Combined route lines.
-* **`data/uk_mobile_library_route_omissions.csv`**: Groups omitted and the reason for each omission.
+- **`data/routes/<council>_routes.csv`** / **`.geojson`**: Per-council road legs and route lines.
+- **`data/routes/official/`**: Council route lines (`*_official_routes.geojson`) and service areas (`*_official_route_areas.geojson`).
+- **`data/uk_mobile_library_routes.csv`**: Combined road legs.
+- **`data/uk_mobile_library_routes.geojson`**: Combined route lines.
+- **`data/uk_mobile_library_route_omissions.csv`**: Groups omitted and the reason for each omission.

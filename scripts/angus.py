@@ -220,7 +220,8 @@ def run():
                     row['source_format'] = 'PDF'
                     row['last_checked'] = date.today().isoformat()
                     row['last_updated'] = date.today().isoformat()
-                    row['notes'] = f'2026/2027 routes: {len(processed_stops)} schedule records across Van 1 (Isla) and Van 2 (Glen).'
+                    row['notes'] = (f'2026/2027 routes: {len(processed_stops)} schedule records across Van 1 (Isla) and Van 2 (Glen). '
+                                    'Some term-time and school-holiday changes are not fully represented.')
                 rows.append(row)
         with open(services_path, mode='w', encoding='utf-8', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)

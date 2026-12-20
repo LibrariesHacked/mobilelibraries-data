@@ -30,7 +30,7 @@ class DocsSiteTests(unittest.TestCase):
         for page in docs.glob("*.md"):
             with self.subTest(page=page.name):
                 content = page.read_text(encoding="utf-8")
-                self.assertTrue(content.startswith("---\n---\n"))
+                self.assertTrue(content.startswith("---\nlayout: page\n---\n"))
                 self.assertNotIn("](../", content)
 
     def test_briefing_uses_snapshot_year_for_history(self):

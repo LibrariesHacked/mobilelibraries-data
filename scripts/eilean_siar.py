@@ -115,7 +115,8 @@ def main():
     c.update_service(CODE, has_mobile_service='Yes', status='Active Verified', confidence='High',
                      source_url=INDEX_URL, source_format='PDF area calendars',
                      notes='Partial coverage: area visits are not individual stops. Locations are unknown; '
-                           '09:00-17:00 hours and split-day order are assumed. Calendars end in 2026.')
+                           '09:00-17:00 full-day hours and 09:00-13:00 / 13:00-17:00 split-day hours are assumed. '
+                           'The upper calendar colour is assumed to be morning. Calendars end in 2026.')
     print(f'Eilean Siar: {len(current)} area schedules; times and split-day order are assumed.')
 
 
