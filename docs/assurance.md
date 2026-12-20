@@ -36,34 +36,31 @@ The [`history/foi_tracking.csv`](https://github.com/LibrariesHacked/mobilelibrar
 The following is used as. atemplate for requesting information held by a local authority.
 
 ```text
-Subject: Freedom of Information request: mobile library data
+Subject: Mobile library stops
 
-FAO library service:
+Dear [Authority name],
 
-I am working on the Mobile Libraries Data project, which brings together open information about mobile library services. I hope the data will also be useful to your service.
+FAO library service: I am working on the Mobile Libraries Data project, which brings together open information about mobile library services. I hope this will also be useful to your service.
 
-I would like to make a Freedom of Information request for the back-office or operational data you hold about your current mobile library service, rather than only the public-facing timetables. It may help to liaise with colleagues in the GIS or mapping team, or the team responsible for vehicle tracking.
+I would like to make a Freedom of Information request for the back-office or operational data you hold about your current mobile library service, rather than only the public-facing timetables. You may need to liaise with colleagues in the GIS or mapping team, or the team responsible for vehicle tracking.
 
 I would be grateful for:
 
-1. A list of scheduled public stops, including any stop names, localities, addresses, postcodes and geographic coordinates held. Please also provide any GIS records or relevant vehicle GPS or tracking records held that show where the vehicle stops. Coordinates in their existing coordinate system are fine.
-2. The current timetable for those stops, including any held route or vehicle identifiers, days, arrival and departure times, frequency, dates and exceptions.
-3. The number of mobile library vehicles currently in service, or a copy of any record held that identifies them.
+1. A list of scheduled public stops, including any stop names, localities, addresses, postcodes and particularly any geographic coordinates held. Please also provide any GIS records or relevant vehicle GPS or tracking records held that show precisely where the vehicle stops. Coordinates in their existing coordinate system are fine.
+2. The current timetable for those stops, including any route or vehicle identifiers, days, arrival and departure times, frequency, dates and exceptions.
+3. The number of mobile library vehicles currently in service, or a copy of any record held that identifies them, and any details held of those vehicles.
 
 Links to relevant published information would also be helpful. If coordinates or stop-location records are not held, please let me know.
 
-Where held, I request the information in a machine-readable format such as CSV, Excel or GeoJSON, or ideally in its existing electronic format.
+Where held, I request the information in a machine-readable format such as CSV, Excel or GeoJSON, or ideally in their existing electronic format.
 
-You can find out more about the project at: https://data.mobilelibraries.org/
+You can find out more about the project at: https://data.mobilelibraries.org/ and https://www.mobilelibraries.org/ 
 
 Individual service datasets can be found at: https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/data
 
 You are welcome to use and share the data, subject to the source licences and attribution requirements.
 
-Please could you also check your service's entry and let me know of any corrections or omissions? Corrections can be reported at:
-https://github.com/LibrariesHacked/mobilelibraries-data/issues
-
-If you cannot review the entry, please still provide the recorded information requested above.
+Please could you also check your service's entry and let me know of any corrections or omissions? If you cannot review the entry, please still provide the recorded information requested above.
 
 Thank you for your help.
 
