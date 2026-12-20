@@ -55,11 +55,9 @@ def generate_briefing():
     coordinate_sources = summary['coordinate_sources']
     omissions = summary['route_omissions']
 
-    gen_raw = summary.get('generated_at', '')
-    try:
-        snapshot_label = datetime.fromisoformat(gen_raw).strftime('%B %Y')
-    except Exception:
-        snapshot_label = 'latest snapshot'
+    snapshot = datetime.fromisoformat(summary['generated_at'])
+    snapshot_label = snapshot.strftime('%B %Y')
+    snapshot_year = snapshot.year
 
     active_pub = by_status.get('Active Verified', 0)
     active_no_tt = by_status.get('Active (No Public Timetable)', 0)
@@ -107,7 +105,10 @@ def generate_briefing():
             region_rows[reg].append(r)
 
     # Cohort over time
-    cohort_years = [2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026]
+    cohort_years = list(range(2010, snapshot_year + 1, 2))
+    if not cohort_years or cohort_years[-1] != snapshot_year:
+        cohort_years.append(snapshot_year)
+    table_years = [year for year in (2010, 2015, 2020) if year < snapshot_year] + [snapshot_year]
     cohort_vals = [_active_in_year(svc, y) for y in cohort_years]
     cohort_2010 = cohort_vals[0]
     cohort_change_pct = ((cohort_2010 - active_total) / cohort_2010 * 100.0) if cohort_2010 else 0.0
@@ -117,20 +118,20 @@ def generate_briefing():
         '',
         f"Summary of UK mobile library provision, routes, location accuracy, and known data limits ({snapshot_label} snapshot).",
         '',
-        '> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, and Eilean Siar records represent broad areas rather than individual stops. Their count is not a count of stops operating today. The source of each coordinate is not yet consistently recorded; locations and derived routes are not source-assured. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.',
+        '> **Use with care:** These figures are not an official census or a count of stops operating today. Records cover different timetable periods, not all locations have a confirmed source, and automated checks cannot prove the data is correct. See the [data limitations](accuracy-audit-checkpoint.md).',
         '',
-        *([f"> **Incomplete coverage:** {'; '.join(r['local_authority'] + ': ' + r['notes'] for r in partial_services)} National totals do not represent complete provision.", '']
+        *([f"> **Incomplete coverage:** {', '.join(r['local_authority'] for r in partial_services)} have partial or approximate datasets. See the [service registry](../services.csv) and [data limitations](accuracy-audit-checkpoint.md) for details.", '']
           if partial_services else []),
         '## Headline figures',
         '',
         f"* **Active services:** **{active_total}** of **{total_auths}** UK library authorities run a mobile library (**{active_pub}** with stop or area datasets, **{active_no_tt}** active without stop datasets, **{active_ondemand}** on-demand).",
         f"* **Closed & non-mobile authorities:** **{closed_total}** have closed a mobile service since 2011; **{no_mobile_total}** run static branches and/or home delivery only.",
-        f"* **Stops & fleet ({active_pub} published services):** **{nt['distinct_stop_locations']:,}** distinct stop locations (**{nt['stops']:,}** scheduled route stops), **{nt['routes']:,}** routes, and **{nt['active_vehicles']}** vehicles (~**{nt['active_vehicles'] + non_pub_vans}** active vans UK-wide including the {active_no_tt + active_ondemand} non-public services).",
+        f"* **Stops & fleet ({active_pub} published services):** **{nt['distinct_stop_locations']:,}** named stop/area combinations (**{nt['stops']:,}** schedule records), **{nt['routes']:,}** routes, and **{nt['active_vehicles']}** vehicles (~**{nt['active_vehicles'] + non_pub_vans}** active vans UK-wide including the {active_no_tt + active_ondemand} non-public services). Names do not establish distinct physical stops.",
         f"* **Road travel:** **{nt['distance_km']:,.1f} km ({nt['distance_miles']:,.1f} miles)** across **{nt['trips']:,}** road legs (**{nt['duration_hours']:,.1f}** driving hours; avg **{nt['average_trip_distance_km']} km / {nt['average_trip_duration_minutes']} min** per leg).",
         '',
         '## Breakdown by nation',
         '',
-        '| Nation | Authorities | Active (Published) | Active (Other) | Closed | No Mobile | Vans | Distinct stops | Route stops | Road km |',
+        '| Nation | Authorities | Active (Published) | Active (Other) | Closed | No Mobile | Vans | Named stops/areas | Schedule records | Road km |',
         '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
     ]
 
@@ -169,32 +170,35 @@ def generate_briefing():
         '',
         '### By nation',
         '',
-        '| Nation | Authorities | 2010 | 2015 | 2020 | 2026 | Change (2010–2026) |',
-        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
+        f"| Nation | Authorities | {' | '.join(str(year) for year in table_years)} | Change (2010–{snapshot_year}) |",
+        '| ' + ' | '.join([':---'] * (len(table_years) + 3)) + ' |',
     ])
 
     for nat in nations_order:
         rows = nation_rows[nat]
-        y10, y15, y20, y26 = (_active_in_year(rows, y) for y in (2010, 2015, 2020, 2026))
-        lines.append(f"| {nat} | {len(rows)} | {y10} | {y15} | {y20} | {y26} | {_pct_change(y10, y26)} |")
+        counts = [_active_in_year(rows, year) for year in table_years]
+        lines.append(f"| {nat} | {len(rows)} | {' | '.join(str(count) for count in counts)} | "
+                     f"{_pct_change(_active_in_year(rows, 2010), counts[-1])} |")
 
+    uk_counts = [_active_in_year(svc, year) for year in table_years]
     lines.append(
-        f"| **UK total** | **{total_auths}** | **{cohort_2010}** | **{_active_in_year(svc, 2015)}** | "
-        f"**{_active_in_year(svc, 2020)}** | **{active_total}** | **-{cohort_change_pct:.1f}% (`-{closed_total}`)** |"
+        f"| **UK total** | **{total_auths}** | {' | '.join(f'**{count}**' for count in uk_counts)} | "
+        f"**-{cohort_change_pct:.1f}% (`-{closed_total}`)** |"
     )
 
     lines.extend([
         '',
         '### By English region',
         '',
-        '| Region | Authorities | 2010 | 2015 | 2020 | 2026 | Change (2010–2026) |',
-        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
+        f"| Region | Authorities | {' | '.join(str(year) for year in table_years)} | Change (2010–{snapshot_year}) |",
+        '| ' + ' | '.join([':---'] * (len(table_years) + 3)) + ' |',
     ])
 
     for reg in sorted(region_rows):
         rows = region_rows[reg]
-        y10, y15, y20, y26 = (_active_in_year(rows, y) for y in (2010, 2015, 2020, 2026))
-        lines.append(f"| {reg} | {len(rows)} | {y10} | {y15} | {y20} | {y26} | {_pct_change(y10, y26)} |")
+        counts = [_active_in_year(rows, year) for year in table_years]
+        lines.append(f"| {reg} | {len(rows)} | {' | '.join(str(count) for count in counts)} | "
+                     f"{_pct_change(_active_in_year(rows, 2010), counts[-1])} |")
 
     # Top 8 largest active services by distinct stops
     top8 = sorted(summary['authorities'], key=lambda x: x['distinct_stop_locations'], reverse=True)[:8]
@@ -202,7 +206,7 @@ def generate_briefing():
         '',
         '### Largest active services',
         '',
-        '| Authority | Distinct stops | Route stops | Vans | Road km |',
+        '| Authority | Named stops/areas | Schedule records | Vans | Road km |',
         '| :--- | :--- | :--- | :--- | :--- |',
     ])
     for a in top8:
@@ -233,7 +237,7 @@ def generate_briefing():
         '',
         '## Coordinate sources',
         '',
-        'This is an **incomplete provenance audit**, not a final source breakdown. Counts are stop records, not distinct places. A recorded source is not proof of an exact stopping position. Records pending source documentation still need refreshing or removal of their coordinates.',
+        'These counts describe the recorded sources for stop records, not distinct places. A recorded source does not prove the exact stopping position. Some locations still need their sources checked.',
         '',
         '| Recorded method | Stop records |',
         '| :--- | ---: |',
@@ -245,7 +249,7 @@ def generate_briefing():
         '',
         '## Location accuracy',
         '',
-        'Every stop has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). These grades do not establish coordinate provenance, are not a completed stop-by-stop audit, and the distances are not guaranteed limits. Coordinates without documented sources must be refreshed or removed while retaining the stop:',
+        'Each record has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). The grades and distances are only estimates; they do not prove where the vehicle stops:',
         '',
         f"* **Higher-detail locations (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stop records):** **{acc['exact']['count']:,}** council map coordinates or reviewed overrides (`5–10 m`) and **{acc['landmark']['count']:,}** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.",
         f"* **Postcode-labelled (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` records):** Estimated distance `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`. The label alone does not prove the coordinate was derived from a postcode.",
@@ -314,9 +318,8 @@ def generate_briefing():
         '',
         '## Data gaps & limits',
         '',
-        f"* **{active_no_tt + active_ondemand} active services without stop datasets:** Ceredigion (`3` vans), Isle of Anglesey (`1` van), Sandwell (`1` van), and Wakefield (`1` van) have no stop dataset. Eilean Siar (`2` vans) has approximate area schedules, not individual stops.",
-        f"* **Partial pre-2020 fleet & stop history:** [`history/`](../history/) holds pre-closure stops/vans for `11` of the `{closed_total}` closed services and snapshots for `24` active ones; pre-2019 national van totals require CIPFA or DCMS returns.",
-        '* **Cross-check vs Arts Council England (2024):** Differences are verified in [`services.csv`](../services.csv) — **4** closed since ACE 2024 (`Barnet`, `Devon`, `North Tyneside`, `West Berkshire`), **1** marked closed in error (`Cornwall`, active with `144` stops), and **2** home-delivery services tagged as mobile (`Hackney`, `Windsor and Maidenhead`).',
+        f"* **Active services without stop datasets:** {', '.join(r['local_authority'] for r in svc if r['status'] == 'Active (No Public Timetable)') or 'None recorded'}.",
+        '* **Historical coverage:** [`history/`](../history/) contains some older stop and vehicle records, but coverage is incomplete.',
         '',
     ])
 

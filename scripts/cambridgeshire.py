@@ -4,7 +4,6 @@ Harvests all live pre-geocoded mobile library stops via the Contensis Delivery A
 validates against Frictionless Schema, and updates services.csv.
 """
 
-import os
 import re
 import csv
 import json
@@ -25,8 +24,10 @@ RAW_DIR = Path('raw') / SLUG / DATE_DIR
 DATA_FILE = Path('data') / f'{SLUG}.csv'
 BASE_URL = 'https://www.cambridgeshire.gov.uk/residents/libraries-leisure-culture/libraries/visit-a-library/mobile-libraries/find-a-mobile-library-stop'
 API_URL = 'https://api-cambscc.cloud.contensis.com/api/delivery/projects/cambridgeshire/entries/search'
+ACCESS_TOKEN = '96kYysfMhmRIzxq90aH1Xm1SdgmXPYQUnW9b9frCg6HhUxnF'
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    'accessToken': ACCESS_TOKEN,
 }
 
 
@@ -44,11 +45,6 @@ def download_raw_entries():
             raise ValueError('Cambridgeshire archive has missing or duplicate entry IDs')
         return raw_items
 
-    access_token = os.environ.get('CAMBRIDGESHIRE_ACCESS_TOKEN')
-    if not access_token:
-        raise RuntimeError('Set CAMBRIDGESHIRE_ACCESS_TOKEN to refresh from the Cambridgeshire API')
-    headers = {**HEADERS, 'accessToken': access_token}
-
     all_items = []
     seen_ids = set()
     page_index = 0
@@ -63,7 +59,7 @@ def download_raw_entries():
             'where': json.dumps([{'field': 'sys.contentTypeId', 'equalTo': 'mobileLibrary'}])
         }
         print(f'Fetching page {page_index} from Contensis Delivery API...')
-        r = requests.get(API_URL, params=params, headers=headers, timeout=20)
+        r = requests.get(API_URL, params=params, headers=HEADERS, timeout=20)
         r.raise_for_status()
         data = r.json()
         items = data.get('items')

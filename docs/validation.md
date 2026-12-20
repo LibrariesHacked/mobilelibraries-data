@@ -1,24 +1,12 @@
 # Data checking and quality
 
-## 1. Automated check suite
+## Automated check suite
 
-After refreshing a council or changing its locations, rebuild its routes first,
-then run the national build and validation:
-
-```bash
-python scripts/manual_geocode.py --apply-overrides
-python scripts/routing.py --authority <council_slug> --engine osrm --osrm-url http://127.0.0.1:5099/route/v1/driving
-python scripts/combine.py
-python scripts/validate.py
-```
-
-The routing command expects a running local OSRM service; see
-[routing setup](routing.md#using-local-osrm). Repeat it for each changed
-council. The combine step rebuilds accuracy estimates and the plausibility
-report, combines routes and omissions, and generates the briefing. It stops
-if those steps or its schema check fail. The final validation runs the wider
-checks below. Resolve errors and review the reported discrepancies before
-publishing; automated checks do not replace the
+Follow the [refresh workflow](usage.md#2-rebuild-routes-and-check-the-data)
+before running these checks. The combine step rebuilds accuracy estimates and
+the plausibility report, combines routes and omissions, and generates the
+briefing. It stops if those steps or its schema check fail. Resolve errors and
+review discrepancies before publishing; automated checks do not replace the
 [council-by-council audit](council-audit.md).
 
 Checks the resources in [`datapackage.json`](../datapackage.json) and the authority stop files:
@@ -32,14 +20,14 @@ Checks the resources in [`datapackage.json`](../datapackage.json) and the author
 * **Clean text:** Rejects multi-line cells, unmatched brackets `(` / `)`, and broken characters (`â€™`, `â€“`, `Â`, `RichaRoad`, `UndeRoad`).
 * **Route links and geometry:** Checks authority road legs against known routes and stops, validates their lines, and flags endpoints more than 1 km from their stops.
 
-## 2. Direct Frictionless checks
+## Direct Frictionless checks
 
 ```bash
 python -m frictionless validate datapackage.json
 python -m frictionless validate data/conwy.csv --schema schemas/mobile-library-stops.json
 ```
 
-## 3. Continuous integration
+## Continuous integration
 
 [`.github/workflows/monitor.yml`](../.github/workflows/monitor.yml) runs these checks on relevant pushes, pull requests and weekly. Expiry and coverage warnings appear in the workflow run; they do not prove that a source is current or trigger a data refresh.
 It runs the offline test suite and checks committed route coverage, stop order,

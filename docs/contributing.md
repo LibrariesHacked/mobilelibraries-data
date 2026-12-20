@@ -23,12 +23,7 @@ Checklist:
 
 ## 2. Rebuild & check
 
-```bash
-python scripts/<council_slug>.py
-python scripts/routing.py --authority <council_slug>
-python scripts/combine.py
-python scripts/validate.py
-```
+Follow the [refresh and validation workflow](usage.md).
 
 ## 3. Submit
 

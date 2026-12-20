@@ -2,20 +2,20 @@
 
 Summary of UK mobile library provision, routes, location accuracy, and known data limits (December 2026 snapshot).
 
-> **Work in progress:** These figures have not been verified by the services and are not an official census. Stop records mix timetable periods, including expired and future schedules, and Eilean Siar records represent broad areas rather than individual stops. Their count is not a count of stops operating today. The source of each coordinate is not yet consistently recorded; locations and derived routes are not source-assured. Automated checks do not establish factual accuracy. See the [omission report](../data/uk_mobile_library_route_omissions.csv) and [audit checkpoint](accuracy-audit-checkpoint.md) before using the figures.
+> **Use with care:** These figures are not an official census or a count of stops operating today. Records cover different timetable periods, not all locations have a confirmed source, and automated checks cannot prove the data is correct. See the [data limitations](accuracy-audit-checkpoint.md).
 
-> **Incomplete coverage:** Eilean Siar: Partial coverage: area visits are not individual stops. Locations are unknown; 09:00-17:00 hours and split-day order are assumed. Calendars end in 2026.; Highland: Partial coverage: Dingwall has no published stop list. Some hours are assumed 09:00-17:00 and conflicting Skye dates are inferred; see source issues. Schedules end at their last published 2026 dates.; Flintshire: Partial coverage: 18 Connects-supported stops; school visits omitted. Three-week cycle anchored to council-published resumption dates. National totals do not represent complete provision.
+> **Incomplete coverage:** Eilean Siar, Highland, Flintshire have partial or approximate datasets. See the [service registry](../services.csv) and [data limitations](accuracy-audit-checkpoint.md) for details.
 
 ## Headline figures
 
 * **Active services:** **59** of **210** UK library authorities run a mobile library (**55** with stop or area datasets, **4** active without stop datasets, **0** on-demand).
 * **Closed & non-mobile authorities:** **48** have closed a mobile service since 2011; **103** run static branches and/or home delivery only.
-* **Stops & fleet (55 published services):** **8,306** distinct stop locations (**8,581** scheduled route stops), **1,314** routes, and **107** vehicles (~**114** active vans UK-wide including the 4 non-public services).
+* **Stops & fleet (55 published services):** **8,306** named stop/area combinations (**8,581** schedule records), **1,314** routes, and **107** vehicles (~**114** active vans UK-wide including the 4 non-public services). Names do not establish distinct physical stops.
 * **Road travel:** **23,950.7 km (14,882.3 miles)** across **5,079** road legs (**528.7** driving hours; avg **4.72 km / 6.2 min** per leg).
 
 ## Breakdown by nation
 
-| Nation | Authorities | Active (Published) | Active (Other) | Closed | No Mobile | Vans | Distinct stops | Route stops | Road km |
+| Nation | Authorities | Active (Published) | Active (Other) | Closed | No Mobile | Vans | Named stops/areas | Schedule records | Road km |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | England | 155 | 35 | 2 | 36 | 82 | 64 | 6,260 | 6,452 | 19,050.3 |
 | Scotland | 32 | 14 | 0 | 8 | 10 | 25 | 1,529 | 1,596 | 3,572.1 |
@@ -61,7 +61,7 @@ xychart-beta
 
 ### Largest active services
 
-| Authority | Distinct stops | Route stops | Vans | Road km |
+| Authority | Named stops/areas | Schedule records | Vans | Road km |
 | :--- | :--- | :--- | :--- | :--- |
 | Norfolk | 937 | 939 | 3 | 2,136.8 |
 | Highland | 524 | 543 | 6 | 1,454.9 |
@@ -74,7 +74,7 @@ xychart-beta
 
 ## Coordinate sources
 
-This is an **incomplete provenance audit**, not a final source breakdown. Counts are stop records, not distinct places. A recorded source is not proof of an exact stopping position. Records pending source documentation still need refreshing or removal of their coordinates.
+These counts describe the recorded sources for stop records, not distinct places. A recorded source does not prove the exact stopping position. Some locations still need their sources checked.
 
 | Recorded method | Stop records |
 | :--- | ---: |
@@ -88,7 +88,7 @@ This is an **incomplete provenance audit**, not a final source breakdown. Counts
 
 ## Location accuracy
 
-Every stop has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). These grades do not establish coordinate provenance, are not a completed stop-by-stop audit, and the distances are not guaranteed limits. Coordinates without documented sources must be refreshed or removed while retaining the stop:
+Each record has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). The grades and distances are only estimates; they do not prove where the vehicle stops:
 
 * **Higher-detail locations (`35.4%`, `3,035` stop records):** **3,000** council map coordinates or reviewed overrides (`5–10 m`) and **35** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.
 * **Postcode-labelled (`13.9%`, `1,191` records):** Estimated distance `25–1,500 m`, median `58 m`. The label alone does not prove the coordinate was derived from a postcode.
@@ -123,6 +123,5 @@ These are review flags, not confirmed errors. Gaps can include breaks, refuellin
 
 ## Data gaps & limits
 
-* **4 active services without stop datasets:** Ceredigion (`3` vans), Isle of Anglesey (`1` van), Sandwell (`1` van), and Wakefield (`1` van) have no stop dataset. Eilean Siar (`2` vans) has approximate area schedules, not individual stops.
-* **Partial pre-2020 fleet & stop history:** [`history/`](../history/) holds pre-closure stops/vans for `11` of the `48` closed services and snapshots for `24` active ones; pre-2019 national van totals require CIPFA or DCMS returns.
-* **Cross-check vs Arts Council England (2024):** Differences are verified in [`services.csv`](../services.csv) — **4** closed since ACE 2024 (`Barnet`, `Devon`, `North Tyneside`, `West Berkshire`), **1** marked closed in error (`Cornwall`, active with `144` stops), and **2** home-delivery services tagged as mobile (`Hackney`, `Windsor and Maidenhead`).
+* **Active services without stop datasets:** Sandwell, Wakefield, Ceredigion, Isle of Anglesey.
+* **Historical coverage:** [`history/`](../history/) contains some older stop and vehicle records, but coverage is incomplete.

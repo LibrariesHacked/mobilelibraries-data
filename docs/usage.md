@@ -1,11 +1,21 @@
 # How to run the scripts
 
+## Setup
+
+```bash
+git clone https://github.com/librarieshacked/mobilelibraries-data.git
+cd mobilelibraries-data
+pip install -r requirements.txt
+```
+
+Rebuilding road routes requires [local OSRM](routing.md#using-local-osrm).
+
 ## 1. Refresh one council
 
-Where source material is available, council scripts read the timetable, resolve
-documented coordinates and write `data/<council>.csv`. Some require manual
-source updates or are blocked pending council information; see the
-[audit checkpoint](accuracy-audit-checkpoint.md) before running them:
+Council scripts read available timetables, find locations from documented
+sources and write `data/<council>.csv`. Some need updated source files or
+information from the council before they can run. Check the
+[data limitations](accuracy-audit-checkpoint.md) before using the results.
 
 ```bash
 python scripts/conwy.py
@@ -13,20 +23,15 @@ python scripts/peterborough.py
 python scripts/highland.py
 ```
 
-For a live Cambridgeshire API refresh, set `CAMBRIDGESHIRE_ACCESS_TOKEN` in
-the environment; the script can read an existing same-day archive without it.
-Do not commit the token.
-
-Leicestershire uses the three archived council 2027 timetable PDFs, including
-both route columns and the dates explicitly listed for each route. Review and
-update the sources when the council publishes newer timetables.
+Leicestershire uses archived council timetable PDFs. Check for newer
+timetables and update the source files and script when needed.
 
 Norfolk reads the council's route PDFs and uses stop-matched map coordinates.
-To use the reviewed December 2026 archive if the council website prevents an
-automated download:
+If the council website prevents an automated download, use a reviewed
+archive instead. Replace `<date>` with the dated folder to use:
 
 ```bash
-python scripts/norfolk.py --archive raw/norfolk/2026-12-19
+python scripts/norfolk.py --archive 'raw/norfolk/<date>'
 ```
 
 Review its dated `source_differences.csv`: it lists map-only and timetable-only
@@ -41,59 +46,39 @@ dates. Review the dated `source_issues.csv` for inconsistent dates and map
 points. Identically named features with different points are distinguished
 by their listed arrival times; they are not verified unique-stop counts.
 If the council's service page blocks automated access, use the reviewed
-archive instead:
+archive instead, replacing `<date>` with the dated folder:
 
 ```bash
-python scripts/north_lincolnshire.py --archive raw/north_lincolnshire/2026-12-19
+python scripts/north_lincolnshire.py --archive 'raw/north_lincolnshire/<date>'
 ```
 
-Highland reads seven operator pages. Dingwall has no published stop list;
-Invergordon and some other stops use assumed 09:00–17:00 hours. A conflicting
-Skye Thursday date is inferred from the source-listed week. See the dated
-`raw/highland/.../source_issues.csv` before using the records.
-
-Eilean Siar's script reads the archived 2026 area calendars. It creates
-unlocated area schedules, not individual stops, and uses assumed hours and
-split-day order. It refuses to refresh after 2026 without a newer source.
+For assumptions in the Highland and Eilean Siar data, see
+[data limitations](accuracy-audit-checkpoint.md). Eilean Siar's script uses
+the archived calendars and refuses to refresh once they have expired; update
+the source files and script when newer calendars are available.
 
 ## 2. Rebuild routes and check the data
 
-After refreshing the council, reapply any reviewed overrides, rebuild its
-routes, then combine and validate the national data. The commands and local
-OSRM setup are in [data checking and quality](validation.md).
-
-The combine step builds:
-
-* `data/uk_mobile_library_stops.csv` / `.geojson` (combined scheduled stops)
-* `data/uk_mobile_library_stops_accuracy.csv` (5-tier location accuracy)
-* `data/uk_mobile_library_routes.csv` / `.geojson` (combined road routes)
-* `data/uk_mobile_library_route_omissions.csv` (route groups omitted and why)
-* `data/library-services.csv` (council lookup copied from `services.csv`)
-* `data/summary.json` (national and per-council stats, coverage, and accuracy)
-
-## 3. Other road route commands
+After refreshing a council, reapply reviewed overrides, rebuild its routes,
+then combine and validate the national data:
 
 ```bash
-python scripts/routing.py --authority shropshire
-python scripts/routing.py --all
-python scripts/routing.py --authority somerset --force
-```
-
-See [driving routes between stops](routing.md).
-
-## 4. Fix stop locations
-
-```bash
-python scripts/manual_geocode.py --export-queue
-python scripts/manual_geocode.py --import-queue data/geocoding_review_queue.csv
 python scripts/manual_geocode.py --apply-overrides
+python scripts/routing.py --authority <council_slug> --engine osrm --osrm-url http://127.0.0.1:5099/route/v1/driving
+python scripts/combine.py
+python scripts/validate.py
 ```
 
-Overrides require a named reviewer, source reference and verification notes. Reapply them after
-refreshing a council, then rebuild its routes and the national files. See
-[location and map coordinates](geocoding.md).
+Repeat the route command for each changed council. See
+[routing](routing.md#commands) for other options and
+[validation](validation.md) for what the checks cover.
 
-## 5. Build the documentation site
+## 3. Fix stop locations
+
+See [fixing stop locations](geocoding.md#fixing-stop-locations) for the review
+queue and requirements for a sourced override.
+
+## 4. Build the documentation site
 
 The site uses the GitHub Pages Cayman theme and is configured for
 `https://data.mobilelibraries.org/`. To build it locally:

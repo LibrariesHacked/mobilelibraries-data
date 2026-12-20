@@ -31,11 +31,6 @@ Routes are only generated when their stops have a common day and recurrence phas
 
 Groups that cannot safely be routed, routes the engine cannot connect, and routes whose stop coordinates snap more than 1 km from the road network are listed in `data/routes/<council>_route_omissions.csv` and `data/uk_mobile_library_route_omissions.csv`. Routes are also omitted when estimated driving time exceeds the timetable gap by both 20 minutes and 1.8 times (and is over 12 minutes). The gap includes any scheduled breaks between stops; no extra break is assumed. These are review flags, not proof that a stop or timetable is wrong; road routing times are estimates. Stop and timetable records are retained. The national route combiner requires the per-council omission reports so it cannot silently drop them.
 
-Gaps between visits may include breaks, refuelling or other unlisted activity;
-they are not assumed to be uninterrupted driving. No break duration is
-invented. Where estimated driving alone exceeds the available gap, the
-omission remains a review flag, not proof of an error.
-
 If any routable section fails a routing or plausibility check, the entire group is omitted rather than publishing an incomplete subset without explaining the additional gap. The briefing counts partial groups separately from omitted groups.
 
 ## Commands
@@ -74,19 +69,10 @@ osrm-routed --algorithm mld --ip 127.0.0.1 --port 5099 britain-and-ireland-lates
 ```
 
 Leave that process running while building routes. In another terminal, from
-the repository, run:
-
-```bash
-python scripts/routing.py --authority somerset --engine osrm --osrm-url http://127.0.0.1:5099/route/v1/driving
-python scripts/combine.py
-python scripts/validate.py
-```
-
-Use the relevant council slug, or `--all` instead of `--authority somerset`.
-Add `--force` to recalculate cached routes when deliberately updating the road
-map; otherwise unchanged routes may be reused from an earlier extract. Stop
-the local server when finished. The last national rebuild used the Geofabrik
-extract dated 17 December 2026; see the [checkpoint](accuracy-audit-checkpoint.md).
+the repository, follow the [refresh workflow](usage.md#2-rebuild-routes-and-check-the-data).
+Use `--all` to route all councils. Add `--force` to recalculate cached routes
+when deliberately updating the road map; otherwise unchanged routes may be
+reused from an earlier extract. Stop the local server when finished.
 
 ## Outputs
 
