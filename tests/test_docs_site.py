@@ -1,12 +1,24 @@
-import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts import prepare_docs
+from scripts import generate_briefing, prepare_docs
 
 
 class PrepareDocsTests(unittest.TestCase):
+    def test_committed_briefing_matches_generator(self):
+        root = Path(__file__).resolve().parent.parent
+        with tempfile.TemporaryDirectory() as temporary:
+            generated = Path(temporary) / "briefing.md"
+            with patch.object(generate_briefing, "BRIEFING_MD", generated):
+                generate_briefing.generate_briefing()
+            self.assertEqual(
+                (root / "docs/briefing.md").read_text(encoding="utf-8"),
+                generated.read_text(encoding="utf-8"),
+            )
+
     def test_prepares_site_with_revision_matched_links(self):
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / "source"
@@ -33,17 +45,23 @@ class PrepareDocsTests(unittest.TestCase):
                 prepare_docs.prepare(destination, "abc123")
             self.assertEqual("keep", existing.read_text(encoding="utf-8"))
 
-    def test_council_audit_tracks_every_published_service(self):
+    def test_briefing_uses_snapshot_year_for_history(self):
         root = Path(__file__).resolve().parent.parent
-        with (root / "services.csv").open(encoding="utf-8", newline="") as stream:
-            expected = {r["local_authority"] for r in csv.DictReader(stream)
-                        if r["status"] == "Active Verified"}
-        rows = (root / "docs/council-audit.md").read_text(encoding="utf-8").splitlines()
-        tracked = [line.split("|")[1].strip() for line in rows
-                   if line.startswith("| ") and not line.startswith("| Council")
-                   and not line.startswith("| :")]
-        self.assertEqual(len(tracked), len(set(tracked)))
-        self.assertEqual(set(tracked), expected)
+        summary = json.loads((root / "data/summary.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary = Path(temporary)
+            source = temporary / "summary.json"
+            output = temporary / "briefing.md"
+            for year in (2027, 2028):
+                with self.subTest(year=year):
+                    summary["generated_at"] = f"{year}-01-01T00:00:00+00:00"
+                    source.write_text(json.dumps(summary), encoding="utf-8")
+                    with (patch.object(generate_briefing, "SUMMARY_JSON", source),
+                          patch.object(generate_briefing, "BRIEFING_MD", output)):
+                        generate_briefing.generate_briefing()
+                    briefing = output.read_text(encoding="utf-8")
+                    self.assertIn(f"Service provision over time (2010–{year})", briefing)
+                    self.assertIn(f"| {year} | Change (2010–{year}) |", briefing)
 
 
 if __name__ == "__main__":

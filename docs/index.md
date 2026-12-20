@@ -4,12 +4,10 @@ An open dataset bringing together mobile library stops, schedules, estimated
 road routes and service information from across the UK. It gives researchers
 and public bodies a consistent starting point for understanding provision.
 
-> **Work in progress, not yet verified by services.** Automated checks look
-> for inconsistencies, but the figures and locations have not all been checked
-> against council sources or confirmed by services. Some timetables have
-> expired, some are for future periods and some locations are broad estimates.
-> The stop-record count is not a count of stops operating today. See
-> [what still needs checking](accuracy-audit-checkpoint.md) before using the data.
+> **Use with care:** This is not an official census or a count of stops
+> operating today. Data may be incomplete, expired or approximate. Read the
+> [briefing](briefing.md) and [data limitations](accuracy-audit-checkpoint.md)
+> before using it.
 
 ## What's in this data
 
@@ -47,16 +45,11 @@ Files are UTF-8 CSV or GeoJSON, unless otherwise stated.
   provide a view of coverage and the figures derived from this snapshot.
 - [How we check the data](assurance.md) and [automated checks](validation.md)
   explain what has and has not been checked.
-- [Council audit](council-audit.md) lists progress and the steps for reviewing
-  each council.
+- [Reviewing a council's data](council-audit.md) explains the maintenance
+  and source-review process.
 
-Our automated checks look for problems such as missing fields and inconsistent
-dates. They cannot confirm every visit or location. Location labels and
-distances are estimates, and timetables can change between updates. Check with
-the council before travelling.
-
-The Fife and Scottish Borders records use their published 2027 timetables;
-they do not include the remaining visits in December 2026.
+Automated checks cannot confirm every visit or location. Check with the
+council before travelling.
 
 ## Sources and reuse
 

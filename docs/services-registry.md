@@ -24,15 +24,15 @@
 | `last_updated` | Date data last changed (`YYYY-MM-DD`) | `2026-11-19` |
 | `notes` | Fleet count, cycle, or check notes | `2 vehicles; 3-weekly cycle` |
 
-## Coverage summary (210 active UK authorities)
+## Status values
 
-| Status | Count | Meaning |
-| :--- | :--- | :--- |
-| `Active Verified` | 55 | Active service with a stop or area dataset in `data/<slug>.csv`; Eilean Siar contains area schedules, not individual stops |
-| `Active (No Public Timetable)` | 4 | Active service without a public stop dataset (Ceredigion, Isle of Anglesey, Sandwell, Wakefield) |
-| `Active - On Demand` | 0 | Active on-demand / door-to-door service |
-| `Discontinued` | 48 | Closed mobile service; all 48 record verified closure dates/years |
-| `No Mobile (Urban/Home Delivery)` | 103 | Static libraries and/or home delivery only |
-| `Dissolved Historic Council` | 6 | Replaced by newer unitary councils (excluded from active count) |
+| Status | Meaning |
+| :--- | :--- |
+| `Active Verified` | Active service with a stop or area dataset in `data/<slug>.csv` |
+| `Active (No Public Timetable)` | Active service without a public stop dataset |
+| `Active - On Demand` | Active on-demand / door-to-door service |
+| `Discontinued` | Closed mobile service |
+| `No Mobile (Urban/Home Delivery)` | Static libraries and/or home delivery only |
+| `Dissolved Historic Council` | Replaced by newer unitary councils (excluded from active count) |
 
-**Confidence (all 216 rows):** **140 `High`**, **76 `Medium`** (city/urban authorities not individually re-scraped in this cycle).
+See the [briefing](briefing.md) for counts and coverage gaps.

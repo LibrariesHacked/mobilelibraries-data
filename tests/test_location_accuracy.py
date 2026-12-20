@@ -22,25 +22,18 @@ class LocationAccuracyTests(unittest.TestCase):
         }
         self.key = 'testcouncil::example::villagehall'
 
-    def test_cambridgeshire_live_refresh_requires_environment_token(self):
+    def test_cambridgeshire_live_refresh_uses_public_token(self):
         with tempfile.TemporaryDirectory() as directory:
-            with (patch.object(cambridgeshire, 'RAW_DIR', Path(directory)),
-                  patch.dict(os.environ, {}, clear=True),
-                  patch.object(cambridgeshire.requests, 'get') as request):
-                with self.assertRaisesRegex(RuntimeError, 'CAMBRIDGESHIRE_ACCESS_TOKEN'):
-                    cambridgeshire.download_raw_entries()
-                request.assert_not_called()
-
             response = MagicMock()
             response.json.return_value = {
                 'totalCount': 1,
                 'items': [{'sys': {'id': '1', 'versionStatus': 'published'}}],
             }
             with (patch.object(cambridgeshire, 'RAW_DIR', Path(directory)),
-                  patch.dict(os.environ, {'CAMBRIDGESHIRE_ACCESS_TOKEN': 'test-token'}),
+                  patch.dict(os.environ, {}, clear=True),
                   patch.object(cambridgeshire.requests, 'get', return_value=response) as request):
                 self.assertEqual(len(cambridgeshire.download_raw_entries()), 1)
-                self.assertEqual(request.call_args.kwargs['headers']['accessToken'], 'test-token')
+                self.assertTrue(request.call_args.kwargs['headers']['accessToken'])
 
     def test_manual_pin_only_applies_to_its_own_coordinates(self):
         pin = {'geox': -2.12345, 'geoy': 55.12345, 'accuracy': 'street', 'estimated_radius_m': 300}

@@ -20,8 +20,8 @@ PAGES = [
     ("Locations", "geocoding.html"),
     ("Routes", "routing.html"),
     ("Services", "services-registry.html"),
-    ("What needs checking", "accuracy-audit-checkpoint.html"),
-    ("Council audit", "council-audit.html"),
+    ("Limitations", "accuracy-audit-checkpoint.html"),
+    ("Reviewing services", "council-audit.html"),
     ("How we check the data", "assurance.html"),
     ("Automated checks", "validation.html"),
     ("Usage", "usage.html"),
@@ -53,11 +53,6 @@ def prepare(destination: Path, ref: str) -> None:
         f'<a href="{{{{ \"/{path}\" | relative_url }}}}">{label}</a>'
         for label, path in PAGES
     ) + "</nav>"
-    notice = (
-        "> **Our checks:** We use council information and automated checks, and "
-        "continue to review the data. See [what still needs checking](accuracy-audit-checkpoint.html).\n\n"
-    )
-
     def replace_link(match):
         target = match.group(1)
         path, separator, fragment = target.partition("#")
@@ -82,7 +77,7 @@ def prepare(destination: Path, ref: str) -> None:
                  else titles.get(source.stem, source.stem.replace("-", " ").title()))
         front_matter = f"---\nlayout: default\ntitle: {json.dumps(title)}\n---\n\n"
         (destination / source.name).write_text(
-            front_matter + navigation + "\n\n" + (notice if source.stem != "index" else "") + markdown,
+            front_matter + navigation + "\n\n" + markdown,
             encoding="utf-8",
         )
     shutil.copy(ROOT / "_config.yml", destination / "_config.yml")

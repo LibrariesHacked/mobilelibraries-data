@@ -5,60 +5,20 @@
 
 Open data on UK mobile library stops, timetables, driving routes, location accuracy, and council service status across all 210 active UK library authorities (plus 6 abolished historic councils). Part of [Libraries Hacked](https://www.librarieshacked.org); background at [Mobile Library Data Project](https://blog.librarydata.uk/mobile-library-data-project).
 
-> **Use with care:** This is an independently compiled, incomplete dataset, not an official census or a definitive list of stops operating today. Read the limitations below and the [audit checkpoint](docs/accuracy-audit-checkpoint.md) before using it.
+> **Use with care:** This independently compiled dataset is incomplete, not
+> an official census or a list of stops operating today. Schedules may be
+> expired or approximate, locations may be uncertain, and routes are
+> estimates. See the [briefing](docs/briefing.md) for the snapshot and the
+> [data limitations](docs/accuracy-audit-checkpoint.md) for known gaps.
 
-## National summary
+## What we do
 
-See [the generated briefing](docs/briefing.md) and [`data/summary.json`](data/summary.json) for the latest snapshot. Counts and accuracy tiers are derived from the dataset, not independent verification. Route totals omit groups that need review, and estimated road routes are not observed vehicle paths.
-
-## What this snapshot tells you
-
-The 19 December 2026 refresh brings together council and library-service
-timetables, maps and other open geographic data. It contains **8,581 schedule
-records** for 55 services; these are not 8,581 distinct stops or a count of
-current provision. Eilean Siar contributes 24 schedules for broad service
-areas rather than individual stops. Source pages and timetables are archived
-under [`raw/`](raw/); superseded stop datasets are retained historically.
-Some archived web pages have embedded credentials redacted.
-
-Council-specific scripts extract stops and dated visit patterns. Council
-coordinates and documented open-data locations are used where available;
-uncertain locations remain unlocated or flagged for review. Road routes are
-estimates calculated from OpenStreetMap roads, not observed journeys. Automated
-checks test file structure, dates and route consistency; they cannot establish
-that a source is complete or that a stop is actually operating.
-
-### Main limitations
-
-* Four active services have no stop dataset: Ceredigion, Isle of Anglesey,
-  Sandwell and Wakefield. Missing data does not mean no service.
-* Flintshire omits unlisted school visits; Highland omits Dingwall stops not
-  published by the operator. Highland uses some assumed hours and inferred
-  dates. Eilean Siar's hours and split-day order are assumed.
-* **577 records have expired end dates**, and **4,543 have no end date** to
-  check. In particular, many Highland and Eilean Siar schedules end in 2026.
-* **492 records have no coordinates** and **462 more** have coordinates
-  awaiting source review. GeoJSON omits records without coordinates.
-* **326 route groups are omitted** where routing or stop data needs review.
-  Published routes are estimates; discrepancies may reflect the road model,
-  the timetable or the stop locations.
-
-The [briefing](docs/briefing.md) explains the national picture, while the
-[audit checkpoint](docs/accuracy-audit-checkpoint.md) records detailed findings
-and remaining release steps. Figures above are a snapshot, not live counts.
-
-## How the data is built
-
-```mermaid
-flowchart LR
-    A["Council pages, PDFs & maps"] --> B["Council scripts (scripts/*.py)"]
-    B --> C["Per-council stops (data/*.csv)"]
-    C --> D["Route builder (scripts/routing.py)"]
-    C --> E["Combine & accuracy (scripts/combine.py)"]
-    D --> E
-    E --> F["Combined stops, routes, accuracy & summary.json"]
-    F --> G["Automated checks (scripts/validate.py)"]
-```
+Council-specific scripts extract published timetables and use council and
+other open geographic data to locate stops. Source material is archived under
+[`raw/`](raw/) and superseded datasets are retained historically; some web
+page archives have embedded credentials redacted. Road routes are calculated
+estimates, not observed journeys. Automated checks identify inconsistencies
+but cannot prove that a source is complete or a stop is operating.
 
 ## Published files
 
@@ -67,31 +27,22 @@ flowchart LR
 * **`data/uk_mobile_library_route_omissions.csv`**: Route groups omitted and reasons.
 * **`data/uk_mobile_library_stops_accuracy.csv`**: Location accuracy tier, source, and error radius per stop.
 * **`data/summary.json`**: National and per-council totals, coverage, and accuracy stats.
-* **`data/<council>.csv`**: Individual council stop or area tables (55 services).
-* **`services.csv`**: Master list of all 216 UK library authorities, statuses, closure dates, and confidence.
+* **`data/<council>.csv`**: Individual council stop or area tables.
+* **`services.csv`**: Library authority statuses, closure dates, and confidence.
 
 ## Quick start
 
-```bash
-git clone https://github.com/librarieshacked/mobilelibraries-data.git
-cd mobilelibraries-data
-pip install -r requirements.txt
+See [how to run the scripts](docs/usage.md) for installation, refresh and
+validation commands.
 
-python scripts/<council>.py      # Refresh one council
-python scripts/manual_geocode.py --apply-overrides
-python scripts/routing.py --authority <council_slug> --engine osrm --osrm-url http://127.0.0.1:5099/route/v1/driving
-python scripts/combine.py        # Rebuild national data, checks, and briefing
-python scripts/validate.py       # Check schemas, precision, dates, and routes
-```
-
-The route command expects [local OSRM](docs/routing.md#using-local-osrm).
 ## Documentation
 
 The Cayman documentation site is configured for [data.mobilelibraries.org](https://data.mobilelibraries.org/). It builds on pushes to `main` and can also be deployed manually through the **Build and deploy documentation** workflow after GitHub Pages and DNS are configured.
 
 * **[UK mobile libraries data briefing](docs/briefing.md)** — Nation totals, closure timeline, accuracy summary, and data limits.
-* **[Data quality, assurance, and AI provenance](docs/assurance.md)** — AI audit trail, plausibility checks, margin of error, and annual FOI tracking.
-* **[Council audit checklist](docs/council-audit.md)** — Review steps and progress across published services.
+* **[How we check the data](docs/assurance.md)** — Sources, plausibility checks and requesting information.
+* **[Reviewing a council's data](docs/council-audit.md)** — Steps for regularly reviewing services and maintaining the data.
+* **[Data limitations](docs/accuracy-audit-checkpoint.md)** — Coverage, schedule, location and routing caveats.
 * **[Data fields and visit schedules](docs/schema.md)** — 19 columns, unique key, repeat rules, exceptions.
 * **[Location and map coordinates](docs/geocoding.md)** — 5 accuracy tiers, lookup order, manual fixes.
 * **[Driving routes between stops](docs/routing.md)** — Council map lines, OSRM/ORS routing, outputs.
