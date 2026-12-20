@@ -8,9 +8,7 @@ layout: page
 
 Open data on UK mobile library stops, schedules, estimated road routes and services.
 
-> **Use with care:** This is not an official census or a count of stops
-> operating today. Data may be incomplete, expired or approximate. Read the
-> [briefing](briefing.md) and check with the service before travelling.
+> **Use with care:** This is not an official census or a count of stops operating today. Data may be incomplete, expired or approximate. Read the [briefing](briefing.md) and check with the service before travelling.
 
 ## Download the data
 
