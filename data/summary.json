@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:40:39.350554+00:00",
+  "generated_at": "2026-12-20T20:50:19.824259+00:00",
   "coordinate_sources": {
     "community_reference": 1,
     "council_gis": 3000,
@@ -31,10 +31,11 @@
   "service_coverage": {
     "total_active_library_authorities": 210,
     "by_status": {
-      "No Mobile (Urban/Home Delivery)": 103,
-      "Discontinued": 48,
+      "No Mobile (Urban/Home Delivery)": 102,
+      "Discontinued": 47,
       "Active Verified": 55,
-      "Active (No Public Timetable)": 4
+      "Active (No Public Timetable)": 5,
+      "Temporarily Suspended": 1
     },
     "by_confidence": {
       "Medium": 76,

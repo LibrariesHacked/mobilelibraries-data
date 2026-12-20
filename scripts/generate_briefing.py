@@ -63,23 +63,12 @@ def generate_briefing():
     active_no_tt = by_status.get('Active (No Public Timetable)', 0)
     active_ondemand = by_status.get('Active - On Demand', 0)
     active_total = active_pub + active_no_tt + active_ondemand
+    suspended_total = by_status.get('Temporarily Suspended', 0)
     closed_total = by_status.get('Discontinued', 0)
     no_mobile_total = by_status.get('No Mobile (Urban/Home Delivery)', 0)
     total_auths = sc['total_active_library_authorities']
     partial_services = [r for r in svc if r.get('has_mobile_service', '').lower() == 'yes'
                         and 'partial coverage:' in r.get('notes', '').lower()]
-
-    # Extra non-public van estimate from services.csv notes (fallback 0 if absent)
-    non_pub_vans = 0
-    for r in svc:
-        if r['status'] in ('Active (No Public Timetable)', 'Active - On Demand'):
-            notes = r.get('notes', '')
-            if '3 mobile' in notes.lower():
-                non_pub_vans += 3
-            elif 'lexy' in notes.lower() or '2 ' in notes.lower():
-                non_pub_vans += 2
-            else:
-                non_pub_vans += 1
 
     # Nation breakdown
     by_code = {a['local_authority_code']: a for a in summary['authorities']}
@@ -114,25 +103,28 @@ def generate_briefing():
     cohort_change_pct = ((cohort_2010 - active_total) / cohort_2010 * 100.0) if cohort_2010 else 0.0
 
     lines = [
+        '---',
+        '---',
+        '',
         '# UK mobile libraries data briefing',
         '',
         f"Summary of UK mobile library provision, routes, location accuracy, and known data limits ({snapshot_label} snapshot).",
         '',
         '> **Use with care:** These figures are not an official census or a count of stops operating today. Records cover different timetable periods, not all locations have a confirmed source, and automated checks cannot prove the data is correct. See the [data limitations](accuracy-audit-checkpoint.md).',
         '',
-        *([f"> **Incomplete coverage:** {', '.join(r['local_authority'] for r in partial_services)} have partial or approximate datasets. See the [service registry](../services.csv) and [data limitations](accuracy-audit-checkpoint.md) for details.", '']
+        *([f"> **Incomplete coverage:** {', '.join(r['local_authority'] for r in partial_services)} have partial or approximate datasets. See the [service registry](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) and [data limitations](accuracy-audit-checkpoint.md) for details.", '']
           if partial_services else []),
         '## Headline figures',
         '',
         f"* **Active services:** **{active_total}** of **{total_auths}** UK library authorities run a mobile library (**{active_pub}** with stop or area datasets, **{active_no_tt}** active without stop datasets, **{active_ondemand}** on-demand).",
-        f"* **Closed & non-mobile authorities:** **{closed_total}** have closed a mobile service since 2011; **{no_mobile_total}** run static branches and/or home delivery only.",
-        f"* **Stops & fleet ({active_pub} published services):** **{nt['distinct_stop_locations']:,}** named stop/area combinations (**{nt['stops']:,}** schedule records), **{nt['routes']:,}** routes, and **{nt['active_vehicles']}** vehicles (~**{nt['active_vehicles'] + non_pub_vans}** active vans UK-wide including the {active_no_tt + active_ondemand} non-public services). Names do not establish distinct physical stops.",
+        f"* **Other authorities:** **{suspended_total}** temporarily suspended; **{closed_total}** closed since 2011; **{no_mobile_total}** with static branches and/or home delivery only.",
+        f"* **Stops & fleet ({active_pub} published services):** **{nt['distinct_stop_locations']:,}** named stop/area combinations (**{nt['stops']:,}** schedule records), **{nt['routes']:,}** routes, and **{nt['active_vehicles']}** vehicles recorded in those datasets. Names do not establish distinct physical stops.",
         f"* **Road travel:** **{nt['distance_km']:,.1f} km ({nt['distance_miles']:,.1f} miles)** across **{nt['trips']:,}** road legs (**{nt['duration_hours']:,.1f}** driving hours; avg **{nt['average_trip_distance_km']} km / {nt['average_trip_duration_minutes']} min** per leg).",
         '',
         '## Breakdown by nation',
         '',
-        '| Nation | Authorities | Active (Published) | Active (Other) | Closed | No Mobile | Vans | Named stops/areas | Schedule records | Road km |',
-        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
+        '| Nation | Authorities | Active (Published) | Active (Other) | Suspended | Closed | No Mobile | Vans | Named stops/areas | Schedule records | Road km |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
     ]
 
     for nat in nations_order:
@@ -141,16 +133,17 @@ def generate_briefing():
         m = nation_metrics[nat]
         pub = c.get('Active Verified', 0)
         oth = c.get('Active (No Public Timetable)', 0) + c.get('Active - On Demand', 0)
+        suspended = c.get('Temporarily Suspended', 0)
         cls = c.get('Discontinued', 0)
         nom = c.get('No Mobile (Urban/Home Delivery)', 0)
         lines.append(
-            f"| {nat} | {len(rows)} | {pub} | {oth} | {cls} | {nom} | "
+            f"| {nat} | {len(rows)} | {pub} | {oth} | {suspended} | {cls} | {nom} | "
             f"{m['vans']} | {m['distinct']:,} | {m['stops']:,} | {m['km']:,.1f} |"
         )
 
     lines.append(
         f"| **UK total** | **{total_auths}** | **{active_pub}** | **{active_no_tt + active_ondemand}** | "
-        f"**{closed_total}** | **{no_mobile_total}** | **{nt['active_vehicles']}** | "
+        f"**{suspended_total}** | **{closed_total}** | **{no_mobile_total}** | **{nt['active_vehicles']}** | "
         f"**{nt['distinct_stop_locations']:,}** | **{nt['stops']:,}** | **{nt['distance_km']:,.1f}** |"
     )
 
@@ -158,11 +151,11 @@ def generate_briefing():
         '',
         f"## Service provision over time (2010–{cohort_years[-1]})",
         '',
-        f"Across the **{cohort_2010}** councils known to have run a mobile library since 2010 (`{active_total}` active + `{closed_total}` closed), **{cohort_change_pct:.1f}%** have ended their service:",
+        f"Of the **{cohort_2010}** councils counted here (`{active_total}` active + `{closed_total}` closed), **{cohort_change_pct:.1f}%** have ended their service. This estimate assumes currently active services were running in 2010 and excludes temporarily suspended services:",
         '',
         '```mermaid',
         'xychart-beta',
-        f'    title "Active UK mobile library services (known cohort of {cohort_2010})"',
+        f'    title "Active UK mobile library services (selected cohort of {cohort_2010})"',
         f'    x-axis [{", ".join(str(y) for y in cohort_years)}]',
         '    y-axis "Services operating" 40 --> 115',
         f'    line [{", ".join(str(v) for v in cohort_vals)}]',
@@ -249,7 +242,7 @@ def generate_briefing():
         '',
         '## Location accuracy',
         '',
-        'Each record has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv). The grades and distances are only estimates; they do not prove where the vehicle stops:',
+        'Each record has an estimated location grade in [`data/uk_mobile_library_stops_accuracy.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv). The grades and distances are only estimates; they do not prove where the vehicle stops:',
         '',
         f"* **Higher-detail locations (`{acc['high_confidence_total']['percentage']}%`, `{acc['high_confidence_total']['count']:,}` stop records):** **{acc['exact']['count']:,}** council map coordinates or reviewed overrides (`5–10 m`) and **{acc['landmark']['count']:,}** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.",
         f"* **Postcode-labelled (`{acc['moderate_confidence_total']['percentage']}%`, `{acc['moderate_confidence_total']['count']:,}` records):** Estimated distance `{acc.get('postcode_radius_stats_m', {}).get('min', 25)}–{acc.get('postcode_radius_stats_m', {}).get('max', 1500):,} m`, median `{acc.get('postcode_radius_stats_m', {}).get('median', 60)} m`. The label alone does not prove the coordinate was derived from a postcode.",
@@ -312,14 +305,15 @@ def generate_briefing():
         f"**{plaus.get('route_detour_reversal', 0):,}** | **{plaus.get('postcode_coordinate_mismatch', 0):,}** | "
         f"**{plaus.get('long_leg', 0):,}** | **{uk_ne:,}** | **{uk_pct_ne}%** |",
         '',
-        f"**Routes left out:** {omissions['total']:,} route groups, including {omissions['missing_coordinates']:,} with missing locations and {omissions['travel_time']:,} where estimated travel time is much longer than the timetable allows. Another {omissions['other']:,} have other issues. See the [route omission report](../data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.",
+        f"**Routes left out:** {omissions['total']:,} route groups, including {omissions['missing_coordinates']:,} with missing locations and {omissions['travel_time']:,} where estimated travel time is much longer than the timetable allows. Another {omissions['other']:,} have other issues. See the [route omission report](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.",
         '',
         f"**Partial routes:** {summary['partial_route_groups']:,} route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.",
         '',
         '## Data gaps & limits',
         '',
         f"* **Active services without stop datasets:** {', '.join(r['local_authority'] for r in svc if r['status'] == 'Active (No Public Timetable)') or 'None recorded'}.",
-        '* **Historical coverage:** [`history/`](../history/) contains some older stop and vehicle records, but coverage is incomplete.',
+        f"* **Temporarily suspended services:** {', '.join(r['local_authority'] for r in svc if r['status'] == 'Temporarily Suspended') or 'None recorded'}.",
+        '* **Historical coverage:** [`history/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/history/) contains some older stop and vehicle records, but coverage is incomplete.',
         '',
     ])
 

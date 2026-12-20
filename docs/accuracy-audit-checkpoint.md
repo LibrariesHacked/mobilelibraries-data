@@ -1,3 +1,6 @@
+---
+---
+
 # Data limitations
 
 This dataset brings information together from different sources. It is not an
@@ -27,8 +30,8 @@ areas that could be established from available sources:
   An interim Enniskillen stop is not included because its dates and hours
   need confirmation.
 
-See [`services.csv`](../services.csv) and the dated source material and issue
-reports under [`raw/`](../raw/) for service-specific evidence and caveats.
+See [`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) and the dated source material and issue
+reports under [`raw/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/raw/) for service-specific evidence and caveats.
 
 ## Schedules
 
@@ -47,10 +50,10 @@ checking. The accuracy grades and distances are only estimates. Routes are
 estimates or based on published lines; they are not recorded vehicle journeys.
 If we cannot produce a reliable route, we leave it out but keep its stops. See
 the [location guide](geocoding.md), [routing guide](routing.md) and
-[omission report](../data/uk_mobile_library_route_omissions.csv).
+[omission report](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv).
 
 ## Historical data
 
 Older stop datasets and source material are kept under `raw/` and
-[`history/`](../history/) where available. A missing name in a later source
+[`history/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/history/) where available. A missing name in a later source
 does not by itself prove a stop closed: it may have been renamed or omitted.

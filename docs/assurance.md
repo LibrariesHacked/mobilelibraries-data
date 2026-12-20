@@ -1,3 +1,6 @@
+---
+---
+
 # How we check the data
 
 We combine published sources with automated checks, but neither proves that
@@ -17,9 +20,9 @@ and [data limitations](accuracy-audit-checkpoint.md) for caveats.
 
 ## Checking timetables and routes
 
-[`scripts/audit_plausibility.py`](../scripts/audit_plausibility.py) runs
+[`scripts/audit_plausibility.py`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/scripts/audit_plausibility.py) runs
 automatically during `combine.py` and writes
-[`data/uk_mobile_library_plausibility.csv`](../data/uk_mobile_library_plausibility.csv).
+[`data/uk_mobile_library_plausibility.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_plausibility.csv).
 It flags possible problems for review:
 
 * **Travel-time mismatch (`travel_time_mismatch`):** Flags legs where OSRM road driving time exceeds the timetable gap (`next arrival - previous departure`) by more than `20 minutes` and more than `1.8x`. The gap includes any scheduled breaks between the stops.
@@ -38,12 +41,12 @@ extend it. Routing estimates and timetable details may still be wrong.
 
 All flags include `accuracy_tier` so non-exact stops (`postcode`, `street`, `community`) with high detours or impossible driving times can be prioritised for manual Street View or council verification.
 Routes left out because estimated travel time exceeds the timetable are listed
-in the [omission report](../data/uk_mobile_library_route_omissions.csv), not
+in the [omission report](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv), not
 in the published-leg travel-time count. The briefing reports both.
 
 ## Annual FOI & council verification
 
-Use [`history/foi_tracking.csv`](../history/foi_tracking.csv) to record
+Use [`history/foi_tracking.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/history/foi_tracking.csv) to record
 requests and responses, including whether coordinates or timetable
 verification were supplied. Entries are not evidence that a request was sent
 or a service verified the data unless the corresponding fields say so.

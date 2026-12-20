@@ -1,3 +1,6 @@
+---
+---
+
 # Location and map coordinates
 
 ## Source requirement and current status
@@ -23,7 +26,7 @@ chosen source and its precision, such as a postcode's spatial extent.
 
 ## Accuracy tiers
 
-Every stop in [`data/uk_mobile_library_stops_accuracy.csv`](../data/uk_mobile_library_stops_accuracy.csv) and [`data/uk_mobile_library_stops.geojson`](../data/uk_mobile_library_stops.geojson) is graded in [`scripts/combine.py`](../scripts/combine.py):
+Every stop in [`data/uk_mobile_library_stops_accuracy.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv) and [`data/uk_mobile_library_stops.geojson`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops.geojson) is graded in [`scripts/combine.py`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/scripts/combine.py):
 
 These labels and distances are **estimates, not guarantees**. Even the `exact`
 label does not prove exactly where the vehicle stops. See the
@@ -39,11 +42,11 @@ label does not prove exactly where the vehicle stops. See the
 | `unlocated` | No coordinates available. | — |
 
 Coordinates use 5 decimal places; numeric precision does not imply location accuracy.
-Postcode radii are estimated by [`scripts/compute_postcode_radii.py`](../scripts/compute_postcode_radii.py).
+Postcode radii are estimated by [`scripts/compute_postcode_radii.py`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/scripts/compute_postcode_radii.py).
 
 ### How tiers are evidenced
 
-Tiers are assigned per stop by [`scripts/combine.py`](../scripts/combine.py), not per council:
+Tiers are assigned per stop by [`scripts/combine.py`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/scripts/combine.py), not per council:
 
 * **`exact` / `council_gis`:** a council coordinate has a recorded source reference. Some points are matched by stop name and time, while others are matched by coordinate; a coordinate match alone does not establish that it belongs to the right stop.
 * **Reviewed override:** A person records a stop-specific override with their name, source, evidence, accuracy tier and estimated radius. Review does not automatically make a location exact. An override takes precedence over council data until it is changed or removed.
@@ -67,7 +70,7 @@ flowchart TD
     D -->|no location| E["5. Keep stop without coordinates"]
 ```
 
-* [`geocache/stops_reference.json`](../geocache/stops_reference.json) matches the full key (`council::community::stop`) so generic names like `Church` or `Square` do not mix up villages.
+* [`geocache/stops_reference.json`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/geocache/stops_reference.json) matches the full key (`council::community::stop`) so generic names like `Church` or `Square` do not mix up villages.
 * The shared geocoder reuses sourced postcode results, batches missing postcodes, and retains a documented cached location if a better lookup is unavailable. On later runs it checks whether a postcode-based location can be improved using OpenStreetMap; these requests are rate-limited. Conflicting council points for the same stop identity stop the refresh for review. Some authority scripts still need to adopt this workflow before a full refresh.
 
 ## Fixing stop locations
