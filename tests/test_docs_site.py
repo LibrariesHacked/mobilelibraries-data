@@ -50,6 +50,9 @@ class DocsSiteTests(unittest.TestCase):
         docs = Path(__file__).resolve().parent.parent / "docs"
         self.assertIn("theme: jekyll-theme-cayman", (docs / "_config.yml").read_text(encoding="utf-8"))
         self.assertEqual("data.mobilelibraries.org", (docs / "CNAME").read_text(encoding="utf-8").strip())
+        page_layout = (docs / "_layouts/page.html").read_text(encoding="utf-8")
+        self.assertIn("pre > code.language-mermaid", page_layout)
+        self.assertIn("mermaid.run", page_layout)
         homepage = (docs / "index.md").read_text(encoding="utf-8")
         self.assertIn("site.github.build_revision", homepage)
         self.assertNotIn("{{ raw_base }}", homepage)
@@ -59,7 +62,7 @@ class DocsSiteTests(unittest.TestCase):
                 self.assertTrue(content.startswith("---\nlayout: page\n---\n"))
                 self.assertNotIn("](../", content)
 
-    def test_briefing_uses_snapshot_year_for_history(self):
+    def test_briefing_emphasizes_sources_and_accuracy_over_history(self):
         root = Path(__file__).resolve().parent.parent
         summary = json.loads((root / "data/summary.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as temporary:
@@ -74,8 +77,12 @@ class DocsSiteTests(unittest.TestCase):
                           patch.object(generate_briefing, "BRIEFING_MD", output)):
                         generate_briefing.generate_briefing()
                     briefing = output.read_text(encoding="utf-8")
-                    self.assertIn(f"Service provision over time (2010–{year})", briefing)
-                    self.assertIn(f"| {year} | Change (2010–{year}) |", briefing)
+                    self.assertIn(f"January {year} snapshot", briefing)
+                    self.assertIn("## Where the data comes from", briefing)
+                    self.assertIn("Postcodes.io place lookup", briefing)
+                    self.assertIn("## Location accuracy", briefing)
+                    self.assertNotIn("Service provision over time", briefing)
+                    self.assertNotIn("By English region", briefing)
 
     def test_suspended_service_is_separate_from_active_and_closed(self):
         root = Path(__file__).resolve().parent.parent
@@ -109,12 +116,11 @@ class DocsSiteTests(unittest.TestCase):
                 generate_briefing.generate_briefing()
             briefing = output.read_text(encoding="utf-8")
             self.assertIn("**Active services:** **1** of **2**", briefing)
-            self.assertIn("**1** temporarily suspended; **0** closed", briefing)
+            self.assertIn("**1** temporarily suspended; **0** discontinued", briefing)
             self.assertIn("| Scotland | 2 | 0 | 1 | 1 | 0 | 0 |", briefing)
             self.assertIn("**Active services without stop datasets:** Active council.", briefing)
             self.assertIn("**Temporarily suspended services:** Suspended council.", briefing)
             self.assertNotIn("**Incomplete coverage:**", briefing)
-            self.assertEqual(generate_briefing._active_in_year(rows, 2026), 1)
 
 
 if __name__ == "__main__":

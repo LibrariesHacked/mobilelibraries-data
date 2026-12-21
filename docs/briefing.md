@@ -4,90 +4,51 @@ layout: page
 
 # UK mobile libraries data briefing
 
-UK mobile library provision, routes and location accuracy (December 2026 snapshot).
+This is the most complete compilation of UK mobile library data currently available. It brings together published stop and timetable information from across the UK, with source references and an assessment of location accuracy. This briefing describes the December 2026 snapshot; the data is being reviewed and improved over time.
 
-> **Use with care:** These figures are not an official census or a count of stops operating today. Timetable periods vary, some location sources are unconfirmed, and automated checks cannot prove the data is correct. The service is the source for current travel information.
+> **About this snapshot:** This is not an official census or a live timetable. Some records are incomplete, out of date or approximate, and automated checks cannot prove that a stop is correct. For current travel information, check with the library service.
 
 > **Incomplete coverage:** Eilean Siar, Highland, Flintshire have partial or approximate datasets. See the [service registry](services-registry.md) for details.
+
+
+## Where the data comes from
+
+Stop names, schedules and service details are allcollected from information published by library services, such as timetables and maps. The [service registry](services-registry.md) records source details, links to source information where available, and notes when it was last checked. Archived source files are kept in the project.
+
+Coordinates come from several sources: council maps and geographic data, reviewed stop-specific corrections, and open geographic data such as OpenStreetMap and Postcodes.io. Postcodes.io provides place and postcode lookups based on UK postcode and place-name datasets. Each located stop has a recorded coordinate source and reference in the [location accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv). A source reference explains where a coordinate came from; it does not prove that the vehicle stops at that exact point. Stops without enough location evidence are retained without coordinates.
+
+See [location sources and methods](geocoding.md) for details, including how source conflicts and approximate locations are handled. Reuse requirements vary by source. See the [source and attribution notes](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/README.md#data-sources-and-attribution).
 
 ## Headline figures
 
 * **Active services:** **60** of **210** UK library authorities run a mobile library (**55** with stop or area datasets, **5** active without stop datasets, **0** on-demand).
-* **Other authorities:** **1** temporarily suspended; **47** closed since 2011; **102** with static branches and/or home delivery only.
+* **Other authorities:** **1** temporarily suspended; **47** discontinued; **102** with static branches and/or home delivery only.
 * **Stops & fleet (55 published services):** **8,306** named stop/area combinations (**8,581** schedule records), **1,314** routes, and **107** vehicles recorded in those datasets. Names do not establish distinct physical stops.
-* **Road travel:** **24,120.5 km (14,987.8 miles)** across **5,146** road legs (**532.2** driving hours; avg **4.69 km / 6.2 min** per leg).
 
-## Breakdown by nation
+## Service and dataset coverage
 
-| Nation | Authorities | Active (Published) | Active (Other) | Suspended | Closed | No Mobile | Vans | Named stops/areas | Schedule records | Road km |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 155 | 35 | 2 | 0 | 36 | 82 | 64 | 6,260 | 6,452 | 19,050.3 |
-| Scotland | 32 | 14 | 1 | 1 | 7 | 9 | 25 | 1,529 | 1,596 | 3,742.0 |
-| Wales | 22 | 5 | 2 | 0 | 4 | 11 | 5 | 217 | 229 | 421.4 |
-| Northern Ireland | 1 | 1 | 0 | 0 | 0 | 0 | 13 | 300 | 304 | 906.7 |
-| **UK total** | **210** | **55** | **5** | **1** | **47** | **102** | **107** | **8,306** | **8,581** | **24,120.5** |
+The registry covers **210** library authorities. Published stop or area datasets are available for **55** active services; another **5** active services do not have a stop dataset in this compilation. Counts by nation:
 
-## Service provision over time (2010–2026)
-
-Of the **107** councils counted here (`60` active + `47` closed), **43.9%** have ended their service. This estimate assumes currently active services were running in 2010 and excludes temporarily suspended services:
-
-```mermaid
-xychart-beta
-    title "Active UK mobile library services (selected cohort of 107)"
-    x-axis [2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026]
-    y-axis "Services operating" 40 --> 115
-    line [107, 104, 101, 90, 83, 68, 68, 62, 60]
-```
-
-### By nation
-
-| Nation | Authorities | 2010 | 2015 | 2020 | 2026 | Change (2010–2026) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 155 | 73 | 61 | 42 | 37 | -49.3% (`-36`) |
-| Scotland | 32 | 22 | 22 | 17 | 15 | -31.8% (`-7`) |
-| Wales | 22 | 11 | 11 | 8 | 7 | -36.4% (`-4`) |
-| Northern Ireland | 1 | 1 | 1 | 1 | 1 | 0.0% (`0`) |
-| **UK total** | **210** | **107** | **95** | **68** | **60** | **-43.9% (`-47`)** |
-
-### By English region
-
-| Region | Authorities | 2010 | 2015 | 2020 | 2026 | Change (2010–2026) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| East Midlands | 10 | 8 | 8 | 5 | 5 | -37.5% (`-3`) |
-| East of England | 11 | 9 | 6 | 6 | 6 | -33.3% (`-3`) |
-| London | 33 | 2 | 2 | 2 | 1 | -50.0% (`-1`) |
-| North East | 12 | 5 | 5 | 5 | 3 | -40.0% (`-2`) |
-| North West | 24 | 8 | 6 | 3 | 3 | -62.5% (`-5`) |
-| South East | 19 | 12 | 10 | 3 | 2 | -83.3% (`-10`) |
-| South West | 17 | 12 | 8 | 6 | 5 | -58.3% (`-7`) |
-| West Midlands | 14 | 9 | 9 | 7 | 7 | -22.2% (`-2`) |
-| Yorkshire and The Humber | 15 | 8 | 7 | 5 | 5 | -37.5% (`-3`) |
-
-### Largest active services
-
-| Authority | Named stops/areas | Schedule records | Vans | Road km |
-| :--- | :--- | :--- | :--- | :--- |
-| Norfolk | 937 | 939 | 3 | 2,136.8 |
-| Highland | 524 | 543 | 6 | 1,624.8 |
-| Suffolk | 487 | 487 | 3 | 1,093.2 |
-| Nottinghamshire | 408 | 408 | 3 | 370.0 |
-| Lancashire | 402 | 402 | 4 | 875.2 |
-| Cambridgeshire | 379 | 387 | 1 | 1,240.5 |
-| Wiltshire | 307 | 360 | 3 | 1,743.8 |
-| LibrariesNI | 300 | 304 | 13 | 906.7 |
+| Nation | Authorities | Active (published dataset) | Active (no stop dataset) | Suspended | Discontinued | No mobile service |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| England | 155 | 35 | 2 | 0 | 36 | 82 |
+| Scotland | 32 | 14 | 1 | 1 | 7 | 9 |
+| Wales | 22 | 5 | 2 | 0 | 4 | 11 |
+| Northern Ireland | 1 | 1 | 0 | 0 | 0 | 0 |
+| **UK total** | **210** | **55** | **5** | **1** | **47** | **102** |
 
 ## Coordinate sources
 
-Counts are for stop records, not distinct places. A recorded source does not prove where the vehicle stops; some sources still need checking.
+These counts show the recorded coordinate source for schedule records, not distinct places. Council maps and geographic data provide the largest directly authority-sourced group. Other coordinates come from open geographic lookups or a documented community reference. Some sources and stop matches still need checking; a recorded source does not prove where the vehicle stops.
 
 | Recorded method | Stop records |
 | :--- | ---: |
-| Council map | 3,009 |
+| Community reference | 126 |
+| Council map or GIS | 3,009 |
 | No coordinate | 455 |
 | OpenStreetMap | 1,413 |
-| Other recorded source (community_reference) | 126 |
-| Other recorded source (place_api) | 2,386 |
-| Postcode lookup | 1,192 |
+| Postcodes.io place lookup | 2,386 |
+| Postcodes.io postcode lookup | 1,192 |
 
 ## Location accuracy
 
@@ -108,9 +69,11 @@ The [accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob
 | Northern Ireland | 304 | 0 (0.0%) | 2 (0.7%) | **0.7%** (2) | 88.2% (268) | 7 | 14 | 6.9% (21) |
 | **UK total** | **8,581** | **3,000 (35.0%)** | **35 (0.4%)** | **35.4% (3,035)** | **13.9% (1,192)** | **1,196** | **2,703** | **45.4% (3,899)** |
 
+The higher-detail locations are the strongest basis for precise mapping, while postcode, street and area estimates can still help show broad service coverage. These confidence categories make it easier to judge whether a particular dataset is suitable for a specific purpose. As better source data is found and records are reviewed, this will continue to improve.
+
 ### Routing & timetable plausibility by nation
 
-These are review flags, not confirmed errors. Travel-time flags compare estimated driving alone with the available gap, without assuming a break. Travel-time and long-leg checks use published legs; omissions are counted below. The non-exact column counts flags, not necessarily different stops. See [how we check the data](assurance.md#checking-timetables-and-routes).
+These are review flags, not confirmed errors. Travel-time flags compare estimated driving alone with the available gap, without assuming a break. Travel-time and long-leg checks use published legs and omissions are counted below. The non-exact column counts flags, not necessarily different stops. See [how we check the data](assurance.md#checking-timetables-and-routes).
 
 | Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flags | Flags per 100 stops |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -128,4 +91,4 @@ These are review flags, not confirmed errors. Travel-time flags compare estimate
 
 * **Active services without stop datasets:** Sandwell, Wakefield, Renfrewshire, Ceredigion, Isle of Anglesey.
 * **Temporarily suspended services:** Argyll and Bute.
-* **Historical coverage:** [`history/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/history/) contains some older stop and vehicle records, but coverage is incomplete.
+* **Historical records:** Older stop and vehicle records are available in [`history/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/history/), but coverage is incomplete.

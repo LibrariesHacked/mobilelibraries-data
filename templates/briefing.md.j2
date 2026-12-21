@@ -4,70 +4,43 @@ layout: page
 
 # UK mobile libraries data briefing
 
-UK mobile library provision, routes and location accuracy ({{ snapshot_label }} snapshot).
+This is the most complete compilation of UK mobile library data currently available. It brings together published stop and timetable information from across the UK, with source references and an assessment of location accuracy. This briefing describes the {{ snapshot_label }} snapshot; the data is being reviewed and improved over time.
 
-> **Use with care:** These figures are not an official census or a count of stops operating today. Timetable periods vary, some location sources are unconfirmed, and automated checks cannot prove the data is correct. The service is the source for current travel information.
+> **About this snapshot:** This is not an official census or a live timetable. Some records are incomplete, out of date or approximate, and automated checks cannot prove that a stop is correct. For current travel information, check with the library service.
 
 {% if partial_services %}
 > **Incomplete coverage:** {{ partial_services | join(', ') }} have partial or approximate datasets. See the [service registry](services-registry.md) for details.
 
 {% endif %}
+
+## Where the data comes from
+
+Stop names, schedules and service details are allcollected from information published by library services, such as timetables and maps. The [service registry](services-registry.md) records source details, links to source information where available, and notes when it was last checked. Archived source files are kept in the project.
+
+Coordinates come from several sources: council maps and geographic data, reviewed stop-specific corrections, and open geographic data such as OpenStreetMap and Postcodes.io. Postcodes.io provides place and postcode lookups based on UK postcode and place-name datasets. Each located stop has a recorded coordinate source and reference in the [location accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv). A source reference explains where a coordinate came from; it does not prove that the vehicle stops at that exact point. Stops without enough location evidence are retained without coordinates.
+
+See [location sources and methods](geocoding.md) for details, including how source conflicts and approximate locations are handled. Reuse requirements vary by source. See the [source and attribution notes](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/README.md#data-sources-and-attribution).
+
 ## Headline figures
 
 * **Active services:** **{{ active_total }}** of **{{ total_auths }}** UK library authorities run a mobile library (**{{ active_pub }}** with stop or area datasets, **{{ active_no_tt }}** active without stop datasets, **{{ active_ondemand }}** on-demand).
-* **Other authorities:** **{{ suspended_total }}** temporarily suspended; **{{ closed_total }}** closed since 2011; **{{ no_mobile_total }}** with static branches and/or home delivery only.
+* **Other authorities:** **{{ suspended_total }}** temporarily suspended; **{{ closed_total }}** discontinued; **{{ no_mobile_total }}** with static branches and/or home delivery only.
 * **Stops & fleet ({{ active_pub }} published services):** **{{ nt.distinct_stop_locations | number }}** named stop/area combinations (**{{ nt.stops | number }}** schedule records), **{{ nt.routes | number }}** routes, and **{{ nt.active_vehicles }}** vehicles recorded in those datasets. Names do not establish distinct physical stops.
-* **Road travel:** **{{ nt.distance_km | decimal }} km ({{ nt.distance_miles | decimal }} miles)** across **{{ nt.trips | number }}** road legs (**{{ nt.duration_hours | decimal }}** driving hours; avg **{{ nt.average_trip_distance_km }} km / {{ nt.average_trip_duration_minutes }} min** per leg).
 
-## Breakdown by nation
+## Service and dataset coverage
 
-| Nation | Authorities | Active (Published) | Active (Other) | Suspended | Closed | No Mobile | Vans | Named stops/areas | Schedule records | Road km |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+The registry covers **{{ total_auths }}** library authorities. Published stop or area datasets are available for **{{ active_pub }}** active services; another **{{ active_no_tt + active_ondemand }}** active services do not have a stop dataset in this compilation. Counts by nation:
+
+| Nation | Authorities | Active (published dataset) | Active (no stop dataset) | Suspended | Discontinued | No mobile service |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 {% for row in nation_breakdown %}
-| {{ row.name }} | {{ row.authorities }} | {{ row.published }} | {{ row.other }} | {{ row.suspended }} | {{ row.closed }} | {{ row.no_mobile }} | {{ row.metrics.vans }} | {{ row.metrics.distinct | number }} | {{ row.metrics.stops | number }} | {{ row.metrics.km | decimal }} |
+| {{ row.name }} | {{ row.authorities }} | {{ row.published }} | {{ row.other }} | {{ row.suspended }} | {{ row.closed }} | {{ row.no_mobile }} |
 {% endfor %}
-| **UK total** | **{{ total_auths }}** | **{{ active_pub }}** | **{{ active_no_tt + active_ondemand }}** | **{{ suspended_total }}** | **{{ closed_total }}** | **{{ no_mobile_total }}** | **{{ nt.active_vehicles }}** | **{{ nt.distinct_stop_locations | number }}** | **{{ nt.stops | number }}** | **{{ nt.distance_km | decimal }}** |
-
-## Service provision over time (2010–{{ snapshot_year }})
-
-Of the **{{ cohort_2010 }}** councils counted here (`{{ active_total }}` active + `{{ closed_total }}` closed), **{{ cohort_change_pct }}%** have ended their service. This estimate assumes currently active services were running in 2010 and excludes temporarily suspended services:
-
-```mermaid
-xychart-beta
-    title "Active UK mobile library services (selected cohort of {{ cohort_2010 }})"
-    x-axis [{{ cohort_years | join(', ') }}]
-    y-axis "Services operating" 40 --> 115
-    line [{{ cohort_vals | join(', ') }}]
-```
-
-### By nation
-
-| Nation | Authorities | {{ table_years | join(' | ') }} | Change (2010–{{ snapshot_year }}) |
-| {{ ([':---'] * (table_years | length + 3)) | join(' | ') }} |
-{% for row in nation_history %}
-| {{ row.name }} | {{ row.authorities }} | {{ row.counts | join(' | ') }} | {{ row.change }} |
-{% endfor %}
-| **UK total** | **{{ total_auths }}** | {% for count in uk_counts %}**{{ count }}** | {% endfor %}**-{{ cohort_change_pct }}% (`-{{ closed_total }}`)** |
-
-### By English region
-
-| Region | Authorities | {{ table_years | join(' | ') }} | Change (2010–{{ snapshot_year }}) |
-| {{ ([':---'] * (table_years | length + 3)) | join(' | ') }} |
-{% for row in region_history %}
-| {{ row.name }} | {{ row.authorities }} | {{ row.counts | join(' | ') }} | {{ row.change }} |
-{% endfor %}
-
-### Largest active services
-
-| Authority | Named stops/areas | Schedule records | Vans | Road km |
-| :--- | :--- | :--- | :--- | :--- |
-{% for authority in top8 %}
-| {{ authority.local_authority }} | {{ authority.distinct_stop_locations | number }} | {{ authority.stops | number }} | {{ authority.vehicles }} | {{ authority.distance_km | decimal }} |
-{% endfor %}
+| **UK total** | **{{ total_auths }}** | **{{ active_pub }}** | **{{ active_no_tt + active_ondemand }}** | **{{ suspended_total }}** | **{{ closed_total }}** | **{{ no_mobile_total }}** |
 
 ## Coordinate sources
 
-Counts are for stop records, not distinct places. A recorded source does not prove where the vehicle stops; some sources still need checking.
+These counts show the recorded coordinate source for schedule records, not distinct places. Council maps and geographic data provide the largest directly authority-sourced group. Other coordinates come from open geographic lookups or a documented community reference. Some sources and stop matches still need checking; a recorded source does not prove where the vehicle stops.
 
 | Recorded method | Stop records |
 | :--- | ---: |
@@ -96,9 +69,11 @@ The [accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob
 {% endfor %}
 | **UK total** | **{{ nt.stops | number }}** | **{{ acc.exact.count | number }} ({{ acc.exact.percentage }}%)** | **{{ acc.landmark.count | number }} ({{ acc.landmark.percentage }}%)** | **{{ acc.high_confidence_total.percentage }}% ({{ acc.high_confidence_total.count | number }})** | **{{ acc.moderate_confidence_total.percentage }}% ({{ acc.moderate_confidence_total.count | number }})** | **{{ acc.street.count | number }}** | **{{ acc.community.count | number }}** | **{{ acc.low_confidence_total.percentage }}% ({{ acc.low_confidence_total.count | number }})** |
 
+The higher-detail locations are the strongest basis for precise mapping, while postcode, street and area estimates can still help show broad service coverage. These confidence categories make it easier to judge whether a particular dataset is suitable for a specific purpose. As better source data is found and records are reviewed, this will continue to improve.
+
 ### Routing & timetable plausibility by nation
 
-These are review flags, not confirmed errors. Travel-time flags compare estimated driving alone with the available gap, without assuming a break. Travel-time and long-leg checks use published legs; omissions are counted below. The non-exact column counts flags, not necessarily different stops. See [how we check the data](assurance.md#checking-timetables-and-routes).
+These are review flags, not confirmed errors. Travel-time flags compare estimated driving alone with the available gap, without assuming a break. Travel-time and long-leg checks use published legs and omissions are counted below. The non-exact column counts flags, not necessarily different stops. See [how we check the data](assurance.md#checking-timetables-and-routes).
 
 | Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flags | Flags per 100 stops |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -115,4 +90,4 @@ These are review flags, not confirmed errors. Travel-time flags compare estimate
 
 * **Active services without stop datasets:** {{ (active_without_data | join(', ')) or 'None recorded' }}.
 * **Temporarily suspended services:** {{ (suspended_services | join(', ')) or 'None recorded' }}.
-* **Historical coverage:** [`history/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/history/) contains some older stop and vehicle records, but coverage is incomplete.
+* **Historical records:** Older stop and vehicle records are available in [`history/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/history/), but coverage is incomplete.

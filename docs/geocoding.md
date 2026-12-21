@@ -29,16 +29,16 @@ Coordinates use 5 decimal places but this does not mean data is precise to that 
 
 Tiers are assigned per stop, not per council:
 
-- **`exact` / `council_gis`:** a council coordinate has a recorded source reference. Some points are matched by stop name and time, while others are matched by coordinate; a coordinate match alone does not establish that it belongs to the right stop.
-- **Reviewed override:** A person records a stop-specific override with their name, source, evidence, accuracy tier and estimated radius. Review does not automatically make a location exact. An override takes precedence over council data until it is changed or removed.
-- **`osm_area` / `osm_settlement`:** an OpenStreetMap area, settlement or nearby mapped feature gives an approximate location when the stop itself cannot be identified. The reference notes explain what was used. Some areas are several kilometres across.
-- **`community_reference`:** a documented non-OSM community location is used as an estimate when the stop itself cannot be identified.
-- **`council_map_estimate`:** a council map has a likely point, but differences in the timetable or place name mean the match needs checking. The distance shown reflects the uncertainty.
-- **`shared_fallback_point`:** five or more different stops in one council with identical coordinates cannot all be precise, so they are graded `community` (2,000 m if they are in one settlement, 10,000 m if they span several places). A point more than 2 km from its postcode centre is also graded `community`.
-- **Postcode centre:** a recorded postcode lookup supports a postcode-based accuracy estimate. A nearby postcode alone does not establish coordinate provenance.
-- **`unlocated`:** stops without coordinates, including locations still to be checked.
-- **`unverified_coordinates`:** a cached coordinate disagrees with the coordinate in the data. This does not identify which coordinate has a valid source. The location remains subject to source review; without a documented source, the stop is retained without coordinates.
-- Stops more than 5 km from their postcode centroid are flagged for [manual review](assurance.md#checking-timetables-and-routes).
+- **Council coordinates (`exact` / `council_gis`):** A council coordinate has a recorded source reference. Some points are matched by stop name and time, while others are matched by coordinate; a coordinate match alone does not establish that it belongs to the right stop.
+- **Reviewed stop corrections (`manual_override`):** A person records the stop, source, evidence, accuracy tier and estimated radius. Review does not automatically make a location exact. A reviewed correction takes precedence over council data until it is changed or removed.
+- **OpenStreetMap estimates (`osm_area` / `osm_settlement`):** An area, settlement or nearby mapped feature gives an approximate location when the stop itself cannot be identified. The reference notes explain what was used. Some areas are several kilometres across.
+- **Community location estimates (`community_reference`):** A documented non-OpenStreetMap location is used as an estimate when the stop itself cannot be identified.
+- **Estimated council map matches (`council_map_estimate`):** A council map has a likely point, but differences in the timetable or place name mean the match needs checking. The distance shown reflects the uncertainty.
+- **Shared fallback locations (`shared_fallback_point`):** Five or more different stops in one council with identical coordinates cannot all be precise, so they are graded `community` (2,000 m if they are in one settlement, 10,000 m if they span several places). A point more than 2 km from its postcode centre is also graded `community`.
+- **Postcode-based locations (`postcode_api`):** A recorded postcode lookup supports a postcode-based accuracy estimate. A nearby postcode alone does not establish where the coordinate came from.
+- **Stops without coordinates (`unlocated`):** These stops have no coordinates, including locations still to be checked.
+- **Conflicting cached coordinates (`unverified_coordinates`):** A cached coordinate disagrees with the coordinate in the data. This does not identify which coordinate has a valid source. The location remains subject to source review; without a documented source, the stop is retained without coordinates.
+- **Postcode distance checks:** Stops more than 5 km from their postcode centroid are flagged for [manual review](assurance.md#checking-timetables-and-routes).
 
 ## Lookup order
 
