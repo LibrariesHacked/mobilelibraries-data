@@ -45,29 +45,30 @@ These counts show the recorded coordinate source for schedule records, not disti
 | :--- | ---: |
 | Community reference | 126 |
 | Council map or GIS | 3,009 |
-| No coordinate | 455 |
+| No coordinate | 37 |
 | OpenStreetMap | 1,413 |
 | Postcodes.io place lookup | 2,386 |
 | Postcodes.io postcode lookup | 1,192 |
+| Reviewed manual override | 418 |
 
 ## Location accuracy
 
 The [accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv) grades each record. Grades and distances are estimates, not proof of stopping positions:
 
-* **Higher-detail locations (`35.4%`, `3,035` stop records):** **3,000** council map coordinates or reviewed overrides (`5–10 m`) and **35** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.
-* **Postcode-labelled (`13.9%`, `1,192` records):** Estimated distance `25–1,500 m`, median `58 m`. The label alone does not prove the coordinate was derived from a postcode.
-* **Low confidence (`45.4%`, `3,899` stops):** **1,196** street estimates (`300–400 m`) + **2,703** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).
-* **Not located (`5.3%`, `455` stops):** these stops are listed without coordinates, including locations still to be checked.
+* **Higher-detail locations (`36.3%`, `3,116` stop records):** **3,000** council map coordinates or reviewed overrides (`5–10 m`) and **116** mapped landmarks (estimated radii are recorded per stop). A map coordinate still needs to be checked against the stop.
+* **Postcode-labelled (`14.0%`, `1,201` records):** Estimated distance `25–1,500 m`, median `58 m`. The label alone does not prove the coordinate was derived from a postcode.
+* **Low confidence (`49.3%`, `4,227` stops):** **1,282** street estimates (usually `300–400 m`; reviewed distances vary) + **2,945** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).
+* **Not located (`0.4%`, `37` stops):** these stops are listed without coordinates, including locations still to be checked.
 
 ### Location accuracy by nation
 
 | Nation | Stops | Exact | Landmark | High total | Moderate (Postcode) | Street | Community | Low total |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 6,452 | 2,921 (45.3%) | 28 (0.4%) | **45.7%** (2,949) | 14.3% (921) | 796 | 1,606 | 37.2% (2,402) |
-| Scotland | 1,596 | 79 (4.9%) | 5 (0.3%) | **5.3%** (84) | 0.2% (3) | 357 | 936 | 81.0% (1,293) |
-| Wales | 229 | 0 (0.0%) | 0 (0.0%) | **0.0%** (0) | 0.0% (0) | 36 | 147 | 79.9% (183) |
-| Northern Ireland | 304 | 0 (0.0%) | 2 (0.7%) | **0.7%** (2) | 88.2% (268) | 7 | 14 | 6.9% (21) |
-| **UK total** | **8,581** | **3,000 (35.0%)** | **35 (0.4%)** | **35.4% (3,035)** | **13.9% (1,192)** | **1,196** | **2,703** | **45.4% (3,899)** |
+| England | 6,452 | 2,921 (45.3%) | 51 (0.8%) | **46.1%** (2,972) | 14.3% (924) | 842 | 1,712 | 39.6% (2,554) |
+| Scotland | 1,596 | 79 (4.9%) | 55 (3.4%) | **8.4%** (134) | 0.4% (7) | 385 | 1,035 | 89.0% (1,420) |
+| Wales | 229 | 0 (0.0%) | 7 (3.1%) | **3.1%** (7) | 0.9% (2) | 41 | 179 | 96.1% (220) |
+| Northern Ireland | 304 | 0 (0.0%) | 3 (1.0%) | **1.0%** (3) | 88.2% (268) | 14 | 19 | 10.9% (33) |
+| **UK total** | **8,581** | **3,000 (35.0%)** | **116 (1.4%)** | **36.3% (3,116)** | **14.0% (1,201)** | **1,282** | **2,945** | **49.3% (4,227)** |
 
 The higher-detail locations are the strongest basis for precise mapping, while postcode, street and area estimates can still help show broad service coverage. These confidence categories make it easier to judge whether a particular dataset is suitable for a specific purpose. As better source data is found and records are reviewed, this will continue to improve.
 
@@ -77,15 +78,15 @@ These are review flags, not confirmed errors. Travel-time flags compare estimate
 
 | Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flags | Flags per 100 stops |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 120 | 0 | 113 | 4 | 3 | 94 | 1.5% |
-| Scotland | 21 | 0 | 15 | 0 | 6 | 21 | 1.3% |
-| Wales | 3 | 0 | 3 | 0 | 0 | 3 | 1.3% |
+| England | 129 | 0 | 119 | 4 | 6 | 102 | 1.6% |
+| Scotland | 29 | 0 | 23 | 0 | 6 | 28 | 1.8% |
+| Wales | 5 | 0 | 5 | 0 | 0 | 5 | 2.2% |
 | Northern Ireland | 4 | 0 | 4 | 0 | 0 | 4 | 1.3% |
-| **UK total** | **148** | **0** | **135** | **4** | **9** | **122** | **1.4%** |
+| **UK total** | **167** | **0** | **151** | **4** | **12** | **139** | **1.6%** |
 
-**Routes left out:** 318 route groups, including 227 with missing locations and 8 where estimated travel time is much longer than the timetable allows. Another 83 have other issues. See the [route omission report](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.
+**Routes left out:** 129 route groups, including 14 with missing locations and 11 where estimated travel time is much longer than the timetable allows. Another 104 have other issues. See the [route omission report](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.
 
-**Partial routes:** 14 route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.
+**Partial routes:** 6 route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.
 
 ## Data gaps & limits
 

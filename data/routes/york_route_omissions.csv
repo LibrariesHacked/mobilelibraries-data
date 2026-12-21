@@ -1,4 +1,2 @@
 mobile,route,reason
-Explore York Mobile Library,Week 1 Wednesday,At least one stop has no coordinates.
-Explore York Mobile Library,Week 2 Tuesday,At least one stop has no coordinates.
-Explore York Mobile Library,Week 2 Wednesday,At least one stop has no coordinates.
+Explore York Mobile Library,Week 2 Wednesday,Stop times overlap; a single vehicle cannot be established.

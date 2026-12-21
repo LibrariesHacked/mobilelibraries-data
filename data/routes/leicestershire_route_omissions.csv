@@ -1,24 +1,12 @@
 mobile,route,reason
-Mobile A,Route 1,At least one stop has no coordinates.
-Mobile A,Route 11,At least one stop has no coordinates.
-Mobile A,Route 2,At least one stop has no coordinates.
-Mobile A,Route 3,Estimated travel from Village Hall to Hall Orchard Lane takes 30.2 minutes; timetable allows 10.0 minutes.
-Mobile A,Route 4,At least one stop has no coordinates.
+Mobile A,Route 1,Stops do not share one known weekday.
 Mobile A,Route 5,Stops do not share one known weekday.
-Mobile A,Route 6,At least one stop has no coordinates.
-Mobile A,Route 7,At least one stop has no coordinates.
 Mobile A,Route 9,Stops do not share one known weekday.
 Mobile B,Route 1,Stops do not share one known weekday.
-Mobile B,Route 10,At least one stop has no coordinates.
+Mobile B,Route 10,Stop times overlap; a single vehicle cannot be established.
 Mobile B,Route 11,Stops do not share one known weekday.
 Mobile B,Route 12,Stops do not share one known weekday.
-Mobile B,Route 4,At least one stop has no coordinates.
-Mobile B,Route 8,At least one stop has no coordinates.
-Mobile B,Route 9,At least one stop has no coordinates.
-Mobile C,Route 1,At least one stop has no coordinates.
-Mobile C,Route 10,At least one stop has no coordinates.
-Mobile C,Route 2,At least one stop has no coordinates.
-Mobile C,Route 3,At least one stop has no coordinates.
-Mobile C,Route 6,At least one stop has no coordinates.
-Mobile C,Route 7,At least one stop has no coordinates.
+Mobile B,Route 9,Stops do not share one known weekday.
+Mobile C,Route 1,Stops do not share one known weekday.
+Mobile C,Route 7,Stops do not share one known weekday.
 Mobile C,Route 8,Stops do not share one known weekday.

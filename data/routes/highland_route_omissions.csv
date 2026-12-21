@@ -9,7 +9,7 @@ Fort William Mobile,Fort William Mobile - Route 11: Clovullin - Corpach,At least
 Fort William Mobile,"Fort William Mobile - Route 3: Kincraig, Insh and Newtonmore",Stop times overlap; a single vehicle cannot be established.
 Fort William Mobile,"Fort William Mobile - Route 9: Invergarry, Laggan, Clunes and Spean Bridge",At least one stop has no coordinates.
 Invergordon & Black Isle Mobile,Route 1,Stop times overlap; a single vehicle cannot be established.
-Invergordon & Black Isle Mobile,Route 2,At least one stop has no coordinates.
+Invergordon & Black Isle Mobile,Route 2,Stop times overlap; a single vehicle cannot be established.
 Invergordon & Black Isle Mobile,Route 3,Stop times overlap; a single vehicle cannot be established.
 Invergordon & Black Isle Mobile,Route 4,Stop times overlap; a single vehicle cannot be established.
 Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Mondays: Carr Brae, Ardelve",Stop times overlap; a single vehicle cannot be established.
@@ -20,6 +20,6 @@ Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Wednesdays: Raasay,Stop times ov
 West Ross Mobile,West Ross Mobile - Mondays: Loch Broom to Dundonnell,Stop times overlap; a single vehicle cannot be established.
 West Ross Mobile,West Ross Mobile - Mondays: South Erradale to Melvaig,At least one stop has no coordinates.
 West Ross Mobile,West Ross Mobile - Thurdays: Garve to Achnasheen,At least one stop has no coordinates.
-West Ross Mobile,West Ross Mobile - Thursdays: Gruinard to Aultbea,At least one stop has no coordinates.
+West Ross Mobile,West Ross Mobile - Thursdays: Gruinard to Aultbea,Estimated travel from Badluarach Road End to Badcaul takes 36.4 minutes; timetable allows 5.0 minutes.
 West Ross Mobile,West Ross Mobile - Tuesdays: Achnasheen to Gairloch,At least one stop has no coordinates.
 West Ross Mobile,West Ross Mobile - Tuesdays: Poolewe to Cove,At least one stop has no coordinates.

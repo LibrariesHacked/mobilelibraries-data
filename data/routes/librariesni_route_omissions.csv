@@ -1,13 +1,3 @@
 mobile,route,reason
-Bangor and Lisburn Mobile,Bangor and Lisburn Mobile - Week 2 - Wednesday,At least one stop has no coordinates.
-Belfast Mobile,Belfast Mobile - Week 1 - Friday,At least one stop has no coordinates.
-Belfast Mobile,Belfast Mobile - Week 2 - Monday,At least one stop has no coordinates.
-Belfast Mobile,Belfast Mobile - Week 2 - Tuesday,At least one stop has no coordinates.
 Belfast Mobile,Belfast Mobile - Week 4 - Tuesday,Stop times overlap; a single vehicle cannot be established.
-Causeway Mobile,Causeway Mobile - Week 2 - Thursday,At least one stop has no coordinates.
-Dungannon Mobile,Dungannon Mobile - Week 2 - Tuesday,At least one stop has no coordinates.
-Newry Mobile,Newry Mobile - Week 1 - Thursday,At least one stop has no coordinates.
-Newry Mobile,Newry Mobile - Week 1 - Tuesday,At least one stop has no coordinates.
-Tyrone Mobile,Tyrone Mobile - Week 3 - Monday,At least one stop has no coordinates.
-Tyrone Mobile,Tyrone Mobile - Week 3 - Thursday,At least one stop has no coordinates.
-Tyrone Mobile,Tyrone Mobile - Week 3 - Wednesday,At least one stop has no coordinates.
+Newry Mobile,Newry Mobile - Week 1 - Thursday,Stop times overlap; a single vehicle cannot be established.

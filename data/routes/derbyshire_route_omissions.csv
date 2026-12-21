@@ -1,14 +1,5 @@
 mobile,route,reason
-North Mobile (Buxton),Week 1 - Friday,At least one stop has no coordinates.
-North Mobile (Buxton),Week 1 - Wednesday,At least one stop has no coordinates.
 North Mobile (Buxton),Week 2 - Thursday,A stop has an invalid time interval.
-North Mobile (Buxton),Week 2 - Wednesday,At least one stop has no coordinates.
-North Mobile (Buxton),Week 3 - Friday,At least one stop has no coordinates.
-North Mobile (Buxton),Week 4 - Friday,At least one stop has no coordinates.
-North Mobile (Buxton),Week 4 - Thursday,At least one stop has no coordinates.
-North Mobile (Buxton),Week 4 - Tuesday,At least one stop has no coordinates.
-North Mobile (Buxton),Week 4 - Wednesday,At least one stop has no coordinates.
-South Mobile (Long Eaton),Week 2 - Thursday,At least one stop has no coordinates.
+North Mobile (Buxton),Week 4 - Wednesday,Stop times overlap; a single vehicle cannot be established.
 South Mobile (Long Eaton),Week 3 - Tuesday,Stops do not share one known weekday.
-South Mobile (Long Eaton),Week 3 - Wednesday,At least one stop has no coordinates.
 South Mobile (Long Eaton),Week 4 - Thursday,Stops do not share one known weekday.

@@ -192,10 +192,10 @@
     "max_lon": -0.2598
   },
   "orkney_islands": {
-    "min_lat": 58.6896,
-    "max_lat": 59.4107,
-    "min_lon": -3.4734,
-    "max_lon": -2.6658
+    "min_lat": 58.6729,
+    "max_lat": 59.3998,
+    "min_lon": -4.5073,
+    "max_lon": -2.3680
   },
   "pembrokeshire": {
     "min_lat": 51.5399,

@@ -1,9 +1,3 @@
 mobile,route,reason
-Carmarthenshire Mobile Library,Route 1,At least one stop has no coordinates.
-Carmarthenshire Mobile Library,Route 1: Pendine - Llansadurnen - Laugharne - Llanddawror - Red Roses,At least one stop has no coordinates.
-Carmarthenshire Mobile Library,Route 1: Pendine - Llansadurnen - Laugharne - Red Roses,At least one stop has no coordinates.
-Carmarthenshire Mobile Library,Route 1: Trimsaran - Mynyddygarreg - Ferryside,At least one stop has no coordinates.
-Carmarthenshire Mobile Library,Route 1: Tumble - Drefach,At least one stop has no coordinates.
+Carmarthenshire Mobile Library,Route 1,Stops do not share one known weekday.
 Carmarthenshire Mobile Library,Route 2: Crosshands,Stops do not share one known weekday.
-Carmarthenshire Mobile Library,Route 3: Blaen Y Coed - Capel Iwan - Drefach Felindre - Cynwyl Elfed,At least one stop has no coordinates.
-Carmarthenshire Mobile Library,Route Mobile Library 1: Blaenwaun - Trelech - Alma - Meidrim,At least one stop has no coordinates.

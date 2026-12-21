@@ -118235,7 +118235,7 @@
           },
           {
             "distance": 6731.1,
-            "duration": 328.8
+            "duration": 321.6
           }
         ],
         "way_points": [
@@ -118245,7 +118245,7 @@
         ],
         "summary": {
           "distance": 6731.1,
-          "duration": 328.8
+          "duration": 321.6
         },
         "mobile": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Mondays: Glenhinnisdal, Earlish, Kilmuir and Staffin",
@@ -122463,6 +122463,22 @@
             57.631156
           ],
           [
+            -6.218129,
+            57.631182
+          ],
+          [
+            -6.218129,
+            57.631182
+          ],
+          [
+            -6.218129,
+            57.631182
+          ],
+          [
+            -6.218129,
+            57.631182
+          ],
+          [
             -6.218142,
             57.631263
           ],
@@ -122513,20 +122529,20 @@
           [
             -6.216577,
             57.633214
-          ],
-          [
-            -6.216465,
-            57.633222
-          ],
-          [
-            -6.216346,
-            57.633217
           ],
           [
             -6.216497,
             57.633341
           ],
           [
+            -6.216346,
+            57.633217
+          ],
+          [
+            -6.216465,
+            57.633222
+          ],
+          [
             -6.216577,
             57.633214
           ],
@@ -122577,22 +122593,6 @@
           [
             -6.218142,
             57.631263
-          ],
-          [
-            -6.218129,
-            57.631182
-          ],
-          [
-            -6.218129,
-            57.631182
-          ],
-          [
-            -6.218129,
-            57.631182
-          ],
-          [
-            -6.218129,
-            57.631182
           ],
           [
             -6.218125,
@@ -122787,32 +122787,32 @@
             57.628374
           ],
           [
-            -6.203762,
-            57.628455
+            -6.204166,
+            57.628452
           ],
           [
-            -6.203577,
-            57.628463
+            -6.204167,
+            57.628475
           ],
           [
-            -6.203534,
-            57.628431
+            -6.204038,
+            57.628489
           ],
           [
-            -6.203499,
-            57.62832
+            -6.203814,
+            57.628528
           ],
           [
-            -6.203534,
-            57.628431
+            -6.204038,
+            57.628489
           ],
           [
-            -6.203577,
-            57.628463
+            -6.204167,
+            57.628475
           ],
           [
-            -6.203762,
-            57.628455
+            -6.204166,
+            57.628452
           ],
           [
             -6.204218,
@@ -123482,7 +123482,7 @@
         "segments": [
           {
             "distance": 7455.2,
-            "duration": 409.3
+            "duration": 379.4
           },
           {
             "distance": 0,
@@ -123490,23 +123490,23 @@
           },
           {
             "distance": 10597.4,
-            "duration": 698.4
+            "duration": 598.2
           },
           {
-            "distance": 10388.9,
-            "duration": 519.4
+            "distance": 9829,
+            "duration": 474.6
           },
           {
             "distance": 0,
             "duration": 0
           },
           {
-            "distance": 1754,
-            "duration": 156.7
+            "distance": 2267.9,
+            "duration": 193.3
           },
           {
             "distance": 5958.2,
-            "duration": 321.3
+            "duration": 325.5
           }
         ],
         "way_points": [
@@ -123514,14 +123514,14 @@
           290,
           292,
           680,
-          1081,
-          1083,
+          1052,
+          1054,
           1156,
           1303
         ],
         "summary": {
-          "distance": 36153.7,
-          "duration": 2105.1
+          "distance": 36107.7,
+          "duration": 1971
         },
         "mobile": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Mondays: Glenhinnisdal, Earlish, Kilmuir and Staffin",
@@ -125914,11 +125914,11 @@
           },
           {
             "distance": 10948,
-            "duration": 676.8
+            "duration": 674.1
           },
           {
             "distance": 3623.2,
-            "duration": 264.9
+            "duration": 259.4
           },
           {
             "distance": 0,
@@ -125934,7 +125934,7 @@
         ],
         "summary": {
           "distance": 14571.2,
-          "duration": 941.7
+          "duration": 933.5
         },
         "mobile": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Mondays: Kyleakin and Breakish",
@@ -126839,7 +126839,7 @@
           },
           {
             "distance": 8060.1,
-            "duration": 399.6
+            "duration": 408.1
           },
           {
             "distance": 0,
@@ -126859,7 +126859,7 @@
         ],
         "summary": {
           "distance": 8060.1,
-          "duration": 399.6
+          "duration": 408.1
         },
         "mobile": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Mondays: Kyleakin and Breakish",
@@ -134344,7 +134344,7 @@
           },
           {
             "distance": 13743,
-            "duration": 836.8
+            "duration": 824.8
           },
           {
             "distance": 0,
@@ -134359,7 +134359,7 @@
         ],
         "summary": {
           "distance": 13743,
-          "duration": 836.8
+          "duration": 824.8
         },
         "mobile": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Thursdays: Dunvegan and Horloch",
@@ -134968,7 +134968,7 @@
         "segments": [
           {
             "distance": 2575.7,
-            "duration": 191.1
+            "duration": 129.2
           },
           {
             "distance": 0,
@@ -134982,7 +134982,7 @@
         ],
         "summary": {
           "distance": 2575.7,
-          "duration": 191.1
+          "duration": 129.2
         },
         "mobile": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Thursdays: Dunvegan and Horloch",
@@ -136988,6 +136988,34 @@
             57.100116
           ],
           [
+            -5.940137,
+            57.100116
+          ],
+          [
+            -5.940137,
+            57.100116
+          ],
+          [
+            -5.940137,
+            57.100116
+          ],
+          [
+            -5.940137,
+            57.100116
+          ],
+          [
+            -5.940137,
+            57.100116
+          ],
+          [
+            -5.940137,
+            57.100116
+          ],
+          [
+            -5.940137,
+            57.100116
+          ],
+          [
             -5.940382,
             57.100295
           ],
@@ -137328,6 +137356,38 @@
             57.104949
           ],
           [
+            -5.970338,
+            57.104985
+          ],
+          [
+            -5.970344,
+            57.10504
+          ],
+          [
+            -5.970382,
+            57.105133
+          ],
+          [
+            -5.970417,
+            57.105208
+          ],
+          [
+            -5.970382,
+            57.105133
+          ],
+          [
+            -5.970344,
+            57.10504
+          ],
+          [
+            -5.970338,
+            57.104985
+          ],
+          [
+            -5.970356,
+            57.104949
+          ],
+          [
             -5.970558,
             57.104654
           ],
@@ -137662,34 +137722,6 @@
           [
             -5.940382,
             57.100295
-          ],
-          [
-            -5.940137,
-            57.100116
-          ],
-          [
-            -5.940137,
-            57.100116
-          ],
-          [
-            -5.940137,
-            57.100116
-          ],
-          [
-            -5.940137,
-            57.100116
-          ],
-          [
-            -5.940137,
-            57.100116
-          ],
-          [
-            -5.940137,
-            57.100116
-          ],
-          [
-            -5.940137,
-            57.100116
           ],
           [
             -5.940137,
@@ -139794,8 +139826,8 @@
             "duration": 0
           },
           {
-            "distance": 18671.4,
-            "duration": 1125.6
+            "distance": 13703.5,
+            "duration": 787
           },
           {
             "distance": 0,
@@ -139810,8 +139842,8 @@
             "duration": 0
           },
           {
-            "distance": 7298.9,
-            "duration": 408.8
+            "distance": 12325.8,
+            "duration": 722.9
           },
           {
             "distance": 0,
@@ -139823,25 +139855,25 @@
           },
           {
             "distance": 6238.9,
-            "duration": 368.3
+            "duration": 389.2
           }
         ],
         "way_points": [
           0,
           2,
           4,
-          668,
-          670,
-          672,
-          674,
-          929,
-          931,
-          933,
-          1195
+          498,
+          500,
+          502,
+          504,
+          937,
+          939,
+          941,
+          1203
         ],
         "summary": {
-          "distance": 32209.2,
-          "duration": 1902.7
+          "distance": 32268.2,
+          "duration": 1899.1
         },
         "mobile": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Tuesdays: Isle Ornsay, Sleat and Aird",
@@ -142782,7 +142814,7 @@
           },
           {
             "distance": 18255.9,
-            "duration": 931.9
+            "duration": 932.3
           }
         ],
         "way_points": [
@@ -142792,7 +142824,7 @@
         ],
         "summary": {
           "distance": 18255.9,
-          "duration": 931.9
+          "duration": 932.3
         },
         "mobile": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Tuesdays: Isle Ornsay, Sleat and Aird",
@@ -144185,7 +144217,7 @@
         "segments": [
           {
             "distance": 13881.8,
-            "duration": 670.3
+            "duration": 661.8
           }
         ],
         "way_points": [
@@ -144194,7 +144226,7 @@
         ],
         "summary": {
           "distance": 13881.8,
-          "duration": 670.3
+          "duration": 661.8
         },
         "mobile": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Tuesdays: Tote, Edinbane, Geary and Dunvegan",
