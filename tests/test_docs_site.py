@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from jinja2 import UndefinedError
+
 from scripts import generate_briefing
 
 
@@ -19,6 +21,30 @@ class DocsSiteTests(unittest.TestCase):
                 (root / "docs/briefing.md").read_text(encoding="utf-8"),
                 generated.read_text(encoding="utf-8"),
             )
+
+    def test_briefing_uses_template_and_rejects_unknown_fields(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary = Path(temporary)
+            template = temporary / "briefing.md.j2"
+            output = temporary / "briefing.md"
+            source = temporary / "summary.json"
+            summary = json.loads(generate_briefing.SUMMARY_JSON.read_text(encoding="utf-8"))
+            summary["generated_at"] = "2030-01-01T00:00:00+00:00"
+            summary["service_coverage"]["by_status"] = {"Active Verified": 1}
+            source.write_text(json.dumps(summary), encoding="utf-8")
+            template.write_text("Snapshot: {{ snapshot_label }}; services: {{ active_total }}\n",
+                                encoding="utf-8")
+            with (patch.object(generate_briefing, "BRIEFING_TEMPLATE", template),
+                  patch.object(generate_briefing, "SUMMARY_JSON", source),
+                  patch.object(generate_briefing, "BRIEFING_MD", output)):
+                generate_briefing.generate_briefing()
+                rendered = output.read_text(encoding="utf-8")
+                self.assertEqual("Snapshot: January 2030; services: 1\n", rendered)
+
+                template.write_text("{{ unknown_field }}\n", encoding="utf-8")
+                with self.assertRaises(UndefinedError):
+                    generate_briefing.generate_briefing()
+                self.assertEqual(rendered, output.read_text(encoding="utf-8"))
 
     def test_pages_are_ready_for_direct_jekyll_build(self):
         docs = Path(__file__).resolve().parent.parent / "docs"
@@ -87,6 +113,7 @@ class DocsSiteTests(unittest.TestCase):
             self.assertIn("| Scotland | 2 | 0 | 1 | 1 | 0 | 0 |", briefing)
             self.assertIn("**Active services without stop datasets:** Active council.", briefing)
             self.assertIn("**Temporarily suspended services:** Suspended council.", briefing)
+            self.assertNotIn("**Incomplete coverage:**", briefing)
             self.assertEqual(generate_briefing._active_in_year(rows, 2026), 1)
 
 

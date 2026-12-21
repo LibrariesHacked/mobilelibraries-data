@@ -33,6 +33,7 @@ class PublishedTimetableTests(unittest.TestCase):
         source = json.loads(Path('raw/lancashire/2026-12-19/arcgis_features.json').read_text())
         features = [f for f in source['features'] if f['attributes']['OBJECTID'] in (78, 79, 192, 395, 504)]
         geocoder = MagicMock()
+        geocoder._lookup_osm_places.return_value = []
         geocoder.resolve.return_value = {'geox': -2.7, 'geoy': 54.0}
         issues = []
         rows = lancashire.parse_features(features, geocoder, date(2026, 12, 19), issues)
@@ -125,17 +126,192 @@ class PublishedTimetableTests(unittest.TestCase):
         self.assertFalse(any(s['start'] in ('2026-04-12', '2026-05-09') for s in stops))
         self.assertTrue(any('excluded non-Tuesday' in issue for issue in issues))
 
-    def test_highland_previous_locations_require_unambiguous_stop_identity(self):
+    def test_highland_finds_documented_community_in_named_stop(self):
+        geocoder = MagicMock()
+        geocoder._lookup_place.side_effect = lambda name, authority, **kwargs: (
+            {'source': 'place_api'} if name == 'Dunnet' else None)
+        matches = {}
+        self.assertEqual(highland.lookup_community(geocoder, 'Dunnet Village Hall',
+                                                  'Dunnet Village Hall', matches), 'Dunnet')
+        self.assertEqual(highland.lookup_community(geocoder, 'Dunnet Village Hall',
+                                                  'Dunnet Village Hall', matches), 'Dunnet')
+        self.assertEqual(geocoder._lookup_place.call_count, 1)
+        self.assertEqual(highland.lookup_community(geocoder, 'Benmore Cottage',
+                                                  'Benmore Cottage', matches), 'Benmore Cottage')
+        self.assertEqual(geocoder._lookup_place.call_count, 2)
+        self.assertEqual(highland.lookup_community(geocoder, 'Unknown Hall',
+                                                  'Unknown Hall', matches), 'Unknown Hall')
+        self.assertEqual(highland.lookup_community(geocoder, 'Dunnet',
+                                                  'Village Hall', matches), 'Dunnet')
+        self.assertEqual(highland.community_candidate('Embo Community Centre Stop',
+                                                      'Embo Community Centre Stop'), 'Embo')
+
+    def test_highland_requires_review_of_automatic_route_outliers(self):
+        common = {'Mobile name': 'Van', 'Route': 'Route', 'Type': 'Public'}
+        stops = [
+            {**common, 'Stop': 'First', 'GeoX': -4.0, 'GeoY': 58.0,
+             'Arrival': '10:00', 'Departure': '10:10'},
+            {**common, 'Stop': 'Outlier', 'GeoX': -5.0, 'GeoY': 56.0,
+             'Arrival': '10:20', 'Departure': '10:30'},
+            {**common, 'Stop': 'Second', 'GeoX': -4.1, 'GeoY': 58.0,
+             'Arrival': '10:40', 'Departure': '10:50'},
+        ]
+        with self.assertRaisesRegex(ValueError, 'Outlier'):
+            highland.require_route_location_review(stops, ['place_api'] * 3)
+        highland.require_route_location_review(stops, ['place_api', 'manual_override', 'place_api'])
+        highland.require_route_location_review(stops[:2], ['place_api'] * 2)
+
+    def test_highland_disambiguates_places_using_route_anchors(self):
+        places = [
+            {'geox': -5.6, 'geoy': 57.2, 'source': 'osm_settlement', 'source_url': 'https://osm.org/node/1'},
+            {'geox': -4.14, 'geoy': 58.01, 'source': 'osm_settlement', 'source_url': 'https://osm.org/node/2'},
+        ]
+        self.assertEqual(highland.select_route_place(places, {(-4.13, 58.01), (-4.11, 58.03)}), places[1])
+        self.assertIsNone(highland.select_route_place(places, {(-4.13, 58.01)}))
+        self.assertIsNone(highland.select_route_place(places, {(-4.13, 58.01), (-5.61, 57.2)}))
+
+    def test_highland_requires_context_for_generic_place_names(self):
+        geocoder = MagicMock()
+        geocoder._lookup_osm_places.return_value = [
+            {'geox': -5.0, 'geoy': 56.8, 'source': 'osm_settlement', 'source_url': 'https://osm.org/node/1'}
+        ]
+        stop = {'Mobile name': 'Van', 'Route': 'Route', 'Community': 'Quarry', 'Stop': 'Quarry',
+                'Type': 'Public', 'GeoX': -5.0, 'GeoY': 56.8, 'Postcode': ''}
+        highland.resolve_route_places(geocoder, [stop], ['osm_settlement'], [])
+        self.assertEqual((stop['GeoX'], stop['GeoY']), ('', ''))
+        geocoder.remember_stop.assert_not_called()
+
+    def test_highland_does_not_conflate_same_named_stops_on_different_routes(self):
+        geocoder = MagicMock()
+        places = [
+            {'geox': -4.4, 'geoy': 58.5, 'source': 'osm_settlement', 'source_url': 'https://osm.org/node/1'},
+            {'geox': -5.7, 'geoy': 57.8, 'source': 'osm_settlement', 'source_url': 'https://osm.org/node/2'},
+        ]
+        geocoder._lookup_osm_places.return_value = places
+        stops = [
+            {'Mobile name': 'Van', 'Route': route, 'Community': 'Midtown', 'Stop': 'Midtown',
+             'Type': 'Public', 'GeoX': '', 'GeoY': '', 'Postcode': ''}
+            for route in ('North', 'West')
+        ]
+        stops.extend([
+            {'Mobile name': 'Van', 'Route': route, 'Community': str(i), 'Stop': str(i),
+             'Type': 'Public', 'GeoX': lon, 'GeoY': lat, 'Postcode': ''}
+            for route, lon, lat in [('North', -4.41, 58.5), ('North', -4.42, 58.5),
+                                     ('West', -5.71, 57.8), ('West', -5.72, 57.8)]
+            for i in [f'{route}{lon}']
+        ])
+        sources = ['none', 'none'] + ['manual_override'] * 4
+        issues = []
+        highland.resolve_route_places(geocoder, stops, sources, issues)
+        self.assertEqual([stop['GeoX'] for stop in stops[:2]], ['', ''])
+        self.assertEqual(len(issues), 2)
+        geocoder.remember_stop.assert_not_called()
+
+    def test_highland_does_not_overwrite_existing_route_estimate_for_same_name(self):
+        geocoder = MagicMock()
+        geocoder._lookup_osm_places.return_value = [
+            {'geox': -5.1, 'geoy': 56.8, 'source': 'osm_settlement',
+             'source_url': 'https://osm.org/node/1'}
+        ]
+        existing = {'Mobile name': 'Van', 'Route': 'North', 'Community': 'Clashmore',
+                    'Stop': 'Clashmore', 'Type': 'Public', 'GeoX': -4.2, 'GeoY': 57.8, 'Postcode': ''}
+        other = {**existing, 'Route': 'South', 'GeoX': '', 'GeoY': ''}
+        stops = [existing, other]
+        highland.resolve_route_places(geocoder, stops, ['community_reference', 'none'], [])
+        self.assertEqual((existing['GeoX'], other['GeoX']), (-4.2, ''))
+        geocoder.remember_stop.assert_not_called()
+
+    def test_highland_estimates_only_nearby_timed_stops_from_a_sourced_anchor(self):
+        geocoder = highland.Geocoder.__new__(highland.Geocoder)
+        geocoder.bboxes, geocoder.manual_pins = {}, {}
+        geocoder._council_points = {}
+        geocoder.reference_stops = {
+            'highland::village::hall': {
+                'geox': -4.1, 'geoy': 58.1, 'source': 'osm_search', 'accuracy': 'street',
+                'source_url': 'https://www.openstreetmap.org/way/1',
+            }
+        }
+        common = {'Local authority': 'Highland', 'Mobile name': 'Van', 'Route': 'Route', 'Day': 'Monday',
+                  'Frequency': 'FREQ=WEEKLY;INTERVAL=3', 'Start': '2026-01-05', 'End': '',
+                  'Exceptions': '', 'Type': 'Public', 'Timetable': 'https://example.org/timetable'}
+        stops = [
+            {**common, 'Community': 'Village', 'Stop': 'Hall', 'GeoX': -4.1, 'GeoY': 58.1,
+             'Arrival': '10:00', 'Departure': '10:30'},
+            {**common, 'Community': 'Unknown', 'Stop': 'Road', 'GeoX': '', 'GeoY': '',
+             'Arrival': '10:35', 'Departure': '10:45'},
+            {**common, 'Community': 'Far', 'Stop': 'Far', 'GeoX': '', 'GeoY': '',
+             'Arrival': '11:00', 'Departure': '11:10'},
+            {**common, 'Community': 'Private', 'Stop': 'Private', 'GeoX': '', 'GeoY': '',
+             'Arrival': '10:35', 'Departure': '10:45', 'Type': 'Private'},
+        ]
+        sources = ['osm_search', 'none', 'none', 'none']
+        highland.resolve_nearby_route_stops(geocoder, stops, sources, [])
+        self.assertEqual((stops[1]['GeoX'], stops[1]['GeoY']), (-4.1, 58.1))
+        entry = geocoder.reference_stops['highland::unknown::road']
+        self.assertEqual((entry['source'], entry['source_url']),
+                         ('community_reference', 'https://www.openstreetmap.org/way/1'))
+        self.assertGreaterEqual(entry['estimated_radius_m'], 13633)
+        self.assertIn('Village / Hall', entry['notes'])
+        self.assertEqual((stops[2]['GeoX'], stops[3]['GeoX']), ('', ''))
+
+    def test_highland_refresh_uses_sourced_locations_not_previous_coordinates(self):
         with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp) / 'old.csv'
-            path.write_text(
-                'mobile_name,community,stop,geox,geoy,postcode\n'
-                'Van,Town,Hall,-4,57,IV1 1AA\n'
-                'Van,Town,Shop,-4,57,\n'
-                'Van,Town,Shop,-4.1,57,\n', encoding='utf-8')
-            locations = highland.previous_locations(path)
-            self.assertEqual(locations[('van', 'town', 'hall')], (-4.0, 57.0, 'IV1 1AA'))
-            self.assertNotIn(('van', 'town', 'shop'), locations)
+            directory = Path(temp)
+            old = directory / 'highland.csv'
+            old.write_text('mobile_name,community,stop,geox,geoy,postcode\n'
+                           'Van,Town,Hall,-4,57,IV1 1AA\n'
+                           'Van,Town,Shop,-4,57,IV1 1AA\n', encoding='utf-8')
+            common = {'mobile': 'Van', 'route': 'Route', 'community': 'Town',
+                      'address': 'Town', 'arrival': '10:00', 'departure': '10:30',
+                      'day': 'Monday', 'start': '2026-01-05', 'end': '', 'exceptions': '',
+                      'url': 'https://example.org/timetable'}
+            stops = [{**common, 'stop': name} for name in ('Hall', 'Shop', 'House call')]
+            stops.extend([
+                {**common, 'stop': 'Village', 'dynamic': True},
+                {**common, 'stop': 'School', 'dynamic': True, 'private': True},
+                {**common, 'stop': 'Earlish H/B M/R'},
+            ])
+            geocoder = MagicMock()
+            geocoder._lookup_osm_places.return_value = []
+            geocoder.resolve.side_effect = [
+                {'geox': -4.1, 'geoy': 57.1, 'source': 'osm_search',
+                 'source_url': 'https://www.openstreetmap.org/node/1'},
+                {'geox': '', 'geoy': '', 'postcode': '', 'source': 'none'},
+                {'geox': -4.2, 'geoy': 57.2, 'source': 'place_api',
+                 'source_url': 'https://example.org/places', 'accuracy': 'community'},
+            ]
+            written = []
+
+            def write_candidate(path, rows):
+                written.extend(rows)
+                path.write_text('refreshed', encoding='utf-8')
+
+            with (patch.object(highland, 'DATA_FILE', old),
+                  patch.object(highland, 'RAW_DIR', directory),
+                  patch.object(highland.c, 'DATA_OUTPUT', directory),
+                  patch.object(highland, 'download_raw_pages', return_value=[
+                      ('Van', 'https://example.org/timetable', directory / 'source.html')]),
+                  patch.object(highland, 'parse_page', return_value=stops),
+                  patch.object(highland, 'Geocoder', return_value=geocoder),
+                  patch.object(highland.c, 'write_mobile_library_file', side_effect=write_candidate),
+                  patch.object(highland.c, 'validate_dataset', return_value=True),
+                  patch.object(highland, 'update_service')):
+                highland.run()
+
+            self.assertEqual(geocoder.resolve.call_count, 3)
+            self.assertFalse(geocoder.resolve.call_args_list[0].kwargs['area_only'])
+            self.assertTrue(geocoder.resolve.call_args_list[2].kwargs['area_only'])
+            self.assertEqual((written[0]['GeoX'], written[0]['GeoY']), (-4.1, 57.1))
+            self.assertEqual((written[1]['GeoX'], written[1]['GeoY'], written[1]['Postcode']),
+                             ('', '', ''))
+            self.assertEqual((written[2]['GeoX'], written[2]['GeoY'], written[2]['Type']),
+                             ('', '', 'Private'))
+            self.assertEqual((written[3]['GeoX'], written[3]['GeoY'], written[3]['Type']),
+                             (-4.2, 57.2, 'Dynamic'))
+            self.assertEqual((written[4]['GeoX'], written[4]['GeoY'], written[4]['Type']),
+                             ('', '', 'Private'))
+            self.assertEqual((written[5]['GeoX'], written[5]['GeoY'], written[5]['Type']),
+                             ('', '', 'Private'))
 
     def test_eilean_siar_extracts_all_areas_and_split_days(self):
         counts = []

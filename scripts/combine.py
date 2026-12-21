@@ -96,6 +96,20 @@ def matching_coordinates(row, entry):
         return False
 
 
+def matching_reference(row, ref_stops, key):
+    entry = ref_stops.get(key)
+    if matching_coordinates(row, entry) and entry.get("source") == "council_gis":
+        return entry
+    postcode = row.get("postcode") or row.get("Postcode") or ""
+    if postcode:
+        postcode_entry = ref_stops.get(f"{key}@postcode:{normalise_key(postcode)}")
+        if matching_coordinates(row, postcode_entry):
+            return postcode_entry
+    if matching_coordinates(row, entry):
+        return entry
+    return ref_stops.get(evidence_key(row), entry)
+
+
 def coordinate_provenance(row, manual_pins, ref_stops):
     """Return recorded coordinate method and evidence, not an inferred accuracy tier."""
     if not (row.get("geox") or row.get("GeoX") or "").strip() or not (row.get("geoy") or row.get("GeoY") or "").strip():
@@ -105,7 +119,7 @@ def coordinate_provenance(row, manual_pins, ref_stops):
                                           ("community", "Community"), ("stop", "Stop")))
     if matching_coordinates(row, manual_pins.get(key)):
         return "manual_override", manual_pins[key]["source_reference"]
-    ref = ref_stops.get(key)
+    ref = matching_reference(row, ref_stops, key)
     if (matching_coordinates(row, ref) and isinstance(ref.get("source"), str)
             and ref["source"].strip() and isinstance(ref.get("source_url"), str)
             and ref["source_url"].strip()):
@@ -153,7 +167,7 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
     if matches_coordinates(pin):
         return pin['accuracy'], "manual_verified", pin['estimated_radius_m'], True
 
-    ref_entry = ref_stops.get(full_k) if ref_stops else None
+    ref_entry = matching_reference(row, ref_stops, full_k) if ref_stops else None
     if (matches_coordinates(ref_entry) and ref_entry.get("source") == "council_gis"
             and ref_entry.get("source_url")):
         return "exact", "council_gis", 10, False
@@ -161,7 +175,7 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
     ref_src = (ref_entry.get("source", "")
                if matches_coordinates(ref_entry) and ref_entry.get("source_url") else "")
     community_radius = None
-    if ref_src in ("osm_settlement", "osm_area", "community_reference", "council_map_estimate"):
+    if ref_src in ("osm_settlement", "osm_area", "community_reference", "council_map_estimate", "place_api"):
         community_radius = ref_entry.get("estimated_radius_m", 1000)
         if not isinstance(community_radius, int) or isinstance(community_radius, bool) or community_radius < 1000:
             raise ValueError(f"Invalid community location radius for {full_k}: {community_radius!r}")
@@ -220,7 +234,7 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
         return "street", "osm_street_approx", 300, False
 
     if ref_src == "place_api":
-        return "community", "settlement_centroid", 1000, False
+        return "community", "settlement_centroid", community_radius, False
 
     if community_radius is not None:
         return "community", ref_src, community_radius, False

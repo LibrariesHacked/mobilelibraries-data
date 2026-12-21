@@ -56,6 +56,41 @@ class LocationAccuracyTests(unittest.TestCase):
         self.assertEqual(coordinate_provenance(self.row, {}, {self.key: ref}),
                          ('source_review_pending', ''))
 
+    def test_distinct_postcodes_keep_matching_evidence_for_both_coordinates(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.reference_stops, geocoder._council_points = {}, {}, {}
+        geocoder.remember_stop('Test Council', 'Example', 'Village Hall', -2.12345, 55.12345,
+                               'AB1 2CD', 'postcode_api', 'https://api.postcodes.io/postcodes/AB12CD',
+                               'postcode')
+        geocoder.remember_stop('Test Council', 'Example', 'Village Hall', -2.2, 55.2,
+                               'AB1 2EF', 'postcode_api', 'https://api.postcodes.io/postcodes/AB12EF',
+                               'postcode')
+        old = self.row
+        current = {**old, 'geox': '-2.2', 'geoy': '55.2'}
+        self.assertEqual(coordinate_provenance(old, {}, geocoder.reference_stops),
+                         ('postcode_api', 'https://api.postcodes.io/postcodes/AB12CD'))
+        self.assertEqual(coordinate_provenance(current, {}, geocoder.reference_stops),
+                         ('postcode_api', 'https://api.postcodes.io/postcodes/AB12EF'))
+        self.assertEqual(determine_accuracy(old, {}, geocoder.reference_stops)[:2],
+                         ('postcode', 'postcode_centroid'))
+
+    def test_postcode_evidence_remains_distinct_when_centroids_coincide(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.reference_stops, geocoder._council_points = {}, {}, {}
+        for postcode in ('AB1 2CD', 'AB1 2EF'):
+            geocoder.remember_stop('Test Council', 'Example', 'Village Hall', -2.12345, 55.12345,
+                                   postcode, 'postcode_api',
+                                   f"https://api.postcodes.io/postcodes/{postcode.replace(' ', '')}", 'postcode')
+        row = {**self.row, 'postcode': 'AB1 2CD'}
+        self.assertEqual(coordinate_provenance(row, {}, geocoder.reference_stops),
+                         ('postcode_api', 'https://api.postcodes.io/postcodes/AB12CD'))
+        geocoder.reference_stops[self.key] = {
+            'geox': -2.12345, 'geoy': 55.12345, 'source': 'council_gis',
+            'source_url': 'https://example.org/council-map',
+        }
+        self.assertEqual(coordinate_provenance(row, {}, geocoder.reference_stops),
+                         ('council_gis', 'https://example.org/council-map'))
+
     def test_coordinate_source_distinguishes_overrides_and_unlocated_stops(self):
         pin = {'geox': -2.12345, 'geoy': 55.12345, 'source_reference': 'https://example.org/map'}
         self.assertEqual(coordinate_provenance(self.row, {self.key: pin}, {}),
@@ -117,6 +152,40 @@ class LocationAccuracyTests(unittest.TestCase):
               patch.object(geocoder, '_lookup_place', return_value=None)):
             result = geocoder.resolve('Test Council', 'Example', 'Village Hall')
         self.assertEqual((result['geox'], result['geoy'], result['source']), ('', '', 'none'))
+
+    def test_area_lookup_uses_a_unique_place_not_an_unrelated_named_stop(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.manual_pins, geocoder.reference_stops = {}, {}, {}
+        geocoder._council_points = {}
+        place = {'geox': -2.1, 'geoy': 55.1, 'source': 'place_api',
+                 'source_url': 'https://api.postcodes.io/places?q=Example',
+                 'accuracy': 'community'}
+        with (patch.object(geocoder, '_lookup_nominatim') as nominatim,
+              patch.object(geocoder, '_lookup_place', return_value=place)):
+            result = geocoder.resolve('Test Council', 'Example', 'Example', area_only=True)
+        self.assertEqual((result['source'], result['accuracy']), ('place_api', 'community'))
+        self.assertEqual(geocoder.reference_stops['testcouncil::example::example']['source_url'],
+                         place['source_url'])
+        nominatim.assert_not_called()
+
+    def test_area_lookup_does_not_reuse_cached_named_feature(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.manual_pins = {}, {}
+        geocoder.reference_stops = {
+            'testcouncil::example::example': {
+                'geox': -2.0, 'geoy': 55.0, 'source': 'osm_search',
+                'source_url': 'https://www.openstreetmap.org/node/1', 'accuracy': 'street'
+            }
+        }
+        geocoder._council_points = {}
+        place = {'geox': -2.1, 'geoy': 55.1, 'source': 'place_api',
+                 'source_url': 'https://api.postcodes.io/places?q=Example',
+                 'accuracy': 'community'}
+        with (patch.object(geocoder, '_lookup_nominatim') as nominatim,
+              patch.object(geocoder, '_lookup_place', return_value=place)):
+            result = geocoder.resolve('Test Council', 'Example', 'Example', area_only=True)
+        self.assertEqual((result['geox'], result['geoy']), (-2.1, 55.1))
+        nominatim.assert_not_called()
 
     def test_geocoder_records_source_without_aliases(self):
         geocoder = Geocoder.__new__(Geocoder)
@@ -195,6 +264,109 @@ class LocationAccuracyTests(unittest.TestCase):
         response.__enter__.return_value.read.return_value = json.dumps({'result': results}).encode()
         with patch('urllib.request.urlopen', return_value=response):
             self.assertIsNone(geocoder._lookup_place('Example', 'Test Council'))
+
+    def test_place_search_matches_bilingual_names_and_rejects_another_authority(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.places_cache = {'highland': {
+            'min_lat': 55, 'max_lat': 59, 'min_lon': -7, 'max_lon': -3}}, {}
+        response = MagicMock()
+        results = [{'name_1': 'Diuranais', 'name_2': 'Durness', 'county_unitary': 'Highland',
+                    'latitude': 58.56875, 'longitude': -4.74761}]
+        response.__enter__.return_value.read.return_value = json.dumps({'result': results}).encode()
+        with patch('urllib.request.urlopen', return_value=response):
+            place = geocoder._lookup_place('Durness', 'Highland', strict_authority=True)
+            self.assertEqual((place['geox'], place['geoy']), (-4.74761, 58.56875))
+            results[0]['county_unitary'] = 'Another Council'
+            response.__enter__.return_value.read.return_value = json.dumps({'result': results}).encode()
+            geocoder.places_cache = {}
+            self.assertIsNone(geocoder._lookup_place('Durness', 'Highland', strict_authority=True))
+
+    def test_place_search_considers_both_names_when_checking_ambiguity(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.places_cache = {}, {}
+        results = [{'name_1': 'Midtown', 'county_unitary': 'Highland',
+                    'latitude': 58.5, 'longitude': -4.4},
+                   {'name_1': 'Blair', 'name_2': 'Midtown', 'county_unitary': 'Highland',
+                    'latitude': 57.8, 'longitude': -5.7}]
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps({'result': results}).encode()
+        with patch('urllib.request.urlopen', return_value=response):
+            self.assertIsNone(geocoder._lookup_place('Midtown', 'Highland', strict_authority=True))
+
+    def test_place_bounds_are_recorded_in_the_stop_accuracy(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.manual_pins, geocoder.places_cache, geocoder.reference_stops = {}, {}, {}, {}
+        geocoder._council_points = {}
+        result = {'name_1': 'Example', 'county_unitary': 'Test Council',
+                  'latitude': 55.1, 'longitude': -2.1,
+                  'eastings': 10000, 'northings': 10000, 'min_eastings': 8000, 'max_eastings': 11000,
+                  'min_northings': 9000, 'max_northings': 10000}
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps({'result': [result]}).encode()
+        with patch('urllib.request.urlopen', return_value=response):
+            place = geocoder.resolve('Test Council', 'Example', 'Example', area_only=True)
+        radius = place['estimated_radius_m']
+        self.assertEqual(radius, 2237)
+        row = {**self.row, 'stop': 'Example', 'geox': '-2.1', 'geoy': '55.1'}
+        self.assertEqual(determine_accuracy(row, {}, geocoder.reference_stops)[:3],
+                         ('community', 'settlement_centroid', radius))
+
+    def test_highland_community_fallback_records_wider_uncertainty(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.manual_pins, geocoder.places_cache, geocoder.reference_stops = {}, {}, {}, {}
+        geocoder._council_points = {}
+        place = {'geox': -4.7, 'geoy': 58.5, 'source': 'place_api',
+                 'source_url': 'https://api.postcodes.io/places?q=Durness',
+                 'accuracy': 'community', 'estimated_radius_m': 1200}
+        with patch.object(geocoder, '_lookup_place', return_value=place):
+            first = geocoder.resolve('Highland', 'Durness School', 'Durness School',
+                                     lookup_community='Durness', area_only=True, strict_authority=True)
+            cached = geocoder.resolve('Highland', 'Durness School', 'Durness School',
+                                      lookup_community='Durness', area_only=True, strict_authority=True)
+        self.assertEqual(first['estimated_radius_m'], 10000)
+        self.assertEqual(cached['estimated_radius_m'], 10000)
+
+    def test_osm_place_search_returns_all_exact_highland_settlements(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.places_cache = {}, {}
+        results = [
+            {'name': 'Glenelg', 'category': 'place', 'type': 'village', 'osm_type': 'node', 'osm_id': 1,
+             'lat': '57.2', 'lon': '-5.6', 'address': {'county': 'Highland'}},
+            {'name': 'Glenelg', 'category': 'place', 'type': 'isolated_dwelling', 'osm_type': 'node',
+             'osm_id': 2, 'lat': '58.0', 'lon': '-4.1', 'address': {'county': 'Highland'}},
+            {'name': 'Glenelg', 'category': 'highway', 'type': 'bus_stop', 'osm_type': 'node', 'osm_id': 3,
+             'lat': '58.0', 'lon': '-4.1', 'address': {'county': 'Highland'}},
+        ]
+        with patch.object(geocoder, '_nominatim_request', return_value=results) as request:
+            places = geocoder._lookup_osm_places('Glenelg', 'Highland')
+            self.assertEqual([p['source_url'] for p in places],
+                             ['https://www.openstreetmap.org/node/1', 'https://www.openstreetmap.org/node/2'])
+            self.assertEqual(geocoder._lookup_osm_places('Glenelg', 'Highland'), places)
+            request.assert_called_once()
+
+    def test_osm_place_search_can_use_a_named_geographic_area(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes, geocoder.places_cache = {}, {}
+        results = [{'name': 'Strathy Point', 'category': 'natural', 'type': 'cape',
+                    'osm_type': 'node', 'osm_id': 5, 'lat': '58.6', 'lon': '-4.0',
+                    'address': {'county': 'Highland'}}]
+        with patch.object(geocoder, '_nominatim_request', return_value=results):
+            place = geocoder._lookup_osm_places('Strathy Point', 'Highland')[0]
+        self.assertEqual((place['source'], place['estimated_radius_m']), ('osm_area', 10000))
+
+    def test_osm_island_radius_covers_its_bounding_box(self):
+        geocoder = Geocoder.__new__(Geocoder)
+        geocoder.bboxes = {}
+        geocoder.places_cache = {'osm_candidates::highland::raasay': {
+            'source_url': 'https://example.org/old-index', 'candidates': []}}
+        results = [{'name': 'Raasay', 'category': 'place', 'type': 'island',
+                    'osm_type': 'relation', 'osm_id': 5, 'lat': '57.41', 'lon': '-6.05',
+                    'boundingbox': ['57.30', '57.52', '-6.09', '-5.97'],
+                    'address': {'county': 'Highland'}}]
+        with patch.object(geocoder, '_nominatim_request', return_value=results):
+            place = geocoder._lookup_osm_places('Raasay', 'Highland')[0]
+        self.assertEqual(place['source'], 'osm_area')
+        self.assertGreater(place['estimated_radius_m'], 12000)
 
     def test_osm_place_accuracy_is_not_promoted_to_landmark(self):
         ref = {'geox': -2.12345, 'geoy': 55.12345, 'source': 'osm_search',

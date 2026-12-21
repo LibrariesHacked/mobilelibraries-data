@@ -4,17 +4,22 @@ layout: page
 
 # Reviewing a council's data
 
-Review services periodically and when their sources change. Use [`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv)
-to identify services and their sources.
+The review process is intended for periodic checks and for changes to service sources. [`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) identifies services and their sources.
 
-## Review checklist
+## Review process
 
-1. Check the service's current timetable, map and service status. Record source links and the date checked, and keep copies of source files where permitted. Check every page, route and table, and compare the number of stops found with any total given by the service.
-2. Compare stop names, days, times, vehicles, routes and frequencies with the source. `start` must be a real visit in the correct cycle. Record published exceptions and moved visits; do not invent dates.
-3. Check locations against council data for the same stop first. Otherwise use a documented open source or leave the location blank. Record the source and how precise it is. Do not attempt to guess the locations of private house calls.
-4. Review the [accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv), [possible problems](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_plausibility.csv) and [routes left out](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv). A flag means something may need checking, it does not prove there is an error.
-5. Correct the script and data only where the source supports it. Keep older stop data and record unmatched names without assuming a stop has closed. Describe conflicting information, missing stops and any assumptions in the dated source reports and service notes.
-6. Reapply reviewed location corrections, rebuild affected routes and national outputs, and run the [validation workflow](usage.md#2-rebuild-routes-and-check-the-data). Review failures and retain the previous dataset if a refresh fails.
-7. Record the review date, source and remaining uncertainty in [`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) and the source reports. Ensure refresh scripts retain outstanding notes, and update them when source evidence resolves an issue. Do not describe a timetable-only check or automated pass as a complete review.
+The review process is intended to cover the service's timetable, map and status, including all pages, routes and tables. It records source links and the date checked, retains source files where permitted, and compares stop counts with any total given by the service.
 
-See [how we check the data](assurance.md) for automated checks and requesting information from services.
+Stop names, days, times, vehicles, routes and frequencies are compared with the source. The `start` date is intended to represent a visit in the correct cycle, although the cycle may be unverified when a source is undated. Published exceptions and moved visits are recorded without inventing dates.
+
+Location review starts with council data for the same stop. Other locations use a documented open source or remain blank. The source and its precision are recorded, and private house-call locations are not guessed.
+
+Reviews include the [accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv), [possible problems](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_plausibility.csv) and [routes left out](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv). A flag means something may need checking; it does not prove there is an error.
+
+Changes to scripts and data rely on source evidence. Older stop data is retained, and an unmatched name does not by itself mean a stop has closed. Dated source reports and service notes describe conflicting information, missing stops and assumptions.
+
+The [validation workflow](usage.md#2-rebuild-routes-and-check-the-data) reapplies reviewed location corrections, rebuilds affected routes and national outputs, and checks the results. Failures are reviewed and the previous dataset is retained if a refresh fails.
+
+[`services.csv`](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/services.csv) and source reports record review dates, sources and remaining uncertainty. Refresh scripts retain outstanding notes, which are updated when source evidence resolves an issue. A timetable-only check or automated pass is not a complete review.
+
+[How we check the data](assurance.md) describes automated checks and requests for information from services.

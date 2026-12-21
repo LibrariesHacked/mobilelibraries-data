@@ -8,18 +8,18 @@ layout: page
 
 Open data on UK mobile library stops, schedules, estimated road routes and services.
 
-> **Use with care:** This is not an official census but is as good a count and aggregation of UK mobile library data that has been done. Data may be incomplete or expired or approximate. Read the [briefing](briefing.md) and check with the service if using for critical purposes.
+> **Use with care:** This is not an official census but is as good a compilation of UK mobile library data as has been done. Data may be incomplete, expired or approximate. The [briefing](briefing.md) explains its limits; the service is the source for current information.
 
 ## Download the data
 
-Downloads below are tied to the same repository revision as this site. Files are UTF-8 CSV or GeoJSON, unless otherwise stated.
+Downloads below are tied to the same repository revision as this site. Files are CSV or GeoJSON, unless otherwise stated.
 
 | Dataset                | Download                                                                                                                                                                                                                                                      | What it contains                                                             |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Stops and schedules    | [CSV](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_stops.csv) · [GeoJSON](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_stops.geojson)   | Combined published stop records. GeoJSON excludes stops without coordinates. |
-| Road routes            | [CSV](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_routes.csv) · [GeoJSON](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_routes.geojson) | Estimated journeys between stops, not records of where the vehicle went.     |
+| Road routes            | [CSV](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_routes.csv) · [GeoJSON](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_routes.geojson) | Estimated journeys between stops, not actual vehicle tracking.               |
 | Routes left out        | [CSV](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_route_omissions.csv)                                                                                                                            | Routes left out and why.                                                     |
-| Location accuracy      | [CSV](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_stops_accuracy.csv)                                                                                                                             | Where each location came from and how accurate we think it is.               |
+| Location accuracy      | [CSV](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_stops_accuracy.csv)                                                                                                                             | Sources for each location came from and how accurate we think it is.               |
 | Things to check        | [CSV](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/uk_mobile_library_plausibility.csv)                                                                                                                               | Possible problems that need checking; these are not confirmed errors.        |
 | Service registry       | [CSV](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/services.csv)                                                                                                                                                          | Authority service statuses and supporting information.                       |
 | National summary       | [JSON](https://raw.githubusercontent.com/LibrariesHacked/mobilelibraries-data/{{ ref }}/data/summary.json)                                                                                                                                                    | National figures and when they were produced.                                |
@@ -37,6 +37,6 @@ Downloads below are tied to the same repository revision as this site. Files are
 
 ## Sources and reuse
 
-Data comes from council publications and open geographic sources. Check individual council licences and the [source and attribution notices](https://github.com/LibrariesHacked/mobilelibraries-data/blob/{{ ref }}/README.md#acknowledgments) before reuse.
+Data comes from council publications and open geographic sources. Reuse is subject to individual council licences and the [source and attribution notices](https://github.com/LibrariesHacked/mobilelibraries-data/blob/{{ ref }}/README.md#acknowledgments).
 
 To report an error or request support, [open an issue](https://github.com/LibrariesHacked mobilelibraries-data/issues).

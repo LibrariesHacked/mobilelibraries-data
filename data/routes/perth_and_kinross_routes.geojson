@@ -20208,18 +20208,18 @@
             56.166455
           ],
           [
-            -3.458744,
-            56.16633
+            -3.458746,
+            56.16634
           ],
           [
-            -3.458744,
-            56.16633
+            -3.458746,
+            56.16634
           ]
         ]
       },
       "properties": {
         "source": "osrm",
-        "data_version": "2026-12-17T21:20:51Z",
+        "data_version": "",
         "segments": [
           {
             "distance": 6849.4,
@@ -20234,8 +20234,8 @@
             "duration": 779.6
           },
           {
-            "distance": 65790.3,
-            "duration": 3389.1
+            "distance": 65789.2,
+            "duration": 3388.8
           }
         ],
         "way_points": [
@@ -20246,8 +20246,8 @@
           1412
         ],
         "summary": {
-          "distance": 90376.3,
-          "duration": 5255.2
+          "distance": 90375.2,
+          "duration": 5254.9
         },
         "mobile": "Mobile Two",
         "route": "Week Three Thursday"

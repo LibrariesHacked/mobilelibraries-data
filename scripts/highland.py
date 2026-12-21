@@ -9,15 +9,19 @@ import os
 import re
 import csv
 import io
+import math
 import time
 import requests
-from datetime import date, timedelta
+from collections import defaultdict
+from datetime import date, time as clock_time, timedelta
 from pathlib import Path
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
 from _common import parse_time_range, update_service
-from geocoder import Geocoder, normalise_key, valid_uk_coordinates
+from audit_plausibility import haversine_km
+from combine import coordinate_provenance, determine_accuracy
+from geocoder import Geocoder, normalise_key
 from start_dates import WEEKDAYS, first_visit_date
 import _common as c
 
@@ -31,8 +35,17 @@ BASE_URL = 'https://www.highlifehighland.com/libraries/mobile-libraries/'
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
 # Home visits are private and a "Comm Box" has no published location: publish the slot, not a made-up place
-HOME_VISIT_RE = re.compile(r'house call|housebound|^hc\s*\d', re.IGNORECASE)
+HOME_VISIT_RE = re.compile(r'house call|housebound|\bh\s*/\s*b\b|^hc\s*\d', re.IGNORECASE)
 NO_LOCATION_RE = re.compile(r'^comm box$', re.IGNORECASE)
+NAMED_FEATURE_RE = re.compile(
+    r'\b(?:school|nursery|hall|hotel|inn|church|library|shop|surgery|centre|center|'
+    r'distillery|museum)\b', re.IGNORECASE)
+COMMUNITY_SUFFIX_RE = re.compile(
+    r'(.+?)[\s-]+(?:community centre stop|community centre|village hall|primary school|'
+    r'church of scotland|medical centre|primary|school|schools|nursery|library|hospital|'
+    r'village|hall|car park|shop|pier|docks|garage|motel|cottage|bungalows|sheds|'
+    r'gatehouse|road end|kirk road|road|junction|bay|no\.?\s*\d+|stop\s*\d*|\d+|m/r)', re.IGNORECASE)
+GENERIC_PLACE_RE = re.compile(r'^(?:quarry|lochside|the square|post office|school|park road)$', re.IGNORECASE)
 
 FREQUENCY = 'FREQ=WEEKLY;INTERVAL=3'
 MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
@@ -265,20 +278,196 @@ def parse_untimed_invergordon(url, filepath, issues):
     return stops
 
 
-def previous_locations(path):
-    """Keep only unambiguous exact-name matches from the previous snapshot."""
-    locations = {}
-    with path.open(encoding='utf-8', newline='') as stream:
-        for row in csv.DictReader(stream):
-            key = tuple(normalise_key(row.get(field, '')) for field in ('mobile_name', 'community', 'stop'))
-            try:
-                lon, lat = float(row['geox']), float(row['geoy'])
-            except ValueError:
+def community_candidate(community, stop):
+    if community.casefold() != stop.casefold():
+        return community
+    match = COMMUNITY_SUFFIX_RE.fullmatch(community)
+    if match and len(match.group(1).strip()) >= 4:
+        return match.group(1).strip()
+    return community
+
+
+def lookup_community(geocoder, community, stop, place_matches):
+    """Find a named community within a stop label for an approximate lookup."""
+    candidate = community_candidate(community, stop)
+    if candidate != community and candidate.casefold() != AUTHORITY_NAME.casefold():
+        if candidate not in place_matches:
+            place_matches[candidate] = bool(geocoder._lookup_place(
+                candidate, AUTHORITY_NAME, strict_authority=True)
+                or len(geocoder._lookup_osm_places(candidate, AUTHORITY_NAME)) == 1)
+        if place_matches[candidate]:
+            return candidate
+    return community
+
+
+def select_route_place(places, anchors):
+    """Choose an ambiguous named place only when nearby route stops distinguish it."""
+    if len(places) == 1:
+        return places[0]
+    if not places:
+        return None
+    scores = [sum(haversine_km(place['geox'], place['geoy'], *point) <= 20 for point in anchors)
+              for place in places]
+    best = max(scores)
+    if best >= 2 and scores.count(best) == 1 and sum(score > 0 for score in scores) == 1:
+        return places[scores.index(best)]
+    return None
+
+
+def resolve_route_places(geocoder, stops, sources, issues):
+    """Check settlement names against route context before recording their coordinates."""
+    routes = defaultdict(set)
+    for stop in stops:
+        if stop['GeoX'] != '' and stop['GeoY'] != '':
+            routes[(stop['Mobile name'], stop['Route'])].add(
+                (float(stop['GeoX']), float(stop['GeoY'])))
+
+    proposals = {}
+    identities = defaultdict(set)
+    for index, (stop, source) in enumerate(zip(stops, sources, strict=True)):
+        if (stop['Type'] == 'Private' or NO_LOCATION_RE.match(stop['Stop'])
+                or source in ('manual_override', 'council_gis', 'ref_cache:council_gis')
+                or source.removeprefix('ref_cache:') not in ('none', 'place_api', 'osm_settlement', 'osm_area')):
+            continue
+        name = community_candidate(stop['Community'], stop['Stop'])
+        places = geocoder._lookup_osm_places(name, AUTHORITY_NAME)
+        point = ((float(stop['GeoX']), float(stop['GeoY']))
+                 if stop['GeoX'] != '' and stop['GeoY'] != '' else None)
+        anchors = routes[(stop['Mobile name'], stop['Route'])] - ({point} if point else set())
+        selected = select_route_place(places, anchors)
+        generic = bool(GENERIC_PLACE_RE.fullmatch(name.strip()))
+        if generic and selected and sum(
+                haversine_km(selected['geox'], selected['geoy'], *anchor) <= 20 for anchor in anchors) < 2:
+            selected = None
+        if generic or len(places) > 1:
+            proposals[index] = selected
+        elif not point and selected:
+            proposals[index] = selected
+        else:
+            continue
+        key = (normalise_key(stop['Community']), normalise_key(stop['Stop']))
+        if selected:
+            identities[key].add((selected['geox'], selected['geoy']))
+
+    for index, stop in enumerate(stops):
+        if index not in proposals and stop['GeoX'] != '' and stop['GeoY'] != '':
+            key = (normalise_key(stop['Community']), normalise_key(stop['Stop']))
+            identities[key].add((float(stop['GeoX']), float(stop['GeoY'])))
+
+    for index, place in proposals.items():
+        stop = stops[index]
+        key = (normalise_key(stop['Community']), normalise_key(stop['Stop']))
+        if len(identities[key]) > 1:
+            place = None
+        if place is None:
+            stop['GeoX'] = stop['GeoY'] = stop['Postcode'] = ''
+            sources[index] = 'none'
+            issues.append(f"{stop['Mobile name']} / {stop['Stop']}: ambiguous place name requires review.")
+            continue
+        geocoder.remember_stop(AUTHORITY_NAME, stop['Community'], stop['Stop'],
+                               place['geox'], place['geoy'], source=place['source'],
+                               source_url=place['source_url'], accuracy='community',
+                               estimated_radius_m=(max(10000, place.get('estimated_radius_m', 1000)) if normalise_key(
+                                   community_candidate(stop['Community'], stop['Stop']))
+                                   != normalise_key(stop['Stop']) else place.get('estimated_radius_m', 1000)))
+        stop['GeoX'], stop['GeoY'], stop['Postcode'] = place['geox'], place['geoy'], ''
+        sources[index] = place['source']
+
+
+def resolve_nearby_route_stops(geocoder, stops, sources, issues):
+    """Estimate otherwise unlocated stops from a nearby, sourced stop on the same timetable."""
+    groups = defaultdict(list)
+    identities = defaultdict(set)
+    existing_identities = set()
+    for index, stop in enumerate(stops):
+        key = (normalise_key(stop['Community']), normalise_key(stop['Stop']))
+        if stop['GeoX'] != '' and stop['GeoY'] != '':
+            identities[key].add((float(stop['GeoX']), float(stop['GeoY'])))
+            existing_identities.add(key)
+        if (stop['Type'] != 'Public' or (stop['Arrival'], stop['Departure']) == ('09:00', '17:00')):
+            continue
+        group = tuple(stop[field] for field in ('Mobile name', 'Route', 'Day', 'Frequency', 'Start', 'End',
+                                                'Exceptions'))
+        if stop['GeoX'] != '' and stop['GeoY'] != '':
+            row = {**stop, 'GeoX': str(stop['GeoX']), 'GeoY': str(stop['GeoY'])}
+            method, reference = coordinate_provenance(row, geocoder.manual_pins, geocoder.reference_stops)
+            if reference and method not in ('source_review_pending', 'community_reference'):
+                radius = determine_accuracy(row, geocoder.manual_pins, geocoder.reference_stops)[2]
+                groups[group].append((index, stop, reference, radius))
+
+    def minutes(value):
+        parsed = clock_time.fromisoformat(value)
+        return parsed.hour * 60 + parsed.minute + parsed.second / 60
+
+    proposals = {}
+    for index, stop in enumerate(stops):
+        if (stop['Type'] != 'Public' or stop['GeoX'] != '' or stop['GeoY'] != ''
+                or NO_LOCATION_RE.match(stop['Stop'])
+                or (stop['Arrival'], stop['Departure']) == ('09:00', '17:00')):
+            continue
+        group = tuple(stop[field] for field in ('Mobile name', 'Route', 'Day', 'Frequency', 'Start', 'End',
+                                                'Exceptions'))
+        possible = []
+        for _, anchor, reference, radius in groups[group]:
+            gap = max(minutes(stop['Arrival']) - minutes(anchor['Departure']),
+                      minutes(anchor['Arrival']) - minutes(stop['Departure']))
+            if 0 <= gap <= 15:
+                estimate = max(10000, math.ceil(radius + 160000 * gap / 60))
+                possible.append((estimate, gap, anchor, reference))
+        if not possible:
+            continue
+        estimate, _, anchor, reference = min(possible, key=lambda item: (item[0], item[1]))
+        point = (float(anchor['GeoX']), float(anchor['GeoY']))
+        key = (normalise_key(stop['Community']), normalise_key(stop['Stop']))
+        if key in existing_identities:
+            continue
+        identities[key].add(point)
+        proposals[index] = (key, point, estimate, anchor, reference)
+
+    radii = {}
+    for key, _, estimate, _, _ in proposals.values():
+        radii[key] = max(radii.get(key, 0), estimate)
+    for index, (key, point, estimate, anchor, reference) in proposals.items():
+        stop = stops[index]
+        if len(identities[key]) != 1:
+            issues.append(f"{stop['Mobile name']} / {stop['Stop']}: nearby route locations conflict.")
+            continue
+        geocoder.remember_stop(AUTHORITY_NAME, stop['Community'], stop['Stop'], *point,
+                               source='community_reference', source_url=reference,
+                               accuracy='community', estimated_radius_m=radii[key])
+        reference_key = '::'.join(normalise_key(value)
+                                  for value in (AUTHORITY_NAME, stop['Community'], stop['Stop']))
+        geocoder.reference_stops[reference_key]['notes'] = (
+            f"Approximate location from nearby timetable stop {anchor['Community']} / {anchor['Stop']}; "
+            f"route timings: {stop['Timetable']}")
+        stop['GeoX'], stop['GeoY'], sources[index] = *point, 'community_reference'
+
+
+def require_route_location_review(stops, sources):
+    """Flag locations inconsistent with both neighbouring published stop times."""
+    routes = defaultdict(list)
+    for index, stop in enumerate(stops):
+        if (stop['Type'] == 'Public' and stop['GeoX'] != '' and stop['GeoY'] != ''
+                and (stop['Arrival'], stop['Departure']) != ('09:00', '17:00')):
+            routes[(stop['Mobile name'], stop['Route'])].append((index, stop))
+    issues = []
+    for route in routes.values():
+        route.sort(key=lambda item: item[1]['Arrival'])
+        for (index, stop), (_, previous), (_, following) in zip(route[1:-1], route, route[2:]):
+            if sources[index] in ('manual_override', 'council_gis', 'ref_cache:council_gis'):
                 continue
-            if not valid_uk_coordinates(lon, lat):
-                continue
-            locations.setdefault(key, set()).add((lon, lat, row.get('postcode', '')))
-    return {key: next(iter(values)) for key, values in locations.items() if len(values) == 1}
+            def impossible(first, second):
+                departure = clock_time.fromisoformat(first['Departure'])
+                arrival = clock_time.fromisoformat(second['Arrival'])
+                gap = ((arrival.hour * 60 + arrival.minute) - (departure.hour * 60 + departure.minute))
+                distance = haversine_km(float(first['GeoX']), float(first['GeoY']),
+                                        float(second['GeoX']), float(second['GeoY']))
+                return gap >= 0 and distance > 50 and distance > 20 + 160 * gap / 60
+            if impossible(previous, stop) and impossible(stop, following):
+                issues.append(f"{stop['Mobile name']} / {stop['Route']} / {stop['Stop']}")
+    if issues:
+        raise ValueError('Highland locations inconsistent with neighbouring stop times '
+                         'require review: ' + '; '.join(dict.fromkeys(issues)))
 
 
 def run():
@@ -310,9 +499,9 @@ def run():
     print(f'Extracted {len(raw_stops)} total stops from Highland timetables.')
 
     geocoder = Geocoder()
-    previous = previous_locations(DATA_FILE) if DATA_FILE.exists() else {}
     processed_stops = []
-    reused_locations = 0
+    location_sources = []
+    place_matches = {}
 
     for s in raw_stops:
         comm = s['community']
@@ -320,18 +509,17 @@ def run():
         addr = s['address']
 
         is_home_visit = bool(HOME_VISIT_RE.search(stop_name))
-        if is_home_visit or NO_LOCATION_RE.match(stop_name) or s.get('dynamic'):
+        if is_home_visit or NO_LOCATION_RE.match(stop_name) or s.get('private'):
             geo = {}
         else:
-            key = tuple(normalise_key(value) for value in (s['mobile'], comm, stop_name))
-            reference = geocoder.reference_stops.get('::'.join(normalise_key(value)
-                                                               for value in (AUTHORITY_NAME, comm, stop_name)))
-            if key in previous and reference is None:
-                lon, lat, postcode = previous[key]
-                geo = {'geox': lon, 'geoy': lat, 'postcode': postcode}
-                reused_locations += 1
-            else:
-                geo = geocoder.resolve(AUTHORITY_NAME, comm, stop_name, address=addr)
+            place = lookup_community(geocoder, comm, stop_name, place_matches)
+            geo = geocoder.resolve(AUTHORITY_NAME, comm, stop_name, address=addr,
+                                   lookup_community=place,
+                                   strict_authority=True,
+                                   area_only=bool(s.get('dynamic')) or (
+                                       comm.casefold() == stop_name.casefold()
+                                       and place.casefold() == stop_name.casefold()
+                                       and not NAMED_FEATURE_RE.search(stop_name)))
         geox = geo.get('geox', '')
         geoy = geo.get('geoy', '')
         pc = geo.get('postcode', '')
@@ -357,9 +545,11 @@ def run():
             'Exceptions': s['exceptions'],
             'Timetable': s['url']
         })
+        location_sources.append(geo.get('source', 'none'))
 
-    if reused_locations:
-        issues.append(f'{reused_locations} exact-name matches retain previous coordinates pending source review.')
+    resolve_route_places(geocoder, processed_stops, location_sources, issues)
+    require_route_location_review(processed_stops, location_sources)
+    resolve_nearby_route_stops(geocoder, processed_stops, location_sources, issues)
     geocoder.save_caches()
     with (RAW_DIR / 'source_issues.csv').open('w', encoding='utf-8', newline='') as stream:
         writer = csv.writer(stream)

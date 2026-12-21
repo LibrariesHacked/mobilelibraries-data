@@ -14,7 +14,7 @@ The `notes` field records known gaps, assumptions and unresolved source conflict
 | :-------------------------- | :--------------------------------------------------------------------------------------------------------------- | :----------------------------- |
 | `local_authority`           | Common council name                                                                                              | `Conwy`                        |
 | `official_name`             | Official legal council name                                                                                      | `Conwy County Borough Council` |
-| `local_authority_code`      | 9-character ONS code                                                                                             | `W06000003`                    |
+| `local_authority_code`      | 9-character GSS code                                                                                             | `W06000003`                    |
 | `nation`                    | `England`, `Scotland`, `Wales`, or `Northern Ireland`                                                            | `Wales`                        |
 | `authority_type`            | `County Council`, `Unitary Authority`, `London Borough`, `Metropolitan District`, `Council`, `Library Authority` | `Unitary Authority`            |
 | `dataset_slug`              | Name used for `data/<slug>.csv` and `scripts/<slug>.py`                                                          | `conwy`                        |

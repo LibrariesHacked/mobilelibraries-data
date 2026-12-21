@@ -23,7 +23,7 @@ flowchart TD
 - **Official lines:** Stored in [`data/routes/official/`](https://github.com/LibrariesHacked/mobilelibraries-data/tree/main/data/routes/official/) (`*_official_routes.geojson`) when councils publish real road geometry.
 - **Estimated road routing:** Uses **OSRM**'s car profile (`http://router.project-osrm.org/route/v1/driving`, or `--osrm-url` / `OSRM_URL`) or **OpenRouteService** HGV (`ORS_API_KEY`). Neither establishes the actual vehicle path or guarantees vehicle-specific restrictions.
 
-For national rebuilds, use the local OSRM setup below. It avoids relying on the public demonstration server. Pass `--engine osrm` explicitly so an `ORS_API_KEY` in the environment does not select a different engine.
+For national rebuilds, the local OSRM setup below avoids relying on the public demonstration server. The explicit `--engine osrm` option prevents an `ORS_API_KEY` in the environment from selecting a different engine.
 
 Cached routes with a known routing source reuse their geometry when stop coordinates and order are unchanged, while updating stop names in the trip rows. Older cached routes without source metadata are recalculated because their leg boundaries may be incorrect. Routing failures leave the authority's existing files unchanged and cause the command to fail.
 
@@ -48,14 +48,14 @@ python scripts/routing.py --authority lancashire --force-engine  # Ignore offici
 
 ## Using local OSRM
 
-Install OSRM's command-line tools and car profile, then work in a directory outside this repository with enough disk space and memory. Download Geofabrik's Britain and Ireland extract and its checksum:
+Local routing uses OSRM's command-line tools and car profile, with enough disk space and memory for Geofabrik's Britain and Ireland extract. The following commands show a download of the extract and its checksum in a directory outside this repository:
 
 ```bash
 curl -fLO https://download.geofabrik.de/europe/britain-and-ireland-latest.osm.pbf
 curl -fLO https://download.geofabrik.de/europe/britain-and-ireland-latest.osm.pbf.md5
 ```
 
-Compare the downloaded file's MD5 with the published checksum before continuing (for example, `md5 -q britain-and-ireland-latest.osm.pbf` on macOS). If they differ, do not build routes from it. Record the extract date and OSRM version with the release. Replace `/path/to/car.lua` below with the installed OSRM car profile:
+The downloaded file's MD5 is compared with the published checksum before routing (for example, using `md5 -q britain-and-ireland-latest.osm.pbf` on macOS). A mismatch means the extract is not used. The extract date and OSRM version are recorded with the release. In the following example, `/path/to/car.lua` represents the installed OSRM car profile:
 
 ```bash
 osrm-extract -p /path/to/car.lua britain-and-ireland-latest.osm.pbf
@@ -64,7 +64,7 @@ osrm-customize britain-and-ireland-latest.osrm
 osrm-routed --algorithm mld --ip 127.0.0.1 --port 5099 britain-and-ireland-latest.osrm
 ```
 
-Leave that process running while building routes. In another terminal, from the repository, follow the [refresh workflow](usage.md#2-rebuild-routes-and-check-the-data). Use `--all` to route all councils. Add `--force` to recalculate cached routes when deliberately updating the road map; otherwise unchanged routes may be reused from an earlier extract. Stop the local server when finished.
+The local server runs while routes are built using the [refresh workflow](usage.md#2-rebuild-routes-and-check-the-data). The `--all` option routes all councils. The `--force` option recalculates cached routes when the road map is deliberately updated; otherwise unchanged routes may be reused from an earlier extract. The local server can be stopped after routing.
 
 ## Outputs
 

@@ -1,0 +1,40 @@
+source_issue
+Dingwall & Moray Firth: source lists areas but not individual stops or times.
+"Far North Mobile / Far North Mobile - Strathy, Melvich and Reay: Wednesday: excluded source dates on a different weekday: [datetime.date(2026, 1, 2)]"
+Fort William Mobile / North Laggan: assumed 09:00-17:00; source time ''
+Fort William Mobile / South Laggan: assumed 09:00-17:00; source time ''
+Fort William Mobile / Spean Bridge: assumed 09:00-17:00; source time ''
+"Invergordon route 4: excluded non-Tuesday source dates [datetime.date(2026, 4, 12), datetime.date(2026, 5, 9)]"
+Invergordon: all stop hours assumed 09:00-17:00; precise locations are not published.
+Skye & Lochalsh Mobile / Skye & Lochalsh Mobile - Thursdays: Broadford: Thursday: visit dates inferred from the source-listed week: Thursday: 19 Oct; 09 Nov; 30 Nov; 21 Dec 2026.
+Skye & Lochalsh Mobile / Carr Brae: assumed 09:00-17:00; source time '10:15'
+Skye & Lochalsh Mobile / Salachy housebound x 2: assumed 09:00-17:00; source time '11:00'
+Skye & Lochalsh Mobile / Sallachy Stop 2: assumed 09:00-17:00; source time '11:30'
+Skye & Lochalsh Mobile / Camasluinie: assumed 09:00-17:00; source time '12:00'
+Skye & Lochalsh Mobile / Conchra: assumed 09:00-17:00; source time '13:15'
+Skye & Lochalsh Mobile / Ardelve Stop 2: assumed 09:00-17:00; source time '14:10'
+Skye & Lochalsh Mobile / Aird Ferry Centre: assumed 09:00-17:00; source time '14:30'
+Skye & Lochalsh Mobile / Aite Place: assumed 09:00-17:00; source time '14:45'
+Skye & Lochalsh Mobile / Lochside: assumed 09:00-17:00; source time '15:15'
+Skye & Lochalsh Mobile / Dornie Shop: assumed 09:00-17:00; source time '16:00'
+Skye & Lochalsh Mobile / Carbost Village: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / Carbost Primary: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / Carbost Nursery: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / Portree housebound: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / MacDiarmid Primary: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / MacDiarmid Nursery: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / Heatherfield: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / Upper Ollach: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / Peinachorran 1: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / Peinachorran 2: assumed 09:00-17:00; source time ''
+Skye & Lochalsh Mobile / Balmeanach: assumed 09:00-17:00; source time ''
+Brora Mobile / Clashmore: ambiguous place name requires review.
+Far North Mobile / Midtown: ambiguous place name requires review.
+Fort William Mobile / Camusnagaul: ambiguous place name requires review.
+West Ross Mobile / Midtown: ambiguous place name requires review.
+West Ross Mobile / Opinan: ambiguous place name requires review.
+Far North Mobile / Midtown: nearby route locations conflict.
+Fort William Mobile / Kilchuimen Primary: nearby route locations conflict.
+West Ross Mobile / Midtown: nearby route locations conflict.
+Fort William Mobile / Post Office: ambiguous place name requires review.
+Skye & Lochalsh Mobile / Quarry: ambiguous place name requires review.

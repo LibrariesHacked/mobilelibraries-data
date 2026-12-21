@@ -4,13 +4,13 @@ layout: page
 
 # How we check the data
 
-We combine published sources with automated checks, but neither proves that every stop, schedule or location is definitely correct. See [reviewing a council's data](council-audit.md) for the review process and the [service registry](services-registry.md) for service-specific caveats.
+We combine published sources with automated checks, but neither proves that every stop, schedule or location is definitely correct. The [review process](council-audit.md) and [service registry](services-registry.md) describe checks and service-specific caveats.
 
 ## Sources and review
 
 * **Scripted extraction:** AI-assisted council-specific Python scripts (`scripts/<council>.py`) extract published information from library services.
 * **Source records:** Stops can include a `timetable` link; source files are archived under `raw/`.
-* **Automated validation:** See [data checking and quality](validation.md) for checks and warnings, and [locations](geocoding.md) for provenance.
+* **Automated validation:** [Data checking and quality](validation.md) describes checks and warnings, and [locations](geocoding.md) describes coordinate sources.
 
 ## Checking timetables and routes
 
@@ -20,7 +20,7 @@ It flags possible problems:
 
 * **Travel-time mismatch (`travel_time_mismatch`):** Flags legs where OSRM road driving time exceeds the timetable gap (`next arrival - previous departure`) by more than `20 minutes` and more than `1.8x`.
 * **Route doubling-back (`route_detour_reversal`):** Flags intermediate stops `B` in `(A -> B -> C)` that jump out `>3 km` and double back (`>6 km` excess and `>3.0x` direct `A -> C` distance).
-* **Postcode conflict (`postcode_coordinate_mismatch`):** Flags stops whose map location is more than `5 km` from the centre of their postcode area. Check both against the source.
+* **Postcode conflict (`postcode_coordinate_mismatch`):** Flags stops whose map location is more than `5 km` from the centre of their postcode area. Both can be checked against the source.
 * **Long leg (`long_leg`):** Flags routed legs `>50 km` for review. These can be genuine journeys and are not necessarily  a mis-located stop. The flag includes the timetable gap.
 
 Gaps may include breaks or other unlisted activities such as refuellling. A travel-time mismatch means estimated driving alone exceeds the available gap by the threshold. Routing estimates and timetables may still be wrong. Detour flags include the surrounding gaps, and all flags include `accuracy_tier` to help prioritise location checks.

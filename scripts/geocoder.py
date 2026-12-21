@@ -16,6 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from audit_plausibility import haversine_km
 from location_overrides import find_override, load_overrides
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / 'geocache'
@@ -131,10 +132,12 @@ class Geocoder:
             return 'community'
         return 'street'
 
-    def resolve(self, authority, community, stop, postcode='', address='', lookup_community=''):
+    def resolve(self, authority, community, stop, postcode='', address='', lookup_community='', area_only=False,
+                strict_authority=False):
         """
         Attempts to resolve GeoX (longitude), GeoY (latitude), and full Postcode.
         Returns coordinates, their source reference and an estimated accuracy.
+        Area-only lookups avoid treating a named feature as the visit location.
         """
         auth_k = normalise_key(authority)
         comm_k = normalise_key(community)
@@ -152,6 +155,8 @@ class Geocoder:
             }
         cached = self.reference_stops.get(full_k)
         if not self._documented(cached, bbox):
+            cached = None
+        elif area_only and cached['source'] != 'council_gis' and self._accuracy(cached) != 'community':
             cached = None
 
         from _common import normalise_postcode
@@ -171,16 +176,25 @@ class Geocoder:
                 self._postcode_results[clean_pc] = self._lookup_postcode(clean_pc)
             candidates.append(self._postcode_results[clean_pc])
         search_community = lookup_community or community
-        if stop and (cached and self._accuracy(cached) == 'postcode'
-                     or not any(self._documented(c, bbox) for c in candidates)):
+        if not area_only and stop and (cached and self._accuracy(cached) == 'postcode'
+                                       or not any(self._documented(c, bbox) for c in candidates)):
             query = (stop, search_community, authority)
             if not hasattr(self, '_nominatim_results'):
                 self._nominatim_results = {}
             if query not in self._nominatim_results:
                 self._nominatim_results[query] = self._lookup_nominatim(*query)
             candidates.append(self._nominatim_results[query])
-        if not cached and community and not any(self._documented(c, bbox) for c in candidates):
-            candidates.append(self._lookup_place(search_community, authority))
+        if ((not cached or (strict_authority and cached['source'] == 'community_reference')) and community
+                and not any(self._documented(c, bbox) for c in candidates)):
+            if strict_authority:
+                candidates.append(self._lookup_place(search_community, authority, strict_authority=True))
+            else:
+                candidates.append(self._lookup_place(search_community, authority))
+        if (strict_authority and (not cached or cached['source'] == 'community_reference') and community
+                and not any(self._documented(c, bbox) for c in candidates)):
+            places = self._lookup_osm_places(search_community, authority)
+            if len(places) == 1:
+                candidates.append(places[0])
 
         quality = {'community': 0, 'postcode': 1, 'street': 2, 'landmark': 3, 'exact': 4}
         best = cached
@@ -188,22 +202,33 @@ class Geocoder:
             if (self._documented(candidate, bbox)
                     and (not best or quality.get(self._accuracy(candidate), -1)
                          > quality.get(self._accuracy(best), -1)
+                         or (best.get('source') == 'community_reference'
+                             and candidate['source'] != 'community_reference'
+                             and quality.get(self._accuracy(candidate), -1)
+                             >= quality.get(self._accuracy(best), -1))
                          or (candidate['source'] == 'postcode_api'
                              and best.get('source') == 'postcode_api'
                              and clean_pc != normalise_postcode(best.get('postcode', ''))))):
                 best = candidate
-        if best is cached and cached:
-            return {**cached, 'source': f"ref_cache:{cached['source']}",
-                    'accuracy': self._accuracy(cached)}
+        cached_best = bool(cached) and best is cached
+        if (strict_authority and best and self._accuracy(best) == 'community'
+                and normalise_key(search_community) != stop_k):
+            best = {**best, 'estimated_radius_m': max(10000, best.get('estimated_radius_m', 1000))}
+            if cached_best:
+                self.reference_stops[full_k] = best
+        if cached_best:
+            return {**best, 'source': f"ref_cache:{best['source']}",
+                    'accuracy': self._accuracy(best)}
         if best:
             self.remember_stop(authority, community, stop, best['geox'], best['geoy'],
                                best.get('postcode', ''), best['source'], best['source_url'],
-                               best.get('accuracy', ''))
+                               best.get('accuracy', ''), best.get('estimated_radius_m'))
             return best
         logging.warning("No sourced coordinate found for %s / %s / %s", authority, community, stop)
         return {'geox': '', 'geoy': '', 'postcode': clean_pc, 'source': 'none'}
 
-    def remember_stop(self, authority, community, stop, geox, geoy, postcode='', source='', source_url='', accuracy=''):
+    def remember_stop(self, authority, community, stop, geox, geoy, postcode='', source='', source_url='', accuracy='',
+                      estimated_radius_m=None):
         """Save a stop-specific coordinate and its source reference."""
         bbox = self.get_bbox(authority)
         auth_k = normalise_key(authority)
@@ -223,6 +248,11 @@ class Geocoder:
         }
         if accuracy:
             entry['accuracy'] = accuracy
+        if estimated_radius_m is not None:
+            if (not isinstance(estimated_radius_m, int) or isinstance(estimated_radius_m, bool)
+                    or estimated_radius_m < 0):
+                raise ValueError(f'Invalid estimated radius for {authority} / {community} / {stop}')
+            entry['estimated_radius_m'] = estimated_radius_m
         if not self._documented(entry, bbox):
             raise ValueError(f'Invalid or unsourced coordinate for {authority} / {community} / {stop}')
         if source == 'council_gis':
@@ -234,6 +264,12 @@ class Geocoder:
         if (self._documented(previous, bbox) and previous['source'] == 'council_gis'
                 and source != 'council_gis'):
             raise ValueError(f'Cannot replace council coordinates with {source} for {full_k}')
+        if (self._documented(previous, bbox) and previous['source'] == source == 'postcode_api'
+                and previous.get('postcode') and postcode
+                and re.sub(r'\s+', '', previous['postcode']).upper() != re.sub(r'\s+', '', postcode).upper()):
+            previous_key = f"{full_k}@{float(previous['geox']):.5f},{float(previous['geoy']):.5f}"
+            self.reference_stops[previous_key] = previous
+            self.reference_stops[f"{full_k}@postcode:{normalise_key(previous['postcode'])}"] = previous
         self.reference_stops[full_k] = entry
 
     def prime_postcodes(self, postcodes):
@@ -284,28 +320,30 @@ class Geocoder:
             logging.warning("Postcode lookup failed for %s: %s", postcode, exc)
         return None
 
-    def _lookup_place(self, community, authority):
+    def _lookup_place(self, community, authority, *, strict_authority=False):
         """Resolve a community via places_cache or postcodes.io places API filtered by authority."""
         cache_k = f"{normalise_key(authority)}::{normalise_key(community)}"
         cached = self.places_cache.get(cache_k)
-        if self._documented(cached, self.get_bbox(authority)):
+        if (self._documented(cached, self.get_bbox(authority))
+                and (not strict_authority or cached.get('matched_authority') == authority)):
             return cached
 
         q = urllib.parse.quote(community)
-        url = f"https://api.postcodes.io/places?q={q}&limit=10"
+        url = f"https://api.postcodes.io/places?q={q}&limit=100"
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'LibrariesHacked-Data/1.0'})
             with urllib.request.urlopen(req, timeout=5) as res:
                 data = json.loads(res.read().decode('utf-8'))
                 results = data.get('result', [])
                 matches = [r for r in results
-                           if normalise_key(r.get('name_1', '')) == normalise_key(community)
+                           if normalise_key(community) in {
+                               normalise_key(r.get('name_1', '')), normalise_key(r.get('name_2', ''))}
                            and self.is_in_bbox(r.get('latitude'), r.get('longitude'), self.get_bbox(authority))]
                 authority_matches = [r for r in matches
                                      if normalise_key(authority) in (
                                          normalise_key(r.get('county_unitary', '')),
                                          normalise_key(r.get('district_borough', '')))]
-                matches = authority_matches or (matches if self.get_bbox(authority) else [])
+                matches = authority_matches or (matches if not strict_authority and self.get_bbox(authority) else [])
                 match = matches[0] if len(matches) == 1 else None
 
                 if match:
@@ -317,9 +355,25 @@ class Geocoder:
                         'source_url': url,
                         'accuracy': 'community'
                     }
+                    bounds = ('eastings', 'northings', 'min_eastings', 'min_northings',
+                              'max_eastings', 'max_northings')
+                    if all(match.get(field) is not None for field in bounds):
+                        east, north, min_east, min_north, max_east, max_north = (
+                            float(match[field]) for field in bounds)
+                        if not (all(math.isfinite(value) for value in
+                                    (east, north, min_east, min_north, max_east, max_north))
+                                and min_east <= east <= max_east and min_north <= north <= max_north):
+                            raise ValueError('Place has invalid bounds')
+                        geo['estimated_radius_m'] = max(1000, math.ceil(max(
+                            math.hypot(x - east, y - north)
+                            for x in (min_east, max_east) for y in (min_north, max_north))))
+                    if authority_matches:
+                        geo['matched_authority'] = authority
                     self.places_cache[cache_k] = geo
                     return geo
         except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as exc:
+            if strict_authority:
+                raise RuntimeError(f'Place lookup failed for {authority} / {community}: {exc}') from exc
             logging.warning("Place lookup failed for %s / %s: %s", authority, community, exc)
         return None
 
@@ -329,32 +383,108 @@ class Geocoder:
         q = urllib.parse.quote(query_str)
         url = f"https://nominatim.openstreetmap.org/search?q={q}&format=json&limit=1"
         try:
-            delay = Geocoder._next_nominatim_request - time.monotonic()
-            if delay > 0:
-                time.sleep(delay)
-            Geocoder._next_nominatim_request = time.monotonic() + 1
-            req = urllib.request.Request(url, headers={'User-Agent': 'LibrariesHacked-DataPipeline/1.0'})
-            with urllib.request.urlopen(req, timeout=5) as res:
-                data = json.loads(res.read().decode('utf-8'))
-                if data:
-                    display_parts = data[0].get('display_name', '').split(',')
-                    name = data[0].get('name') or display_parts[0]
-                    if (normalise_key(name) != normalise_key(stop)
-                            or normalise_key(community) not in
-                            {normalise_key(part) for part in display_parts[1:]}):
-                        return None
-                    osm_type = data[0].get('osm_type')
-                    osm_id = data[0].get('osm_id')
-                    if osm_type not in ('node', 'way', 'relation') or not osm_id:
-                        raise ValueError('Nominatim result has no OpenStreetMap object reference')
-                    return {
-                        'geox': round(float(data[0]['lon']), 5),
-                        'geoy': round(float(data[0]['lat']), 5),
-                        'postcode': '',
-                        'source': 'osm_search',
-                        'source_url': f'https://www.openstreetmap.org/{osm_type}/{osm_id}',
-                        'accuracy': 'community' if data[0].get('class') == 'place' else 'street'
-                    }
+            data = self._nominatim_request(url)
+            if data:
+                display_parts = data[0].get('display_name', '').split(',')
+                name = data[0].get('name') or display_parts[0]
+                if (normalise_key(name) != normalise_key(stop)
+                        or normalise_key(community) not in
+                        {normalise_key(part) for part in display_parts[1:]}):
+                    return None
+                osm_type = data[0].get('osm_type')
+                osm_id = data[0].get('osm_id')
+                if osm_type not in ('node', 'way', 'relation') or not osm_id:
+                    raise ValueError('Nominatim result has no OpenStreetMap object reference')
+                return {
+                    'geox': round(float(data[0]['lon']), 5),
+                    'geoy': round(float(data[0]['lat']), 5),
+                    'postcode': '',
+                    'source': 'osm_search',
+                    'source_url': f'https://www.openstreetmap.org/{osm_type}/{osm_id}',
+                    'accuracy': 'community' if data[0].get('class') == 'place' else 'street'
+                }
         except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as exc:
             logging.warning("OpenStreetMap lookup failed for %s / %s / %s: %s", authority, community, stop, exc)
         return None
+
+    def _nominatim_request(self, url):
+        delay = Geocoder._next_nominatim_request - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        Geocoder._next_nominatim_request = time.monotonic() + 1
+        req = urllib.request.Request(url, headers={
+            'User-Agent': 'LibrariesHacked-DataPipeline/1.0', 'Accept-Language': 'en,gd'})
+        with urllib.request.urlopen(req, timeout=5) as res:
+            return json.loads(res.read().decode('utf-8'))
+
+    def _lookup_osm_places(self, community, authority):
+        """Return all exact named settlements in the authority, without choosing between them."""
+        if not hasattr(self, '_osm_place_results'):
+            self._osm_place_results = {}
+        key = (community, authority)
+        if key in self._osm_place_results:
+            return self._osm_place_results[key]
+        cache_key = f"osm_candidates_v2::{normalise_key(authority)}::{normalise_key(community)}"
+        cached = self.places_cache.get(cache_key)
+        if (isinstance(cached, dict) and isinstance(cached.get('candidates'), list)
+                and cached.get('source_url') and all(
+                    self._documented(place, self.get_bbox(authority)) for place in cached['candidates'])):
+            self._osm_place_results[key] = cached['candidates']
+            return cached['candidates']
+        query = urllib.parse.urlencode({
+            'q': f'{community}, {authority}, United Kingdom', 'format': 'jsonv2',
+            'addressdetails': 1, 'limit': 50,
+        })
+        try:
+            results = self._nominatim_request(f'https://nominatim.openstreetmap.org/search?{query}')
+            if len(results) >= 50:
+                logging.warning("OpenStreetMap place search returned too many results for %s / %s",
+                                authority, community)
+                return []
+            matches = []
+            for result in results:
+                settlement = (result.get('category') == 'place'
+                              and result.get('type') in ('city', 'town', 'village', 'hamlet',
+                                                         'isolated_dwelling', 'locality', 'suburb',
+                                                         'neighbourhood'))
+                area = ((result.get('category') == 'natural'
+                         and result.get('type') in ('valley', 'cape', 'bay', 'peninsula'))
+                        or (result.get('category') == 'place'
+                            and result.get('type') in ('island', 'islet')))
+                if (normalise_key(result.get('name', '')) != normalise_key(community)
+                        or not (settlement or area)
+                        or normalise_key(result.get('address', {}).get('county', '')) != normalise_key(authority)
+                        or not self.is_in_bbox(result.get('lat'), result.get('lon'), self.get_bbox(authority))):
+                    continue
+                osm_type, osm_id = result.get('osm_type'), result.get('osm_id')
+                if osm_type not in ('node', 'way', 'relation') or not osm_id:
+                    raise ValueError('Nominatim place has no OpenStreetMap object reference')
+                place = {
+                    'geox': round(float(result['lon']), 5),
+                    'geoy': round(float(result['lat']), 5),
+                    'source': 'osm_area' if area else 'osm_settlement',
+                    'source_url': f'https://www.openstreetmap.org/{osm_type}/{osm_id}',
+                    'accuracy': 'community',
+                }
+                if area:
+                    bounds = result.get('boundingbox')
+                    radius = 10000
+                    if bounds is not None:
+                        south, north, west, east = map(float, bounds)
+                        lat, lon = float(result['lat']), float(result['lon'])
+                        if not (south <= lat <= north and west <= lon <= east):
+                            raise ValueError('OpenStreetMap area has invalid bounds')
+                        radius = max(radius, math.ceil(1000 * max(
+                            haversine_km(lon, lat, x, y)
+                            for x in (west, east) for y in (south, north))))
+                    place['estimated_radius_m'] = radius
+                if not any((old['geox'], old['geoy']) == (place['geox'], place['geoy']) for old in matches):
+                    matches.append(place)
+            self._osm_place_results[key] = matches
+            self.places_cache[cache_key] = {
+                'source_url': f'https://nominatim.openstreetmap.org/search?{query}',
+                'candidates': matches,
+            }
+            return matches
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as exc:
+            raise RuntimeError(f'OpenStreetMap place lookup failed for {authority} / {community}: {exc}') from exc

@@ -6,7 +6,7 @@ layout: page
 
 UK mobile library provision, routes and location accuracy (December 2026 snapshot).
 
-> **Use with care:** These figures are not an official census or a count of stops operating today. Timetable periods vary, some location sources are unconfirmed, and automated checks cannot prove the data is correct. Check with the service before travelling.
+> **Use with care:** These figures are not an official census or a count of stops operating today. Timetable periods vary, some location sources are unconfirmed, and automated checks cannot prove the data is correct. The service is the source for current travel information.
 
 > **Incomplete coverage:** Eilean Siar, Highland, Flintshire have partial or approximate datasets. See the [service registry](services-registry.md) for details.
 
@@ -15,17 +15,17 @@ UK mobile library provision, routes and location accuracy (December 2026 snapsho
 * **Active services:** **60** of **210** UK library authorities run a mobile library (**55** with stop or area datasets, **5** active without stop datasets, **0** on-demand).
 * **Other authorities:** **1** temporarily suspended; **47** closed since 2011; **102** with static branches and/or home delivery only.
 * **Stops & fleet (55 published services):** **8,306** named stop/area combinations (**8,581** schedule records), **1,314** routes, and **107** vehicles recorded in those datasets. Names do not establish distinct physical stops.
-* **Road travel:** **23,950.7 km (14,882.3 miles)** across **5,079** road legs (**528.7** driving hours; avg **4.72 km / 6.2 min** per leg).
+* **Road travel:** **24,120.5 km (14,987.8 miles)** across **5,146** road legs (**532.2** driving hours; avg **4.69 km / 6.2 min** per leg).
 
 ## Breakdown by nation
 
 | Nation | Authorities | Active (Published) | Active (Other) | Suspended | Closed | No Mobile | Vans | Named stops/areas | Schedule records | Road km |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | England | 155 | 35 | 2 | 0 | 36 | 82 | 64 | 6,260 | 6,452 | 19,050.3 |
-| Scotland | 32 | 14 | 1 | 1 | 7 | 9 | 25 | 1,529 | 1,596 | 3,572.1 |
+| Scotland | 32 | 14 | 1 | 1 | 7 | 9 | 25 | 1,529 | 1,596 | 3,742.0 |
 | Wales | 22 | 5 | 2 | 0 | 4 | 11 | 5 | 217 | 229 | 421.4 |
 | Northern Ireland | 1 | 1 | 0 | 0 | 0 | 0 | 13 | 300 | 304 | 906.7 |
-| **UK total** | **210** | **55** | **5** | **1** | **47** | **102** | **107** | **8,306** | **8,581** | **23,950.7** |
+| **UK total** | **210** | **55** | **5** | **1** | **47** | **102** | **107** | **8,306** | **8,581** | **24,120.5** |
 
 ## Service provision over time (2010–2026)
 
@@ -68,7 +68,7 @@ xychart-beta
 | Authority | Named stops/areas | Schedule records | Vans | Road km |
 | :--- | :--- | :--- | :--- | :--- |
 | Norfolk | 937 | 939 | 3 | 2,136.8 |
-| Highland | 524 | 543 | 6 | 1,454.9 |
+| Highland | 524 | 543 | 6 | 1,624.8 |
 | Suffolk | 487 | 487 | 3 | 1,093.2 |
 | Nottinghamshire | 408 | 408 | 3 | 370.0 |
 | Lancashire | 402 | 402 | 4 | 875.2 |
@@ -83,31 +83,30 @@ Counts are for stop records, not distinct places. A recorded source does not pro
 | Recorded method | Stop records |
 | :--- | ---: |
 | Council map | 3,009 |
-| No coordinate | 492 |
-| OpenStreetMap | 1,274 |
-| Other recorded source (community_reference) | 1 |
-| Other recorded source (place_api) | 2,152 |
-| Postcode lookup | 1,191 |
-| Source documentation pending | 462 |
+| No coordinate | 455 |
+| OpenStreetMap | 1,413 |
+| Other recorded source (community_reference) | 126 |
+| Other recorded source (place_api) | 2,386 |
+| Postcode lookup | 1,192 |
 
 ## Location accuracy
 
 The [accuracy file](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_stops_accuracy.csv) grades each record. Grades and distances are estimates, not proof of stopping positions:
 
 * **Higher-detail locations (`35.4%`, `3,035` stop records):** **3,000** council map coordinates or reviewed overrides (`5–10 m`) and **35** mapped landmarks (`35 m`). A map coordinate still needs to be checked against the stop.
-* **Postcode-labelled (`13.9%`, `1,191` records):** Estimated distance `25–1,500 m`, median `58 m`. The label alone does not prove the coordinate was derived from a postcode.
-* **Low confidence (`45.0%`, `3,863` stops):** **1,136** street estimates (`300–400 m`) + **2,727** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).
-* **Not located (`5.7%`, `492` stops):** these stops are listed without coordinates, including locations still to be checked.
+* **Postcode-labelled (`13.9%`, `1,192` records):** Estimated distance `25–1,500 m`, median `58 m`. The label alone does not prove the coordinate was derived from a postcode.
+* **Low confidence (`45.4%`, `3,899` stops):** **1,196** street estimates (`300–400 m`) + **2,703** area, village, shared-point or conflicting-location estimates (at least `1,000 m`; some source disagreements are much larger).
+* **Not located (`5.3%`, `455` stops):** these stops are listed without coordinates, including locations still to be checked.
 
 ### Location accuracy by nation
 
 | Nation | Stops | Exact | Landmark | High total | Moderate (Postcode) | Street | Community | Low total |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| England | 6,452 | 2,921 (45.3%) | 28 (0.4%) | **45.7%** (2,949) | 14.3% (920) | 796 | 1,607 | 37.2% (2,403) |
-| Scotland | 1,596 | 79 (4.9%) | 5 (0.3%) | **5.3%** (84) | 0.2% (3) | 297 | 959 | 78.7% (1,256) |
+| England | 6,452 | 2,921 (45.3%) | 28 (0.4%) | **45.7%** (2,949) | 14.3% (921) | 796 | 1,606 | 37.2% (2,402) |
+| Scotland | 1,596 | 79 (4.9%) | 5 (0.3%) | **5.3%** (84) | 0.2% (3) | 357 | 936 | 81.0% (1,293) |
 | Wales | 229 | 0 (0.0%) | 0 (0.0%) | **0.0%** (0) | 0.0% (0) | 36 | 147 | 79.9% (183) |
 | Northern Ireland | 304 | 0 (0.0%) | 2 (0.7%) | **0.7%** (2) | 88.2% (268) | 7 | 14 | 6.9% (21) |
-| **UK total** | **8,581** | **3,000 (35.0%)** | **35 (0.4%)** | **35.4% (3,035)** | **13.9% (1,191)** | **1,136** | **2,727** | **45.0% (3,863)** |
+| **UK total** | **8,581** | **3,000 (35.0%)** | **35 (0.4%)** | **35.4% (3,035)** | **13.9% (1,192)** | **1,196** | **2,703** | **45.4% (3,899)** |
 
 ### Routing & timetable plausibility by nation
 
@@ -116,14 +115,14 @@ These are review flags, not confirmed errors. Travel-time flags compare estimate
 | Nation | Total flags | Travel-time mismatches | Detour reversals | Postcode conflicts | Legs over 50 km | Non-exact flags | Flags per 100 stops |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | England | 120 | 0 | 113 | 4 | 3 | 94 | 1.5% |
-| Scotland | 46 | 0 | 36 | 4 | 6 | 46 | 2.9% |
+| Scotland | 21 | 0 | 15 | 0 | 6 | 21 | 1.3% |
 | Wales | 3 | 0 | 3 | 0 | 0 | 3 | 1.3% |
 | Northern Ireland | 4 | 0 | 4 | 0 | 0 | 4 | 1.3% |
-| **UK total** | **173** | **0** | **156** | **8** | **9** | **147** | **1.7%** |
+| **UK total** | **148** | **0** | **135** | **4** | **9** | **122** | **1.4%** |
 
-**Routes left out:** 326 route groups, including 229 with missing locations and 16 where estimated travel time is much longer than the timetable allows. Another 81 have other issues. See the [route omission report](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.
+**Routes left out:** 318 route groups, including 227 with missing locations and 8 where estimated travel time is much longer than the timetable allows. Another 83 have other issues. See the [route omission report](https://github.com/LibrariesHacked/mobilelibraries-data/blob/main/data/uk_mobile_library_route_omissions.csv) for each reason. These groups are not included in the published-leg travel-time figures above.
 
-**Partial routes:** 10 route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.
+**Partial routes:** 14 route groups have separately routed sections around unlocated private visits. The gaps and journeys across them are not shown.
 
 ## Data gaps & limits
 

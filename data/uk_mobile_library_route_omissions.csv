@@ -94,38 +94,30 @@ fife,West and Central Fife Mobile Library,West and Central Fife Mobile Library T
 flintshire,Flintshire Mobile Library,Week 1 — South West,At least one stop has no coordinates.
 flintshire,Flintshire Mobile Library,Week 2 — North Coast,At least one stop has no coordinates.
 flintshire,Flintshire Mobile Library,Week 2 — North West,At least one stop has no coordinates.
-highland,Brora Mobile,Brora Mobile - Clashmore - Spinningdale - Invershin - Shin Falls - Lairg - Golspie,Stop times overlap; a single vehicle cannot be established.
 highland,Brora Mobile,Brora Mobile - Dunbeath - Berriedale,At least one stop has no coordinates.
-highland,Brora Mobile,Brora Mobile - Golspie - Balvraid - Skelbo - Embo - Dornoch - Astle,At least one stop has no coordinates.
-highland,Brora Mobile,Brora Mobile - Lochinver schools - Achmelvich - Clachtoll - Stoer - Balcladich - Clashnessie - Drumbeg - Nedd,Stop times overlap; a single vehicle cannot be established.
-highland,Brora Mobile,Brora Mobile - Lybster - Newlands of Fose - Latheronwheel,Estimated travel from The Cross to school takes 71.6 minutes; timetable allows 4.0 minutes.
-highland,Brora Mobile,Brora Mobile - Rosehall - Oykel - Benmore - Elphin - Lochinver - Inverkirkaig,Stop times overlap; a single vehicle cannot be established.
+highland,Brora Mobile,Brora Mobile - Kylesku - Eddrachillies Hotel - Scourie - Rogart - Golspie Old Mill,Stop times overlap; a single vehicle cannot be established.
+highland,Brora Mobile,Brora Mobile - Lochinver schools - Achmelvich - Clachtoll - Stoer - Balcladich - Clashnessie - Drumbeg - Nedd,At least one stop has no coordinates.
+highland,Brora Mobile,Brora Mobile - Rosehall - Oykel - Benmore - Elphin - Lochinver - Inverkirkaig,At least one stop has no coordinates.
 highland,Far North Mobile,"Far North Mobile - Greenland, Dunnet and Scarfskerry",At least one stop has no coordinates.
-highland,Far North Mobile,Far North Mobile - Kinlochbervie,Estimated travel from Droman to Sheilig takes 46.3 minutes; timetable allows 10.0 minutes.
-highland,Far North Mobile,"Far North Mobile - Skerray, Borgie and Armadale",Estimated travel from Armadale 2 to Laidnagullen takes 60.6 minutes; timetable allows 10.0 minutes.
-highland,Far North Mobile,Far North Mobile - Tongue,Stop times overlap; a single vehicle cannot be established.
-highland,Fort William Mobile,"Fort William Mobile - Route 2: Laggan, Dalwhinnie and Roy Bridge",Estimated travel from Ardverikie Estate Office to Gergask Surgery takes 48.8 minutes; timetable allows 15.0 minutes.
+highland,Far North Mobile,Far North Mobile - Tongue,At least one stop has no coordinates.
+highland,Fort William Mobile,Fort William Mobile - Route 11: Clovullin - Corpach,At least one stop has no coordinates.
 highland,Fort William Mobile,"Fort William Mobile - Route 3: Kincraig, Insh and Newtonmore",Stop times overlap; a single vehicle cannot be established.
-highland,Fort William Mobile,Fort William Mobile - Route 6: Kilchoan - Lochailort,Estimated travel from House before Kinlochmoidart Lodge to Glenuig Shop takes 145.9 minutes; timetable allows 15.0 minutes.
 highland,Fort William Mobile,"Fort William Mobile - Route 9: Invergarry, Laggan, Clunes and Spean Bridge",At least one stop has no coordinates.
-highland,Invergordon & Black Isle Mobile,Route 1,At least one stop has no coordinates.
+highland,Invergordon & Black Isle Mobile,Route 1,Stop times overlap; a single vehicle cannot be established.
 highland,Invergordon & Black Isle Mobile,Route 2,At least one stop has no coordinates.
-highland,Invergordon & Black Isle Mobile,Route 3,At least one stop has no coordinates.
-highland,Invergordon & Black Isle Mobile,Route 4,At least one stop has no coordinates.
-highland,Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Mondays: Carr Brae, Ardelve",At least one stop has no coordinates.
-highland,Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Mondays: Kyleakin and Breakish,At least one stop has no coordinates.
+highland,Invergordon & Black Isle Mobile,Route 3,Stop times overlap; a single vehicle cannot be established.
+highland,Invergordon & Black Isle Mobile,Route 4,Stop times overlap; a single vehicle cannot be established.
+highland,Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Mondays: Carr Brae, Ardelve",Stop times overlap; a single vehicle cannot be established.
 highland,Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Thursdays: Glenelg and Arnisdale,At least one stop has no coordinates.
-highland,Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Tuesdays: Isle Ornsay, Sleat and Aird",At least one stop has no coordinates.
-highland,Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Tuesdays: Kyle, Baicaul and Kirkton",At least one stop has no coordinates.
-highland,Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Tuesdays: Tote, Edinbane, Geary and Dunvegan",At least one stop has no coordinates.
-highland,Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Wednesdays: Carbost, MacDiarmid, Peinachorran and Balmeanach",At least one stop has no coordinates.
-highland,Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Wednesdays: Inverinate and Letterfearn,At least one stop has no coordinates.
+highland,Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Tuesdays: Kyle, Baicaul and Kirkton",Stop times overlap; a single vehicle cannot be established.
+highland,Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Wednesdays: Carbost, MacDiarmid, Peinachorran and Balmeanach",Stop times overlap; a single vehicle cannot be established.
+highland,Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Wednesdays: Raasay,Stop times overlap; a single vehicle cannot be established.
 highland,West Ross Mobile,West Ross Mobile - Mondays: Loch Broom to Dundonnell,Stop times overlap; a single vehicle cannot be established.
-highland,West Ross Mobile,West Ross Mobile - Mondays: South Erradale to Melvaig,Estimated travel from Badachro to Shieldaig Farm takes 50.4 minutes; timetable allows 15.0 minutes.
-highland,West Ross Mobile,West Ross Mobile - Thursdays: Shieldaig to Lochcarron,Stop times overlap; a single vehicle cannot be established.
-highland,West Ross Mobile,West Ross Mobile - Tuesdays: Achnasheen to Gairloch,Estimated travel from SNH Field Centre to Aultroy Cottage takes 116.8 minutes; timetable allows 5.0 minutes.
-highland,West Ross Mobile,West Ross Mobile - Wednesdays: Applecross,A stop is more than 1 km from its snapped road position; location needs review.
-highland,West Ross Mobile,West Ross Mobile - Wednesdays: Aultbea to Laide,Estimated travel from Opinan Road End to Opinan takes 38.2 minutes; timetable allows 5.0 minutes.
+highland,West Ross Mobile,West Ross Mobile - Mondays: South Erradale to Melvaig,At least one stop has no coordinates.
+highland,West Ross Mobile,West Ross Mobile - Thurdays: Garve to Achnasheen,At least one stop has no coordinates.
+highland,West Ross Mobile,West Ross Mobile - Thursdays: Gruinard to Aultbea,At least one stop has no coordinates.
+highland,West Ross Mobile,West Ross Mobile - Tuesdays: Achnasheen to Gairloch,At least one stop has no coordinates.
+highland,West Ross Mobile,West Ross Mobile - Tuesdays: Poolewe to Cove,At least one stop has no coordinates.
 hillingdon,Hillingdon Mobile Library,Hillingdon Mobile Library Friday,Stops do not share one known recurrence.
 hillingdon,Hillingdon Mobile Library,Hillingdon Mobile Library Thursday,Stops do not share one known recurrence.
 hillingdon,Hillingdon Mobile Library,Hillingdon Mobile Library Wednesday,Stops do not share one known recurrence.
