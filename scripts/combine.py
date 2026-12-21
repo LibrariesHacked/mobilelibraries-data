@@ -18,7 +18,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 from _common import sanitize_row
-from location_overrides import load_overrides, require_applied
+from location_overrides import find_override, load_overrides, require_applied, stop_key
 
 csv.field_size_limit(10_000_000)
 
@@ -114,11 +114,14 @@ def coordinate_provenance(row, manual_pins, ref_stops):
     """Return recorded coordinate method and evidence, not an inferred accuracy tier."""
     if not (row.get("geox") or row.get("GeoX") or "").strip() or not (row.get("geoy") or row.get("GeoY") or "").strip():
         return "unlocated", ""
-    key = "::".join(normalise_key(row.get(field) or row.get(legacy, ""))
-                    for field, legacy in (("local_authority", "Local authority"),
-                                          ("community", "Community"), ("stop", "Stop")))
-    if matching_coordinates(row, manual_pins.get(key)):
-        return "manual_override", manual_pins[key]["source_reference"]
+    auth = row.get("local_authority") or row.get("Local authority", "")
+    comm = row.get("community") or row.get("Community", "")
+    stop = row.get("stop") or row.get("Stop", "")
+    route = row.get("route") or row.get("Route", "")
+    key = "::".join(normalise_key(v) for v in (auth, comm, stop))
+    pin = find_override(manual_pins, auth, comm, stop, route)
+    if matching_coordinates(row, pin):
+        return "manual_override", pin["source_reference"]
     ref = matching_reference(row, ref_stops, key)
     if (matching_coordinates(row, ref) and isinstance(ref.get("source"), str)
             and ref["source"].strip() and isinstance(ref.get("source_url"), str)
@@ -162,7 +165,7 @@ def determine_accuracy(row, manual_pins, ref_stops=None, gis_verified=None, shar
     def matches_coordinates(entry):
         return matching_coordinates(row, entry)
 
-    pin = manual_pins.get(full_k)
+    pin = find_override(manual_pins, auth, comm, stop, row.get("route") or row.get("Route", ""))
     pin_conflict = isinstance(pin, dict) and not matches_coordinates(pin)
     if matches_coordinates(pin):
         return pin['accuracy'], "manual_verified", pin['estimated_radius_m'], True
@@ -328,10 +331,13 @@ def combine_datasets():
             for row in reader:
                 row = sanitize_row(row)
                 require_applied(row, manual_pins)
-                unmatched_overrides.discard("::".join(normalise_key(row.get(field) or row.get(legacy, ""))
-                                                       for field, legacy in (("local_authority", "Local authority"),
-                                                                             ("community", "Community"),
-                                                                             ("stop", "Stop"))))
+                auth_val = row.get("local_authority") or row.get("Local authority", "")
+                comm_val = row.get("community") or row.get("Community", "")
+                stop_val = row.get("stop") or row.get("Stop", "")
+                route_val = row.get("route") or row.get("Route", "")
+                unmatched_overrides.discard(stop_key(auth_val, comm_val, stop_val))
+                if route_val:
+                    unmatched_overrides.discard(stop_key(auth_val, comm_val, stop_val, route_val))
                 all_rows.append(row)
 
                 tier, source, radius_m, verified = determine_accuracy(row, manual_pins, ref_stops, gis_verified, shared_points, pc_centroids)

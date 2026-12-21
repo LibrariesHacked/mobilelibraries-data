@@ -9,9 +9,12 @@ from pathlib import Path
 OVERRIDES_FILE = Path(__file__).resolve().parent.parent / 'geocache' / 'manual_pins.json'
 
 
-def stop_key(authority, community, stop):
+def stop_key(authority, community, stop, route=None):
+    values = [authority, community, stop]
+    if route:
+        values.append(route)
     parts = [re.sub(r'[^a-z0-9]', '', str(value or '').lower())
-             for value in (authority, community, stop)]
+             for value in values]
     if not all(parts):
         raise ValueError('A reviewed location requires an authority, community and stop')
     return '::'.join(parts)
@@ -41,7 +44,7 @@ def validate_override(key, entry):
         raise ValueError(f'Invalid review date or coordinates for {key}') from exc
     if not math.isfinite(x) or not math.isfinite(y) or not (-180 <= x <= 180 and -90 <= y <= 90):
         raise ValueError(f'Invalid coordinates for {key}')
-    if stop_key(entry.get('authority'), entry.get('community'), entry.get('stop')) != key:
+    if stop_key(entry.get('authority'), entry.get('community'), entry.get('stop'), entry.get('route')) != key:
         raise ValueError(f'Location override key does not match stop details: {key}')
     return entry
 
@@ -57,16 +60,21 @@ def load_overrides(path=OVERRIDES_FILE):
     return entries
 
 
-def find_override(overrides, authority, community, stop):
+def find_override(overrides, authority, community, stop, route=None):
     if not authority or not community or not stop:
         return None
+    if route:
+        scoped = overrides.get(stop_key(authority, community, stop, route))
+        if scoped is not None:
+            return scoped
     return overrides.get(stop_key(authority, community, stop))
 
 
 def override_row(row, overrides):
     entry = find_override(overrides, row.get('local_authority') or row.get('Local authority'),
                           row.get('community') or row.get('Community'),
-                          row.get('stop') or row.get('Stop'))
+                          row.get('stop') or row.get('Stop'),
+                          row.get('route') or row.get('Route'))
     if entry is not None:
         row['geox' if 'geox' in row else 'GeoX'] = f"{float(entry['geox']):.5f}"
         row['geoy' if 'geoy' in row else 'GeoY'] = f"{float(entry['geoy']):.5f}"
@@ -78,7 +86,8 @@ def override_row(row, overrides):
 def require_applied(row, overrides):
     entry = find_override(overrides, row.get('local_authority') or row.get('Local authority'),
                           row.get('community') or row.get('Community'),
-                          row.get('stop') or row.get('Stop'))
+                          row.get('stop') or row.get('Stop'),
+                          row.get('route') or row.get('Route'))
     if entry is None:
         return
     try:

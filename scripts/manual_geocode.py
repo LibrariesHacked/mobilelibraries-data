@@ -170,9 +170,10 @@ def prepare_authority_updates(entries: dict[str, Any]) -> dict[Path, tuple[list[
                 changes[csv_file] = (reader.fieldnames, list(reader))
         _, rows = changes[csv_file]
         matches = [row for row in rows
-                   if "::".join(normalise_key(row.get(field) or row.get(legacy))
-                                for field, legacy in (("local_authority", "Local authority"),
-                                                      ("community", "Community"), ("stop", "Stop"))) == key]
+                   if stop_key(row.get("local_authority") or row.get("Local authority"),
+                               row.get("community") or row.get("Community"),
+                               row.get("stop") or row.get("Stop"),
+                               (row.get("route") or row.get("Route")) if entry.get("route") else None) == key]
         if not matches:
             raise ValueError(f"No stop found for {entry['authority']} / {entry['community']} / {entry['stop']}")
         for row in matches:

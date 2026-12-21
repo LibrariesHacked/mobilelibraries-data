@@ -58072,6 +58072,76 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -6.54038,
+          58.06991
+        ]
+      },
+      "properties": {
+        "local_authority": "Eilean Siar",
+        "local_authority_code": "S12000013",
+        "mobile_name": "Lewis & Harris Mobile Library",
+        "route": "Area: North & South Lochs",
+        "community": "North & South Lochs",
+        "stop": "North & South Lochs (area visit)",
+        "address": "",
+        "postcode": "",
+        "day": "Wednesday",
+        "type": "Dynamic",
+        "arrival": "09:00",
+        "departure": "17:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-07-08",
+        "end": "2026-12-02",
+        "exceptions": "",
+        "timetable": "https://www.wilibraries.org.uk/Files/25/ViewPDF",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/13375902265",
+        "estimated_radius_m": 12000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.7971,
+          57.89822
+        ]
+      },
+      "properties": {
+        "local_authority": "Eilean Siar",
+        "local_authority_code": "S12000013",
+        "mobile_name": "Lewis & Harris Mobile Library",
+        "route": "Area: North Harris, Tarbert & Scalpay",
+        "community": "North Harris, Tarbert & Scalpay",
+        "stop": "North Harris, Tarbert & Scalpay (area visit)",
+        "address": "",
+        "postcode": "HS3 3DD",
+        "day": "Monday",
+        "type": "Dynamic",
+        "arrival": "09:00",
+        "departure": "17:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-07-06",
+        "end": "2026-11-30",
+        "exceptions": "",
+        "timetable": "https://www.wilibraries.org.uk/Files/25/ViewPDF",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/way/285983191",
+        "estimated_radius_m": 12000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -6.28795,
           58.29048
         ]
@@ -58204,6 +58274,41 @@
         "coordinate_source": "manual_override",
         "coordinate_source_reference": "https://www.openstreetmap.org/relation/19958547",
         "estimated_radius_m": 25000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.95402,
+          57.86879
+        ]
+      },
+      "properties": {
+        "local_authority": "Eilean Siar",
+        "local_authority_code": "S12000013",
+        "mobile_name": "Lewis & Harris Mobile Library",
+        "route": "Area: West Harris & Bays",
+        "community": "West Harris & Bays",
+        "stop": "West Harris & Bays (area visit)",
+        "address": "",
+        "postcode": "HS3 3HP",
+        "day": "Wednesday",
+        "type": "Dynamic",
+        "arrival": "09:00",
+        "departure": "17:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-07-22",
+        "end": "2026-12-16",
+        "exceptions": "",
+        "timetable": "https://www.wilibraries.org.uk/Files/25/ViewPDF",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/way/286329966",
+        "estimated_radius_m": 10000,
         "verified": true
       }
     },
@@ -58387,6 +58492,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -7.47716,
+          57.60032
+        ]
+      },
+      "properties": {
+        "local_authority": "Eilean Siar",
+        "local_authority_code": "S12000013",
+        "mobile_name": "Uist Mobile Library",
+        "route": "Area: Illeray - Bayhead",
+        "community": "Illeray - Bayhead",
+        "stop": "Illeray - Bayhead (area visit)",
+        "address": "",
+        "postcode": "HS6 5DW",
+        "day": "Wednesday",
+        "type": "Dynamic",
+        "arrival": "09:00",
+        "departure": "17:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=4",
+        "start": "2026-07-22",
+        "end": "2026-12-09",
+        "exceptions": "",
+        "timetable": "https://www.wilibraries.org.uk/Files/27/ViewPDF",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/way/353920793",
+        "estimated_radius_m": 5000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -7.36975,
           57.39217
         ]
@@ -58414,6 +58554,41 @@
         "coordinate_source": "manual_override",
         "coordinate_source_reference": "https://www.openstreetmap.org/node/5139599628",
         "estimated_radius_m": 10000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.48746,
+          57.62184
+        ]
+      },
+      "properties": {
+        "local_authority": "Eilean Siar",
+        "local_authority_code": "S12000013",
+        "mobile_name": "Uist Mobile Library",
+        "route": "Area: Kyles Paible - Hosta",
+        "community": "Kyles Paible - Hosta",
+        "stop": "Kyles Paible - Hosta (area visit)",
+        "address": "",
+        "postcode": "HS6 5DF",
+        "day": "Thursday",
+        "type": "Dynamic",
+        "arrival": "09:00",
+        "departure": "17:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=4",
+        "start": "2026-07-23",
+        "end": "2026-12-10",
+        "exceptions": "",
+        "timetable": "https://www.wilibraries.org.uk/Files/27/ViewPDF",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/5138631844",
+        "estimated_radius_m": 5000,
         "verified": true
       }
     },
@@ -69622,6 +69797,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -3.49965,
+          58.18428
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Brora Mobile",
+        "route": "Brora Mobile - Dunbeath - Berriedale",
+        "community": "Comm Box",
+        "stop": "Comm Box",
+        "address": "Comm Box, Comm Box, Highland",
+        "postcode": "KW7 6HF",
+        "day": "Tuesday",
+        "type": "Public",
+        "arrival": "12:51",
+        "departure": "13:32",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-20",
+        "end": "2026-12-22",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/brora-mobile-library/brora-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/4153928809",
+        "estimated_radius_m": 3000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -3.97547,
           57.97366
         ]
@@ -70637,6 +70847,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -5.35033,
+          58.22622
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Brora Mobile",
+        "route": "Brora Mobile - Lochinver schools - Achmelvich - Clachtoll - Stoer - Balcladich - Clashnessie - Drumbeg - Nedd",
+        "community": "Clashmore",
+        "stop": "Clashmore",
+        "address": "Clashmore, Clashmore, Highland",
+        "postcode": "IV27 4JQ",
+        "day": "Tuesday",
+        "type": "Public",
+        "arrival": "13:10",
+        "departure": "13:20",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-06",
+        "end": "2026-12-08",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/brora-mobile-library/brora-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/1246662866",
+        "estimated_radius_m": 1500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -5.33725,
           58.23159
         ]
@@ -71540,6 +71785,41 @@
         "coordinate_source_reference": "https://www.openstreetmap.org/node/13761402817",
         "estimated_radius_m": 10000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.84631,
+          58.06177
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Brora Mobile",
+        "route": "Brora Mobile - Rosehall - Oykel - Benmore - Elphin - Lochinver - Inverkirkaig",
+        "community": "Benmore Cottage",
+        "stop": "Benmore Cottage",
+        "address": "Benmore Cottage, Benmore Cottage, Highland",
+        "postcode": "IV27 4HD",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "10:30",
+        "departure": "10:45",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-05",
+        "end": "2026-12-07",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/brora-mobile-library/brora-mobile-library-timetable",
+        "accuracy_tier": "landmark",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/way/65522160",
+        "estimated_radius_m": 300,
+        "verified": true
       }
     },
     {
@@ -72737,6 +73017,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -3.31691,
+          58.59052
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Far North Mobile",
+        "route": "Far North Mobile - Greenland, Dunnet and Scarfskerry",
+        "community": "Greenland Mains",
+        "stop": "house call 1",
+        "address": "house call 1, Greenland Mains, Highland",
+        "postcode": "KW14 8SX",
+        "day": "Wednesday",
+        "type": "Private",
+        "arrival": "09:45",
+        "departure": "10:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-07",
+        "end": "2026-12-09",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/far-north-mobile-library/farn-north-mobile-library-timetable",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://api.postcodes.io/postcodes/KW148SX",
+        "estimated_radius_m": 1000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -3.35254,
           58.62373
         ]
@@ -72765,6 +73080,181 @@
         "coordinate_source_reference": "https://api.postcodes.io/places?q=Dunnet&limit=100",
         "estimated_radius_m": 10000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.33892,
+          58.6433
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Far North Mobile",
+        "route": "Far North Mobile - Greenland, Dunnet and Scarfskerry",
+        "community": "Brough",
+        "stop": "house call 2",
+        "address": "house call 2, Brough, Highland",
+        "postcode": "KW14 8YE",
+        "day": "Wednesday",
+        "type": "Private",
+        "arrival": "10:45",
+        "departure": "11:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-07",
+        "end": "2026-12-09",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/far-north-mobile-library/farn-north-mobile-library-timetable",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://api.postcodes.io/postcodes/KW148YE",
+        "estimated_radius_m": 1000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.23891,
+          58.64077
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Far North Mobile",
+        "route": "Far North Mobile - Greenland, Dunnet and Scarfskerry",
+        "community": "West Mey",
+        "stop": "HC 3",
+        "address": "HC 3, West Mey, Highland",
+        "postcode": "KW14 8XH",
+        "day": "Wednesday",
+        "type": "Private",
+        "arrival": "11:15",
+        "departure": "11:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-07",
+        "end": "2026-12-09",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/far-north-mobile-library/farn-north-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/1458004960",
+        "estimated_radius_m": 1500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.16339,
+          58.63685
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Far North Mobile",
+        "route": "Far North Mobile - Greenland, Dunnet and Scarfskerry",
+        "community": "Lower Gills",
+        "stop": "house call 4",
+        "address": "house call 4, Lower Gills, Highland",
+        "postcode": "KW1 4YB",
+        "day": "Wednesday",
+        "type": "Private",
+        "arrival": "11:45",
+        "departure": "12:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-07",
+        "end": "2026-12-09",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/far-north-mobile-library/farn-north-mobile-library-timetable",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://api.postcodes.io/postcodes/KW14YB",
+        "estimated_radius_m": 1000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.11854,
+          58.54214
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Far North Mobile",
+        "route": "Far North Mobile - Greenland, Dunnet and Scarfskerry",
+        "community": "South View",
+        "stop": "Keiss - house call 5",
+        "address": "Keiss - house call 5, South View, Highland",
+        "postcode": "KW1 4XF",
+        "day": "Wednesday",
+        "type": "Private",
+        "arrival": "12:20",
+        "departure": "12:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-07",
+        "end": "2026-12-09",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/far-north-mobile-library/farn-north-mobile-library-timetable",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://api.postcodes.io/postcodes/KW14XF",
+        "estimated_radius_m": 500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.12514,
+          58.53531
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Far North Mobile",
+        "route": "Far North Mobile - Greenland, Dunnet and Scarfskerry",
+        "community": "Robertson Cresc.",
+        "stop": "house call 6",
+        "address": "house call 6, Robertson Cresc., Highland",
+        "postcode": "KW1 4XA",
+        "day": "Wednesday",
+        "type": "Private",
+        "arrival": "12:40",
+        "departure": "12:50",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-07",
+        "end": "2026-12-09",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/far-north-mobile-library/farn-north-mobile-library-timetable",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://api.postcodes.io/postcodes/KW14XA",
+        "estimated_radius_m": 400,
+        "verified": true
       }
     },
     {
@@ -74837,6 +75327,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -4.43373,
+          58.51608
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Far North Mobile",
+        "route": "Far North Mobile - Tongue",
+        "community": "Midtown",
+        "stop": "Midtown",
+        "address": "Midtown, Midtown, Highland",
+        "postcode": "IV27 4YR",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "14:20",
+        "departure": "14:35",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-12",
+        "end": "2026-12-14",
+        "exceptions": "2026-04-06",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/far-north-mobile-library/farn-north-mobile-library-timetable",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://api.postcodes.io/postcodes/IV274YR",
+        "estimated_radius_m": 1500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -4.42858,
           58.52332
         ]
@@ -75460,6 +75985,41 @@
         "coordinate_source_reference": "https://www.openstreetmap.org/way/670622178",
         "estimated_radius_m": 300,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.12386,
+          56.82721
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Fort William Mobile",
+        "route": "Fort William Mobile - Route 11: Clovullin - Corpach",
+        "community": "Camusnagaul",
+        "stop": "Camusnagaul",
+        "address": "Camusnagaul, Camusnagaul, Highland",
+        "postcode": "",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "11:55",
+        "departure": "12:05",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-22",
+        "end": "2026-12-24",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/fort-william-mobile-library/fort-william-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/6282011883",
+        "estimated_radius_m": 1500,
+        "verified": true
       }
     },
     {
@@ -78162,6 +78722,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -4.80336,
+          57.06891
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Fort William Mobile",
+        "route": "Fort William Mobile - Route 9: Invergarry, Laggan, Clunes and Spean Bridge",
+        "community": "The Bracken",
+        "stop": "The Bracken",
+        "address": "The Bracken, The Bracken, Highland",
+        "postcode": "PH35 4HH",
+        "day": "Tuesday",
+        "type": "Public",
+        "arrival": "10:45",
+        "departure": "10:55",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-20",
+        "end": "2026-12-22",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/fort-william-mobile-library/fort-william-mobile-library-timetable",
+        "accuracy_tier": "postcode",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://api.postcodes.io/postcodes/PH354HH",
+        "estimated_radius_m": 1500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -4.80417,
           57.04392
         ]
@@ -79711,6 +80306,41 @@
         "local_authority_code": "S12000017",
         "mobile_name": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Mondays: Carr Brae, Ardelve",
+        "community": "Salachy housebound x 2",
+        "stop": "Salachy housebound x 2",
+        "address": "Salachy housebound x 2, Salachy housebound x 2, Highland",
+        "postcode": "IV40 8DZ",
+        "day": "Monday",
+        "type": "Private",
+        "arrival": "09:00",
+        "departure": "17:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-09-28",
+        "end": "2026-11-30",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/619375934",
+        "estimated_radius_m": 2000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.46568,
+          57.31712
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Mondays: Carr Brae, Ardelve",
         "community": "Sallachy Stop 2",
         "stop": "Sallachy Stop 2",
         "address": "Sallachy Stop 2, Sallachy Stop 2, Highland",
@@ -80080,6 +80710,41 @@
         "coordinate_source_reference": "https://api.postcodes.io/places?q=Earlish&limit=100",
         "estimated_radius_m": 1000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.36361,
+          57.57106
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Mondays: Glenhinnisdal, Earlish, Kilmuir and Staffin",
+        "community": "Earlish H/B M/R",
+        "stop": "Earlish H/B M/R",
+        "address": "Earlish H/B M/R, Earlish H/B M/R, Highland",
+        "postcode": "",
+        "day": "Monday",
+        "type": "Private",
+        "arrival": "11:25",
+        "departure": "11:40",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-05",
+        "end": "2026-12-07",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/546947472",
+        "estimated_radius_m": 1500,
+        "verified": true
       }
     },
     {
@@ -80535,6 +81200,41 @@
         "coordinate_source_reference": "https://api.postcodes.io/places?q=Lower%20Breakish&limit=100",
         "estimated_radius_m": 10000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.85346,
+          57.24437
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Mondays: Kyleakin and Breakish",
+        "community": "Lower Breakish H/B",
+        "stop": "Lower Breakish H/B",
+        "address": "Lower Breakish H/B, Lower Breakish H/B, Highland",
+        "postcode": "IV42 8QA",
+        "day": "Monday",
+        "type": "Private",
+        "arrival": "12:20",
+        "departure": "12:35",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-12",
+        "end": "2026-12-14",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/10073965334",
+        "estimated_radius_m": 1500,
+        "verified": true
       }
     },
     {
@@ -81076,6 +81776,41 @@
         "local_authority_code": "S12000017",
         "mobile_name": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Thursdays: Dunvegan and Horloch",
+        "community": "Harlosh housebound",
+        "stop": "Harlosh housebound",
+        "address": "Harlosh housebound, Harlosh housebound, Highland",
+        "postcode": "IV55 8ZG",
+        "day": "Thursday",
+        "type": "Private",
+        "arrival": "14:30",
+        "departure": "14:45",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-08",
+        "end": "2026-12-10",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/2521176618",
+        "estimated_radius_m": 2000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.51405,
+          57.38512
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Thursdays: Dunvegan and Horloch",
         "community": "Harlosh Crossroads",
         "stop": "Harlosh Crossroads",
         "address": "Harlosh Crossroads, Harlosh Crossroads, Highland",
@@ -81312,6 +82047,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -5.62735,
+          57.21067
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Thursdays: Glenelg and Arnisdale",
+        "community": "Quarry",
+        "stop": "Quarry",
+        "address": "Quarry, Quarry, Highland",
+        "postcode": "IV40 8JT",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "12:30",
+        "departure": "13:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-01",
+        "end": "2026-12-24",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/way/226905539",
+        "estimated_radius_m": 500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -5.56601,
           57.13447
         ]
@@ -81347,6 +82117,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -5.56311,
+          57.13466
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Thursdays: Glenelg and Arnisdale",
+        "community": "Arnisdale H/B",
+        "stop": "Arnisdale H/B",
+        "address": "Arnisdale H/B, Arnisdale H/B, Highland",
+        "postcode": "IV40 8JL",
+        "day": "Thursday",
+        "type": "Private",
+        "arrival": "14:30",
+        "departure": "14:45",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-01",
+        "end": "2026-12-24",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/695786292",
+        "estimated_radius_m": 2000,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -5.5529,
           57.12448
         ]
@@ -81375,6 +82180,41 @@
         "coordinate_source_reference": "https://www.openstreetmap.org/node/695786291",
         "estimated_radius_m": 10000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.56311,
+          57.13466
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Thursdays: Glenelg and Arnisdale",
+        "community": "Arnisdale H/B",
+        "stop": "Arnisdale H/B",
+        "address": "Arnisdale H/B, Arnisdale H/B, Highland",
+        "postcode": "IV40 8JL",
+        "day": "Thursday",
+        "type": "Private",
+        "arrival": "15:10",
+        "departure": "15:40",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-01",
+        "end": "2026-12-24",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/695786292",
+        "estimated_radius_m": 2000,
+        "verified": true
       }
     },
     {
@@ -81776,6 +82616,41 @@
         "local_authority_code": "S12000017",
         "mobile_name": "Skye & Lochalsh Mobile",
         "route": "Skye & Lochalsh Mobile - Tuesdays: Isle Ornsay, Sleat and Aird",
+        "community": "Aird H/B",
+        "stop": "Aird H/B",
+        "address": "Aird H/B, Aird H/B, Highland",
+        "postcode": "IV45 8RN",
+        "day": "Tuesday",
+        "type": "Private",
+        "arrival": "15:15",
+        "departure": "15:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-13",
+        "end": "2026-12-15",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/relation/19707578",
+        "estimated_radius_m": 1500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.96694,
+          57.03297
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Tuesdays: Isle Ornsay, Sleat and Aird",
         "community": "Aird Stop 2",
         "stop": "Aird Stop 2",
         "address": "Aird Stop 2, Aird Stop 2, Highland",
@@ -81970,6 +82845,41 @@
         "coordinate_source_reference": "https://www.openstreetmap.org/node/26494599",
         "estimated_radius_m": 10000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.72273,
+          57.2976
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Tuesdays: Kyle, Baicaul and Kirkton",
+        "community": "Badicaul H/B",
+        "stop": "Badicaul H/B",
+        "address": "Badicaul H/B, Badicaul H/B, Highland",
+        "postcode": "IV40 8BB",
+        "day": "Tuesday",
+        "type": "Private",
+        "arrival": "11:50",
+        "departure": "12:05",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-09-29",
+        "end": "2026-12-22",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/5975757234",
+        "estimated_radius_m": 1500,
+        "verified": true
       }
     },
     {
@@ -82397,6 +83307,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -6.57441,
+          57.56187
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Tuesdays: Tote, Edinbane, Geary and Dunvegan",
+        "community": "Geary housebound",
+        "stop": "Geary housebound",
+        "address": "Geary housebound, Geary housebound, Highland",
+        "postcode": "IV55 8GQ",
+        "day": "Tuesday",
+        "type": "Private",
+        "arrival": "12:15",
+        "departure": "12:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-06",
+        "end": "2026-12-08",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/3922303739",
+        "estimated_radius_m": 1500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -6.57654,
           57.5673
         ]
@@ -82432,6 +83377,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -6.56176,
+          57.51335
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Tuesdays: Tote, Edinbane, Geary and Dunvegan",
+        "community": "Lusta housebound",
+        "stop": "Lusta housebound",
+        "address": "Lusta housebound, Lusta housebound, Highland",
+        "postcode": "IV55 8GE",
+        "day": "Tuesday",
+        "type": "Private",
+        "arrival": "13:10",
+        "departure": "13:25",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-06",
+        "end": "2026-12-08",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/8888141385",
+        "estimated_radius_m": 1500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -6.56891,
           57.43541
         ]
@@ -82460,6 +83440,41 @@
         "coordinate_source_reference": "https://api.postcodes.io/places?q=Dunvegan&limit=100",
         "estimated_radius_m": 10000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.55512,
+          57.42637
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Tuesdays: Tote, Edinbane, Geary and Dunvegan",
+        "community": "Lonmore housebound",
+        "stop": "Lonmore housebound",
+        "address": "Lonmore housebound, Lonmore housebound, Highland",
+        "postcode": "IV55 8GY",
+        "day": "Tuesday",
+        "type": "Private",
+        "arrival": "14:55",
+        "departure": "15:10",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-06",
+        "end": "2026-12-08",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/7976784022",
+        "estimated_radius_m": 1500,
+        "verified": true
       }
     },
     {
@@ -82600,6 +83615,41 @@
         "coordinate_source_reference": "https://www.openstreetmap.org/way/391518310",
         "estimated_radius_m": 10000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.19445,
+          57.41305
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "Skye & Lochalsh Mobile",
+        "route": "Skye & Lochalsh Mobile - Wednesdays: Carbost, MacDiarmid, Peinachorran and Balmeanach",
+        "community": "Portree housebound",
+        "stop": "Portree housebound",
+        "address": "Portree housebound, Portree housebound, Highland",
+        "postcode": "IV51 9EH",
+        "day": "Wednesday",
+        "type": "Private",
+        "arrival": "09:00",
+        "departure": "17:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-10-07",
+        "end": "2026-12-09",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/skye-and-lochalsh-mobile-library/skye-and-lochalsh-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/46628151",
+        "estimated_radius_m": 2500,
+        "verified": true
       }
     },
     {
@@ -84007,6 +85057,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -5.78336,
+          57.68745
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "West Ross Mobile",
+        "route": "West Ross Mobile - Mondays: South Erradale to Melvaig",
+        "community": "Opinan",
+        "stop": "Opinan",
+        "address": "Opinan, Opinan, Highland",
+        "postcode": "IV21 2AT",
+        "day": "Monday",
+        "type": "Public",
+        "arrival": "09:25",
+        "departure": "09:35",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-12",
+        "end": "2026-12-14",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/west-ross-mobile-library/west-ross-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/5764208829",
+        "estimated_radius_m": 1500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -5.78456,
           57.67558
         ]
@@ -84630,6 +85715,41 @@
         "coordinate_source_reference": "https://api.postcodes.io/places?q=Lochluichart&limit=100",
         "estimated_radius_m": 1000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.16214,
+          57.57496
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "West Ross Mobile",
+        "route": "West Ross Mobile - Thurdays: Garve to Achnasheen",
+        "community": "Loch Rosque",
+        "stop": "Loch Rosque",
+        "address": "Loch Rosque, Loch Rosque, Highland",
+        "postcode": "",
+        "day": "Thursday",
+        "type": "Public",
+        "arrival": "15:20",
+        "departure": "15:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-15",
+        "end": "2026-12-17",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/west-ross-mobile-library/west-ross-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/relation/19343585",
+        "estimated_radius_m": 3000,
+        "verified": true
       }
     },
     {
@@ -85372,6 +86492,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -5.31897,
+          57.6145
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "West Ross Mobile",
+        "route": "West Ross Mobile - Tuesdays: Achnasheen to Gairloch",
+        "community": "Aultroy Cottage",
+        "stop": "Aultroy Cottage",
+        "address": "Aultroy Cottage, Aultroy Cottage, Highland",
+        "postcode": "IV22 2PD",
+        "day": "Tuesday",
+        "type": "Public",
+        "arrival": "13:45",
+        "departure": "14:00",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-13",
+        "end": "2026-12-15",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/west-ross-mobile-library/west-ross-mobile-library-timetable",
+        "accuracy_tier": "landmark",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/way/586628244",
+        "estimated_radius_m": 300,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -5.70586,
           57.73235
         ]
@@ -85610,6 +86765,41 @@
         "coordinate_source_reference": "https://api.postcodes.io/places?q=Naast&limit=100",
         "estimated_radius_m": 1000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.66897,
+          57.80316
+        ]
+      },
+      "properties": {
+        "local_authority": "Highland",
+        "local_authority_code": "S12000017",
+        "mobile_name": "West Ross Mobile",
+        "route": "West Ross Mobile - Tuesdays: Poolewe to Cove",
+        "community": "Midtown",
+        "stop": "Midtown",
+        "address": "Midtown, Midtown, Highland",
+        "postcode": "IV22 2LW",
+        "day": "Tuesday",
+        "type": "Public",
+        "arrival": "10:00",
+        "departure": "10:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2026-01-06",
+        "end": "2026-12-08",
+        "exceptions": "",
+        "timetable": "https://www.highlifehighland.com/libraries/mobile-libraries/west-ross-mobile-library/west-ross-mobile-library-timetable",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/1741733488",
+        "estimated_radius_m": 1500,
+        "verified": true
       }
     },
     {
@@ -142240,6 +143430,41 @@
         "coordinate_source_reference": "https://api.postcodes.io/places?q=Ropsley&limit=10",
         "estimated_radius_m": 1000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.32295,
+          53.12472
+        ]
+      },
+      "properties": {
+        "local_authority": "Lincolnshire",
+        "local_authority_code": "E10000019",
+        "mobile_name": "Mobile Library South",
+        "route": "Mobile Library South - Wednesday 3 Route 1",
+        "community": "Martin",
+        "stop": "Village Hall",
+        "address": "Village Hall, Martin, Lincolnshire",
+        "postcode": "LN4 3QY",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "13:00",
+        "departure": "13:30",
+        "frequency": "FREQ=WEEKLY;INTERVAL=4",
+        "start": "2026-01-07",
+        "end": "",
+        "exceptions": "",
+        "timetable": "https://www.better.org.uk/library/lincolnshire/accessibility/mobile-library",
+        "accuracy_tier": "landmark",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/way/1241707899",
+        "estimated_radius_m": 200,
+        "verified": true
       }
     },
     {
@@ -214627,6 +215852,41 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -4.3813,
+          56.69356
+        ]
+      },
+      "properties": {
+        "local_authority": "Perth and Kinross",
+        "local_authority_code": "S12000048",
+        "mobile_name": "Mobile One",
+        "route": "Week Two Wednesday",
+        "community": "Loch View",
+        "stop": "Loch View",
+        "address": "Loch View",
+        "postcode": "",
+        "day": "Wednesday",
+        "type": "Public",
+        "arrival": "12:05",
+        "departure": "12:20",
+        "frequency": "FREQ=WEEKLY;INTERVAL=3",
+        "start": "2027-01-13",
+        "end": "2027-06-30",
+        "exceptions": "",
+        "timetable": "https://www.culturepk.org.uk/library/mobile-library/",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/node/291002569",
+        "estimated_radius_m": 1500,
+        "verified": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -4.18434,
           56.70169
         ]
@@ -259280,6 +260540,41 @@
         "coordinate_source_reference": "https://api.postcodes.io/places?q=Sibton&limit=10",
         "estimated_radius_m": 1000,
         "verified": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.50967,
+          52.2652
+        ]
+      },
+      "properties": {
+        "local_authority": "Suffolk",
+        "local_authority_code": "E10000029",
+        "mobile_name": "Leiston Mobile Library",
+        "route": "Leiston Mobile Library Route 15",
+        "community": "School Visit",
+        "stop": "School Visit",
+        "address": "School Visit, School Visit",
+        "postcode": "",
+        "day": "Thursday",
+        "type": "Private",
+        "arrival": "14:15",
+        "departure": "14:45",
+        "frequency": "FREQ=WEEKLY;INTERVAL=4",
+        "start": "2026-11-26",
+        "end": "",
+        "exceptions": "",
+        "timetable": "https://suffolkcommunitylibraries.co.uk/mobile-library-stop/school-visit-school-visit/",
+        "accuracy_tier": "community",
+        "geocoding_source": "manual_verified",
+        "coordinate_source": "manual_override",
+        "coordinate_source_reference": "https://www.openstreetmap.org/relation/4765838",
+        "estimated_radius_m": 8000,
+        "verified": true
       }
     },
     {

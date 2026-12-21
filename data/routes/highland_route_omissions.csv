@@ -1,25 +1,17 @@
 mobile,route,reason
-Brora Mobile,Brora Mobile - Dunbeath - Berriedale,At least one stop has no coordinates.
 Brora Mobile,Brora Mobile - Kylesku - Eddrachillies Hotel - Scourie - Rogart - Golspie Old Mill,Stop times overlap; a single vehicle cannot be established.
-Brora Mobile,Brora Mobile - Lochinver schools - Achmelvich - Clachtoll - Stoer - Balcladich - Clashnessie - Drumbeg - Nedd,At least one stop has no coordinates.
-Brora Mobile,Brora Mobile - Rosehall - Oykel - Benmore - Elphin - Lochinver - Inverkirkaig,At least one stop has no coordinates.
-Far North Mobile,"Far North Mobile - Greenland, Dunnet and Scarfskerry",At least one stop has no coordinates.
-Far North Mobile,Far North Mobile - Tongue,At least one stop has no coordinates.
-Fort William Mobile,Fort William Mobile - Route 11: Clovullin - Corpach,At least one stop has no coordinates.
+Brora Mobile,Brora Mobile - Lochinver schools - Achmelvich - Clachtoll - Stoer - Balcladich - Clashnessie - Drumbeg - Nedd,Stop times overlap; a single vehicle cannot be established.
+Brora Mobile,Brora Mobile - Rosehall - Oykel - Benmore - Elphin - Lochinver - Inverkirkaig,A stop is more than 1 km from its snapped road position; location needs review.
 Fort William Mobile,"Fort William Mobile - Route 3: Kincraig, Insh and Newtonmore",Stop times overlap; a single vehicle cannot be established.
-Fort William Mobile,"Fort William Mobile - Route 9: Invergarry, Laggan, Clunes and Spean Bridge",At least one stop has no coordinates.
+Fort William Mobile,"Fort William Mobile - Route 9: Invergarry, Laggan, Clunes and Spean Bridge",Stop times overlap; a single vehicle cannot be established.
 Invergordon & Black Isle Mobile,Route 1,Stop times overlap; a single vehicle cannot be established.
 Invergordon & Black Isle Mobile,Route 2,Stop times overlap; a single vehicle cannot be established.
 Invergordon & Black Isle Mobile,Route 3,Stop times overlap; a single vehicle cannot be established.
 Invergordon & Black Isle Mobile,Route 4,Stop times overlap; a single vehicle cannot be established.
 Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Mondays: Carr Brae, Ardelve",Stop times overlap; a single vehicle cannot be established.
-Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Thursdays: Glenelg and Arnisdale,At least one stop has no coordinates.
+Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Thursdays: Glenelg and Arnisdale,Stop times overlap; a single vehicle cannot be established.
 Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Tuesdays: Kyle, Baicaul and Kirkton",Stop times overlap; a single vehicle cannot be established.
 Skye & Lochalsh Mobile,"Skye & Lochalsh Mobile - Wednesdays: Carbost, MacDiarmid, Peinachorran and Balmeanach",Stop times overlap; a single vehicle cannot be established.
 Skye & Lochalsh Mobile,Skye & Lochalsh Mobile - Wednesdays: Raasay,Stop times overlap; a single vehicle cannot be established.
 West Ross Mobile,West Ross Mobile - Mondays: Loch Broom to Dundonnell,Stop times overlap; a single vehicle cannot be established.
-West Ross Mobile,West Ross Mobile - Mondays: South Erradale to Melvaig,At least one stop has no coordinates.
-West Ross Mobile,West Ross Mobile - Thurdays: Garve to Achnasheen,At least one stop has no coordinates.
 West Ross Mobile,West Ross Mobile - Thursdays: Gruinard to Aultbea,Estimated travel from Badluarach Road End to Badcaul takes 36.4 minutes; timetable allows 5.0 minutes.
-West Ross Mobile,West Ross Mobile - Tuesdays: Achnasheen to Gairloch,At least one stop has no coordinates.
-West Ross Mobile,West Ross Mobile - Tuesdays: Poolewe to Cove,At least one stop has no coordinates.
